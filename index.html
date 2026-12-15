@@ -1,180 +1,960 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#eef2f8" />
-  <title>财讯地球 FinGlobe - 全球财经热点信号图</title>
-  <link rel="stylesheet" href="css/style.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0B0F14" />
+<title>财讯地球 FinGlobe · 全球财经热点地图</title>
+<style>
+/* ==========================================================
+   FinGlobe v3 · 深色液态玻璃 + 瑞士网格 + 世界地图主体
+   交互模式：主 = Animated Text Disclosure（真实高度展开）
+             辅 = 共享滑块胶囊指示器（市场 Tab）
+   ========================================================== */
+:root{
+  --bg:#0B0F14; --panel:#121821; --panel-2:#161D27; --line:#26303D;
+  --text:#E8EDF3; --text-2:#9AA7B5; --text-3:#667382;
+  --brand:#4C8DFF;
+  --up-text:#FF6B6B; --up-fill:#FF5D5D; --down-text:#2ED3A3; --down-fill:#2ED3A3;
+  --warn:#F5A524; --flat:#8A96A3;
+  --glass-bg:rgba(255,255,255,.06); --glass-bg-hover:rgba(255,255,255,.09);
+  --glass-border:rgba(255,255,255,.14); --glass-border-hover:rgba(255,255,255,.22);
+  --glass-highlight:rgba(255,255,255,.16); --glass-shadow:rgba(0,0,0,.35);
+  --glass-panel:rgba(18,24,33,.78); --glass-panel-strong:rgba(18,24,33,.88);
+  --glass-panel-border:rgba(255,255,255,.16);
+  --map-bg:#0E141B; --map-land:#18232F; --map-land-2:#1E2B38; --map-border:#2D3A49;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"Inter","Helvetica Neue","Microsoft YaHei UI","Noto Sans SC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg); color:var(--text); font-family:var(--sans);
+  font-size:13px; overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+b,strong{font-weight:600}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:#2A3442;border-radius:4px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- 世界地图主体（实底，不用液态玻璃） ---------- */
+#map{position:fixed;inset:0;width:100%;height:100%;display:block;background:var(--map-bg);cursor:grab;touch-action:none}
+#map.dragging{cursor:grabbing}
+#map .ocean{fill:var(--map-bg)}
+#map .graticule{fill:none;stroke:#1A2430;stroke-width:.5}
+#map .country{fill:var(--map-land);stroke:var(--map-border);stroke-width:.6;transition:fill .18s ease}
+#map .country:hover{fill:var(--map-land-2)}
+#map .country.hl{fill:#22344A;stroke:var(--brand);stroke-width:1}
+#map .country.focus{fill:#1E3A5C;stroke:var(--brand);stroke-width:1.2}
+#map .city-mark circle{fill:#3A4A5E}
+#map .city-mark text{fill:var(--text-3);font:600 8.5px var(--mono);letter-spacing:.08em}
+.spot{cursor:pointer}
+.spot .core{stroke:rgba(0,0,0,.45);stroke-width:1}
+.spot .pulse{fill:none;opacity:0;transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{opacity:.75;transform:scale(.4)}70%{opacity:0;transform:scale(2.6)}100%{opacity:0;transform:scale(2.6)}}
+.spot:hover .core{stroke:#fff}
+
+/* ---------- 深色液态玻璃（仅悬浮功能层） ---------- */
+.glass{
+  background:var(--glass-panel);
+  -webkit-backdrop-filter:blur(12px) saturate(120%);
+  backdrop-filter:blur(12px) saturate(120%);
+  border:1px solid var(--glass-panel-border);
+  border-radius:14px;
+  box-shadow:0 8px 28px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.glass-strong{background:var(--glass-panel-strong)}
+/* 信息栏表面反馈层：只改高光/边框/alpha，不动文字与数字 */
+.ibar{position:relative;overflow:hidden}
+.ibar::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(115deg,transparent 30%,var(--glass-highlight) 50%,transparent 70%);
+  opacity:0;transition:opacity .14s ease-out;
+}
+@media (hover:hover) and (pointer:fine){
+  .ibar:hover::after{opacity:.12}
+  .ibar:hover{border-color:var(--glass-border-hover)}
+}
+.ibar:active::after{opacity:.2}
+.ibar:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ---------- 顶部工具栏（液态玻璃悬浮层） ---------- */
+#topbar{
+  position:fixed;top:12px;left:16px;right:16px;height:52px;z-index:40;
+  display:flex;align-items:center;gap:18px;padding:0 16px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .mark{width:22px;height:22px;border-radius:7px;flex:none;
+  background:conic-gradient(from 210deg,#4C8DFF,#2ED3A3 55%,#4C8DFF);
+  box-shadow:0 0 14px rgba(76,141,255,.45)}
+.brand b{font-size:14px;letter-spacing:.14em}
+.brand span{font-size:10.5px;color:var(--text-2);letter-spacing:.08em}
+.tb-meta{display:flex;gap:16px;margin-left:8px}
+.tb-cell{display:flex;flex-direction:column;line-height:1.25}
+.tb-cell .lbl{font:600 9px var(--mono);letter-spacing:.14em;color:var(--text-3)}
+.tb-cell b{font:600 12.5px var(--mono);font-variant-numeric:tabular-nums}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.live{display:flex;align-items:center;gap:6px;font:600 10px var(--mono);letter-spacing:.14em;color:var(--down-text)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--down-fill);animation:blink 1.8s infinite}
+@keyframes blink{50%{opacity:.35}}
+.btn-ghost{
+  padding:7px 14px;border-radius:9px;font-size:12px;color:var(--text);
+  background:var(--glass-bg);border:1px solid var(--glass-border);text-decoration:none;
+  transition:background .14s,border-color .14s;
+}
+.btn-ghost:hover{background:var(--glass-bg-hover);border-color:var(--glass-border-hover)}
+
+/* ---------- 悬浮 KPI 条 ---------- */
+#kpi{
+  position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:30;
+  display:flex;gap:22px;padding:9px 20px;align-items:center;white-space:nowrap;
+}
+#kpi .cell{display:flex;align-items:baseline;gap:7px}
+#kpi .lbl{font:600 9px var(--mono);letter-spacing:.13em;color:var(--text-3)}
+#kpi b{font:600 14px var(--mono);font-variant-numeric:tabular-nums}
+#kpi .up{color:var(--up-text)}#kpi .down{color:var(--down-text)}
+
+/* ---------- 左侧栏：地区导航 ---------- */
+#region-nav{
+  position:fixed;left:16px;top:76px;bottom:96px;width:196px;z-index:30;
+  display:flex;flex-direction:column;padding:14px 12px;
+}
+.pane-title{font:600 10px var(--mono);letter-spacing:.16em;color:var(--text-3);margin:2px 6px 10px}
+.reg-item{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  padding:8px 10px;border-radius:9px;border:1px solid transparent;
+  transition:background .14s,border-color .14s;font-size:12.5px;color:var(--text-2);
+}
+.reg-item .cnt{margin-left:auto;font:600 10.5px var(--mono);color:var(--text-3);font-variant-numeric:tabular-nums}
+.reg-item:hover{background:var(--glass-bg);border-color:var(--glass-border);color:var(--text)}
+.reg-item.on{background:rgba(76,141,255,.13);border-color:rgba(76,141,255,.4);color:var(--text)}
+.reg-item.on .cnt{color:var(--brand)}
+.reg-dot{width:7px;height:7px;border-radius:50%;flex:none}
+.reg-sep{height:1px;background:var(--glass-border);margin:9px 6px;opacity:.5}
+.nav-home{margin-top:auto}
+
+/* ---------- 右侧栏：数据面板 ---------- */
+#side{
+  position:fixed;right:16px;top:76px;bottom:96px;width:330px;z-index:30;
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.side-head{padding:13px 14px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.side-head .row{display:flex;align-items:center;gap:8px}
+.side-head h2{font-size:14px;font-weight:600;letter-spacing:.02em;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-sub{font-size:11px;color:var(--text-3);margin-top:3px}
+.icon-btn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+  color:var(--text-2);background:var(--glass-bg);border:1px solid var(--glass-border);font-size:12px;flex:none}
+.icon-btn:hover{color:var(--text);background:var(--glass-bg-hover)}
+#side-body{flex:1;overflow-y:auto;padding:10px 12px 14px;
+  transition:height .26s cubic-bezier(.33,1,.68,1)}
+.ev-item{
+  width:100%;text-align:left;display:block;padding:10px 11px;margin-bottom:8px;
+  border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);
+  transition:background .14s,border-color .14s;position:relative;overflow:hidden;
+}
+.ev-item:hover{background:var(--glass-bg-hover);border-color:var(--glass-border-hover)}
+.ev-item .t{font-size:12.5px;line-height:1.45;color:var(--text);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev-item .m{display:flex;gap:8px;align-items:center;margin-top:6px;
+  font:500 10px var(--mono);color:var(--text-3);font-variant-numeric:tabular-nums}
+.heat-badge{font:700 10px var(--mono);padding:1.5px 6px;border-radius:5px;letter-spacing:.03em}
+.h4{background:rgba(255,93,93,.16);color:#FF8080}
+.h3{background:rgba(245,165,36,.15);color:#F5B95A}
+.h2{background:rgba(76,141,255,.15);color:#7FAEFF}
+.h1{background:rgba(138,150,163,.14);color:var(--flat)}
+.chip{display:inline-block;font-size:10px;padding:2px 7px;border-radius:6px;margin:0 5px 5px 0;
+  background:var(--glass-bg);border:1px solid var(--glass-border);color:var(--text-2)}
+.dp-section{margin:14px 0}
+.dp-section .eyebrow{font:600 9.5px var(--mono);letter-spacing:.15em;color:var(--text-3);display:block;margin-bottom:6px}
+.dp-section p{font-size:12.5px;line-height:1.7;color:var(--text-2)}
+.dp-title{font-size:15px;line-height:1.5;margin:10px 0 4px}
+.dp-note{font-size:10.5px;color:var(--text-3);margin-top:14px;line-height:1.6}
+.dp-back{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--brand);margin-bottom:2px}
+.dp-back:hover{text-decoration:underline}
+
+/* ---------- 底部市场栏 ---------- */
+#market{
+  position:fixed;left:16px;right:16px;bottom:12px;height:66px;z-index:35;
+  display:flex;align-items:center;gap:14px;padding:0 14px;
+}
+.mtabs{position:relative;display:flex;gap:2px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:3px;flex:none}
+.mtabs .ind{position:absolute;top:3px;bottom:3px;border-radius:8px;background:rgba(76,141,255,.2);
+  border:1px solid rgba(76,141,255,.45);z-index:0;
+  transition:left .22s cubic-bezier(.34,1.28,.64,1),width .22s cubic-bezier(.34,1.28,.64,1)}
+.mtab{position:relative;z-index:1;padding:6px 13px;border-radius:8px;font-size:12px;color:var(--text-2);transition:color .15s}
+.mtab.on{color:var(--text)}
+#ticker{flex:1;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:2px}
+#ticker::-webkit-scrollbar{display:none}
+.qcard{
+  flex:none;display:flex;flex-direction:column;gap:2px;padding:7px 13px;min-width:118px;
+  border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);
+  transition:background .14s,border-color .14s;text-align:left;
+}
+.qcard:hover{background:var(--glass-bg-hover);border-color:var(--glass-border-hover)}
+.qcard .n{font-size:11px;color:var(--text-2);white-space:nowrap}
+.qcard .p{font:600 13px var(--mono);font-variant-numeric:tabular-nums}
+.qcard .c{font:600 10.5px var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--up-text)}.down{color:var(--down-text)}.flat{color:var(--flat)}
+#mkt-toggle{flex:none;display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--text-2);
+  padding:7px 12px;border-radius:9px;background:var(--glass-bg);border:1px solid var(--glass-border)}
+#mkt-toggle:hover{background:var(--glass-bg-hover);color:var(--text)}
+#mkt-toggle svg{width:11px;height:11px;transition:transform .26s cubic-bezier(.33,1,.68,1)}
+#mkt-toggle.open svg{transform:rotate(180deg)}
+
+/* 市场子栏目（Animated Text Disclosure：真实高度展开） */
+#mkt-panel{
+  position:fixed;left:16px;right:16px;bottom:86px;z-index:34;
+  height:0;overflow:hidden;opacity:0;
+  transition:height .28s cubic-bezier(.33,1,.68,1),opacity .2s ease;
+}
+#mkt-panel.open{opacity:1}
+.mp-inner{padding:14px 16px;max-height:300px;overflow-y:auto}
+.mp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mp-group{border-radius:11px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.mp-ghead{width:100%;display:flex;align-items:center;gap:8px;padding:9px 12px;text-align:left;
+  transition:background .14s}
+.mp-ghead:hover{background:var(--glass-bg)}
+.mp-ghead b{font-size:12px}
+.mp-ghead .cnt{margin-left:auto;font:600 10px var(--mono);color:var(--text-3)}
+.mp-ghead .fly{font-size:10px;color:var(--brand)}
+.mp-row{display:flex;align-items:center;padding:6px 12px;font-size:11.5px;border-top:1px solid rgba(255,255,255,.05)}
+.mp-row .n{color:var(--text-2);flex:1}
+.mp-row .p{font:500 11.5px var(--mono);font-variant-numeric:tabular-nums;margin-right:12px}
+.mp-row .c{font:600 11px var(--mono);font-variant-numeric:tabular-nums;width:64px;text-align:right}
+.mp-empty{padding:18px;text-align:center;color:var(--text-3);font-size:12px;line-height:1.8}
+
+/* ---------- 图例（常驻悬浮） ---------- */
+#legend{
+  position:fixed;left:224px;bottom:96px;z-index:28;display:flex;gap:13px;padding:8px 14px;align-items:center;
+}
+#legend .lg{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text-2)}
+#legend .dot{width:8px;height:8px;border-radius:50%}
+#legend b{font:600 10.5px var(--mono);color:var(--text);font-variant-numeric:tabular-nums}
+
+/* ---------- Tooltip ---------- */
+#tip{
+  position:fixed;z-index:60;pointer-events:none;max-width:280px;
+  background:rgba(15,23,42,.88);border:1px solid rgba(255,255,255,.16);border-radius:10px;
+  padding:9px 12px;font-size:11.5px;line-height:1.5;color:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12);
+  opacity:0;transition:opacity .09s ease;
+}
+#tip.show{opacity:1}
+#tip .tt{font-weight:600;margin-bottom:3px}
+#tip .tm{color:rgba(255,255,255,.6);font:500 10px var(--mono)}
+
+/* ---------- 免责声明 ---------- */
+#disclaim{position:fixed;right:16px;bottom:86px;z-index:26;font-size:9.5px;color:var(--text-3);
+  text-align:right;line-height:1.6;pointer-events:none;opacity:.8}
+
+/* ---------- 手机端不支持弹窗 ---------- */
+#mobile-gate{position:fixed;inset:0;z-index:100;display:none;place-items:center;
+  background:rgba(11,15,20,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:20px}
+#mobile-gate.show{display:grid}
+.mg-card{width:min(92vw,360px);padding:26px 24px;text-align:center}
+.mg-card h1{font-size:17px;margin:12px 0 8px}
+.mg-card p{font-size:12.5px;color:var(--text-2);line-height:1.8;margin-bottom:18px}
+.mg-card button{width:100%;height:44px;border-radius:11px;background:var(--brand);color:#fff;font-size:14px;font-weight:600}
+.mg-mark{width:44px;height:44px;border-radius:14px;margin:0 auto;
+  background:conic-gradient(from 210deg,#4C8DFF,#2ED3A3 55%,#4C8DFF)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.08s!important}
+}
+</style>
 </head>
 <body>
-  <div class="shell">
-    <!-- 顶部系统栏 -->
-    <header class="topbar">
-      <div class="tb-brand">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <div class="brand-text">
-          <strong>FIN GLOBE</strong>
-          <span>财讯地球 · 全球财经信号</span>
-        </div>
-      </div>
 
-      <div class="tb-meta">
-        <div class="tb-cell">
-          <span class="lbl">BEIJING</span>
-          <b id="clock">--:--</b>
-        </div>
-        <div class="tb-cell">
-          <span class="lbl">UPDATE</span>
-          <b id="update-time">--</b>
-        </div>
-        <div class="tb-cell wide">
-          <span class="lbl">WINDOW</span>
-          <b id="update-window">--</b>
-        </div>
-      </div>
+<!-- ===================== 世界地图主体（实底层） ===================== -->
+<svg id="map" role="img" aria-label="世界财经热点地图"></svg>
 
-      <div class="tb-actions">
-        <span class="live"><i></i>LIVE</span>
-        <a class="btn-ghost" href="report.html">报告 REPORT</a>
-      </div>
-    </header>
-
-    <!-- 主工作区：地图 + 热点榜 -->
-    <main class="workspace" id="workspace">
-      <section class="panel map-panel">
-        <header class="panel-head">
-          <div class="ph-left">
-            <span class="eyebrow">GLOBAL SIGNAL MAP · 01</span>
-            <h1>全球财经热点信号图</h1>
-            <p class="sub">多源财经资讯按事件聚合，热度映射为信号点 · 点击查看 AI 分析</p>
-          </div>
-          <div class="ph-right">
-            <div class="legend" id="legend">
-              <span class="lg"><i class="dot hot"></i>高热 <b id="cnt-hot">0</b></span>
-              <span class="lg"><i class="dot warm"></i>升温 <b id="cnt-warm">0</b></span>
-              <span class="lg"><i class="dot cool"></i>低热 <b id="cnt-cool">0</b></span>
-            </div>
-            <button class="rail-toggle-inline" id="rail-toggle" title="收起热点榜" aria-expanded="true">
-              <span>收起热点榜</span>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
-            </button>
-          </div>
-        </header>
-
-        <div class="map-stage" id="map-stage">
-          <svg id="world-map" role="img" aria-label="世界财经热点平面地图"></svg>
-
-          <div class="map-stats" id="map-stats">
-            <div class="ms-cell"><span class="lbl">SIGNALS</span><b id="stat-signals">--</b></div>
-            <div class="ms-cell"><span class="lbl">MARKETS</span><b id="stat-markets">--</b></div>
-            <div class="ms-cell"><span class="lbl">COUNTRIES</span><b id="stat-countries">--</b></div>
-          </div>
-
-          <div class="map-hint"><span>HOVER</span> 国家名称 <em>/</em> <span>CLICK</span> 热点分析</div>
-
-          <div class="country-tip" id="country-tip" aria-hidden="true">
-            <b id="ct-zh"></b>
-            <span id="ct-en"></span>
-            <em id="ct-tag"></em>
-          </div>
-          <div class="map-tooltip" id="map-tooltip" aria-hidden="true"></div>
-        </div>
-      </section>
-
-      <aside class="panel rail" id="rail" aria-label="全球财经热点榜">
-        <div class="rail-inner">
-          <button class="rail-close" id="rail-close" aria-label="收起热点榜">✕</button>
-          <header class="rail-head">
-            <span class="eyebrow">HOT INDEX · 02</span>
-            <div class="rail-title">
-              <h2>热点榜</h2>
-              <span class="count" id="item-count">--</span>
-            </div>
-            <div class="search-wrap">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5L14 14" /></svg>
-              <input id="search" type="text" placeholder="搜索热点、地区、来源" autocomplete="off" />
-            </div>
-            <div class="chips" id="cat-chips"></div>
-          </header>
-          <ul class="hot-list" id="hot-list"></ul>
-        </div>
-      </aside>
-
-      <button class="rail-tab" id="rail-tab" title="展开热点榜" aria-expanded="false">
-        <span class="rt-count" id="rail-tab-count">--</span>
-        <span class="rt-label">热点榜</span>
-      </button>
-    </main>
-
-    <!-- 市场行情：机场航班牌式横条 -->
-    <section class="panel market-strip">
-      <div class="ms-head">
-        <span class="eyebrow">MARKET BOARD · 03</span>
-        <span class="ms-time" id="market-time">--</span>
-      </div>
-      <div class="ms-cards" id="market-cards"></div>
-    </section>
-
-    <footer class="page-footer">
-      <div>数据来源：财联社 · 东方财富 · 新浪财经等公开渠道　｜　行情：东方财富 / 新浪财经公开接口</div>
-      <div>内容由 AI 自动整理，可能存在误差　｜　仅供学习、科研使用，不构成任何投资建议</div>
-    </footer>
+<!-- ===================== 悬浮功能层（液态玻璃） ===================== -->
+<header id="topbar" class="glass ibar">
+  <div class="brand">
+    <span class="mark"></span>
+    <div><b>FIN GLOBE</b><br><span>财讯地球 · 全球财经信号</span></div>
   </div>
+  <div class="tb-meta">
+    <div class="tb-cell"><span class="lbl">BEIJING</span><b id="clock">--:--</b></div>
+    <div class="tb-cell"><span class="lbl">UPDATE</span><b id="upd-time">--</b></div>
+    <div class="tb-cell"><span class="lbl">WINDOW</span><b id="upd-win">--</b></div>
+  </div>
+  <div class="tb-right">
+    <span class="live"><i></i>LIVE</span>
+    <a class="btn-ghost ibar" href="report.html">周报 REPORT</a>
+  </div>
+</header>
 
-  <!-- 详情面板 -->
-  <div class="detail-mask" id="detail-mask"></div>
-  <aside class="detail-panel" id="detail-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="事件分析">
-    <header class="dp-head">
-      <div>
-        <span class="eyebrow">EVENT ANALYSIS · 事件分析</span>
-        <div class="dp-tags" id="dp-tags"></div>
-      </div>
-      <button class="icon-btn" id="dp-close" aria-label="关闭分析面板">✕</button>
-    </header>
+<div id="kpi" class="glass ibar" aria-label="全球市场概览"></div>
 
-    <div class="dp-body">
-      <h2 class="dp-title" id="dp-title"></h2>
-      <p class="dp-brief" id="dp-brief"></p>
+<nav id="region-nav" class="glass" aria-label="地区导航">
+  <div class="pane-title">地区 REGIONS</div>
+  <div id="reg-list" style="overflow-y:auto;flex:1"></div>
+  <button class="reg-item nav-home ibar" id="nav-home">
+    <span class="reg-dot" style="background:var(--brand)"></span>全球视图
+    <span class="cnt">⌂</span>
+  </button>
+</nav>
 
-      <section class="dp-section" style="--i:1">
-        <span class="eyebrow">01 / 事件概述</span>
-        <p id="dp-summary"></p>
-      </section>
-      <section class="dp-section" style="--i:2">
-        <span class="eyebrow">02 / 市场影响</span>
-        <p id="dp-impact"></p>
-      </section>
-      <section class="dp-section" style="--i:3">
-        <span class="eyebrow">03 / 相关概念</span>
-        <div class="dp-concepts" id="dp-concepts"></div>
-      </section>
-      <section class="dp-section" style="--i:4">
-        <span class="eyebrow">04 / 风险提示</span>
-        <p id="dp-risk"></p>
-      </section>
-      <section class="dp-section" style="--i:5">
-        <span class="eyebrow">05 / 资讯原文</span>
-        <p class="dp-source" id="dp-source"></p>
-      </section>
-
-      <p class="dp-note">以上内容由 AI 基于公开资讯自动整理，仅供学习参考，不构成投资建议。</p>
+<aside id="side" class="glass glass-strong" aria-label="数据面板">
+  <div class="side-head">
+    <div class="row">
+      <h2 id="side-title">热点榜</h2>
+      <button class="icon-btn ibar" id="side-back" title="返回热点榜" style="display:none">←</button>
     </div>
+    <div class="side-sub" id="side-sub"></div>
+  </div>
+  <div id="side-body"></div>
+</aside>
 
-    <footer class="dp-foot">
-      <a class="btn-ghost" href="report.html">查看今日报告</a>
-      <button class="btn-solid" id="dp-close-2">关闭</button>
-    </footer>
-  </aside>
+<div id="legend" class="glass ibar">
+  <span class="lg"><i class="dot" style="background:#FF5D5D"></i>高热 <b id="lg-hot">0</b></span>
+  <span class="lg"><i class="dot" style="background:#F5A524"></i>升温 <b id="lg-warm">0</b></span>
+  <span class="lg"><i class="dot" style="background:#4C8DFF"></i>低热 <b id="lg-cool">0</b></span>
+</div>
 
-  <script src="lib/d3-array.min.js"></script>
-  <script src="lib/d3-geo.min.js"></script>
-  <script src="lib/topojson-client.min.js"></script>
-  <script src="js/country_names.js"></script>
-  <script src="js/world_topo.js"></script>
-  <script src="data/news.js"></script>
-  <script src="data/market.js"></script>
-  <script src="js/map2d.js"></script>
-  <script src="js/app.js"></script>
+<div id="disclaim">数据来源：财联社 / 东方财富 / 新浪财经等公开渠道 · AI 自动整理<br>仅供学习科研使用，不构成投资建议</div>
+
+<section id="mkt-panel" class="glass glass-strong" aria-label="市场子栏目">
+  <div class="mp-inner" id="mp-inner"></div>
+</section>
+
+<footer id="market" class="glass">
+  <div class="mtabs" id="mtabs" role="tablist">
+    <span class="ind" id="mtab-ind"></span>
+    <button class="mtab on" data-cat="stock" role="tab">股票</button>
+    <button class="mtab" data-cat="gold" role="tab">黄金</button>
+    <button class="mtab" data-cat="futures" role="tab">期货</button>
+  </div>
+  <div id="ticker"></div>
+  <button id="mkt-toggle" class="ibar" aria-expanded="false">
+    <span>市场总览</span>
+    <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+</footer>
+
+<div id="tip" aria-hidden="true"></div>
+
+<!-- ===================== 手机端弹窗 ===================== -->
+<div id="mobile-gate">
+  <div class="mg-card glass glass-strong">
+    <div class="mg-mark"></div>
+    <h1>请使用桌面端访问</h1>
+    <p>Finglobe 为桌面端设计，手机端暂不支持完整交互。<br>请在电脑浏览器打开以获得完整的金融数据视图。</p>
+    <button id="mg-ok">我知道了</button>
+  </div>
+</div>
+
+<script src="lib/d3-array.min.js"></script>
+<script src="lib/d3-geo.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="js/country_names.js"></script>
+<script src="js/world_topo.js"></script>
+<script src="data/news.js"></script>
+<script src="data/market.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- 手机端检测：不初始化主应用 ---------- */
+var isMobile = (navigator.userAgentData && navigator.userAgentData.mobile)
+  || /Mobi|Android|iPhone|iPod/i.test(navigator.userAgent)
+  || (window.matchMedia && matchMedia("(max-width:768px) and (pointer:coarse)").matches);
+if (isMobile) {
+  document.getElementById("mobile-gate").classList.add("show");
+  document.getElementById("mg-ok").onclick = function(){
+    document.getElementById("mobile-gate").classList.remove("show");
+  };
+  return;
+}
+
+var NEWS = window.NEWS_DATA || {items:[]};
+var MKT  = window.MARKET_DATA || {quotes:[]};
+var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- 常量 ---------- */
+var HEAT_COLOR = ["#8A96A3","#8A96A3","#4C8DFF","#F5A524","#FF5D5D"];
+var HEAT_LABEL = ["平静","关注","低热","升温","高热"];
+var CONTINENTS = [
+  {key:"asia",  zh:"亚洲",   color:"#F5A524"},
+  {key:"europe",zh:"欧洲",   color:"#4C8DFF"},
+  {key:"na",    zh:"北美洲", color:"#FF5D5D"},
+  {key:"sa",    zh:"南美洲", color:"#2ED3A3"},
+  {key:"africa",zh:"非洲",   color:"#C792EA"},
+  {key:"oceania",zh:"大洋洲",color:"#5AC8D8"}
+];
+/* 大洲视野包围盒 [w,s,e,n] */
+var CONT_BOX = {
+  asia:[25,-12,180,78], europe:[-25,34,45,72], na:[-170,5,-25,75],
+  sa:[-85,-58,-30,15], africa:[-20,-38,55,38], oceania:[108,-50,180,5]
+};
+var COUNTRY_CONT = { /* 常见国名→大洲 */
+  "中国":"asia","日本":"asia","韩国":"asia","印度":"asia","新加坡":"asia","泰国":"asia","越南":"asia",
+  "印度尼西亚":"asia","马来西亚":"asia","菲律宾":"asia","土耳其":"asia","沙特阿拉伯":"asia","伊朗":"asia",
+  "伊拉克":"asia","以色列":"asia","阿联酋":"asia","卡塔尔":"asia","巴基斯坦":"asia","哈萨克斯坦":"asia",
+  "中国香港":"asia","中国台湾":"asia","缅甸":"asia","柬埔寨":"asia","老挝":"asia","蒙古":"asia","朝鲜":"asia",
+  "美国":"na","加拿大":"na","墨西哥":"na","巴拿马":"na","古巴":"na",
+  "巴西":"sa","阿根廷":"sa","智利":"sa","秘鲁":"sa","哥伦比亚":"sa","委内瑞拉":"sa","玻利维亚":"sa","乌拉圭":"sa",
+  "英国":"europe","德国":"europe","法国":"europe","意大利":"europe","西班牙":"europe","荷兰":"europe",
+  "瑞士":"europe","瑞典":"europe","挪威":"europe","俄罗斯":"europe","乌克兰":"europe","波兰":"europe",
+  "比利时":"europe","奥地利":"europe","丹麦":"europe","芬兰":"europe","爱尔兰":"europe","葡萄牙":"europe",
+  "希腊":"europe","捷克":"europe","匈牙利":"europe","罗马尼亚":"europe","冰岛":"europe","卢森堡":"europe",
+  "埃及":"africa","南非":"africa","尼日利亚":"africa","肯尼亚":"africa","摩洛哥":"africa","阿尔及利亚":"africa",
+  "利比亚":"africa","苏丹":"africa","埃塞俄比亚":"africa","加纳":"africa","坦桑尼亚":"africa",
+  "澳大利亚":"oceania","新西兰":"oceania","巴布亚新几内亚":"oceania","斐济":"oceania"
+};
+function contOfItem(it){
+  var c = it.region && it.region.country;
+  if (c && COUNTRY_CONT[c]) return COUNTRY_CONT[c];
+  return contOfLatLng(it.region ? it.region.lat : 0, it.region ? it.region.lng : 0);
+}
+function contOfLatLng(lat,lng){
+  if (lat < 5 && lng > 95) return "oceania";
+  if (lng > -170 && lng < -30) return lat > 5 ? "na" : "sa";
+  if (lng >= -30 && lng < 60) return lat > 35 ? "europe" : "africa";
+  return "asia";
+}
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+
+/* ---------- 地图初始化（原生 SVG，不依赖 d3 选择器） ---------- */
+var SVGNS="http://www.w3.org/2000/svg";
+function SE(n,attrs){var e=document.createElementNS(SVGNS,n);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
+var svgEl=document.getElementById("map");
+var W=innerWidth,H=innerHeight;
+svgEl.setAttribute("viewBox","0 0 "+W+" "+H);
+
+var topo=window.WORLD_TOPO;
+var features=topojson.feature(topo,topo.objects.countries).features
+  .filter(function(f){return String(f.id)!=="010";});
+var collection={type:"FeatureCollection",features:features};
+
+var projection=d3.geoMercator();
+var path=d3.geoPath(projection);
+function fitBase(){projection.fitSize([W,H],collection);}
+fitBase();
+
+var root=SE("g");svgEl.appendChild(root);
+var grat=SE("path",{class:"graticule"});
+grat.setAttribute("d",path(d3.geoGraticule10()));
+root.appendChild(grat);
+var ocean=SE("rect",{class:"ocean",x:-4000,y:-4000,width:9000,height:9000});
+root.insertBefore(ocean,grat);
+
+var gCountries=SE("g",{class:"countries"});root.appendChild(gCountries);
+var countryEls=[];
+features.forEach(function(f){
+  var p=SE("path",{class:"country","data-id":String(f.id)});
+  p.setAttribute("d",path(f));
+  p._f=f;
+  p.addEventListener("click",function(e){
+    if(moved>6)return;
+    e.stopPropagation();
+    onCountryClick(f);
+  });
+  gCountries.appendChild(p);
+  countryEls.push({f:f,el:p});
+});
+
+var gCities=SE("g",{class:"cities"});root.appendChild(gCities);
+var CITIES=[
+  {c:"NYC",lat:40.71,lng:-74.01},{c:"LDN",lat:51.51,lng:-0.13},{c:"FRA",lat:50.11,lng:8.68},
+  {c:"TYO",lat:35.68,lng:139.69},{c:"SHA",lat:31.23,lng:121.47},{c:"HKG",lat:22.32,lng:114.17},
+  {c:"SGP",lat:1.35,lng:103.82},{c:"DXB",lat:25.2,lng:55.27},{c:"SYD",lat:-33.87,lng:151.21}
+];
+var cityEls=[];
+CITIES.forEach(function(c){
+  var g=SE("g",{class:"city-mark"});
+  var dot=SE("circle",{r:1.6});
+  var t=SE("text",{x:4,y:3});t.textContent=c.c;
+  g.appendChild(dot);g.appendChild(t);gCities.appendChild(g);
+  cityEls.push({c:c,g:g,dot:dot,t:t});
+});
+
+var gSpots=SE("g",{class:"spots"});root.appendChild(gSpots);
+
+/* ---------- 相机：滚轮缩放 + 拖拽 + 边界锁定 ---------- */
+var cam={k:1,x:0,y:0};
+function clampCam(){
+  cam.k=Math.min(8,Math.max(1,cam.k));
+  cam.x=Math.min(0,Math.max(W-W*cam.k,cam.x));
+  cam.y=Math.min(0,Math.max(H-H*cam.k,cam.y));
+}
+var spotEls=[];
+function applyCam(){
+  clampCam();
+  root.setAttribute("transform","translate("+cam.x+","+cam.y+") scale("+cam.k+")");
+  /* 热点与注记反比缩放，保持屏幕尺寸可读 */
+  spotEls.forEach(function(s){
+    s.core.setAttribute("r",s.d._r/cam.k);
+    s.core.setAttribute("stroke-width",1/cam.k);
+    s.pulse.setAttribute("r",s.d._r*1.9/cam.k);
+    s.pulse.setAttribute("stroke-width",1.2/cam.k);
+  });
+  countryEls.forEach(function(c){c.el.setAttribute("stroke-width",0.6/cam.k);});
+  cityEls.forEach(function(c){
+    c.dot.setAttribute("r",1.6/cam.k);
+    c.t.setAttribute("font-size",8.5/Math.sqrt(cam.k));
+  });
+}
+var camAnim=null;
+function flyTo(t,dur){
+  if(camAnim)cancelAnimationFrame(camAnim);
+  if(RM){cam={k:t.k,x:t.x,y:t.y};applyCam();return;}
+  var f={k:cam.k,x:cam.x,y:cam.y},t0=performance.now(),D=dur||500;
+  function step(now){
+    var p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3); /* ease-out cubic，无 bounce */
+    cam.k=f.k+(t.k-f.k)*e;cam.x=f.x+(t.x-f.x)*e;cam.y=f.y+(t.y-f.y)*e;
+    applyCam();
+    if(p<1)camAnim=requestAnimationFrame(step);
+  }
+  camAnim=requestAnimationFrame(step);
+}
+function home(){flyTo({k:1,x:0,y:0},520);clearFocus();showRank();setRegActive(null);}
+
+svgEl.addEventListener("wheel",function(e){
+  e.preventDefault();
+  if(camAnim){cancelAnimationFrame(camAnim);camAnim=null;}
+  var mx=e.offsetX,my=e.offsetY;
+  var k2=Math.min(8,Math.max(1,cam.k*Math.exp(-e.deltaY*0.0016)));
+  cam.x=mx-(mx-cam.x)*(k2/cam.k);
+  cam.y=my-(my-cam.y)*(k2/cam.k);
+  cam.k=k2;applyCam();
+},{passive:false});
+
+var drag=null,moved=0;
+svgEl.addEventListener("pointerdown",function(e){
+  if(e.button!==0)return;
+  drag={x:e.clientX-cam.x,y:e.clientY-cam.y};moved=0;
+  svgEl.classList.add("dragging");
+  if(camAnim){cancelAnimationFrame(camAnim);camAnim=null;}
+  try{svgEl.setPointerCapture(e.pointerId);}catch(_){}
+});
+svgEl.addEventListener("pointermove",function(e){
+  if(drag){
+    var nx=e.clientX-drag.x,ny=e.clientY-drag.y;
+    moved+=Math.abs(nx-cam.x)+Math.abs(ny-cam.y);
+    cam.x=nx;cam.y=ny;applyCam();
+  }
+  hoverMove(e);
+});
+svgEl.addEventListener("pointerup",function(e){
+  svgEl.classList.remove("dragging");
+  var wasDrag=moved>6;drag=null;
+  if(!wasDrag&&e.target===ocean)home();
+});
+svgEl.addEventListener("pointerleave",hideTip);
+
+addEventListener("resize",function(){
+  W=innerWidth;H=innerHeight;
+  svgEl.setAttribute("viewBox","0 0 "+W+" "+H);
+  fitBase();
+  countryEls.forEach(function(c){c.el.setAttribute("d",path(c.f));});
+  grat.setAttribute("d",path(d3.geoGraticule10()));
+  placeSpots();placeCities();applyCam();
+});
+
+/* ---------- 国家点击：中国/美国 → 国家界面；其他 → 大洲界面 ---------- */
+function flyToBounds(b){ /* b = [[x0,y0],[x1,y1]] 投影坐标 */
+  var dx=b[1][0]-b[0][0],dy=b[1][1]-b[0][1];
+  var k=Math.min(6,0.72/Math.max(dx/W,dy/H));
+  var t={k:k,x:W/2-k*(b[0][0]+dx/2),y:H/2-k*(b[0][1]+dy/2)};
+  t.x=Math.min(0,Math.max(W-W*t.k,t.x));t.y=Math.min(0,Math.max(H-H*t.k,t.y));
+  flyTo(t,540);
+}
+function onCountryClick(f){
+  var id=String(f.id);
+  if(id==="156"||id==="840"){
+    setFocusCountry(id);
+    flyToBounds(path.bounds(f));
+    showCountry(id==="156"?"中国":"美国",id);
+    setRegActive("c"+id);
+  }else{
+    var c=path.centroid(f);
+    var ll=projection.invert(c);
+    var cont=contOfLatLng(ll[1],ll[0]);
+    clearFocus();
+    flyToCont(cont);
+    showContinent(cont);
+    setRegActive(cont);
+  }
+}
+function flyToCont(key){
+  var b=CONT_BOX[key];if(!b)return;
+  var p0=projection([b[0],b[3]]),p1=projection([b[2],b[1]]);
+  flyToBounds([[p0[0],p0[1]],[p1[0],p1[1]]]);
+}
+function setFocusCountry(iso){
+  countryEls.forEach(function(c){c.el.classList.toggle("focus",String(c.f.id)===iso);});
+}
+function clearFocus(){
+  countryEls.forEach(function(c){c.el.classList.remove("focus");c.el.classList.remove("hl");});
+}
+
+/* ---------- 热点渲染（全部事件，增多密度） ---------- */
+var items=(NEWS.items||[]).filter(function(it){return it.region&&typeof it.region.lat==="number";});
+items.forEach(function(d,i){
+  d._idx=i;
+  d._r=3.2+Math.min(4,(d.heat||0)/22);
+  var lv=d.heat_level||1;
+  var g=SE("g",{class:"spot"});
+  var pulse=SE("circle",{class:"pulse",stroke:HEAT_COLOR[lv]});
+  if(!(lv>=3&&!RM))pulse.style.display="none";
+  var core=SE("circle",{class:"core",fill:HEAT_COLOR[lv],opacity:lv>=3?0.95:0.8});
+  g.appendChild(pulse);g.appendChild(core);
+  g.addEventListener("click",function(e){
+    if(moved>6)return;
+    e.stopPropagation();
+    showEvent(d);                 /* 点击热点 → 自动打开右侧详情 */
+    var p=projection([d.region.lng,d.region.lat]);
+    var tk=Math.max(cam.k,2.2);
+    var t={k:tk,x:W/2-tk*p[0],y:H/2-tk*p[1]};
+    t.x=Math.min(0,Math.max(W-W*t.k,t.x));t.y=Math.min(0,Math.max(H-H*t.k,t.y));
+    flyTo(t,480);
+  });
+  g.addEventListener("pointerenter",function(e){
+    showTip('<div class="tt">'+esc(d.title)+'</div>'+
+      '<div class="tm">'+HEAT_LABEL[lv]+' · '+Math.round(d.heat)+' ｜ '+esc(d.region.country||"")+' · '+esc(d.source||"")+'</div>',e);
+  });
+  g.addEventListener("pointermove",function(e){moveTip(e);});
+  g.addEventListener("pointerleave",hideTip);
+  gSpots.appendChild(g);
+  spotEls.push({d:d,g:g,core:core,pulse:pulse});
+});
+function placeSpots(){
+  spotEls.forEach(function(s){
+    var p=projection([s.d.region.lng,s.d.region.lat]);
+    s.g.setAttribute("transform","translate("+p[0]+","+p[1]+")");
+  });
+}
+function placeCities(){
+  cityEls.forEach(function(c){
+    var p=projection([c.c.lng,c.c.lat]);
+    c.g.setAttribute("transform","translate("+p[0]+","+p[1]+")");
+  });
+}
+placeSpots();placeCities();applyCam();
+
+/* ---------- Tooltip（<100ms） ---------- */
+var tip=document.getElementById("tip");
+function showTip(html,e){tip.innerHTML=html;tip.classList.add("show");moveTip(e);}
+function moveTip(e){
+  if(!tip.classList.contains("show"))return;
+  var x=Math.min(innerWidth-300,e.clientX+16);
+  var y=e.clientY-14-tip.offsetHeight;
+  if(y<8)y=e.clientY+18;
+  tip.style.left=x+"px";tip.style.top=y+"px";
+}
+function hideTip(){tip.classList.remove("show");}
+function hoverMove(e){
+  var t=e.target;
+  if(t.classList&&t.classList.contains("country")){
+    var f=t._f;if(!f)return;
+    var id=String(f.id),zh=(window.COUNTRY_ZH||{})[id]||f.properties.name;
+    showTip('<div class="tt">'+esc(zh)+'</div><div class="tm">'+
+      ((id==="156"||id==="840")?"点击查看国家界面":"点击查看大洲界面")+'</div>',e);
+  }else if(!t.classList||!t.classList.contains("core")){
+    hideTip();
+  }
+}
+
+/* ---------- 右侧数据面板 ---------- */
+var sideBody=document.getElementById("side-body"),
+    sideTitle=document.getElementById("side-title"),
+    sideSub=document.getElementById("side-sub"),
+    sideBack=document.getElementById("side-back");
+
+/* Animated Text Disclosure：按真实内容高度过渡 */
+function disclose(render){
+  var h0=sideBody.offsetHeight;
+  sideBody.style.height=h0+"px";
+  render();
+  if(RM){sideBody.style.height="";bindEvList();return;}
+  var h1=sideBody.scrollHeight;
+  requestAnimationFrame(function(){
+    sideBody.style.height=h1+"px";
+    setTimeout(function(){sideBody.style.height="";},300);
+  });
+}
+function heatBadge(d){
+  var lv=d.heat_level||1;
+  return '<span class="heat-badge h'+lv+'">'+HEAT_LABEL[lv]+' '+Math.round(d.heat)+'</span>';
+}
+function evListHTML(list){
+  if(!list.length)return '<div class="mp-empty">该时段暂无相关事件</div>';
+  return list.map(function(d){
+    return '<button class="ev-item ibar" data-i="'+d._idx+'">'+
+      '<span class="t">'+esc(d.title)+'</span>'+
+      '<span class="m">'+heatBadge(d)+'<span>'+esc(d.region.country||"")+'</span><span>'+esc(d.source||"")+'</span></span>'+
+    '</button>';
+  }).join("");
+}
+function bindEvList(){
+  sideBody.querySelectorAll(".ev-item").forEach(function(el){
+    el.onclick=function(){showEvent(items[+el.dataset.i]);};
+  });
+}
+function showRank(){
+  sideBack.style.display="none";
+  sideTitle.textContent="热点榜";
+  sideSub.textContent="热度降序 · "+items.length+" 条事件 · 点击热点自动定位";
+  var sorted=items.slice().sort(function(a,b){return (b.heat||0)-(a.heat||0);});
+  disclose(function(){
+    sideBody.innerHTML=evListHTML(sorted);
+    bindEvList();
+  });
+}
+function showCountry(name,iso){
+  setFocusCountry(iso);
+  var list=items.filter(function(d){return d.region.country===name;})
+    .sort(function(a,b){return (b.heat||0)-(a.heat||0);});
+  sideBack.style.display="";
+  sideTitle.textContent=name;
+  sideSub.textContent="国家界面 · "+list.length+" 条相关事件";
+  disclose(function(){
+    sideBody.innerHTML=list.length?evListHTML(list):
+      '<div class="mp-empty">当前时段暂无'+esc(name)+'相关事件<br>试试查看大洲界面</div>';
+    bindEvList();
+  });
+}
+function showContinent(key){
+  var c=CONTINENTS.filter(function(x){return x.key===key;})[0];
+  var list=items.filter(function(d){return contOfItem(d)===key;})
+    .sort(function(a,b){return (b.heat||0)-(a.heat||0);});
+  sideBack.style.display="";
+  sideTitle.textContent=c?c.zh:"区域";
+  sideSub.textContent="大洲界面 · "+list.length+" 条相关事件";
+  disclose(function(){
+    sideBody.innerHTML=evListHTML(list);
+    bindEvList();
+  });
+}
+function showEvent(d){
+  sideBack.style.display="";
+  sideTitle.textContent="事件分析";
+  sideSub.textContent=esc(d.region.country||"")+" · "+esc(d.published_at||"").replace("T"," ").slice(5,16)+" · "+esc(d.source||"");
+  var a=d.analysis||{};
+  disclose(function(){
+    sideBody.innerHTML=
+      '<button class="dp-back" id="dp-back">← 返回列表</button>'+
+      '<h3 class="dp-title">'+esc(d.title)+'</h3>'+
+      '<div>'+heatBadge(d)+'<span class="chip">'+esc(d.category||"综合")+'</span></div>'+
+      '<div class="dp-section"><span class="eyebrow">01 / 事件概述</span><p>'+esc(a.summary||d.brief||"暂无")+'</p></div>'+
+      '<div class="dp-section"><span class="eyebrow">02 / 市场影响</span><p>'+esc(a.impact||"暂无")+'</p></div>'+
+      '<div class="dp-section"><span class="eyebrow">03 / 相关概念</span><div>'+
+        ((a.concepts||[]).map(function(c){return '<span class="chip">'+esc(c)+'</span>';}).join("")||'<span class="chip">—</span>')+'</div></div>'+
+      '<div class="dp-section"><span class="eyebrow">04 / 风险提示</span><p>'+esc(a.risk||"暂无")+'</p></div>'+
+      '<p class="dp-note">以上内容由 AI 基于公开资讯自动整理，仅供学习参考，不构成投资建议。</p>';
+    document.getElementById("dp-back").onclick=function(){sideBack.onclick();};
+  });
+}
+sideBack.onclick=function(){
+  var cur=document.querySelector(".reg-item.on");
+  if(cur&&cur.dataset.reg){
+    var r=cur.dataset.reg;
+    if(r==="c156")showCountry("中国","156");
+    else if(r==="c840")showCountry("美国","840");
+    else showContinent(r);
+  }else showRank();
+};
+
+/* ---------- 左侧地区导航（点击同步地图） ---------- */
+var regList=document.getElementById("reg-list");
+var counts={};CONTINENTS.forEach(function(c){counts[c.key]=0;});
+items.forEach(function(d){var k=contOfItem(d);counts[k]=(counts[k]||0)+1;});
+var cnCnt=items.filter(function(d){return d.region.country==="中国";}).length;
+var usCnt=items.filter(function(d){return d.region.country==="美国";}).length;
+regList.innerHTML=
+  '<button class="reg-item ibar" data-reg="c156"><span class="reg-dot" style="background:#FF5D5D"></span>中国<span class="cnt">'+cnCnt+'</span></button>'+
+  '<button class="reg-item ibar" data-reg="c840"><span class="reg-dot" style="background:#4C8DFF"></span>美国<span class="cnt">'+usCnt+'</span></button>'+
+  '<div class="reg-sep"></div>'+
+  CONTINENTS.map(function(c){
+    return '<button class="reg-item ibar" data-reg="'+c.key+'"><span class="reg-dot" style="background:'+c.color+'"></span>'+c.zh+'<span class="cnt">'+(counts[c.key]||0)+'</span></button>';
+  }).join("");
+regList.querySelectorAll(".reg-item").forEach(function(el){
+  el.onclick=function(){
+    var r=el.dataset.reg;
+    setRegActive(r);
+    if(r==="c156"){
+      setFocusCountry("156");
+      flyToBounds(path.bounds(countryEls.filter(function(c){return String(c.f.id)==="156";})[0].f));
+      showCountry("中国","156");
+    }else if(r==="c840"){
+      setFocusCountry("840");
+      flyToBounds(path.bounds(countryEls.filter(function(c){return String(c.f.id)==="840";})[0].f));
+      showCountry("美国","840");
+    }else{
+      clearFocus();flyToCont(r);showContinent(r);
+    }
+  };
+});
+function setRegActive(key){
+  regList.querySelectorAll(".reg-item").forEach(function(el){
+    el.classList.toggle("on",el.dataset.reg===key);
+  });
+}
+document.getElementById("nav-home").onclick=home;
+
+/* ---------- 悬浮 KPI 条 ---------- */
+(function(){
+  var up=0,down=0;
+  (MKT.quotes||[]).forEach(function(q){(q.change_pct||0)>=0?up++:down++;});
+  var hot=items.filter(function(d){return d.heat_level>=4;}).length;
+  document.getElementById("kpi").innerHTML=
+    '<span class="cell"><span class="lbl">SIGNALS</span><b>'+items.length+'</b></span>'+
+    '<span class="cell"><span class="lbl">高热</span><b style="color:var(--up-text)">'+hot+'</b></span>'+
+    '<span class="cell"><span class="lbl">市场</span><b class="up">'+up+' 涨</b><b class="down">'+down+' 跌</b></span>'+
+    '<span class="cell"><span class="lbl">更新</span><b>'+esc((NEWS.updated_at||"").replace("T"," ").slice(5,16))+'</b></span>';
+})();
+
+/* ---------- 图例计数 ---------- */
+(function(){
+  var h=0,w=0,c=0;
+  items.forEach(function(d){var l=d.heat_level||1;if(l>=4)h++;else if(l===3)w++;else c++;});
+  document.getElementById("lg-hot").textContent=h;
+  document.getElementById("lg-warm").textContent=w;
+  document.getElementById("lg-cool").textContent=c;
+})();
+
+/* ---------- 底部市场栏 ---------- */
+var GROUPS=[
+  {key:"cn",  zh:"中国A股", codes:["000001","399001","399006","000300","000688"], iso:"156"},
+  {key:"hk",  zh:"中国香港", codes:["HSI"], iso:"156"},
+  {key:"us",  zh:"美国",    codes:["NDX","DJIA","SPX"], iso:"840"},
+  {key:"asia",zh:"亚太",    codes:["N225","KS11","TWII","AXJO"], iso:"392"},
+  {key:"eu",  zh:"欧洲",    codes:["GDAXI","FTSE","FCHI","IBEX"], iso:"276"}
+];
+var GOLD_CODES=["AU9999","GC","GOLD","XAU"];
+var FUT_CODES=["CL","GC","SI","SC","CU","AG"];
+var mktCat="stock";
+var ticker=document.getElementById("ticker");
+
+function quotesFor(cat){
+  var q=MKT.quotes||[];
+  if(cat==="gold")return q.filter(function(x){return GOLD_CODES.indexOf(x.code)>=0;});
+  if(cat==="futures")return q.filter(function(x){return FUT_CODES.indexOf(x.code)>=0;});
+  return q;
+}
+function fmtPct(v){
+  var cls=v>0?"up":v<0?"down":"flat";
+  var arrow=v>0?"▲":v<0?"▼":"—";
+  var sign=v>0?"+":"";
+  return {cls:cls,txt:arrow+" "+sign+(v||0).toFixed(2)+"%"};
+}
+function renderTicker(){
+  var q=quotesFor(mktCat);
+  if(!q.length){
+    ticker.innerHTML='<div style="color:var(--text-3);font-size:11.5px;padding:10px 6px">该类别行情数据源接入中，敬请期待</div>';
+    return;
+  }
+  ticker.innerHTML=q.map(function(x){
+    var p=fmtPct(x.change_pct);
+    return '<button class="qcard ibar" data-code="'+esc(x.code)+'">'+
+      '<span class="n">'+esc(x.name)+'</span>'+
+      '<span class="p">'+Number(x.price).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})+'</span>'+
+      '<span class="c '+p.cls+'">'+p.txt+'</span></button>';
+  }).join("");
+  ticker.querySelectorAll(".qcard").forEach(function(el){
+    el.onclick=function(){
+      var g=GROUPS.filter(function(g){return g.codes.indexOf(el.dataset.code)>=0;})[0];
+      if(g)flyToGroup(g);
+      openMktPanel(true);
+    };
+  });
+}
+function flyToGroup(g){
+  countryEls.forEach(function(c){c.el.classList.toggle("hl",String(c.f.id)===g.iso);});
+  var f=countryEls.filter(function(c){return String(c.f.id)===g.iso;})[0];
+  if(f)flyToBounds(path.bounds(f.f));
+}
+/* 市场 Tab：共享滑块胶囊指示器（数据立即更新，指示器 ≤220ms） */
+var mtabs=document.getElementById("mtabs"),mind=document.getElementById("mtab-ind");
+function moveInd(){
+  var on=mtabs.querySelector(".mtab.on");
+  if(!on)return;
+  mind.style.left=on.offsetLeft+"px";
+  mind.style.width=on.offsetWidth+"px";
+}
+mtabs.querySelectorAll(".mtab").forEach(function(el){
+  el.onclick=function(){
+    mtabs.querySelectorAll(".mtab").forEach(function(x){x.classList.remove("on");});
+    el.classList.add("on");
+    mktCat=el.dataset.cat;
+    renderTicker();
+    moveInd();
+    if(mktOpen)renderMktPanel();
+  };
+});
+addEventListener("resize",moveInd);
+
+/* ---------- 市场子栏目：Animated Text Disclosure 展开 ---------- */
+var mktPanel=document.getElementById("mkt-panel"),
+    mktToggle=document.getElementById("mkt-toggle"),
+    mpInner=document.getElementById("mp-inner"),
+    mktOpen=false;
+function renderMktPanel(){
+  if(mktCat!=="stock"){
+    mpInner.innerHTML='<div class="mp-empty">'+(mktCat==="gold"?"黄金":"期货")+
+      '行情数据源接入中<br>当前已覆盖全球主要股票指数，接入后此面板将按地区分组展示</div>';
+    return;
+  }
+  var q=MKT.quotes||[];
+  mpInner.innerHTML='<div class="mp-grid">'+GROUPS.map(function(g){
+    var rows=q.filter(function(x){return g.codes.indexOf(x.code)>=0;});
+    if(!rows.length)return "";
+    return '<div class="mp-group"><button class="mp-ghead ibar" data-g="'+g.key+'">'+
+      '<b>'+g.zh+'</b><span class="fly">定位 →</span><span class="cnt">'+rows.length+'</span></button>'+
+      rows.map(function(x){
+        var p=fmtPct(x.change_pct);
+        return '<div class="mp-row"><span class="n">'+esc(x.name)+'</span>'+
+          '<span class="p">'+Number(x.price).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})+'</span>'+
+          '<span class="c '+p.cls+'">'+p.txt+'</span></div>';
+      }).join("")+'</div>';
+  }).join("")+'</div>';
+  mpInner.querySelectorAll(".mp-ghead").forEach(function(el){
+    el.onclick=function(){
+      var g=GROUPS.filter(function(x){return x.key===el.dataset.g;})[0];
+      if(g)flyToGroup(g);      /* 地图联动高亮 + 飞行 */
+    };
+  });
+}
+function openMktPanel(open){
+  mktOpen=open===undefined?!mktOpen:open;
+  mktToggle.classList.toggle("open",mktOpen);
+  mktToggle.setAttribute("aria-expanded",mktOpen);
+  mktToggle.querySelector("span").textContent=mktOpen?"收起总览":"市场总览";
+  if(mktOpen){
+    renderMktPanel();
+    mktPanel.classList.add("open");
+    if(RM){mktPanel.style.height="auto";}
+    else{mktPanel.style.height=Math.min(mpInner.scrollHeight+28,328)+"px";}
+  }else{
+    mktPanel.style.height=mktPanel.scrollHeight+"px";
+    requestAnimationFrame(function(){mktPanel.style.height="0px";});
+    mktPanel.classList.remove("open");
+  }
+}
+mktToggle.onclick=function(){openMktPanel();};
+
+/* ---------- 顶部时钟与元信息 ---------- */
+function tick(){
+  var d=new Date(Date.now()+(new Date().getTimezoneOffset()+480)*60000);
+  var p=function(n){return String(n).padStart(2,"0");};
+  document.getElementById("clock").textContent=p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds());
+}
+setInterval(tick,1000);tick();
+document.getElementById("upd-time").textContent=esc((NEWS.updated_at||"--").replace("T"," ").slice(5,16));
+var uw=document.getElementById("upd-win");
+uw.textContent=esc(NEWS.last_window||"--");
+uw.style.fontSize="10.5px";
+
+/* ---------- 启动 ---------- */
+renderTicker();
+showRank();
+setTimeout(moveInd,80);
+})();
+</script>
 </body>
 </html>
