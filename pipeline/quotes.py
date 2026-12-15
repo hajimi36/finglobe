@@ -179,7 +179,7 @@ def refresh(demo=False):
             quotes = demo_quotes()
 
     data = {
-        "updated_at": datetime.now().isoformat(timespec="seconds"),
+        "updated_at": config.now_cn().isoformat(timespec="seconds"),
         "quotes": quotes,
     }
     _write(data)

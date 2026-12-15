@@ -38,7 +38,7 @@ def _collect_week_material():
         })
 
     # 归档（最近 7 天）
-    since = datetime.now() - timedelta(days=7)
+    since = config.now_cn() - timedelta(days=7)
     config.ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
     for f in sorted(config.ARCHIVE_DIR.glob("news_*.json"), reverse=True):
         try:
@@ -106,7 +106,7 @@ def _call_weekly(material):
 
 
 def run():
-    now = datetime.now()
+    now = config.now_cn()
     week_start = (now - timedelta(days=now.weekday())).strftime("%m-%d")
     week_end = now.strftime("%m-%d")
     title = "本周财经周报：%s ~ %s" % (week_start, week_end)

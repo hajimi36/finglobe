@@ -28,7 +28,7 @@ import quotes
 
 def pick_window():
     """按当前时间自动选择已结束的最近窗口"""
-    h = datetime.now().hour
+    h = config.now_cn().hour
     if h >= 19:
         return "evening"
     if h >= 14:
@@ -43,7 +43,7 @@ def run_pipeline(window_label, demo=False, skip_ai=False):
     run_time, sh, eh, suffix = config.WINDOWS[window_label]
 
     print("=" * 56)
-    print("[run] %s | 窗口 %s（%02d:00 ~ %02d:00）" % (datetime.now().strftime("%F %T"), window_label, sh, eh))
+    print("[run] %s | 窗口 %s（%02d:00 ~ %02d:00）" % (config.now_cn().strftime("%F %T"), window_label, sh, eh))
     print("=" * 56)
 
     # 0. 刷新市场指数行情（失败自动保留上次数据）
@@ -52,8 +52,8 @@ def run_pipeline(window_label, demo=False, skip_ai=False):
     # 1. 抓取
     events = fetch_news.fetch_window(sh, eh, demo=demo, limit=config.MAX_EVENTS_PER_WINDOW)
     if not events:
-        print("[run] 本窗口无新资讯，跳过（保留现有数据）")
-        return False
+        print("[run] 本窗口无新资讯，保留现有数据（正常结束）")
+        return True
 
     # 2. AI 整理（一次批量调用：事件分析 + 时段简报）
     if skip_ai:

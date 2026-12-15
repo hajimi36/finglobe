@@ -6,7 +6,18 @@
   python run_daily.py --window morning  (morning / midday / evening)
 """
 import os
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+
+# ---------- 时间基准 ----------
+# 云端（GitHub Actions）系统时区是 UTC，所有时段计算必须固定按北京时间，否则窗口会算错一天
+CN_TZ = timezone(timedelta(hours=8))
+
+
+def now_cn():
+    """当前北京时间（naive datetime，方便与抓取到的时间直接比较）"""
+    return datetime.now(CN_TZ).replace(tzinfo=None)
 
 # ---------- 路径 ----------
 ROOT = Path(__file__).resolve().parent.parent

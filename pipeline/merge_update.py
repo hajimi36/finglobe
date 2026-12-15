@@ -85,7 +85,7 @@ def _heat_level(heat):
 
 def window_text(start_h, end_h):
     from datetime import timedelta
-    now = datetime.now()
+    now = config.now_cn()
     if start_h > end_h:
         start = (now - timedelta(days=1)).strftime("%Y-%m-%d") + " %02d:00" % start_h
         end = now.strftime("%Y-%m-%d") + " %02d:00" % end_h
@@ -111,7 +111,7 @@ def archive_items(archived):
     if not archived:
         return
     config.ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    stamp = config.now_cn().strftime("%Y%m%d_%H%M%S")
     _write_json(config.ARCHIVE_DIR / ("news_%s.json" % stamp), {"items": archived})
     print("[merge] 归档 %d 条旧热点" % len(archived))
 
@@ -119,11 +119,11 @@ def archive_items(archived):
 def update_reports(report_lines, window_label, title, window_str):
     reports = _load_json(config.REPORTS_JSON, {"reports": []})
     session = {
-        "id": "r_%s" % datetime.now().strftime("%Y%m%d_%H%M%S"),
+        "id": "r_%s" % config.now_cn().strftime("%Y%m%d_%H%M%S"),
         "type": "session",
         "title": title,
         "window": window_str,
-        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "generated_at": config.now_cn().isoformat(timespec="seconds"),
         "markdown": report_lines,
     }
     sessions = [r for r in reports["reports"] if r["type"] == "session"]
@@ -137,11 +137,11 @@ def update_reports(report_lines, window_label, title, window_str):
 def add_weekly(title, window_str, markdown_lines):
     reports = _load_json(config.REPORTS_JSON, {"reports": []})
     weekly = {
-        "id": "r_wk_%s" % datetime.now().strftime("%Y%m%d"),
+        "id": "r_wk_%s" % config.now_cn().strftime("%Y%m%d"),
         "type": "weekly",
         "title": title,
         "window": window_str,
-        "generated_at": datetime.now().isoformat(timespec="seconds"),
+        "generated_at": config.now_cn().isoformat(timespec="seconds"),
         "markdown": markdown_lines,
     }
     sessions = [r for r in reports["reports"] if r["type"] == "session"]
@@ -156,7 +156,7 @@ def add_weekly(title, window_str, markdown_lines):
 
 def run(new_items, report_lines, window_label, report_title):
     """流水线末段统一入口"""
-    now = datetime.now()
+    now = config.now_cn()
     data = _load_json(config.NEWS_JSON, {"updated_at": "", "last_window": "", "items": []})
     existing = data.get("items", [])
 

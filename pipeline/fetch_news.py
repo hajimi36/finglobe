@@ -178,7 +178,7 @@ def _parse_cn_time(day, tm):
 
 def window_range(start_h, end_h):
     """按配置的起止小时计算本窗口的 datetime 范围"""
-    now = datetime.now()
+    now = config.now_cn()
     if start_h > end_h:  # 跨夜窗口
         start = (now - timedelta(days=1)).replace(hour=start_h, minute=0, second=0, microsecond=0)
         end = now.replace(hour=end_h, minute=0, second=0, microsecond=0)
@@ -192,7 +192,7 @@ def window_range(start_h, end_h):
 
 def demo_items(n=4):
     """演示模式：生成几条带当前时间的模拟资讯，便于无网络联调"""
-    now = datetime.now()
+    now = config.now_cn()
     samples = [
         ("【演示】两市成交额再破 2 万亿，券商板块走强", "东方财富"),
         ("【演示】央行开展逆回购操作，维护流动性合理充裕", "财联社"),
@@ -268,7 +268,7 @@ def fetch_window(start_h, end_h, limit=40, demo=False):
         text = " ".join(it["title"] for it in tp["items"]) + best.get("brief", "")
         name, country, lat, lng = infer_region(text)
         platforms = len(tp["sources"])
-        now = datetime.now()
+        now = config.now_cn()
         base = score_heat(best["title"], best["source"], hot_stocks)
         events.append({
             "id": "evt_%s_%03d" % (now.strftime("%Y%m%d%H%M%S"), i),
