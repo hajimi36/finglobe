@@ -1,0 +1,208 @@
+/* ============================================================
+ * 地图视图：SVG + d3.geoNaturalEarth1 + d3.zoom
+ * 国界数据：world-atlas countries-110m（真实 TopoJSON）
+ * 国家中文名 / 大洲映射：data/geo/country-index.json（由 world-countries 生成）
+ * ============================================================ */
+window.MapView = (() => {
+  // 飞入目标的手动经纬度包围盒 [[西, 南], [东, 北]]，避免海外领地干扰（如美国阿拉斯加、法属圭亚那）
+  const FLY_EXTENT = {
+    'CN':             [[73, 17],   [135, 54]],
+    'US':             [[-125, 24], [-66, 50]],
+    'europe':         [[-11, 35],  [42, 70]],
+    'asia':           [[26, -8],   [179, 76]],
+    'africa':         [[-18, -35], [52, 38]],
+    'north-america':  [[-168, 5],  [-52, 72]],
+    'south-america':  [[-82, -56], [-34, 14]],
+    'oceania':        [[112, -48], [179, 2]],
+  };
+  const COUNTRY_ENTITY = { '156': 'CN', '840': 'US' }; // 中国 / 美国 选中国家本身
+  const EXCLUDE_ISO = new Set(['010', '260']); // 南极洲、法属南部领地（非大洲经济体）
+  // world-atlas 中无 ISO 数字码的地区，按英文名补映射，保证任何国家都有大洲归属
+  const NAME_OVERRIDES = {
+    'N. Cyprus':  { n: '北塞浦路斯', c: 'europe' },
+    'Somaliland': { n: '索马里兰',   c: 'africa' },
+    'Kosovo':     { n: '科索沃',     c: 'europe' },
+  };
+
+  let W, H, svg, gMap, gHot, projection, path, zoom;
+  let features = [];
+  let selected = 'global';
+  let onSelect = () => {};
+  let tooltip;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function init(callbacks) {
+    onSelect = callbacks.onSelect;
+    tooltip = document.getElementById('tooltip');
+    svg = d3.select('#map');
+    return Promise.all([
+      fetch('data/geo/countries-110m.json').then(r => r.json()),
+      fetch('data/geo/country-index.json').then(r => r.json()),
+    ]).then(([topo, index]) => {
+      const fc = topojson.feature(topo, topo.objects.countries);
+      features = fc.features
+        .filter(f => !EXCLUDE_ISO.has(String(f.id)))
+        .map(f => {
+          const iso = String(f.id).padStart(3, '0');
+          const en = (f.properties && f.properties.name) || '';
+          const meta = NAME_OVERRIDES[en] || index[iso];
+          if (!meta) console.warn('未匹配国家：', iso, en);
+          return {
+            f, iso,
+            name: meta ? meta.n : (en || '未知地区'),
+            continent: meta ? meta.c : guessContinent(f),
+          };
+        });
+      draw();
+      window.addEventListener('resize', debounce(() => { draw(); reset(); }, 150));
+    });
+  }
+
+  // 兜底：未匹配到 world-countries 时按质心经纬度粗分大洲，保证任何国家都有归属
+  function guessContinent(f) {
+    const [lon, lat] = d3.geoCentroid(f);
+    if (lat < -10) return lon > 100 ? 'oceania' : 'south-america';
+    if (lon < -30) return lat >= 7 ? 'north-america' : 'south-america';
+    if (lon < 60) return lat >= 35 ? 'europe' : 'africa';
+    return lon > 100 && lat < 0 ? 'oceania' : 'asia';
+  }
+
+  function draw() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    svg.attr('width', W).attr('height', H);
+    projection = d3.geoNaturalEarth1().fitSize([W, H], { type: 'Sphere' });
+    path = d3.geoPath(projection);
+
+    svg.selectAll('*').remove();
+
+    svg.append('rect').attr('class', 'ocean').attr('width', W).attr('height', H);
+
+    gMap = svg.append('g').attr('class', 'gmap');
+    gMap.append('path').attr('class', 'graticule').attr('d', path(d3.geoGraticule10()));
+
+    gMap.append('g').attr('class', 'countries')
+      .selectAll('path').data(features).join('path')
+      .attr('class', 'country')
+      .attr('d', d => path(d.f));
+
+    gHot = svg.append('g').attr('class', 'hotspots');
+    gHot.selectAll('g.hotspot').data(window.FG.HOTSPOTS).join('g')
+      .attr('class', 'hotspot')
+      .each(function () {
+        const g = d3.select(this);
+        g.append('circle').attr('class', 'hit').attr('r', 14); // 命中区域 28px
+        g.append('circle').attr('class', 'dot').attr('r', 4.5);
+      });
+
+    zoom = d3.zoom()
+      .scaleExtent([1, 6])
+      .translateExtent([[0, 0], [W, H]])
+      .on('zoom', e => {
+        gMap.attr('transform', e.transform);
+        positionHotspots(e.transform);
+      });
+    svg.call(zoom);
+
+    // 事件
+    svg.on('click', () => onSelect('global')); // 点击海洋 / 空白
+    gMap.selectAll('path.country')
+      .on('click', function (e, d) {
+        e.stopPropagation();
+        if (e.defaultPrevented) return; // 拖拽结束时抑制 click
+        onSelect(COUNTRY_ENTITY[d.iso] || d.continent);
+      })
+      .on('mousemove', function (e, d) { showTip(d.name, e.clientX, e.clientY); })
+      .on('mouseleave', hideTip);
+    gHot.selectAll('g.hotspot')
+      .on('click', function (e, d) {
+        e.stopPropagation();
+        if (e.defaultPrevented) return;
+        onSelect(d.target);
+      })
+      .on('mousemove', function (e, d) { showTip(d.name, e.clientX, e.clientY); })
+      .on('mouseleave', hideTip);
+
+    positionHotspots(d3.zoomIdentity);
+    setSelected(selected);
+  }
+
+  function positionHotspots(t) {
+    gHot.selectAll('g.hotspot').attr('transform', d => {
+      const p = t.apply(projection([d.lon, d.lat]));
+      return `translate(${p[0]},${p[1]})`;
+    });
+  }
+
+  function showTip(text, x, y) {
+    tooltip.textContent = text;
+    tooltip.hidden = false;
+    const r = tooltip.getBoundingClientRect();
+    let left = x + 14, top = y + 14;
+    if (left + r.width > window.innerWidth - 8) left = x - r.width - 14;
+    if (top + r.height > window.innerHeight - 8) top = y - r.height - 14;
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+  function hideTip() { tooltip.hidden = true; }
+
+  // 镜头飞行：450ms ease-out；全球 = 复位
+  function flyTo(id) {
+    const ext = FLY_EXTENT[id];
+    if (!ext) return reset();
+    // 对包围盒边缘采样投影点求像素包围盒（避免球面多边形绕向问题）
+    const [[w, s], [e, n]] = ext;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    const add = p => {
+      if (p[0] < x0) x0 = p[0];
+      if (p[0] > x1) x1 = p[0];
+      if (p[1] < y0) y0 = p[1];
+      if (p[1] > y1) y1 = p[1];
+    };
+    for (let i = 0; i <= 32; i++) {
+      const lon = w + (e - w) * i / 32;
+      add(projection([lon, s]));
+      add(projection([lon, n]));
+    }
+    for (let i = 1; i < 16; i++) {
+      const lat = s + (n - s) * i / 16;
+      add(projection([w, lat]));
+      add(projection([e, lat]));
+    }
+    const k = Math.max(1, Math.min(6, 0.72 / Math.max((x1 - x0) / W, (y1 - y0) / H)));
+    let tx = W / 2 - k * (x0 + x1) / 2;
+    let ty = H / 2 - k * (y0 + y1) / 2;
+    tx = Math.min(0, Math.max(W - k * W, tx)); // 夹紧在视口内
+    ty = Math.min(0, Math.max(H - k * H, ty));
+    // d3 ZoomTransform：translate 的平移量就是最终屏幕平移（scale 不会再乘它）
+    const t = d3.zoomIdentity.translate(tx, ty).scale(k);
+    svg.transition().duration(reducedMotion ? 0 : 450).ease(d3.easeCubicOut).call(zoom.transform, t);
+  }
+
+  function reset() {
+    svg.transition().duration(reducedMotion ? 0 : 450).ease(d3.easeCubicOut)
+      .call(zoom.transform, d3.zoomIdentity);
+  }
+
+  function setSelected(id) {
+    selected = id;
+    if (!svg) return;
+    svg.selectAll('path.country').classed('sel', d => {
+      if (id === 'global') return false;
+      if (id === 'CN') return d.iso === '156';
+      if (id === 'US') return d.iso === '840';
+      return d.continent === id;
+    });
+    svg.selectAll('g.hotspot').classed('active', d => d.target === id);
+  }
+
+  function zoomIn() { svg.transition().duration(200).call(zoom.scaleBy, 1.5); }
+  function zoomOut() { svg.transition().duration(200).call(zoom.scaleBy, 1 / 1.5); }
+
+  function debounce(fn, ms) {
+    let t;
+    return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+  }
+
+  return { init, flyTo, reset, setSelected, zoomIn, zoomOut };
+})();
