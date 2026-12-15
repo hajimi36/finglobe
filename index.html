@@ -10,72 +10,76 @@
 <body>
   <!-- 地图铺满整个视口，所有 UI 均为悬浮层 -->
   <svg id="map" role="img" aria-label="世界地图"></svg>
-  <div id="tooltip" hidden></div>
+  <div id="tooltip" class="glass glass-strong" hidden></div>
 
   <!-- 顶部栏 -->
-  <header id="topbar">
+  <header id="topbar" class="glass">
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
       <strong>Finglobe</strong>
       <span class="brand-sub">世界地图财经看板</span>
     </div>
     <div class="top-stats" id="top-stats"></div>
-    <nav class="range-tabs" id="range-tabs" aria-label="时间区间"></nav>
+    <nav class="range-tabs tab-shell glass-sub" id="range-tabs" aria-label="时间区间"></nav>
     <div class="top-meta">
       <span id="update-time"></span>
-      <a class="report-link" href="report.html">周报</a>
+      <a class="report-link gh" href="report.html">周报</a>
     </div>
   </header>
 
   <!-- 左侧栏：地区 / 经济体 -->
-  <aside id="left-panel" class="panel-float" aria-label="地区导航">
-    <div class="panel-title">地区 / 经济体</div>
-    <ul id="entity-list"></ul>
+  <aside id="left-panel" class="glass" aria-label="地区导航">
+    <div class="glass-scroll">
+      <div class="panel-title">地区 / 经济体</div>
+      <ul id="entity-list"></ul>
+    </div>
   </aside>
 
   <!-- 右侧栏：详情 -->
-  <aside id="right-panel" class="panel-float open" aria-label="详情面板">
-    <header class="rp-head">
-      <div>
-        <div class="rp-eyebrow" id="rp-eyebrow"></div>
-        <h2 id="rp-title"></h2>
+  <aside id="right-panel" class="glass glass-strong open" aria-label="详情面板">
+    <div class="glass-scroll">
+      <header class="rp-head">
+        <div>
+          <div class="rp-eyebrow" id="rp-eyebrow"></div>
+          <h2 id="rp-title"></h2>
+        </div>
+        <button id="rp-close" class="icon-btn gh" title="关闭并回到全球" aria-label="关闭详情面板">✕</button>
+      </header>
+      <div class="kpi-grid" id="kpi-grid"></div>
+      <div class="chart-block glass-sub">
+        <div class="chart-head"><span id="chart-range-label"></span><b id="chart-change"></b></div>
+        <svg id="chart" viewBox="0 0 320 140" preserveAspectRatio="none" aria-label="趋势图"></svg>
+        <div class="chart-foot"><span id="chart-start"></span><span id="chart-end"></span></div>
       </div>
-      <button id="rp-close" class="icon-btn" title="关闭并回到全球" aria-label="关闭详情面板">✕</button>
-    </header>
-    <div class="kpi-grid" id="kpi-grid"></div>
-    <div class="chart-block">
-      <div class="chart-head"><span id="chart-range-label"></span><b id="chart-change"></b></div>
-      <svg id="chart" viewBox="0 0 320 140" preserveAspectRatio="none" aria-label="趋势图"></svg>
-      <div class="chart-foot"><span id="chart-start"></span><span id="chart-end"></span></div>
+      <table class="info-table" id="info-table"></table>
     </div>
-    <table class="info-table" id="info-table"></table>
   </aside>
 
   <!-- 缩放控件 -->
   <div id="zoom-controls">
-    <button id="zoom-in" title="放大" aria-label="放大">+</button>
-    <button id="zoom-out" title="缩小" aria-label="缩小">−</button>
-    <button id="zoom-reset" title="复位" aria-label="复位">⌂</button>
+    <button id="zoom-in" class="glass-sub gh" title="放大" aria-label="放大">+</button>
+    <button id="zoom-out" class="glass-sub gh" title="缩小" aria-label="缩小">−</button>
+    <button id="zoom-reset" class="glass-sub gh" title="复位" aria-label="复位">⌂</button>
   </div>
 
   <!-- 市场抽屉 -->
-  <section id="drawer" aria-label="市场行情">
+  <section id="drawer" class="glass glass-strong" aria-label="市场行情">
     <div class="drawer-inner">
       <div class="drawer-head">
-        <nav id="region-tabs" aria-label="市场地区"></nav>
-        <button id="drawer-close" class="icon-btn" title="收起" aria-label="收起行情抽屉">✕</button>
+        <nav id="region-tabs" class="tab-shell glass-sub" aria-label="市场地区"></nav>
+        <button id="drawer-close" class="icon-btn gh" title="收起" aria-label="收起行情抽屉">✕</button>
       </div>
       <table class="quote-table" id="quote-table"></table>
     </div>
   </section>
 
   <!-- 底部 Dock -->
-  <footer id="dock">
+  <footer id="dock" class="glass">
     <nav id="market-entries" aria-label="市场类型"></nav>
     <div class="dock-meta"><span id="dock-current"></span><span id="dock-time"></span></div>
   </footer>
 
-  <div id="fatal" hidden></div>
+  <div id="fatal" class="glass glass-strong" hidden></div>
 
   <script src="lib/d3.min.js"></script>
   <script src="lib/topojson-client.min.js"></script>

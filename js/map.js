@@ -92,6 +92,7 @@ window.MapView = (() => {
       .each(function () {
         const g = d3.select(this);
         g.append('circle').attr('class', 'hit').attr('r', 14); // 命中区域 28px
+        g.append('circle').attr('class', 'pulse').attr('r', 4.5); // 脉冲环：只动 opacity/scale
         g.append('circle').attr('class', 'dot').attr('r', 4.5);
       });
 
