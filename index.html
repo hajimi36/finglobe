@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>财讯地球 FinGlobe - 全球财经热点可视化</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 3D 地球画布 -->
+  <canvas id="globe-canvas"></canvas>
+
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo"></span>
+      财讯地球 <span class="en">FinGlobe</span>
+    </div>
+    <div class="update-info">
+      <span class="dot"></span>
+      <span>更新于 <b id="update-time">--</b></span>
+      <span>·</span>
+      <span>窗口 <b id="update-window">--</b></span>
+    </div>
+    <div class="top-actions">
+      <a class="btn primary" href="report.html">今日报告</a>
+    </div>
+  </header>
+
+  <!-- 侧边栏：热点榜 -->
+  <aside id="sidebar">
+    <div class="side-head">
+      <h2>全球财经热点榜 <span class="count" id="item-count">--</span></h2>
+      <div class="chips" id="cat-chips"></div>
+      <div class="searchbox">
+        <span class="icon"></span>
+        <input id="search" type="text" placeholder="搜索热点、地区、来源…" />
+      </div>
+      <div class="legend">
+        <span>热度：</span>
+        <span class="lg-item"><span class="lg-dot" style="background:#ff4757"></span>高热 · 极热/火热</span>
+        <span class="lg-item"><span class="lg-dot" style="background:#ff9f43"></span>升温</span>
+        <span class="lg-item"><span class="lg-dot" style="background:#4d9eff"></span>低热 · 关注/平静</span>
+      </div>
+    </div>
+    <ul id="hot-list"></ul>
+  </aside>
+
+  <!-- 悬停信息窗 -->
+  <div id="tooltip" class="hidden"></div>
+
+  <!-- 详情面板 -->
+  <div id="detail-mask" class="hidden"></div>
+  <aside id="detail-panel">
+    <div class="dp-head">
+      <h3 class="dp-title"></h3>
+      <button class="dp-close" title="关闭">✕</button>
+    </div>
+    <div class="dp-body">
+      <div class="dp-meta"></div>
+      <div class="dp-section">
+        <h4>事件概述</h4>
+        <div class="dp-summary"></div>
+      </div>
+      <div class="dp-section">
+        <h4>对金融市场的可能影响</h4>
+        <div class="dp-impact"></div>
+      </div>
+      <div class="dp-section">
+        <h4>相关概念</h4>
+        <div class="dp-concepts"></div>
+      </div>
+      <div class="dp-section">
+        <h4>风险提示</h4>
+        <div class="dp-risk"></div>
+      </div>
+      <div class="dp-section">
+        <h4>资讯原文摘要</h4>
+        <p class="dp-brief"></p>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px;">
+        以上内容由 AI 基于公开资讯自动整理，仅供学习参考，不构成投资建议。
+      </p>
+    </div>
+    <div class="dp-foot">
+      <a class="btn primary" href="report.html">查看今日报告</a>
+      <button class="btn" id="dp-close-2">关闭</button>
+    </div>
+  </aside>
+
+  <!-- 市场指数行情卡片 -->
+  <section id="market-strip" class="market-strip">
+    <div class="ms-title"><span>市场行情</span><span id="market-time"></span></div>
+    <div class="ms-cards" id="market-cards"></div>
+  </section>
+
+  <!-- 来源与免责声明 -->
+  <footer class="page-footer">
+    资讯来源：财联社 · 东方财富 · 新浪财经 · 雪球等公开渠道　｜　行情数据：东方财富公开行情接口<br />
+    内容由 AI 自动整理生成，可能存在误差　｜　本工具仅供学习、科研使用，不构成任何投资建议
+  </footer>
+
+  <!-- 移动端侧边栏开关 -->
+  <button id="sidebar-toggle" title="热点榜">☰</button>
+
+  <script src="lib/three.min.js"></script>
+  <script src="lib/OrbitControls.js"></script>
+  <script src="js/land_continents.js"></script>
+  <script src="data/news.js"></script>
+  <script src="data/market.js"></script>
+  <script src="js/globe.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
