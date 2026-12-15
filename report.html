@@ -3,33 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>今日报告 - 财讯地球 FinGlobe</title>
+  <meta name="theme-color" content="#eef2f8" />
+  <title>财经报告 - 财讯地球 FinGlobe</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body class="report-page">
-  <header class="topbar solid">
-    <div class="brand">
-      <span class="logo"></span>
-      财讯地球 <span class="en">FinGlobe</span>
-    </div>
-    <div class="top-actions">
-      <a class="btn" href="index.html">返回地球</a>
-    </div>
-  </header>
+  <div class="shell">
+    <header class="topbar">
+      <div class="tb-brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="brand-text">
+          <strong>FIN GLOBE</strong>
+          <span>财讯地球 · 财经分析报告</span>
+        </div>
+      </div>
 
-  <main class="report-wrap">
-    <section class="report-hero">
-      <h1>财经数据与热点事件分析报告</h1>
-      <p>每日 07:00 / 14:00 / 19:00 三次自动生成 · 周日晚间生成周报 · 内容由 AI 整理，仅供学习参考</p>
-    </section>
+      <div class="tb-meta">
+        <div class="tb-cell">
+          <span class="lbl">REPORTS</span>
+          <b>时段简报 / 周报</b>
+        </div>
+        <div class="tb-cell wide">
+          <span class="lbl">SCHEDULE</span>
+          <b>07:00 · 14:00 · 19:00</b>
+        </div>
+      </div>
 
-    <nav class="report-tabs">
-      <button class="rtab active" data-tab="session">今日时段简报</button>
-      <button class="rtab" data-tab="weekly">本周周报</button>
-    </nav>
+      <div class="tb-actions">
+        <span class="live"><i></i>AI SUMMARY</span>
+        <a class="btn-ghost" href="index.html">返回地图 MAP</a>
+      </div>
+    </header>
 
-    <div id="report-list"></div>
-  </main>
+    <main class="report-wrap">
+      <section class="report-hero">
+        <span class="eyebrow">DAILY BRIEFING · 财经分析</span>
+        <h1>财经数据与热点事件分析报告</h1>
+        <p>每日 07:00 / 14:00 / 19:00 三次自动生成 · 周日晚间生成周报 · 内容由 AI 整理，仅供学习参考</p>
+      </section>
+
+      <nav class="report-tabs">
+        <button class="rtab active" data-tab="session">今日时段简报</button>
+        <button class="rtab" data-tab="weekly">本周周报</button>
+      </nav>
+
+      <div id="report-list"></div>
+    </main>
+
+    <footer class="page-footer">
+      <div>数据来源：财联社 · 东方财富 · 新浪财经等公开渠道　｜　行情：东方财富 / 新浪财经公开接口</div>
+      <div>内容由 AI 自动整理，可能存在误差　｜　仅供学习、科研使用，不构成任何投资建议</div>
+    </footer>
+  </div>
 
   <script src="data/reports.js"></script>
   <script src="js/report.js"></script>

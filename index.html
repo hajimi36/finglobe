@@ -3,112 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>财讯地球 FinGlobe - 全球财经热点可视化</title>
+  <meta name="theme-color" content="#eef2f8" />
+  <title>财讯地球 FinGlobe - 全球财经热点信号图</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <!-- 3D 地球画布 -->
-  <canvas id="globe-canvas"></canvas>
-
-  <!-- 顶部栏 -->
-  <header class="topbar">
-    <div class="brand">
-      <span class="logo"></span>
-      财讯地球 <span class="en">FinGlobe</span>
-    </div>
-    <div class="update-info">
-      <span class="dot"></span>
-      <span>更新于 <b id="update-time">--</b></span>
-      <span>·</span>
-      <span>窗口 <b id="update-window">--</b></span>
-    </div>
-    <div class="top-actions">
-      <a class="btn primary" href="report.html">今日报告</a>
-    </div>
-  </header>
-
-  <!-- 侧边栏：热点榜 -->
-  <aside id="sidebar">
-    <div class="side-head">
-      <h2>全球财经热点榜 <span class="count" id="item-count">--</span></h2>
-      <div class="chips" id="cat-chips"></div>
-      <div class="searchbox">
-        <span class="icon"></span>
-        <input id="search" type="text" placeholder="搜索热点、地区、来源…" />
+  <div class="shell">
+    <!-- 顶部系统栏 -->
+    <header class="topbar">
+      <div class="tb-brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div class="brand-text">
+          <strong>FIN GLOBE</strong>
+          <span>财讯地球 · 全球财经信号</span>
+        </div>
       </div>
-      <div class="legend">
-        <span>热度：</span>
-        <span class="lg-item"><span class="lg-dot" style="background:#ff4757"></span>高热 · 极热/火热</span>
-        <span class="lg-item"><span class="lg-dot" style="background:#ff9f43"></span>升温</span>
-        <span class="lg-item"><span class="lg-dot" style="background:#4d9eff"></span>低热 · 关注/平静</span>
-      </div>
-    </div>
-    <ul id="hot-list"></ul>
-  </aside>
 
-  <!-- 悬停信息窗 -->
-  <div id="tooltip" class="hidden"></div>
+      <div class="tb-meta">
+        <div class="tb-cell">
+          <span class="lbl">BEIJING</span>
+          <b id="clock">--:--</b>
+        </div>
+        <div class="tb-cell">
+          <span class="lbl">UPDATE</span>
+          <b id="update-time">--</b>
+        </div>
+        <div class="tb-cell wide">
+          <span class="lbl">WINDOW</span>
+          <b id="update-window">--</b>
+        </div>
+      </div>
+
+      <div class="tb-actions">
+        <span class="live"><i></i>LIVE</span>
+        <a class="btn-ghost" href="report.html">报告 REPORT</a>
+      </div>
+    </header>
+
+    <!-- 主工作区：地图 + 热点榜 -->
+    <main class="workspace" id="workspace">
+      <section class="panel map-panel">
+        <header class="panel-head">
+          <div class="ph-left">
+            <span class="eyebrow">GLOBAL SIGNAL MAP · 01</span>
+            <h1>全球财经热点信号图</h1>
+            <p class="sub">多源财经资讯按事件聚合，热度映射为信号点 · 点击查看 AI 分析</p>
+          </div>
+          <div class="ph-right">
+            <div class="legend" id="legend">
+              <span class="lg"><i class="dot hot"></i>高热 <b id="cnt-hot">0</b></span>
+              <span class="lg"><i class="dot warm"></i>升温 <b id="cnt-warm">0</b></span>
+              <span class="lg"><i class="dot cool"></i>低热 <b id="cnt-cool">0</b></span>
+            </div>
+            <button class="rail-toggle-inline" id="rail-toggle" title="收起热点榜" aria-expanded="true">
+              <span>收起热点榜</span>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="map-stage" id="map-stage">
+          <svg id="world-map" role="img" aria-label="世界财经热点平面地图"></svg>
+
+          <div class="map-stats" id="map-stats">
+            <div class="ms-cell"><span class="lbl">SIGNALS</span><b id="stat-signals">--</b></div>
+            <div class="ms-cell"><span class="lbl">MARKETS</span><b id="stat-markets">--</b></div>
+            <div class="ms-cell"><span class="lbl">COUNTRIES</span><b id="stat-countries">--</b></div>
+          </div>
+
+          <div class="map-hint"><span>HOVER</span> 国家名称 <em>/</em> <span>CLICK</span> 热点分析</div>
+
+          <div class="country-tip" id="country-tip" aria-hidden="true">
+            <b id="ct-zh"></b>
+            <span id="ct-en"></span>
+            <em id="ct-tag"></em>
+          </div>
+          <div class="map-tooltip" id="map-tooltip" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <aside class="panel rail" id="rail" aria-label="全球财经热点榜">
+        <div class="rail-inner">
+          <button class="rail-close" id="rail-close" aria-label="收起热点榜">✕</button>
+          <header class="rail-head">
+            <span class="eyebrow">HOT INDEX · 02</span>
+            <div class="rail-title">
+              <h2>热点榜</h2>
+              <span class="count" id="item-count">--</span>
+            </div>
+            <div class="search-wrap">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5L14 14" /></svg>
+              <input id="search" type="text" placeholder="搜索热点、地区、来源" autocomplete="off" />
+            </div>
+            <div class="chips" id="cat-chips"></div>
+          </header>
+          <ul class="hot-list" id="hot-list"></ul>
+        </div>
+      </aside>
+
+      <button class="rail-tab" id="rail-tab" title="展开热点榜" aria-expanded="false">
+        <span class="rt-count" id="rail-tab-count">--</span>
+        <span class="rt-label">热点榜</span>
+      </button>
+    </main>
+
+    <!-- 市场行情：机场航班牌式横条 -->
+    <section class="panel market-strip">
+      <div class="ms-head">
+        <span class="eyebrow">MARKET BOARD · 03</span>
+        <span class="ms-time" id="market-time">--</span>
+      </div>
+      <div class="ms-cards" id="market-cards"></div>
+    </section>
+
+    <footer class="page-footer">
+      <div>数据来源：财联社 · 东方财富 · 新浪财经等公开渠道　｜　行情：东方财富 / 新浪财经公开接口</div>
+      <div>内容由 AI 自动整理，可能存在误差　｜　仅供学习、科研使用，不构成任何投资建议</div>
+    </footer>
+  </div>
 
   <!-- 详情面板 -->
-  <div id="detail-mask" class="hidden"></div>
-  <aside id="detail-panel">
-    <div class="dp-head">
-      <h3 class="dp-title"></h3>
-      <button class="dp-close" title="关闭">✕</button>
-    </div>
+  <div class="detail-mask" id="detail-mask"></div>
+  <aside class="detail-panel" id="detail-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="事件分析">
+    <header class="dp-head">
+      <div>
+        <span class="eyebrow">EVENT ANALYSIS · 事件分析</span>
+        <div class="dp-tags" id="dp-tags"></div>
+      </div>
+      <button class="icon-btn" id="dp-close" aria-label="关闭分析面板">✕</button>
+    </header>
+
     <div class="dp-body">
-      <div class="dp-meta"></div>
-      <div class="dp-section">
-        <h4>事件概述</h4>
-        <div class="dp-summary"></div>
-      </div>
-      <div class="dp-section">
-        <h4>对金融市场的可能影响</h4>
-        <div class="dp-impact"></div>
-      </div>
-      <div class="dp-section">
-        <h4>相关概念</h4>
-        <div class="dp-concepts"></div>
-      </div>
-      <div class="dp-section">
-        <h4>风险提示</h4>
-        <div class="dp-risk"></div>
-      </div>
-      <div class="dp-section">
-        <h4>资讯原文摘要</h4>
-        <p class="dp-brief"></p>
-      </div>
-      <p style="font-size:11px;color:var(--muted);margin-top:8px;">
-        以上内容由 AI 基于公开资讯自动整理，仅供学习参考，不构成投资建议。
-      </p>
+      <h2 class="dp-title" id="dp-title"></h2>
+      <p class="dp-brief" id="dp-brief"></p>
+
+      <section class="dp-section" style="--i:1">
+        <span class="eyebrow">01 / 事件概述</span>
+        <p id="dp-summary"></p>
+      </section>
+      <section class="dp-section" style="--i:2">
+        <span class="eyebrow">02 / 市场影响</span>
+        <p id="dp-impact"></p>
+      </section>
+      <section class="dp-section" style="--i:3">
+        <span class="eyebrow">03 / 相关概念</span>
+        <div class="dp-concepts" id="dp-concepts"></div>
+      </section>
+      <section class="dp-section" style="--i:4">
+        <span class="eyebrow">04 / 风险提示</span>
+        <p id="dp-risk"></p>
+      </section>
+      <section class="dp-section" style="--i:5">
+        <span class="eyebrow">05 / 资讯原文</span>
+        <p class="dp-source" id="dp-source"></p>
+      </section>
+
+      <p class="dp-note">以上内容由 AI 基于公开资讯自动整理，仅供学习参考，不构成投资建议。</p>
     </div>
-    <div class="dp-foot">
-      <a class="btn primary" href="report.html">查看今日报告</a>
-      <button class="btn" id="dp-close-2">关闭</button>
-    </div>
+
+    <footer class="dp-foot">
+      <a class="btn-ghost" href="report.html">查看今日报告</a>
+      <button class="btn-solid" id="dp-close-2">关闭</button>
+    </footer>
   </aside>
 
-  <!-- 市场指数行情卡片 -->
-  <section id="market-strip" class="market-strip">
-    <div class="ms-title"><span>市场行情</span><span id="market-time"></span></div>
-    <div class="ms-cards" id="market-cards"></div>
-  </section>
-
-  <!-- 来源与免责声明 -->
-  <footer class="page-footer">
-    资讯来源：财联社 · 东方财富 · 新浪财经 · 雪球等公开渠道　｜　行情数据：东方财富公开行情接口<br />
-    内容由 AI 自动整理生成，可能存在误差　｜　本工具仅供学习、科研使用，不构成任何投资建议
-  </footer>
-
-  <!-- 移动端侧边栏开关 -->
-  <button id="sidebar-toggle" title="热点榜">☰</button>
-
-  <script src="lib/three.min.js"></script>
-  <script src="lib/OrbitControls.js"></script>
-  <script src="js/land_continents.js"></script>
+  <script src="lib/d3-array.min.js"></script>
+  <script src="lib/d3-geo.min.js"></script>
+  <script src="lib/topojson-client.min.js"></script>
+  <script src="js/country_names.js"></script>
+  <script src="js/world_topo.js"></script>
   <script src="data/news.js"></script>
   <script src="data/market.js"></script>
-  <script src="js/globe.js"></script>
+  <script src="js/map2d.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
