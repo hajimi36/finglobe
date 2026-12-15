@@ -1,6 +1,6 @@
 /* FinGlobe 自动生成的市场行情数据 */
 window.MARKET_DATA = {
-  "updated_at": "2026-12-15T16:56:30",
+  "updated_at": "2026-12-15T20:20:50",
   "quotes": [
     {
       "code": "000001",
@@ -75,9 +75,9 @@ window.MARKET_DATA = {
     {
       "code": "GDAXI",
       "name": "德国DAX30",
-      "price": 25332.55,
-      "change_pct": -0.1,
-      "change": -25.77
+      "price": 25195.62,
+      "change_pct": -0.64,
+      "change": -162.7
     }
   ]
 };
