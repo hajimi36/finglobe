@@ -1,5 +1,0 @@
-# FinGlobe 数据管道依赖
-# Python 3.9+
-requests>=2.28
-# akshare 依赖较重（pandas/numpy）。若只需新浪财经源，可注释掉本行：
-akshare>=1.14.0
