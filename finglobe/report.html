@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今日报告 - 财讯地球 FinGlobe</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="report-page">
+  <header class="topbar solid">
+    <div class="brand">
+      <span class="logo"></span>
+      财讯地球 <span class="en">FinGlobe</span>
+    </div>
+    <div class="top-actions">
+      <a class="btn" href="index.html">返回地球</a>
+    </div>
+  </header>
+
+  <main class="report-wrap">
+    <section class="report-hero">
+      <h1>财经数据与热点事件分析报告</h1>
+      <p>每日 07:00 / 14:00 / 19:00 三次自动生成 · 周日晚间生成周报 · 内容由 AI 整理，仅供学习参考</p>
+    </section>
+
+    <nav class="report-tabs">
+      <button class="rtab active" data-tab="session">今日时段简报</button>
+      <button class="rtab" data-tab="weekly">本周周报</button>
+    </nav>
+
+    <div id="report-list"></div>
+  </main>
+
+  <script src="data/reports.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>
