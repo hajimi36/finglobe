@@ -1,7 +1,7 @@
 /* FinGlobe 自动生成，请勿手工编辑；由 pipeline/merge_update.py 每次更新后写入 */
 window.NEWS_DATA = {
-  "updated_at": "2026-12-15T00:42:48",
-  "last_window": "2026-12-14 19:00~2026-12-15 07:00",
+  "updated_at": "2026-12-15T16:57:03",
+  "last_window": "2026-12-15 07:00~2026-12-15 14:00",
   "items": [
     {
       "id": "evt_20261215002916_011",
@@ -10,7 +10,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:51:59",
       "category": "宏观",
-      "heat": 92,
+      "heat": 75.4,
       "region": {
         "name": "华盛顿",
         "country": "美国",
@@ -29,8 +29,8 @@ window.NEWS_DATA = {
         ],
         "risk": "实际通胀与联储操作偏离预测将削弱策略有效性。"
       },
-      "is_new": true,
-      "heat_level": 4
+      "is_new": false,
+      "heat_level": 3
     },
     {
       "id": "evt_20261215002916_013",
@@ -39,7 +39,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:34:17",
       "category": "宏观",
-      "heat": 92,
+      "heat": 75.4,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -58,8 +58,124 @@ window.NEWS_DATA = {
         ],
         "risk": "若通胀回落超预期，通胀补偿部分将缩水。"
       },
+      "is_new": false,
+      "heat_level": 3
+    },
+    {
+      "id": "evt_20261215165638_002",
+      "title": "CPO概念股短线拉升 光迅科技涨停",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:56:24",
+      "category": "股市",
+      "heat": 72,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "CPO概念股短线拉升，光迅科技涨停，华盛昌、华工科技、腾景科技、深科达、光库科技跟涨。",
+      "analysis": {
+        "summary": "CPO（共封装光学）概念股盘中短线拉升，光迅科技涨停，华盛昌、华工科技、腾景科技、深科达、光库科技等跟涨。",
+        "impact": "AI算力网络对高速光模块的需求提升，带动光通信产业链估值修复，创业板科技成长股情绪回暖；但与大盘缩量形成反差，主要为题材驱动的脉冲行情。",
+        "concepts": [
+          "CPO共封装光学",
+          "光模块",
+          "算力基建",
+          "题材炒作"
+        ],
+        "risk": "该板块估值高、换手快，短期情绪回落后回撤幅度可能较大。"
+      },
       "is_new": true,
-      "heat_level": 4
+      "heat_level": 3
+    },
+    {
+      "id": "evt_20261215165638_014",
+      "title": "韩国央行史上首次购买350公斤国产黄金",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:46:16",
+      "category": "宏观",
+      "heat": 72,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【韩国央行史上首次购买350公斤国产黄金】12月15日韩联社报道，韩国央行14日表示，史上首次收购国产黄金，共350公斤。由此，韩国央行黄金储备量增至104.75吨。这是韩国央行自2013年以来，时隔13年首次购入实物黄金，也是韩国央行今年",
+      "analysis": {
+        "summary": "韩国央行首次购入350公斤国产黄金，黄金储备增至104.75吨，为2013年以来、时隔13年首次增持实物黄金。",
+        "impact": "央行实物购金凸显官方部门对储备多元化的诉求，对金价形成中长期支撑，利好黄金矿业股与黄金ETF；同时韩元资产与美元资产的配置再平衡值得关注。",
+        "concepts": [
+          "央行购金",
+          "黄金储备",
+          "外汇储备多元化",
+          "避险资产"
+        ],
+        "risk": "金价对实际利率与美元走势高度敏感，若美元持续走强，短期上行空间可能受限。"
+      },
+      "is_new": true,
+      "heat_level": 3
+    },
+    {
+      "id": "evt_20261215165638_018",
+      "title": "美元指数站上106 为去年3月以来首次",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:40:27",
+      "category": "股市",
+      "heat": 72,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "美元指数站上106，为去年3月以来首次。",
+      "analysis": {
+        "summary": "美元指数盘中站上106关口，为去年3月以来首次。",
+        "impact": "美元走强压制非美货币与新兴市场资金流入，对人民币资产、黄金及大宗商品构成估值压力，出口链相对受益；外资对A股的边际流入可能放缓。",
+        "concepts": [
+          "美元指数",
+          "汇率",
+          "新兴市场资金流",
+          "出口链"
+        ],
+        "risk": "美元走强的持续性取决于美联储政策路径，若预期反转则方向可能快速切换。"
+      },
+      "is_new": true,
+      "heat_level": 3
+    },
+    {
+      "id": "evt_20261215165638_019",
+      "title": "红利股逆市走强，美的集团创历史新高！机构提醒：不要单纯追求高股息",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:40:00",
+      "category": "公司",
+      "heat": 72,
+      "region": {
+        "name": "广州",
+        "country": "中国",
+        "lat": 23.13,
+        "lng": 113.26
+      },
+      "brief": "【红利股逆市走强，美的集团创历史新高！机构提醒：不要单纯追求高股息】广州越声理财投资顾问胡柏春表示，在无风险利率和银行理财收益率处于相对低位的背景下，具备稳定现金流和持续分红能力的上市公司，其配置价值更加突出。红利资产的选择应更加注重分红的",
+      "analysis": {
+        "summary": "红利股逆市走强，美的集团股价创历史新高，机构同时提醒不要单纯追求高股息。",
+        "impact": "在无风险利率与理财收益率处于低位时，现金流稳定、分红持续的公司更受青睐，资金向家电、公用事业等高股息板块集中；市场主线由成长向防御切换。",
+        "concepts": [
+          "红利资产",
+          "高股息策略",
+          "无风险利率",
+          "防御性配置"
+        ],
+        "risk": "高股息板块拥挤度上升，若利率上行或分红下调，估值溢价可能收敛。"
+      },
+      "is_new": true,
+      "heat_level": 3
     },
     {
       "id": "evt_20261215004235_002",
@@ -68,7 +184,7 @@ window.NEWS_DATA = {
       "platforms": 2,
       "published_at": "2026-12-14T23:36:40",
       "category": "公司",
-      "heat": 82,
+      "heat": 67.2,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -87,8 +203,8 @@ window.NEWS_DATA = {
         ],
         "risk": "峰会成果多为框架性表态，具体政策落地存在不确定性。"
       },
-      "is_new": true,
-      "heat_level": 3
+      "is_new": false,
+      "heat_level": 2
     },
     {
       "id": "evt_20261215004235_005",
@@ -97,7 +213,7 @@ window.NEWS_DATA = {
       "platforms": 2,
       "published_at": "2026-12-15T00:29:24",
       "category": "国际",
-      "heat": 82,
+      "heat": 67.2,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -116,8 +232,8 @@ window.NEWS_DATA = {
         ],
         "risk": "表态尚未转化为实质协议，中东局势仍可能反复。"
       },
-      "is_new": true,
-      "heat_level": 3
+      "is_new": false,
+      "heat_level": 2
     },
     {
       "id": "evt_20261215004235_006",
@@ -126,7 +242,7 @@ window.NEWS_DATA = {
       "platforms": 2,
       "published_at": "2026-12-15T00:39:33",
       "category": "大宗",
-      "heat": 82,
+      "heat": 67.2,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -145,8 +261,472 @@ window.NEWS_DATA = {
         ],
         "risk": "贵金属波动剧烈，短期方向受宏观数据与地缘消息扰动。"
       },
+      "is_new": false,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_000",
+      "title": "前11个月上海市进出口已超去年全年",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:59:55",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "上海",
+        "country": "中国",
+        "lat": 31.23,
+        "lng": 121.47
+      },
+      "brief": "【前11个月上海市进出口已超去年全年】据上海海关统计，今年前11个月上海市进出口4.89万亿元，同比增长19.1%，外贸规模已超过4.51万亿元的去年全年总额。其中，出口增长23.5%，进口增长15.6%。",
+      "analysis": {
+        "summary": "上海海关数据显示，前11个月上海市进出口4.89万亿元，同比增长19.1%，已超去年全年4.51万亿元总额，其中出口增长23.5%、进口增长15.6%。",
+        "impact": "外贸表现走强对GDP与制造业景气形成支撑，利好长三角港口、航运、出口制造相关板块，并缓解人民币贬值压力。",
+        "concepts": [
+          "进出口贸易",
+          "外贸顺差",
+          "多式联运",
+          "出口链"
+        ],
+        "risk": "海外需求与关税政策的不确定性，是出口增长持续性的主要变量。"
+      },
       "is_new": true,
-      "heat_level": 3
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_001",
+      "title": "张亮麻辣烫和张亮合作：时隔12年握手言和，过去一年关店上千家",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:58:19",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【张亮麻辣烫和张亮合作：时隔12年握手言和，过去一年关店上千家】12月15日，张亮麻辣烫正式官宣张亮成为张亮麻辣烫互联网合伙人。而十二年前，双方曾对簿公堂。",
+      "analysis": {
+        "summary": "张亮麻辣烫正式官宣张亮为互联网合伙人，双方十二年前曾因商标纠纷对簿公堂；该品牌过去一年关店上千家。",
+        "impact": "这是餐饮连锁行业存量竞争与品牌重塑的典型案例，反映加盟模式扩张的脆弱性；对A股餐饮、供应链类公司情绪影响有限，但对消费赛道估值逻辑具有参考意义。",
+        "concepts": [
+          "品牌收购",
+          "加盟模式",
+          "餐饮连锁",
+          "知识产权"
+        ],
+        "risk": "品牌合作能否带来实际的客流和收入修复，仍待验证。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_003",
+      "title": "统计局回应物价形势：消费价格温和上涨的基本格局没有改变",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:55:07",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【统计局回应物价形势：消费价格温和上涨的基本格局没有改变】王冠华表示，11月消费价格运行最突出的特点是平稳。前11个月，居民消费价格，也就是通常说的CPI，同比上涨0.9%，涨幅和1—10月份持平。11月份，CPI同比上涨0.6%，比上月略",
+      "analysis": {
+        "summary": "统计局表示，11月CPI运行突出特点是平稳，同比上涨0.6%，前11个月CPI同比上涨0.9%，与1—10月持平，消费价格温和上涨的格局未变。",
+        "impact": "低通胀环境对债市友好，也支撑货币政策保持宽松取向，利好利率敏感的券商、地产链；但物价温和也意味着企业定价能力偏弱，盈利修复节奏相对缓慢。",
+        "concepts": [
+          "CPI",
+          "通胀预期",
+          "货币政策",
+          "实际利率"
+        ],
+        "risk": "若食品及能源价格出现扰动，通胀读数可能阶段性偏离温和区间。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_004",
+      "title": "美国战略石油储备降至40多年来最低水平",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:54:41",
+      "category": "国际",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【美国战略石油储备降至40多年来最低水平】美国能源部12月14日公布的数据显示，上周美国战略石油储备继续走低，已降至1982年5月以来最低水平。",
+      "analysis": {
+        "summary": "美国能源部数据显示，上周美国战略石油储备继续下降，降至1982年5月以来最低水平。",
+        "impact": "美国战略石油储备(SPR)处于低位，意味着其弥补缺口与回购补充的空间受限，油价底部支撑增强，利好油气开采、油服板块；同时抬升通胀预期。",
+        "concepts": [
+          "战略石油储备",
+          "原油价格",
+          "能源安全",
+          "通胀预期"
+        ],
+        "risk": "若OPEC+增产或需求走弱，油价仍可能承压。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_005",
+      "title": "2027年买什么？中信里昂划重点：互联网拼降本、车企拼出海、科技拼AI国产化",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:53:00",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【2027年买什么？中信里昂划重点：互联网拼降本、车企拼出海、科技拼AI国产化】中信里昂最新研究报告指出，展望2027年，中国互联网、汽车及科技三大核心行业的市场叙事将迎来根本性转变——正式告别单纯的政策红利驱动与概念炒作，全面迈入实际盈利",
+      "analysis": {
+        "summary": "中信里昂研究报告指出，展望2027年，中国互联网拼降本、车企拼出海、科技拼AI国产化，从政策红利与概念炒作转向实际盈利兑现。",
+        "impact": "外资机构研究观点引导资金从主题炒作转向盈利验证，利好具备真实降本能力的互联网龙头、出海车企及AI国产化供应链。",
+        "concepts": [
+          "盈利驱动",
+          "企业出海",
+          "AI国产替代",
+          "估值切换"
+        ],
+        "risk": "机构观点存在时滞和偏差，盈利兑现节奏可能不达预期。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_006",
+      "title": "双杰电气等成立能源公司，含输配电设备制造业务",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:51:08",
+      "category": "公司",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【双杰电气等成立能源公司，含输配电设备制造业务】企查查APP显示，近日，湖北杰晟新能源有限公司成立，法定代表人为杜亚琼，经营范围包含：光伏设备及元器件制造；电子元器件制造；输配电及控制设备制造；机械电气设备制造；电池制造等。企查查股权穿透显",
+      "analysis": {
+        "summary": "双杰电气等成立湖北杰晟新能源有限公司，经营范围涵盖光伏设备及元器件制造、输配电及控制设备制造、电池制造等。",
+        "impact": "电力设备企业延伸至新能源并扩大产能，强化电网与储能产业链的景气预期，对输配电板块构成主题性利好。",
+        "concepts": [
+          "输配电设备",
+          "光伏设备",
+          "储能",
+          "产能扩张"
+        ],
+        "risk": "新设公司尚处早期阶段，对业绩的贡献存在较大不确定性。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_007",
+      "title": "北京：推动词元经济、智能体经济、具身智能成链成群 加快形成规模效应",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:50:23",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【北京：推动词元经济、智能体经济、具身智能成链成群 加快形成规模效应】一是把场景做实，围绕国家“人工智能+”六大重点行动，在科学技术、产业发展、消费提质、民生福祉、治理能力、全球合作等领域不断丰富场景供给，让企业找得到订单、找得到市场。二是",
+      "analysis": {
+        "summary": "北京提出推动词元经济、智能体经济、具身智能成链成群，加快形成规模效应；围绕“人工智能+”丰富应用场景供给。",
+        "impact": "地方产业政策加码AI应用与具身智能，利好智能体、机器人及算力相关链条，也强化了科技成长板块的政策支撑逻辑。",
+        "concepts": [
+          "人工智能+",
+          "具身智能",
+          "产业集群",
+          "产业政策"
+        ],
+        "risk": "政策落地到订单与利润需要时间，需警惕高估值下的预期透支。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_008",
+      "title": "大厂砸了千亿为何还缺算力？",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:49:41",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【大厂砸了千亿为何还缺算力？】最近一段时间，多名用户发现DeepSeek的App和网页版悄悄设了边界：一次输入的文字被压到4万字左右，超过7天没聊的长对话不再支持续聊，单日用量触顶后会弹出“因服务器繁忙，使用额度已达上限”；而针对超过7天不",
+      "analysis": {
+        "summary": "DeepSeek等大模型应用设置输入字数、会话时长与额度上限，行业出现“大厂砸千亿仍缺算力”的讨论。",
+        "impact": "算力供需缺口强化了资本开支扩张逻辑，利好IDC、液冷、光模块等算力基础设施；但下游应用方的成本压力也制约了应用端的商业化节奏。",
+        "concepts": [
+          "算力供给",
+          "资本开支",
+          "大模型商业化",
+          "IDC"
+        ],
+        "risk": "若资本开支过度超前于需求，存在产能闲置与折旧压力。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_009",
+      "title": "珠江股份：目前暂未涉及养老产业",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:49:00",
+      "category": "公司",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【珠江股份：目前暂未涉及养老产业】珠江股份在2026年第三季度业绩说明会上表示，目前，公司暂未涉及养老产业。珠江城市服务在管住宅社区开展“关爱帮扶独居老人”专项计划，以及家政、上门维修、康养类增值服务，主要是依托社区服务场景，对物业服务内容",
+      "analysis": {
+        "summary": "珠江股份表示目前暂未涉及养老产业，仅是在社区服务中开展关爱独居老人、家政及康养类增值服务。",
+        "impact": "公司澄清市场对养老概念的联想，短期抑制“养老概念股”炒作；也提示主题投资需要甄别业务真实性。",
+        "concepts": [
+          "概念澄清",
+          "养老产业",
+          "物业管理",
+          "主题投资风险"
+        ],
+        "risk": "概念炒作退潮可能带来短期股价波动。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_010",
+      "title": "海南自贸港首趟中欧班列发车 驶往俄罗斯莫斯科",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:47:53",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "莫斯科",
+        "country": "俄罗斯",
+        "lat": 55.76,
+        "lng": 37.62
+      },
+      "brief": "【海南自贸港首趟中欧班列发车 驶往俄罗斯莫斯科】12月15日上午，8608次中欧班列缓缓驶出海口站铁路货场，驶往俄罗斯莫斯科。这是海南自由贸易港发出的首趟中欧班列，标志着海南打通了直达俄罗斯内陆的陆路通道，补齐了海南国际多式联运体系中陆路跨",
+      "analysis": {
+        "summary": "海南自贸港首趟中欧班列从海口站发出，驶往俄罗斯莫斯科，打通直达俄罗斯内陆的陆路通道。",
+        "impact": "补齐国际多式联运中的陆路环节，强化自贸港物流枢纽地位，利好港口航运、跨境物流与海南本地经济概念。",
+        "concepts": [
+          "中欧班列",
+          "自贸港",
+          "多式联运",
+          "跨境物流"
+        ],
+        "risk": "班列常态化运营与货量爬坡仍需时间，短期财务贡献有限。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_011",
+      "title": "腾讯WorkBuddy：近50家国内AI创作工具平台首选接入",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:47:13",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【腾讯WorkBuddy：近50家国内AI创作工具平台首选接入】腾讯WorkBuddy方面向记者透露，Flova、开拍、LibTV、美图设计室、Nova AI、OiiOii、TapNow、WorkRally、阅文短视频助手等近50家国内头部",
+      "analysis": {
+        "summary": "腾讯WorkBuddy透露，Flova、开拍、美图设计室、阅文短视频助手等近50家国内AI创作工具平台首选接入。",
+        "impact": "大模型生态接入形成网络效应，利好腾讯系AI应用与内容创作工具链，强化平台型公司的算力与接口价值。",
+        "concepts": [
+          "平台生态",
+          "AI应用",
+          "网络效应",
+          "模型接入"
+        ],
+        "risk": "生态变现路径尚不清晰，接入规模未必转化为收入。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_012",
+      "title": "群核科技黄晓煌：物理AI训练数据还差1000倍 亟需自动化、规模化的3D数据生产线",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:47:13",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【群核科技黄晓煌：物理AI训练数据还差1000倍 亟需自动化、规模化的3D数据生产线】在空间智能年度峰会上，群核科技董事长黄晓煌表示，“物理AI的Scaling，第一步卡在物理真实数据的规模化生产上。“距离AI真正走入物理世界，训练数据至少",
+      "analysis": {
+        "summary": "群核科技黄晓煌表示，物理AI训练数据缺口达1000倍，亟需自动化、规模化的3D数据生产线。",
+        "impact": "数据要素与3D数据采集环节成为物理AI的瓶颈资源，利好数据服务、空间智能与机器人产业链的长期投入逻辑。",
+        "concepts": [
+          "物理AI",
+          "训练数据",
+          "数据要素",
+          "规模效应"
+        ],
+        "risk": "数据生产线投入大、回报周期长，商业化节奏不确定。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_013",
+      "title": "受降雪天气影响，武汉天河机场出港航班取消率达50%",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:46:41",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "合肥",
+        "country": "中国",
+        "lat": 31.82,
+        "lng": 117.23
+      },
+      "brief": "【受降雪天气影响，武汉天河机场出港航班取消率达50%】12月15日，受降雪天气影响，部分机场航班运行受到影响。航班管家DAST数据显示，截至当日13时15分，武汉天河机场出港航班取消121架次，取消率达50%；合肥新桥机场出港航班取消24架",
+      "analysis": {
+        "summary": "受降雪天气影响，截至13时15分武汉天河机场出港航班取消率达50%，合肥新桥机场同样出现大面积取消。",
+        "impact": "极端天气阶段性冲击航空、机场及旅游出行板块的运营数据，对短期交运板块情绪构成压制。",
+        "concepts": [
+          "航空运输",
+          "极端天气",
+          "运力利用率",
+          "业绩冲击"
+        ],
+        "risk": "天气影响属短期扰动，需关注后续航班恢复节奏。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_015",
+      "title": "报告：2025年互联网健康险保费首破千亿元，财险公司增速接近三成",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:44:18",
+      "category": "公司",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "【报告：2025年互联网健康险保费首破千亿元，财险公司增速接近三成】近日，清华大学五道口金融学院中国保险与养老金融研究中心与元保集团联合发布的《中国互联网保险发展报告（2025）》显示，2025年互联网健康险保费规模首次突破1000亿元，同",
+      "analysis": {
+        "summary": "报告显示，2025年互联网健康险保费规模首次突破1000亿元，财险公司增速接近三成。",
+        "impact": "线上渠道成为健康险增长新引擎，利好保险科技、互联网保险及健康险产品定价能力强的财险公司。",
+        "concepts": [
+          "互联网保险",
+          "健康险",
+          "保费收入",
+          "保险科技"
+        ],
+        "risk": "赔付率与费用率上升可能侵蚀承保利润，盈利质量仍需观察。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_016",
+      "title": "欢创科技盘中涨逾26%领涨物理AI概念股",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:43:09",
+      "category": "宏观",
+      "heat": 66,
+      "region": {
+        "name": "香港",
+        "country": "中国",
+        "lat": 22.32,
+        "lng": 114.17
+      },
+      "brief": "【欢创科技盘中涨逾26%领涨物理AI概念股】港股物理AI概念股走强，欢创科技(06802.HK)盘中一度涨逾26%，截至发稿涨逾24%报118港元，成交逾1亿港元；商米科技-W(06810.HK)、优必选(09880.HK)涨逾8%，仙工智",
+      "analysis": {
+        "summary": "港股物理AI概念股走强，欢创科技盘中一度涨逾26%，商米科技-W、优必选等涨逾8%。",
+        "impact": "资金聚焦机器人、空间智能等物理AI赛道，带动港股科技板块人气回升，并向A股机器人、传感器链条传导。",
+        "concepts": [
+          "物理AI",
+          "机器人",
+          "港股科技",
+          "题材联动"
+        ],
+        "risk": "小市值标的波动剧烈，流动性风险与估值波动较大。"
+      },
+      "is_new": true,
+      "heat_level": 2
+    },
+    {
+      "id": "evt_20261215165638_017",
+      "title": "沪深两市成交额突破1万亿元 较上一个交易日此时缩量近1600亿元",
+      "source": "东方财富",
+      "platforms": 1,
+      "published_at": "2026-12-15T13:41:56",
+      "category": "股市",
+      "heat": 66,
+      "region": {
+        "name": "北京",
+        "country": "中国",
+        "lat": 39.9,
+        "lng": 116.41
+      },
+      "brief": "沪深两市成交额突破1万亿元，较上一个交易日此时缩量近1600亿元。",
+      "analysis": {
+        "summary": "沪深两市成交额突破1万亿元，较上一交易日此时缩量近1600亿元。",
+        "impact": "量能收缩说明增量资金入市意愿减弱，指数上行依赖结构性主线（红利、AI题材），板块轮动加速，追高性价比下降。",
+        "concepts": [
+          "成交额",
+          "量价关系",
+          "资金面",
+          "板块轮动"
+        ],
+        "risk": "缩量至关键阈值以下时，市场承接力可能快速走弱。"
+      },
+      "is_new": true,
+      "heat_level": 2
     },
     {
       "id": "evt_20261215004235_000",
@@ -155,7 +735,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:05:41",
       "category": "宏观",
-      "heat": 72,
+      "heat": 59.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -174,8 +754,8 @@ window.NEWS_DATA = {
         ],
         "risk": "故障范围与持续时间尚不明确，影响程度待评估。"
       },
-      "is_new": true,
-      "heat_level": 3
+      "is_new": false,
+      "heat_level": 2
     },
     {
       "id": "evt_20261215004235_004",
@@ -184,7 +764,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:19:30",
       "category": "宏观",
-      "heat": 72,
+      "heat": 59.0,
       "region": {
         "name": "华盛顿",
         "country": "美国",
@@ -203,8 +783,8 @@ window.NEWS_DATA = {
         ],
         "risk": "政治言论对实际货币政策影响有限，但可能放大市场波动。"
       },
-      "is_new": true,
-      "heat_level": 3
+      "is_new": false,
+      "heat_level": 2
     },
     {
       "id": "evt_20261215004235_008",
@@ -213,7 +793,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:30:57",
       "category": "大宗",
-      "heat": 72,
+      "heat": 59.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -232,8 +812,8 @@ window.NEWS_DATA = {
         ],
         "risk": "冬季需求与地缘供应风险仍可能推升气价。"
       },
-      "is_new": true,
-      "heat_level": 3
+      "is_new": false,
+      "heat_level": 2
     },
     {
       "id": "evt_20261215004235_007",
@@ -242,7 +822,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:32:30",
       "category": "宏观",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -261,7 +841,7 @@ window.NEWS_DATA = {
         ],
         "risk": "收益率下行可能受短期避险情绪驱动，持续性存疑。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -271,7 +851,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:30:30",
       "category": "国际",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -290,7 +870,7 @@ window.NEWS_DATA = {
         ],
         "risk": "提价对销量的实际影响需观察后续订单数据。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -300,7 +880,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:27:51",
       "category": "国际",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "莫斯科",
         "country": "俄罗斯",
@@ -319,7 +899,7 @@ window.NEWS_DATA = {
         ],
         "risk": "停火协议执行存在不确定性，局势可能反复。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -329,7 +909,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:19:30",
       "category": "宏观",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "华盛顿",
         "country": "美国",
@@ -348,7 +928,7 @@ window.NEWS_DATA = {
         ],
         "risk": "政治表态与实际政策路径可能脱节。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -358,7 +938,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:18:35",
       "category": "公司",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -377,7 +957,7 @@ window.NEWS_DATA = {
         ],
         "risk": "议题讨论尚未形成具体政策，市场反应可能过度。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -387,7 +967,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:16:37",
       "category": "宏观",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -406,7 +986,7 @@ window.NEWS_DATA = {
         ],
         "risk": "消息尚未获苹果确认，技术路线存在变数。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -416,7 +996,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:14:57",
       "category": "宏观",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "巴黎",
         "country": "法国",
@@ -435,7 +1015,7 @@ window.NEWS_DATA = {
         ],
         "risk": "不信任动议结果与预算案推进存在不确定性。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -445,7 +1025,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:09:55",
       "category": "宏观",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -464,7 +1044,7 @@ window.NEWS_DATA = {
         ],
         "risk": "事件性质与责任方尚不明确，油价反应可能过度。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -474,7 +1054,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:05:39",
       "category": "宏观",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -493,7 +1073,7 @@ window.NEWS_DATA = {
         ],
         "risk": "故障修复时间与影响范围尚待确认。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -503,7 +1083,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:55:58",
       "category": "宏观",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -522,7 +1102,7 @@ window.NEWS_DATA = {
         ],
         "risk": "捐款规模与后续执行细节未披露，市场影响有限。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -532,7 +1112,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:55:44",
       "category": "公司",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -551,7 +1131,7 @@ window.NEWS_DATA = {
         ],
         "risk": "设备交付与产能释放进度存在不确定性。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -561,7 +1141,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:55:40",
       "category": "公司",
-      "heat": 66,
+      "heat": 54.1,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -580,7 +1160,7 @@ window.NEWS_DATA = {
         ],
         "risk": "回购执行进度与股价表现受市场环境影响。"
       },
-      "is_new": true,
+      "is_new": false,
       "heat_level": 2
     },
     {
@@ -590,7 +1170,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:28:50",
       "category": "国际",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "华盛顿",
         "country": "美国",
@@ -619,7 +1199,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:28:01",
       "category": "国际",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -648,7 +1228,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:26:42",
       "category": "公司",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -677,7 +1257,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:10:15",
       "category": "公司",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -706,7 +1286,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:09:28",
       "category": "公司",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -735,7 +1315,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:04:43",
       "category": "宏观",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -764,7 +1344,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-15T00:03:56",
       "category": "公司",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "莫斯科",
         "country": "俄罗斯",
@@ -793,7 +1373,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:57:24",
       "category": "公司",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -822,7 +1402,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:56:41",
       "category": "宏观",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "华盛顿",
         "country": "美国",
@@ -851,7 +1431,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:54:52",
       "category": "国际",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "华盛顿",
         "country": "美国",
@@ -880,7 +1460,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:52:55",
       "category": "大宗",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -909,7 +1489,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:47:36",
       "category": "宏观",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "巴黎",
         "country": "法国",
@@ -938,7 +1518,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:29:22",
       "category": "公司",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "纽约",
         "country": "美国",
@@ -967,7 +1547,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:26:17",
       "category": "公司",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -996,7 +1576,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:15:43",
       "category": "宏观",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -1025,7 +1605,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:05:45",
       "category": "公司",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -1051,7 +1631,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:05:34",
       "category": "宏观",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",
@@ -1080,7 +1660,7 @@ window.NEWS_DATA = {
       "platforms": 1,
       "published_at": "2026-12-14T23:02:21",
       "category": "宏观",
-      "heat": 45.1,
+      "heat": 37.0,
       "region": {
         "name": "北京",
         "country": "中国",

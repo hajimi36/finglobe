@@ -1,90 +1,83 @@
 /* FinGlobe 自动生成的市场行情数据 */
 window.MARKET_DATA = {
-  "updated_at": "2026-12-15T00:42:26",
+  "updated_at": "2026-12-15T16:56:30",
   "quotes": [
     {
-      "code": "s_sh000001",
+      "code": "000001",
       "name": "上证指数",
-      "price": 3632.59,
-      "change_pct": 0.1,
-      "change": 3.49
+      "price": 3627.56,
+      "change_pct": -0.14,
+      "change": -5.03
     },
     {
-      "code": "s_sz399001",
+      "code": "399001",
       "name": "深证成指",
-      "price": 10748.88,
-      "change_pct": 0.6,
-      "change": 64.52
-    },
-    {
-      "code": "s_sz399006",
-      "name": "创业板指",
-      "price": 2322.64,
-      "change_pct": 0.25,
-      "change": 5.68
-    },
-    {
-      "code": "s_sh000300",
-      "name": "沪深300",
-      "price": 3998.25,
+      "price": 10771.87,
       "change_pct": 0.21,
-      "change": 8.5
+      "change": 22.99
     },
     {
-      "code": "s_sh000688",
+      "code": "399006",
+      "name": "创业板指",
+      "price": 2329.16,
+      "change_pct": 0.28,
+      "change": 6.52
+    },
+    {
+      "code": "000300",
+      "name": "沪深300",
+      "price": 3991.33,
+      "change_pct": -0.17,
+      "change": -6.92
+    },
+    {
+      "code": "000688",
       "name": "科创50",
-      "price": 1333.12,
-      "change_pct": -1.1,
-      "change": -14.85
+      "price": 1343.8,
+      "change_pct": 0.8,
+      "change": 10.68
     },
     {
-      "code": "int_hangseng",
+      "code": "HSI",
       "name": "恒生指数",
-      "price": 22332.37,
-      "change_pct": 0.47,
-      "change": 104.96
+      "price": 22126.36,
+      "change_pct": -0.92,
+      "change": -206.01
     },
     {
-      "code": "rt_hkHSTECH",
-      "name": "恒生科技",
-      "price": 3632.82,
-      "change_pct": 2.04,
-      "change": 72.57
-    },
-    {
-      "code": "int_nasdaq",
+      "code": "NDX",
       "name": "纳斯达克",
-      "price": 22484.07,
-      "change_pct": 0.44,
-      "change": 99.37
+      "price": 23308.75,
+      "change_pct": -1.18,
+      "change": -279.21
     },
     {
-      "code": "int_dji",
+      "code": "DJIA",
       "name": "道琼斯",
-      "price": 46247.29,
-      "change_pct": 0.65,
-      "change": 299.97
+      "price": 48499.55,
+      "change_pct": -1.01,
+      "change": -494.33
     },
     {
-      "code": "int_sp500",
+      "code": "SPX",
       "name": "标普500",
-      "price": 6643.7,
-      "change_pct": 0.59,
-      "change": 38.98
+      "price": 6984.58,
+      "change_pct": -1.15,
+      "change": -81.59
     },
     {
-      "code": "int_nikkei",
+      "code": "N225",
       "name": "日经225",
-      "price": 44946.64,
-      "change_pct": -0.9,
-      "change": -408.35
+      "price": 58198.21,
+      "change_pct": -0.83,
+      "change": -485.35
     },
     {
-      "code": "int_dax30",
+      "code": "GDAXI",
       "name": "德国DAX30",
-      "price": 23739.47,
-      "change_pct": 0.87,
-      "change": 204.64
+      "price": 25332.55,
+      "change_pct": -0.1,
+      "change": -25.77
     }
   ]
 };
