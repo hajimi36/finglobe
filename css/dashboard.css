@@ -484,6 +484,32 @@ body.right-visible #drawer {
 .rq-card .c { font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .rq-card:disabled { cursor: default; }
 
+/* ---------- 侧栏内侧边缘拖拽把手（复用底部栏拖拽手势；克制外观，仅占面板内边距槽位） ---------- */
+#left-panel .panel-drag, #right-panel .panel-drag {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 88px; z-index: 5;
+  cursor: col-resize; touch-action: none;
+}
+#left-panel .panel-drag { right: 0; }
+#right-panel .panel-drag { left: 0; }
+#left-panel .panel-drag::before, #right-panel .panel-drag::before {
+  content: ""; position: absolute; top: 6px; bottom: 6px; width: 4px; border-radius: 999px;
+  background: rgba(255, 255, 255, .22);
+  transition: background var(--motion-short) var(--ease-standard);
+}
+#left-panel .panel-drag::before { right: 2px; }
+#right-panel .panel-drag::before { left: 2px; }
+#left-panel .panel-drag:hover::before, #right-panel .panel-drag:hover::before,
+#left-panel .panel-drag.is-dragging::before, #right-panel .panel-drag.is-dragging::before { background: rgba(255, 255, 255, .55); }
+/* 拖拽期间：全局禁文本选择 + 统一光标（仅手柄事件驱动，地图手势不受影响） */
+body.is-panel-dragging { user-select: none; -webkit-user-select: none; }
+body.is-panel-dragging.is-dragging-x, body.is-panel-dragging.is-dragging-x * { cursor: col-resize !important; }
+body.is-panel-dragging.is-dragging-y, body.is-panel-dragging.is-dragging-y * { cursor: grabbing !important; }
+/* 触屏：把手命中区放大到约 44px（纵向居中 88px，不遮挡顶部收起按钮） */
+@media (pointer: coarse) {
+  #left-panel .panel-drag, #right-panel .panel-drag { width: 44px; }
+}
+
 /* ---------- 收起把手（独立于面板，不随面板滑出；位置/透明度与所属面板弹簧同步，由 JS 写入） ---------- */
 .collapse-handle {
   position: fixed; z-index: 28;

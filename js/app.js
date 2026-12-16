@@ -666,7 +666,7 @@
 
   let panels = null;
   let rpViewKey = '';
-  let dragDetach = null;
+  let dragDetaches = [];
 
   function setupMotion() {
     const M = window.Motion;
@@ -707,19 +707,38 @@
         initial: (state.marketDrawerOpen && !state.bottomCollapsed) ? 1 : 0,
       }),
     };
+    // 拖拽手柄（底部抽屉 + 左右侧栏共用同一 Motion.attachDrag：同一套阈值/橡皮筋/速度吸附/弹簧/取消逻辑）
     // 抽屉拖拽手柄：仅手柄响应指针；1:1 跟手 + 越界橡皮筋 0.55 + 松手按位置/速度吸附 + 纯点击收起
-    dragDetach = M.attachDrag({
-      handle: $('#drawer-grip'),
-      panel: panels.drawer,
-      onState: open => {
-        if (state.marketDrawerOpen !== open) { state.marketDrawerOpen = open; update(); }
-      },
-      onTap: () => {
-        if (state.marketDrawerOpen) { state.marketDrawerOpen = false; update(); }
-      },
-    });
+    dragDetaches = [
+      M.attachDrag({
+        handle: $('#drawer-grip'),
+        panel: panels.drawer,
+        onState: open => {
+          if (state.marketDrawerOpen !== open) { state.marketDrawerOpen = open; update(); }
+        },
+        onTap: () => {
+          if (state.marketDrawerOpen) { state.marketDrawerOpen = false; update(); }
+        },
+      }),
+    ];
+    // 左右侧栏：展开时从内侧边缘拖拽把手拖出收起；收起后可从边缘把手（地区/数据）拖出展开。
+    // 方向由 panel.axis='x' 与 panel.dir 自动映射：左栏向左收/向右展，右栏向右收/向左展。
+    const bindSideDrag = (handle, panel, key) => {
+      if (!handle) return;
+      dragDetaches.push(M.attachDrag({
+        handle, panel,
+        onState: open => {
+          const collapsed = !open;
+          if (state[key] !== collapsed) { state[key] = collapsed; update(); }
+        },
+      }));
+    };
+    bindSideDrag($('#left-drag'), panels.left, 'leftCollapsed');
+    bindSideDrag($('#left-handle'), panels.left, 'leftCollapsed');
+    bindSideDrag($('#right-drag'), panels.right, 'rightCollapsed');
+    bindSideDrag($('#right-handle'), panels.right, 'rightCollapsed');
     window.addEventListener('pagehide', e => {
-      if (!e.persisted && dragDetach) { dragDetach(); dragDetach = null; } // 卸载清理监听
+      if (!e.persisted) { dragDetaches.forEach(fn => fn && fn()); dragDetaches = []; } // 卸载清理监听
     });
     syncMotion();
   }
