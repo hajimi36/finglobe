@@ -1,12 +1,13 @@
 /* ============================================================
  * Finglobe 主逻辑：单一 state 驱动所有 UI
- * state = { selected, marketDrawerOpen, marketType, marketRegion,
- *           leftCollapsed, rightCollapsed, bottomCollapsed }
+ * state = { selected, flyoutCountry, subpanel, modalAgency, marketDrawerOpen,
+ *           marketType, marketRegion, leftCollapsed, rightCollapsed, bottomCollapsed }
  * 右栏只能收起/展开（rightCollapsed），没有“关闭”操作
- * 地图视角 / 左栏高亮 / 右栏内容 / 底栏 / 市场抽屉全部由它派生
+ * 地图视角 / 左栏高亮 / 左侧机构浮层 / 右侧副栏 / 底栏 / 市场抽屉全部由它派生
  *
  * 数据来源：
- * - 官方来源目录（data/sources.js → window.SOURCES_DATA）：左栏计数 / 右栏来源列表 / 图例
+ * - 官方来源目录（data/sources.js → window.SOURCES_DATA）：国家 / 机构 / 职能简介
+ * - 官方近期发布（data/releases.js → window.RELEASES_DATA）：国家 / 机构副栏
  * - 官方指数行情（data/market.js → window.MARKET_DATA）：纳斯达克等官方公开行情
  * - 市场明细表格为示例数据（js/data.js → window.FG，标注“示例数据”）
  * ============================================================ */
@@ -15,12 +16,19 @@
   const $ = s => document.querySelector(s);
 
   const SRC = window.SOURCES_DATA || { items: [], updated_at: '' };
+  const REL = window.RELEASES_DATA || { items: [], configured_sources: [] };
   const MKT = window.MARKET_DATA || { quotes: [] };
   const SOURCES = Array.isArray(SRC.items) ? SRC.items : [];
+  const RELEASES = Array.isArray(REL.items) ? REL.items : [];
   const QUOTES = MKT.quotes || [];
+  const SOURCE_BY_ID = new Map(SOURCES.map(s => [s.id, s]));
+  const CONFIGURED_FEEDS = new Set(Array.isArray(REL.configured_sources) ? REL.configured_sources : []);
 
   const state = {
     selected: 'global',
+    flyoutCountry: null,
+    subpanel: null,            // { kind:'country'|'agency', country:'c:156', agencyId:null|'cn-nbs' }
+    modalAgency: null,          // 当前弹出的机构简介
     marketDrawerOpen: false,
     marketType: 'stock',
     marketRegion: 'global',
@@ -30,8 +38,16 @@
     bottomCollapsed: false,
   };
 
-  const ENTITY_ORDER = ['global', 'CN', 'US', 'asia', 'europe', 'africa', 'north-america', 'south-america', 'oceania'];
-  const TYPE_LABEL = { global: '全球官方来源', country: '国家官方来源', continent: '大洲官方来源' };
+  const REGION_LABEL = {
+    global: '国际组织', asia: '亚洲', europe: '欧洲', africa: '非洲',
+    'north-america': '北美洲', 'south-america': '南美洲', oceania: '大洋洲',
+  };
+  const REGION_ORDER = ['asia', 'europe', 'africa', 'north-america', 'south-america', 'oceania'];
+  const SOURCE_TYPE_ORDER = ['statistics', 'central-bank', 'policy', 'regulator', 'international'];
+  const TYPE_LABEL = {
+    global: '全球官方来源', country: '国家官方来源',
+    continent: '大洲官方来源', international: '国际组织',
+  };
   const SOURCE_TYPE_LABEL = {
     international: '国际组织',
     statistics: '统计机构',
@@ -39,11 +55,92 @@
     policy: '政策/法规',
     regulator: '监管机构',
   };
+  const RELEASE_KIND_LABEL = { data: '数据', policy: '政策', news: '发布' };
+
+  function normalizePlace(id) {
+    if (id === 'CN') return 'c:156';
+    if (id === 'US') return 'c:840';
+    return id;
+  }
+
+  function countryKeyOf(s) {
+    if (s.country === '国际组织') return 'intl';
+    if (s.country === '欧盟') return 'c:eu';
+    if (s.iso) return 'c:' + String(s.iso).padStart(3, '0');
+    return 'c:name:' + s.country;
+  }
+
+  function buildCountryMap() {
+    const map = new Map();
+    for (const s of SOURCES) {
+      const key = countryKeyOf(s);
+      if (!map.has(key)) {
+        map.set(key, { key, name: s.country, region: s.region, iso: s.iso || '', sources: [] });
+      }
+      map.get(key).sources.push(s);
+    }
+    for (const g of map.values()) {
+      g.sources.sort((a, b) =>
+        (SOURCE_TYPE_ORDER.indexOf(a.type) - SOURCE_TYPE_ORDER.indexOf(b.type)) ||
+        String(a.name).localeCompare(String(b.name), 'zh-Hans-CN'));
+    }
+    return map;
+  }
+
+  const COUNTRY_MAP = buildCountryMap();
+
   function sourcesFor(id) {
+    id = normalizePlace(id);
     if (id === 'global') return SOURCES;
-    if (id === 'CN') return SOURCES.filter(s => s.country === '中国');
-    if (id === 'US') return SOURCES.filter(s => s.country === '美国');
+    if (COUNTRY_MAP.has(id)) return COUNTRY_MAP.get(id).sources;
     return SOURCES.filter(s => s.region === id);
+  }
+
+  function placeInfo(id) {
+    id = normalizePlace(id);
+    if (COUNTRY_MAP.has(id)) {
+      const g = COUNTRY_MAP.get(id);
+      return {
+        id: g.key,
+        name: g.name,
+        type: g.key === 'intl' ? 'international' : 'country',
+        continent: g.region === 'global' ? null : g.region,
+        iso: g.iso,
+      };
+    }
+    const e = D.ENTITIES[id];
+    return e ? { ...e } : { id: 'global', name: '全球', type: 'global', continent: null };
+  }
+
+  function isCountryPlace(id) {
+    id = normalizePlace(id);
+    return id === 'intl' || id.startsWith('c:');
+  }
+
+  function hostOf(url) {
+    try {
+      return new URL(url).hostname.replace(/^www\./, '');
+    } catch (_) {
+      return String(url || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+    }
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso).slice(0, 10);
+    const t = new Date(d.getTime() + (d.getTimezoneOffset() + 480) * 60000);
+    const p = n => String(n).padStart(2, '0');
+    return `${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}`;
+  }
+
+  function fmtUpdate(s) {
+    return s ? String(s).replace('T', ' ').slice(5, 16) : '';
+  }
+
+  function releaseCountryKey(rel) {
+    const s = SOURCE_BY_ID.get(rel.source_id);
+    return s ? countryKeyOf(s) : (rel.iso ? 'c:' + rel.iso : '');
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -76,11 +173,57 @@
   /* ---------- 状态变更入口 ---------- */
 
   function selectEntity(id) {
+    id = normalizePlace(id);
     state.selected = id;
     state.rightCollapsed = false; // 右栏收起时，点击国家/热点/左栏自动展开
+    state.modalAgency = null;
+    if (isCountryPlace(id)) {
+      state.leftCollapsed = false; // 从地图点国家时，左栏和机构浮层一起展开
+      state.flyoutCountry = id;
+      state.subpanel = { kind: 'country', country: id, agencyId: null };
+    } else {
+      state.flyoutCountry = null;
+      state.subpanel = null;
+    }
     window.MapView.flyTo(id);
     const sc = $('#rp-scroll');
     if (sc) sc.scrollTop = 0;
+    const subSc = $('#rp-sub-scroll');
+    if (subSc) subSc.scrollTop = 0;
+    update();
+  }
+
+  function openAgency(id, from) {
+    const s = SOURCE_BY_ID.get(id);
+    if (!s) return;
+    const country = countryKeyOf(s);
+    const changed = normalizePlace(state.selected) !== country;
+    state.selected = country;
+    if (from === 'flyout' || state.flyoutCountry) state.flyoutCountry = country;
+    state.subpanel = { kind: 'agency', country, agencyId: id };
+    state.modalAgency = id;
+    state.rightCollapsed = false;
+    if (changed) window.MapView.flyTo(country);
+    const subSc = $('#rp-sub-scroll');
+    if (subSc) subSc.scrollTop = 0;
+    update();
+  }
+
+  function closeAgencyModal() {
+    if (!state.modalAgency) return;
+    state.modalAgency = null;
+    update();
+  }
+
+  function closeFlyout() {
+    if (!state.flyoutCountry) return;
+    state.flyoutCountry = null;
+    update();
+  }
+
+  function closeSubpanel() {
+    if (!state.subpanel) return;
+    state.subpanel = null;
     update();
   }
 
@@ -107,7 +250,10 @@
 
   function selectMarketRegion(region) {
     state.marketRegion = region;
-    state.selected = D.REGION_TO_ENTITY[region]; // 地图镜头 / 左栏 / 右栏同步
+    state.selected = normalizePlace(D.REGION_TO_ENTITY[region]); // 地图镜头 / 左栏 / 右栏同步
+    state.flyoutCountry = null;
+    state.subpanel = null;
+    state.modalAgency = null;
     state.rightCollapsed = false;
     window.MapView.flyTo(state.selected); // 抽屉保持展开
     update();
@@ -124,7 +270,7 @@
       <span class="chip glass-sub">官方来源 <b>${SOURCES.length}</b></span>
       <span class="chip glass-sub">国家/地区 <b>${countryCount}</b></span>
       <span class="chip glass-sub">国际组织 <b>${intlCount}</b></span>`;
-    $('#upd-win').textContent = SRC.updated_at || '—';
+    $('#upd-win').textContent = String(REL.updated_at || SRC.updated_at || '—').slice(0, 10);
     tickClock();
     setInterval(tickClock, 1000);
   }
@@ -137,23 +283,43 @@
   function fmtNewsTime(s) { return s ? String(s).replace('T', ' ').slice(5, 16) : ''; }
 
   function buildLeft() {
-    $('#entity-list').innerHTML = ENTITY_ORDER.map(id => {
-      const e = D.ENTITIES[id];
-      const cnt = sourcesFor(id).length;
-      return `<li class="entity-row glass-sub gh" data-id="${id}" tabindex="0" role="button" aria-label="查看${e.name}，共 ${cnt} 个官方来源">
-        <span class="er-name">${e.name}</span>
-        <span class="er-right"><b>${cnt}</b><i class="er-cnt">来源</i></span>
+    const collator = new Intl.Collator('zh-Hans-CN');
+    let html = `<li class="entity-row global-row glass-sub gh${state.selected === 'global' ? ' active' : ''}"
+      data-place="global" tabindex="0" role="button" aria-label="查看全球官方来源，共 ${SOURCES.length} 个">
+      <span class="er-name">全球</span>
+      <span class="er-right"><b>${SOURCES.length}</b><i class="er-cnt">机构</i></span>
+    </li>`;
+    for (const region of REGION_ORDER) {
+      const rows = Array.from(COUNTRY_MAP.values())
+        .filter(g => g.region === region)
+        .sort((a, b) => collator.compare(a.name, b.name));
+      if (!rows.length) continue;
+      html += `<li class="left-group-title"><span>${REGION_LABEL[region]}</span><i>${rows.length}</i></li>`;
+      html += rows.map(g => `<li class="entity-row country-row glass-sub gh" data-place="${g.key}"
+        tabindex="0" role="button" aria-label="查看${g.name}的政府机构，共 ${g.sources.length} 家">
+        <span class="er-name">${g.name}</span>
+        <span class="er-right"><b>${g.sources.length}</b><i class="er-cnt">机构</i></span>
+      </li>`).join('');
+    }
+    const intl = COUNTRY_MAP.get('intl');
+    if (intl) {
+      html += '<li class="left-separator" role="presentation"></li>';
+      html += `<li class="entity-row country-row intl-row glass-sub gh" data-place="intl"
+        tabindex="0" role="button" aria-label="查看国际组织政府机构，共 ${intl.sources.length} 家">
+        <span class="er-name">国际组织</span>
+        <span class="er-right"><b>${intl.sources.length}</b><i class="er-cnt">机构</i></span>
       </li>`;
-    }).join('');
+    }
+    $('#entity-list').innerHTML = html;
     $('#entity-list').addEventListener('click', e => {
       const li = e.target.closest('.entity-row');
-      if (li) selectEntity(li.dataset.id);
+      if (li) selectEntity(li.dataset.place);
     });
     $('#entity-list').addEventListener('keydown', e => {
       const li = e.target.closest('.entity-row');
       if (li && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
-        selectEntity(li.dataset.id);
+        selectEntity(li.dataset.place);
       }
     });
   }
@@ -214,19 +380,52 @@
     $('#zoom-out').addEventListener('click', () => window.MapView.zoomOut());
     $('#zoom-reset').addEventListener('click', () => window.MapView.reset());
     // 收起/展开：只切换可见性，不动数据状态
-    $('#left-collapse').addEventListener('click', () => { state.leftCollapsed = true; update(); });
+    $('#left-collapse').addEventListener('click', () => { state.leftCollapsed = true; state.flyoutCountry = null; update(); });
     $('#right-collapse').addEventListener('click', () => { state.rightCollapsed = true; update(); });
     $('#bottom-collapse').addEventListener('click', () => { state.bottomCollapsed = true; update(); });
     $('#left-handle').addEventListener('click', () => { state.leftCollapsed = false; update(); });
     $('#right-handle').addEventListener('click', () => { state.rightCollapsed = false; update(); });
     $('#bottom-handle').addEventListener('click', () => { state.bottomCollapsed = false; update(); });
+    // 国家机构浮层
+    $('#flyout-close').addEventListener('click', closeFlyout);
+    $('#flyout-list').addEventListener('click', e => {
+      const b = e.target.closest('.agency-row');
+      if (b) openAgency(b.dataset.source, 'flyout');
+    });
+    // 右侧来源列表：点击机构 → 简介 + 机构近期发布
+    $('#src-list').addEventListener('click', e => {
+      const b = e.target.closest('.src-item');
+      if (b) openAgency(b.dataset.source, 'source');
+    });
+    // 右侧副栏：返回来源列表 / 收起右栏
+    $('#rp-sub-back').addEventListener('click', closeSubpanel);
+    $('#rp-sub-collapse').addEventListener('click', () => { state.rightCollapsed = true; update(); });
+    // 机构简介弹层
+    $('#agency-close').addEventListener('click', closeAgencyModal);
+    $('#agency-backdrop').addEventListener('click', closeAgencyModal);
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (state.modalAgency) { closeAgencyModal(); return; }
+      if (state.flyoutCountry) { closeFlyout(); return; }
+      if (state.subpanel) { closeSubpanel(); }
+    });
+    // 点击左栏与机构浮层之外：收起机构浮层（地图点国家会由 selectEntity 重新打开）
+    document.addEventListener('pointerdown', e => {
+      if (!state.flyoutCountry) return;
+      if (e.target.closest('#agency-flyout, #left-panel, #agency-modal, #right-panel')) return;
+      state.flyoutCountry = null;
+      update();
+    });
   }
 
   /* ---------- 渲染（全部由 state 派生） ---------- */
 
   function update() {
+    if (state.leftCollapsed && state.flyoutCountry) state.flyoutCountry = null;
     renderLeft();
+    renderFlyout();
     renderRight();
+    renderModal();
     renderDock();
     renderDrawer();
     renderCollapsed();
@@ -254,12 +453,13 @@
 
   function renderLeft() {
     document.querySelectorAll('.entity-row').forEach(li =>
-      li.classList.toggle('active', li.dataset.id === state.selected));
+      li.classList.toggle('active', normalizePlace(li.dataset.place) === state.selected));
   }
 
   function renderRight() {
     // 右栏只可收起/展开：收起时仍持续渲染，展开后内容与状态立即就是最新的
-    renderEntity(D.ENTITIES[state.selected]);
+    renderEntity(placeInfo(state.selected));
+    renderSubpanel();
 
     // 内容切换：Android decelerate 300ms 淡入 + 轻微上移（只作用于内容层，不动面板外层）
     const key = state.selected;
@@ -276,7 +476,8 @@
   }
 
   function renderEntity(e) {
-    $('#rp-eyebrow').textContent = TYPE_LABEL[e.type] + (e.continent ? ` · ${D.CONTINENT_NAME[e.continent]}` : '');
+    $('#rp-eyebrow').textContent = (TYPE_LABEL[e.type] || '官方来源') +
+      (e.continent ? ` · ${D.CONTINENT_NAME[e.continent]}` : '');
     $('#rp-title').textContent = e.name;
     renderSources();
   }
@@ -285,16 +486,182 @@
     const list = sourcesFor(state.selected);
     $('#src-count').textContent = `${list.length} 个来源`;
     $('#src-list').innerHTML = list.length
-      ? list.map(s => `<a class="ev-item glass-sub gh src-item" href="${esc(s.url)}"
-          target="_blank" rel="noopener noreferrer" title="${esc(s.name_en || s.name)}">
+      ? list.map(s => `<button type="button" class="ev-item glass-sub gh src-item"
+          data-source="${esc(s.id)}" title="${esc(s.name_en || s.name)}">
           <span class="src-name">${esc(s.name)}</span>
           <span class="ev-meta">
             <span class="chip-tag">${esc(SOURCE_TYPE_LABEL[s.type] || '官方来源')}</span>
             <span>${esc(s.country === '国际组织' ? '全球' : (s.country || ''))}</span>
             <span>${esc(s.language || '')}</span>
           </span>
-        </a>`).join('')
+        </button>`).join('')
       : '<div class="ev-empty">当前地区暂无官方来源</div>';
+  }
+
+  function renderFlyout() {
+    const place = state.flyoutCountry;
+    if (!place) return;
+    const g = COUNTRY_MAP.get(place);
+    if (!g) return;
+    $('#flyout-title').textContent = g.name;
+    $('#flyout-count').textContent = `${g.sources.length} 家`;
+    $('#flyout-eyebrow').textContent = g.key === 'intl' ? '国际组织 · AGENCIES' : '政府机构 · AGENCIES';
+    const key = g.key;
+    if (key !== flyViewKey) {
+      const first = flyViewKey === '';
+      flyViewKey = key;
+      $('#flyout-list').innerHTML = g.sources.length ? g.sources.map(s => `
+        <button type="button" class="agency-row glass-sub gh" data-source="${esc(s.id)}"
+          title="${esc(s.name_en || s.name)}">
+          <span class="agency-main">
+            <span class="agency-name">${esc(s.name)}</span>
+            <span class="agency-domain">${esc(hostOf(s.url))}</span>
+          </span>
+          <span class="agency-side">
+            <span class="chip-tag">${esc(SOURCE_TYPE_LABEL[s.type] || '官方来源')}</span>
+            <span class="agency-arrow">›</span>
+          </span>
+        </button>`).join('') : '<div class="ev-empty">该地区暂无政府机构</div>';
+      const body = $('#flyout-body');
+      if (!first && !state.leftCollapsed) {
+        body.classList.remove('content-enter');
+        void body.offsetWidth;
+        body.classList.add('content-enter');
+      }
+      if (body) body.scrollTop = 0;
+    }
+    document.querySelectorAll('#flyout-list .agency-row').forEach(b =>
+      b.classList.toggle('active', !!state.subpanel && state.subpanel.agencyId === b.dataset.source));
+  }
+
+  function releaseCard(rel, showSource) {
+    const kind = rel.kind || 'news';
+    return `<a class="release-card glass-sub gh" href="${esc(rel.url)}"
+      target="_blank" rel="noopener noreferrer">
+      <span class="release-kicker">
+        <span class="chip-tag rel-${esc(kind)}">${esc(RELEASE_KIND_LABEL[kind] || '发布')}</span>
+        ${showSource ? `<span class="release-source">${esc(rel.source_name || '')}</span>` : ''}
+        <time>${esc(fmtDate(rel.published_at))}</time>
+        <span class="release-go">↗</span>
+      </span>
+      <span class="release-title">${esc(rel.title)}</span>
+    </a>`;
+  }
+
+  function fallbackLink(s) {
+    return `<a class="fallback-link glass-sub gh" href="${esc(s.url)}"
+      target="_blank" rel="noopener noreferrer">
+      <span class="fallback-name">${esc(s.name)}</span>
+      <span class="fallback-domain">${esc(hostOf(s.url))}</span>
+      <span class="release-go">↗</span>
+    </a>`;
+  }
+
+  function renderSubpanel() {
+    const sp = state.subpanel;
+    if (!sp) return;
+    const g = COUNTRY_MAP.get(sp.country);
+    if (!g) return;
+    const s = sp.kind === 'agency' ? SOURCE_BY_ID.get(sp.agencyId) : null;
+    if (sp.kind === 'agency' && !s) return;
+
+    const items = sp.kind === 'agency'
+      ? RELEASES.filter(r => r.source_id === sp.agencyId)
+      : RELEASES.filter(r => releaseCountryKey(r) === sp.country);
+    const stamp = fmtUpdate(REL.updated_at);
+    const feedTotal = Number(REL.feed_count || 0);
+    const stampText = stamp ? `更新 ${stamp}` : '';
+    $('#rp-sub-eyebrow').textContent = sp.kind === 'agency'
+      ? `机构近期发布 · ${s.country === '国际组织' ? '国际组织' : s.country}`
+      : `${g.key === 'intl' ? '国际组织' : (g.key === 'c:eu' ? '地区' : '国家')}近期发布 · OFFICIAL RELEASES`;
+    $('#rp-sub-title').textContent = sp.kind === 'agency'
+      ? s.name
+      : `${g.name} · 近期数据与政策`;
+    $('#rp-sub-kicker').textContent = '官方发布 · RELEASES';
+    $('#release-count').textContent = items.length ? `${items.length} 条` : '暂无';
+    let note = '';
+    if (sp.kind === 'agency') {
+      if (CONFIGURED_FEEDS.has(sp.agencyId) && items.length) {
+        note = `官方 RSS/API 最新条目${stampText ? ' · ' + stampText : ''}`;
+      }
+    } else if (items.length) {
+      note = `仅展示已接入官方 RSS/API 的机构${feedTotal ? ` · 已接入 ${feedTotal} 个源` : ''}${stampText ? ' · ' + stampText : ''}`;
+    } else {
+      note = stampText;
+    }
+    const noteEl = $('#release-note');
+    noteEl.textContent = note;
+    noteEl.hidden = !note;
+
+    const key = `${sp.kind}|${sp.country}|${sp.agencyId || ''}`;
+    if (key !== subViewKey) {
+      const first = subViewKey === '';
+      subViewKey = key;
+      let html;
+      if (items.length) {
+        html = items.map(rel => releaseCard(rel, sp.kind !== 'agency')).join('');
+      } else if (sp.kind === 'agency') {
+        const configured = CONFIGURED_FEEDS.has(sp.agencyId);
+        html = `<div class="release-empty glass-sub">
+          <p>${configured ? '已接入官方 RSS/API，但当前没有可显示的近期条目。' : '该机构暂未提供可用的官方 RSS/API。'}</p>
+          ${fallbackLink(s)}
+        </div>`;
+      } else {
+        const anyConfigured = g.sources.some(src => CONFIGURED_FEEDS.has(src.id));
+        html = `<div class="release-empty glass-sub">
+          <p>${anyConfigured ? '该地区暂时没有可显示的近期条目，以下为官网入口。' : '该地区机构暂未接入可用的官方 RSS/API，以下为官网入口。'}</p>
+          <div class="fallback-list">${g.sources.map(fallbackLink).join('')}</div>
+        </div>`;
+      }
+      $('#release-list').innerHTML = html;
+      const box = $('#rp-sub-inner');
+      if (!first && !state.rightCollapsed) {
+        box.classList.remove('content-enter');
+        void box.offsetWidth;
+        box.classList.add('content-enter');
+      }
+      const sc = $('#rp-sub-scroll');
+      if (sc) sc.scrollTop = 0;
+    }
+  }
+
+  function renderModal() {
+    const modal = $('#agency-modal');
+    const id = state.modalAgency;
+    if (!id) {
+      if (modal.classList.contains('open')) {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        modal.inert = true;
+        if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') modalReturnFocus.focus();
+        modalReturnFocus = null;
+      }
+      return;
+    }
+    const s = SOURCE_BY_ID.get(id);
+    if (!s) { state.modalAgency = null; return; }
+    if (!modal.classList.contains('open')) {
+      modalReturnFocus = document.activeElement;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      modal.inert = false;
+      setTimeout(() => { const c = $('#agency-close'); if (c) c.focus(); }, 0);
+    }
+    $('#agency-modal-eyebrow').textContent = '政府机构简介 · AGENCY PROFILE';
+    $('#agency-modal-title').textContent = s.name;
+    $('#agency-modal-en').textContent = s.name_en || '';
+    $('#agency-tags').innerHTML = [
+      `<span class="chip-tag">${esc(SOURCE_TYPE_LABEL[s.type] || '官方来源')}</span>`,
+      `<span class="chip-tag">${esc(s.country === '国际组织' ? '国际组织' : s.country)}</span>`,
+      `<span class="chip-tag">${esc(s.language || '')}</span>`,
+      `<span class="chip-tag">${esc(hostOf(s.url))}</span>`,
+    ].join('');
+    $('#agency-role').textContent = s.role || '';
+    const n = RELEASES.filter(r => r.source_id === id).length;
+    $('#agency-feed-note').textContent = CONFIGURED_FEEDS.has(id)
+      ? (n ? `已接入官方 RSS/API · 当前显示 ${n} 条近期发布` : '已接入官方 RSS/API · 暂时没有近期条目')
+      : '暂未接入可用的官方 RSS/API，点击下方按钮前往官网查看最新发布。';
+    $('#agency-jump').href = s.url;
   }
 
   function renderDock() {
@@ -527,7 +894,10 @@
     clearTimeout(inkResizeTimer);
     inkResizeTimer = setTimeout(() => {
       moveInk($('#region-tabs'));
-      if (panels) { panels.left.render(); panels.right.render(); panels.dock.render(); panels.drawer.render(); }
+      if (panels) {
+        panels.left.render(); panels.right.render(); panels.dock.render(); panels.drawer.render();
+        panels.flyout.render(); panels.subpanel.render();
+      }
     }, 150);
   });
 
@@ -537,6 +907,9 @@
 
   let panels = null;
   let rpViewKey = '';
+  let flyViewKey = '';
+  let subViewKey = '';
+  let modalReturnFocus = null;
   let dragDetaches = [];
 
   function setupMotion() {
@@ -579,6 +952,28 @@
         el: $('#drawer'), axis: 'y', dir: 1, distance: 64,
         initial: (state.marketDrawerOpen && !state.bottomCollapsed) ? 1 : 0,
         onProgress: () => { if (window.GlassFX) window.GlassFX.markDirty(); },
+      }),
+      flyout: new M.Panel({
+        el: $('#agency-flyout'), axis: 'x', dir: -1, distance: 18,
+        initial: 0,
+        onProgress: p => {
+          const el = $('#agency-flyout');
+          el.style.opacity = p.toFixed(3);
+          el.style.visibility = p > 0.01 ? 'visible' : 'hidden';
+          el.style.pointerEvents = p > 0.5 ? 'auto' : 'none';
+          if (window.GlassFX) window.GlassFX.markDirty();
+        },
+      }),
+      subpanel: new M.Panel({
+        el: $('#rp-subpanel'), axis: 'x', dir: 1, distance: 28,
+        initial: 0,
+        onProgress: p => {
+          const el = $('#rp-subpanel');
+          el.style.opacity = p.toFixed(3);
+          el.style.visibility = p > 0.01 ? 'visible' : 'hidden';
+          el.style.pointerEvents = p > 0.5 ? 'auto' : 'none';
+          if (window.GlassFX) window.GlassFX.markDirty();
+        },
       }),
     };
     // 拖拽手柄（底部抽屉 + 左右侧栏共用同一 Motion.attachDrag：同一套阈值/橡皮筋/速度吸附/弹簧/取消逻辑）
@@ -625,10 +1020,15 @@
     panels.right.setTarget(!state.rightCollapsed);
     panels.dock.setTarget(!state.bottomCollapsed);
     panels.drawer.setTarget(drawerVisible);
+    panels.flyout.setTarget(!!state.flyoutCountry && !state.leftCollapsed);
+    panels.subpanel.setTarget(!!state.subpanel && !state.rightCollapsed);
     $('#left-panel').inert = state.leftCollapsed;
     $('#right-panel').inert = state.rightCollapsed;
     $('#dock').inert = state.bottomCollapsed;
     $('#drawer').inert = !drawerVisible;
+    $('#agency-flyout').inert = !state.flyoutCountry || state.leftCollapsed;
+    $('#rp-subpanel').inert = !state.subpanel || state.rightCollapsed;
+    $('#rp-scroll').inert = !!state.subpanel || state.rightCollapsed;
   }
 
   /* ---------- 启动 ---------- */

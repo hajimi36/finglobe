@@ -4,10 +4,12 @@
 当前仅保留：
   - 官方行情抓取（pipeline/quotes.py）
   - 官方来源目录构建（pipeline/build_sources.py）
+  - 官方机构近期发布抓取（pipeline/fetch_releases.py）
 
 用法:
   python pipeline/quotes.py
   python pipeline/build_sources.py
+  python pipeline/fetch_releases.py
 """
 from datetime import datetime, timedelta, timezone
 from pathlib import Path

@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F14" />
-  <title>Finglobe · 全球官方来源地图</title>
-  <link rel="stylesheet" href="css/dashboard.css?v=20261216l" />
+  <title>Finglobe · 全球官方来源与机构动态</title>
+  <link rel="stylesheet" href="css/dashboard.css?v=20261217a" />
 </head>
 <body>
   <!-- 地图铺满整个视口，所有 UI 均为悬浮层 -->
@@ -20,12 +20,12 @@
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
       <strong>Finglobe</strong>
-      <span class="brand-sub">世界地图 · 官方来源</span>
+      <span class="brand-sub">世界地图 · 官方来源与动态</span>
     </div>
     <div class="top-stats" id="top-stats"></div>
     <div class="tb-meta">
       <div class="tb-cell"><span class="lbl">BEIJING</span><b id="clock">--:--:--</b></div>
-      <div class="tb-cell"><span class="lbl">DIRECTORY</span><b id="upd-win">--</b></div>
+      <div class="tb-cell"><span class="lbl">UPDATED</span><b id="upd-win">--</b></div>
     </div>
     <div class="top-meta">
       <span class="live" id="live"><i></i>OFFICIAL</span>
@@ -33,22 +33,23 @@
     </div>
   </header>
 
-  <!-- 左侧栏：地区 / 来源 -->
-  <aside id="left-panel" class="glass" aria-label="地区导航">
+  <!-- 左侧栏：国家 / 机构 -->
+  <aside id="left-panel" class="glass" aria-label="国家与机构导航">
     <i class="glass-refract" aria-hidden="true"></i>
     <div class="glass-scroll">
       <div class="panel-head-row">
-        <div class="panel-title">地区 / 来源</div>
-        <button id="left-collapse" class="icon-btn gh" aria-expanded="true" aria-label="收起地区栏" title="收起地区栏">‹</button>
+        <div class="panel-title">国家 / 机构</div>
+        <button id="left-collapse" class="icon-btn gh" aria-expanded="true" aria-label="收起国家栏" title="收起国家栏">‹</button>
       </div>
+      <div class="panel-hint">点击国家查看政府机构</div>
       <ul id="entity-list"></ul>
     </div>
     <!-- 内侧边缘拖拽把手：向左拖收起 / 向右拖展开（复用底部栏拖拽手势） -->
-    <div id="left-drag" class="panel-drag" role="separator" aria-orientation="vertical" aria-label="拖动收起或展开地区栏：向左拖收起，向右拖展开" title="拖动收起 / 展开（向左收起）"></div>
+    <div id="left-drag" class="panel-drag" role="separator" aria-orientation="vertical" aria-label="拖动收起或展开国家栏：向左拖收起，向右拖展开" title="拖动收起 / 展开（向左收起）"></div>
   </aside>
 
-  <!-- 右侧栏：当前地区的官方来源 -->
-  <aside id="right-panel" class="glass glass-strong" aria-label="官方来源面板">
+  <!-- 右侧栏：官方来源 + 滑出的近期发布副栏 -->
+  <aside id="right-panel" class="glass glass-strong" aria-label="来源与近期发布面板">
     <i class="glass-refract" aria-hidden="true"></i>
     <div class="glass-scroll" id="rp-scroll">
       <header class="rp-head">
@@ -67,14 +68,58 @@
             <span class="eyebrow">官方来源 · OFFICIAL SOURCES</span>
             <span class="ev-count" id="src-count"></span>
           </div>
-          <p class="rp-src-note">点击名称打开官方网站</p>
+          <p class="rp-src-note">点击机构查看职能简介与近期发布</p>
           <div id="src-list" class="ev-list"></div>
         </section>
+      </div>
+    </div>
+    <!-- 副栏：从右侧栏内滑出，展示国家 / 机构的近期官方发布 -->
+    <div id="rp-subpanel" class="glass glass-strong rp-subpanel" aria-hidden="true" aria-label="近期发布面板" inert>
+      <i class="glass-refract" aria-hidden="true"></i>
+      <div class="glass-scroll" id="rp-sub-scroll">
+        <div id="rp-sub-inner" class="rp-sub-inner">
+          <header class="rp-head">
+            <div>
+              <div class="rp-eyebrow" id="rp-sub-eyebrow"></div>
+              <h2 id="rp-sub-title"></h2>
+            </div>
+            <div class="rp-actions">
+              <button id="rp-sub-back" class="rp-back-pill gh" type="button" aria-label="返回来源列表" title="返回来源列表">← 来源列表</button>
+              <button id="rp-sub-collapse" class="icon-btn gh" type="button" aria-expanded="true" aria-label="收起来源栏" title="收起来源栏">›</button>
+            </div>
+          </header>
+          <section aria-label="近期官方发布">
+            <div class="rp-events-head">
+              <span class="eyebrow" id="rp-sub-kicker">近期发布 · RELEASES</span>
+              <span class="ev-count" id="release-count"></span>
+            </div>
+            <p class="rp-src-note" id="release-note"></p>
+            <div id="release-list" class="release-list"></div>
+          </section>
+        </div>
       </div>
     </div>
     <!-- 内侧边缘拖拽把手：向右拖收起 / 向左拖展开（复用底部栏拖拽手势） -->
     <div id="right-drag" class="panel-drag" role="separator" aria-orientation="vertical" aria-label="拖动收起或展开来源栏：向右拖收起，向左拖展开" title="拖动收起 / 展开（向右收起）"></div>
   </aside>
+
+  <!-- 左侧机构浮层：点击国家后从左侧栏旁弹出 -->
+  <div id="agency-flyout" class="glass glass-strong" aria-hidden="true" aria-label="政府机构列表" inert>
+    <i class="glass-refract" aria-hidden="true"></i>
+    <div class="flyout-inner">
+      <header class="flyout-head">
+        <div>
+          <div class="rp-eyebrow" id="flyout-eyebrow">政府机构 · AGENCIES</div>
+          <div class="flyout-title-row"><h3 id="flyout-title"></h3><span class="ev-count" id="flyout-count"></span></div>
+        </div>
+        <button id="flyout-close" class="icon-btn gh" type="button" aria-label="关闭机构列表" title="关闭">✕</button>
+      </header>
+      <div class="flyout-body" id="flyout-body">
+        <div id="flyout-list" class="agency-list"></div>
+        <p class="flyout-note">点击机构查看职能简介与官网入口</p>
+      </div>
+    </div>
+  </div>
 
   <!-- 图例：官方来源类型计数 -->
   <div id="legend" class="glass" aria-label="官方来源类型图例">
@@ -87,7 +132,7 @@
   </div>
 
   <!-- 免责声明 -->
-  <div id="disclaim">来源目录仅索引官网入口，不采集内容 ｜ 官方指数行情 ｜ 仅供学习科研使用</div>
+  <div id="disclaim">来源只索引官网入口 ｜ 近期动态来自各机构官方 RSS/API ｜ 官方指数行情 ｜ 仅供学习科研使用</div>
 
   <!-- 缩放控件 -->
   <div id="zoom-controls">
@@ -120,21 +165,44 @@
   </footer>
 
   <!-- 收起状态把手（独立于面板，不随面板滑出） -->
-  <button id="left-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开地区栏"><i class="glass-refract" aria-hidden="true"></i><span>地区</span></button>
+  <button id="left-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开国家栏"><i class="glass-refract" aria-hidden="true"></i><span>国家</span></button>
   <button id="right-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开来源栏"><i class="glass-refract" aria-hidden="true"></i><span>来源</span></button>
   <button id="bottom-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开市场栏"><i class="glass-refract" aria-hidden="true"></i><span>市场</span></button>
 
   <div id="fatal" class="glass glass-strong glass-plain" hidden></div>
 
-  <script src="lib/d3.min.js?v=20261216l"></script>
-  <script src="lib/topojson-client.min.js?v=20261216l"></script>
-  <script src="js/data.js?v=20261216l"></script>
-  <script src="data/sources.js?v=20261216l"></script>
-  <script src="data/market.js?v=20261216l"></script>
-  <script src="js/glass.js?v=20261216l"></script>
-  <script src="js/motion.js?v=20261216l"></script>
-  <script src="js/glassfx.js?v=20261216l"></script>
-  <script src="js/map.js?v=20261216l"></script>
-  <script src="js/app.js?v=20261216l"></script>
+  <!-- 机构简介弹层：不参与背景折射，避免与右侧副栏和左栏叠层打架 -->
+  <div id="agency-modal" class="agency-modal" aria-hidden="true" inert>
+    <div class="agency-backdrop" id="agency-backdrop"></div>
+    <section class="agency-card glass glass-strong glass-plain" role="dialog" aria-modal="true" aria-labelledby="agency-modal-title">
+      <header class="agency-head">
+        <div>
+          <div class="rp-eyebrow" id="agency-modal-eyebrow">政府机构 · AGENCY</div>
+          <h2 id="agency-modal-title"></h2>
+          <p class="agency-en" id="agency-modal-en"></p>
+        </div>
+        <button id="agency-close" class="icon-btn gh" type="button" aria-label="关闭机构简介" title="关闭">✕</button>
+      </header>
+      <div class="agency-tags" id="agency-tags"></div>
+      <p class="agency-section-label">职能简介 · ROLE</p>
+      <p class="agency-role" id="agency-role"></p>
+      <p class="agency-feed-note" id="agency-feed-note"></p>
+      <div class="agency-actions">
+        <a id="agency-jump" class="agency-jump gh" href="#" target="_blank" rel="noopener noreferrer">前往官网 <span>↗</span></a>
+      </div>
+    </section>
+  </div>
+
+  <script src="lib/d3.min.js?v=20261217a"></script>
+  <script src="lib/topojson-client.min.js?v=20261217a"></script>
+  <script src="js/data.js?v=20261217a"></script>
+  <script src="data/sources.js?v=20261217a"></script>
+  <script src="data/releases.js?v=20261217a"></script>
+  <script src="data/market.js?v=20261217a"></script>
+  <script src="js/glass.js?v=20261217a"></script>
+  <script src="js/motion.js?v=20261217a"></script>
+  <script src="js/glassfx.js?v=20261217a"></script>
+  <script src="js/map.js?v=20261217a"></script>
+  <script src="js/app.js?v=20261217a"></script>
 </body>
 </html>

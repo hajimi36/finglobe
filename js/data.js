@@ -76,19 +76,19 @@ window.FG = (() => {
 
   // 地图热点城市：target 为点击后选中的实体（中美城市→国家，其他→所在大洲）
   const HOTSPOTS = [
-    { name: '纽约',     lon: -74.01,  lat: 40.71,  target: 'US' },
-    { name: '芝加哥',   lon: -87.63,  lat: 41.88,  target: 'US' },
-    { name: '伦敦',     lon: -0.13,   lat: 51.51,  target: 'europe' },
-    { name: '法兰克福', lon: 8.68,    lat: 50.11,  target: 'europe' },
-    { name: '巴黎',     lon: 2.35,    lat: 48.86,  target: 'europe' },
-    { name: '上海',     lon: 121.47,  lat: 31.23,  target: 'CN' },
-    { name: '深圳',     lon: 114.06,  lat: 22.54,  target: 'CN' },
-    { name: '香港',     lon: 114.17,  lat: 22.32,  target: 'CN' },
-    { name: '东京',     lon: 139.69,  lat: 35.69,  target: 'asia' },
-    { name: '新加坡',   lon: 103.85,  lat: 1.29,   target: 'asia' },
-    { name: '悉尼',     lon: 151.21,  lat: -33.87, target: 'oceania' },
+    { name: '纽约',     lon: -74.01,  lat: 40.71,  target: 'c:840' },
+    { name: '芝加哥',   lon: -87.63,  lat: 41.88,  target: 'c:840' },
+    { name: '伦敦',     lon: -0.13,   lat: 51.51,  target: 'c:826' },
+    { name: '法兰克福', lon: 8.68,    lat: 50.11,  target: 'c:276' },
+    { name: '巴黎',     lon: 2.35,    lat: 48.86,  target: 'c:250' },
+    { name: '上海',     lon: 121.47,  lat: 31.23,  target: 'c:156' },
+    { name: '深圳',     lon: 114.06,  lat: 22.54,  target: 'c:156' },
+    { name: '香港',     lon: 114.17,  lat: 22.32,  target: 'c:156' },
+    { name: '东京',     lon: 139.69,  lat: 35.69,  target: 'c:392' },
+    { name: '新加坡',   lon: 103.85,  lat: 1.29,   target: 'c:702' },
+    { name: '悉尼',     lon: 151.21,  lat: -33.87, target: 'c:036' },
     { name: '迪拜',     lon: 55.27,   lat: 25.20,  target: 'asia' },
-    { name: '圣保罗',   lon: -46.63,  lat: -23.55, target: 'south-america' },
+    { name: '圣保罗',   lon: -46.63,  lat: -23.55, target: 'c:076' },
   ];
 
   // 市场行情：四类 × 五地区，行格式 [名称, 基准值, 单位, 小数位(可选)]
@@ -105,7 +105,7 @@ window.FG = (() => {
     { id: 'europe', name: '欧洲' },
     { id: 'asia',   name: '亚洲' },
   ];
-  const REGION_TO_ENTITY = { global: 'global', US: 'US', CN: 'CN', europe: 'europe', asia: 'asia' };
+  const REGION_TO_ENTITY = { global: 'global', US: 'c:840', CN: 'c:156', europe: 'europe', asia: 'asia' };
 
   const MARKET_ROWS = {
     stock: {

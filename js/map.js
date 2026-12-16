@@ -8,6 +8,8 @@ window.MapView = (() => {
   const FLY_EXTENT = {
     'CN':             [[73, 17],   [135, 54]],
     'US':             [[-125, 24], [-66, 50]],
+    'c:156':          [[73, 17],   [135, 54]],
+    'c:840':          [[-125, 24], [-66, 50]],
     'europe':         [[-11, 35],  [42, 70]],
     'asia':           [[26, -8],   [179, 76]],
     'africa':         [[-18, -35], [52, 38]],
@@ -26,6 +28,8 @@ window.MapView = (() => {
 
   let W, H, svg, gMap, gHot, projection, path, zoom;
   let features = [];
+  let featureByIso = {};
+  let sourceIsos = new Set();
   let selected = 'global';
   let hoverIso = null;            // 当前悬停国家 iso（用于玻璃折射快照同步）
   let curT = d3.zoomIdentity;     // 当前 d3 zoom 变换（供 GlassFX 实时反算采样坐标）
@@ -55,6 +59,9 @@ window.MapView = (() => {
             continent: meta ? meta.c : guessContinent(f),
           };
         });
+      featureByIso = Object.fromEntries(features.map(f => [f.iso, f]));
+      const srcItems = (window.SOURCES_DATA && window.SOURCES_DATA.items) || [];
+      sourceIsos = new Set(srcItems.map(s => s.iso).filter(Boolean));
       draw();
       window.addEventListener('resize', debounce(() => { draw(); reset(); }, 150));
     });
@@ -116,7 +123,8 @@ window.MapView = (() => {
       .on('click', function (e, d) {
         e.stopPropagation();
         if (e.defaultPrevented) return; // 拖拽结束时抑制 click
-        onSelect(COUNTRY_ENTITY[d.iso] || d.continent);
+        const iso = String(d.iso || '').padStart(3, '0');
+        onSelect(sourceIsos.has(iso) ? `c:${iso}` : (COUNTRY_ENTITY[iso] || d.continent));
       })
       .on('mouseenter', function (e, d) { hoverIso = d.iso; if (window.GlassFX) window.GlassFX.rebuild(); })
       .on('mousemove', function (e, d) { showTip(d.name, e.clientX, e.clientY); })
@@ -154,13 +162,7 @@ window.MapView = (() => {
   function drawBaseSnapshot(ctx, w, h) {
     ctx.fillStyle = '#DCE6EE';
     ctx.fillRect(0, 0, w, h);
-    const isSel = iso => {
-      if (selected === 'global') return false;
-      if (selected === 'CN') return iso === '156';
-      if (selected === 'US') return iso === '840';
-      const f = features.find(x => x.iso === iso);
-      return !!f && f.continent === selected;
-    };
+    const isSel = iso => isSelectedCountry(iso, (featureByIso[iso] || {}).continent);
     for (const d of features) {
       if (!d._d) continue;
       const p = d._p2d || (d._p2d = new Path2D(d._d));
@@ -215,7 +217,7 @@ window.MapView = (() => {
 
   // 镜头飞行：450ms ease-out；全球 = 复位
   function flyTo(id) {
-    const ext = FLY_EXTENT[id];
+    const ext = extentFor(id);
     if (!ext) return reset();
     // 对包围盒边缘采样投影点求像素包围盒（避免球面多边形绕向问题）
     const [[w, s], [e, n]] = ext;
@@ -254,14 +256,33 @@ window.MapView = (() => {
   function setSelected(id) {
     selected = id;
     if (!svg) return;
-    svg.selectAll('path.country').classed('sel', d => {
-      if (id === 'global') return false;
-      if (id === 'CN') return d.iso === '156';
-      if (id === 'US') return d.iso === '840';
-      return d.continent === id;
-    });
+    svg.selectAll('path.country').classed('sel', d => isSelectedCountry(d.iso, d.continent));
     svg.selectAll('g.hotspot').classed('active', d => d.target === id);
     if (window.GlassFX) window.GlassFX.rebuild(); // 选中态变化 → 重建折射快照
+  }
+
+  function isSelectedCountry(iso, continent) {
+    if (selected === 'global') return false;
+    if (selected.startsWith('c:')) {
+      const code = selected.slice(2);
+      if (code === 'eu') return false;
+      return iso === code;
+    }
+    if (selected === 'intl') return false;
+    if (selected === 'CN') return iso === '156';
+    if (selected === 'US') return iso === '840';
+    return continent === selected;
+  }
+
+  function extentFor(id) {
+    if (id.startsWith('c:')) {
+      const iso = id.slice(2);
+      if (iso === 'eu') return FLY_EXTENT['europe'];
+      if (FLY_EXTENT[id]) return FLY_EXTENT[id];
+      const f = featureByIso[iso];
+      return f ? d3.geoBounds(f.f) : null;
+    }
+    return FLY_EXTENT[id] || null;
   }
 
   function zoomIn() { svg.transition().duration(200).call(zoom.scaleBy, 1.5); }

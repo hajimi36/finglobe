@@ -31,6 +31,9 @@ jobs:
       - name: 刷新官方指数行情
         run: python pipeline/quotes.py
 
+      - name: 刷新官方机构近期发布
+        run: python pipeline/fetch_releases.py
+
       - name: 提交数据更新
         run: |
           git config user.name "finglobe-bot"

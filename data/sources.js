@@ -11,7 +11,9 @@ window.SOURCES_DATA = {
       "region": "global",
       "type": "international",
       "url": "https://data.worldbank.org/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "世界银行集团公开数据平台，提供全球发展指标、国别数据与研究报告。"
     },
     {
       "id": "imf",
@@ -21,7 +23,9 @@ window.SOURCES_DATA = {
       "region": "global",
       "type": "international",
       "url": "https://data.imf.org/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "国际货币基金组织数据门户，提供宏观经济、金融、国际收支与官方统计。"
     },
     {
       "id": "oecd",
@@ -31,7 +35,9 @@ window.SOURCES_DATA = {
       "region": "global",
       "type": "international",
       "url": "https://data.oecd.org/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "经济合作与发展组织数据平台，发布成员国及主要经济体的比较统计与政策研究。"
     },
     {
       "id": "unstats",
@@ -41,7 +47,9 @@ window.SOURCES_DATA = {
       "region": "global",
       "type": "international",
       "url": "https://unstats.un.org/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "联合国统计司，负责国际统计标准、全球统计数据和可持续发展指标。"
     },
     {
       "id": "undata",
@@ -51,7 +59,9 @@ window.SOURCES_DATA = {
       "region": "global",
       "type": "international",
       "url": "https://data.un.org/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "联合国统一数据门户，汇总联合国系统及成员国的官方统计数据。"
     },
     {
       "id": "bis",
@@ -61,7 +71,9 @@ window.SOURCES_DATA = {
       "region": "global",
       "type": "international",
       "url": "https://www.bis.org/statistics/index.htm",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "国际清算银行统计门户，发布银行业、跨境信贷与金融稳定官方统计。"
     },
     {
       "id": "ilostat",
@@ -71,7 +83,9 @@ window.SOURCES_DATA = {
       "region": "global",
       "type": "international",
       "url": "https://ilostat.ilo.org/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "国际劳工组织劳动力统计数据库，发布全球就业、工资、劳动参与等数据。"
     },
     {
       "id": "who",
@@ -81,7 +95,9 @@ window.SOURCES_DATA = {
       "region": "global",
       "type": "international",
       "url": "https://data.who.int/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "世界卫生组织数据门户，发布全球卫生、疾病、寿命与卫生系统统计。"
     },
     {
       "id": "wto",
@@ -91,7 +107,9 @@ window.SOURCES_DATA = {
       "region": "global",
       "type": "international",
       "url": "https://www.wto.org/english/res_e/statis_e/statis_e.htm",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "世界贸易组织统计门户，发布全球商品与服务贸易、关税与贸易政策数据。"
     },
     {
       "id": "cn-nbs",
@@ -101,7 +119,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://www.stats.gov.cn/",
-      "language": "中文"
+      "language": "中文",
+      "iso": "156",
+      "role": "国家统计局是中国官方统计机构，负责全国统计调查与国民经济核算，发布GDP、CPI、PPI、就业等官方统计数据。"
     },
     {
       "id": "cn-pbc",
@@ -111,7 +131,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.pbc.gov.cn/",
-      "language": "中文"
+      "language": "中文",
+      "iso": "156",
+      "role": "中国人民银行是中国的中央银行，负责货币政策、金融稳定、支付体系与外汇管理，发布利率、金融统计与政策公告。"
     },
     {
       "id": "cn-mof",
@@ -121,7 +143,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "policy",
       "url": "https://www.mof.gov.cn/",
-      "language": "中文"
+      "language": "中文",
+      "iso": "156",
+      "role": "财政部负责财政预算、税收政策、政府债务与财政管理，发布财政数据和政策文件。"
     },
     {
       "id": "cn-safe",
@@ -131,7 +155,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "regulator",
       "url": "https://www.safe.gov.cn/",
-      "language": "中文"
+      "language": "中文",
+      "iso": "156",
+      "role": "负责中国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
     {
       "id": "cn-gov",
@@ -141,7 +167,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "policy",
       "url": "https://www.gov.cn/",
-      "language": "中文"
+      "language": "中文",
+      "iso": "156",
+      "role": "中国政府网是国务院官方门户，发布国务院政策文件、政务信息与政策解读。"
     },
     {
       "id": "cn-ndrc",
@@ -151,7 +179,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "policy",
       "url": "https://www.ndrc.gov.cn/",
-      "language": "中文"
+      "language": "中文",
+      "iso": "156",
+      "role": "国家发展改革委负责宏观经济调控、发展规划、投资与产业政策，发布规划文件与政策公告。"
     },
     {
       "id": "cn-csrc",
@@ -161,7 +191,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "regulator",
       "url": "https://www.csrc.gov.cn/",
-      "language": "中文"
+      "language": "中文",
+      "iso": "156",
+      "role": "负责中国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
     {
       "id": "us-bls",
@@ -171,7 +203,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "statistics",
       "url": "https://www.bls.gov/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "840",
+      "role": "美国劳工统计局，负责就业、物价、工资与生产率等官方统计，发布就业报告和CPI等数据。"
     },
     {
       "id": "us-bea",
@@ -181,7 +215,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "statistics",
       "url": "https://www.bea.gov/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "840",
+      "role": "美国经济分析局，负责GDP、个人收入、消费与对外贸易等国民经济核算数据。"
     },
     {
       "id": "us-census",
@@ -191,7 +227,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "statistics",
       "url": "https://www.census.gov/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "840",
+      "role": "美国人口普查局，负责人口、住房、企业与社区调查，发布人口普查和经济统计资料。"
     },
     {
       "id": "us-fed",
@@ -201,7 +239,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "central-bank",
       "url": "https://www.federalreserve.gov/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "840",
+      "role": "美国联邦储备系统理事会，负责美国货币政策和金融监管，发布FOMC决议、经济数据与监管公告。"
     },
     {
       "id": "us-treasury",
@@ -211,7 +251,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "policy",
       "url": "https://home.treasury.gov/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "840",
+      "role": "负责美国政策法规、规划与政务信息的发布，提供法律文件、政策解读和公共服务信息。"
     },
     {
       "id": "us-federal-register",
@@ -221,7 +263,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "policy",
       "url": "https://www.federalregister.gov/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "840",
+      "role": "负责美国政策法规、规划与政务信息的发布，提供法律文件、政策解读和公共服务信息。"
     },
     {
       "id": "us-sec",
@@ -231,7 +275,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "regulator",
       "url": "https://www.sec.gov/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "840",
+      "role": "美国证券交易委员会，负责证券市场监管、信息披露与执法，发布规则、执法公告和投资者信息。"
     },
     {
       "id": "uk-ons",
@@ -241,7 +287,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://www.ons.gov.uk/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "826",
+      "role": "英国国家统计局，负责英国官方统计，发布GDP、通胀、就业、人口等数据与发布日历。"
     },
     {
       "id": "uk-gov",
@@ -251,7 +299,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "policy",
       "url": "https://www.gov.uk/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "826",
+      "role": "英国政府官方网站，发布政策文件、政府新闻、咨询文件与公共服务信息。"
     },
     {
       "id": "uk-boe",
@@ -261,7 +311,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.bankofengland.co.uk/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "826",
+      "role": "英格兰银行，负责英国货币政策、金融稳定与审慎监管，发布利率决议、金融稳定报告和监管公告。"
     },
     {
       "id": "uk-hmt",
@@ -271,7 +323,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "policy",
       "url": "https://www.gov.uk/government/organisations/hm-treasury",
-      "language": "英语"
+      "language": "英语",
+      "iso": "826",
+      "role": "负责英国政策法规、规划与政务信息的发布，提供法律文件、政策解读和公共服务信息。"
     },
     {
       "id": "eu-eurostat",
@@ -281,7 +335,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://ec.europa.eu/eurostat/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "欧盟统计局，负责欧盟官方统计与成员国数据对比，发布 GDP、价格、贸易、人口等统计资料。"
     },
     {
       "id": "eu-ecb",
@@ -291,7 +347,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.ecb.europa.eu/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "欧洲中央银行，负责欧元区货币政策、金融稳定与银行监管，发布利率决议、经济公报和监管信息。"
     },
     {
       "id": "eu-eurlex",
@@ -301,7 +359,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "policy",
       "url": "https://eur-lex.europa.eu/",
-      "language": "多语言"
+      "language": "多语言",
+      "iso": "",
+      "role": "欧盟官方法律数据库，发布欧盟条约、法规、指令、决定及立法动态。"
     },
     {
       "id": "eu-eba",
@@ -311,7 +371,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "regulator",
       "url": "https://www.eba.europa.eu/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "负责欧盟相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
     {
       "id": "eu-esma",
@@ -321,7 +383,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "regulator",
       "url": "https://www.esma.europa.eu/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "",
+      "role": "负责欧盟相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
     {
       "id": "jp-stat",
@@ -331,7 +395,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://www.stat.go.jp/english/",
-      "language": "英语/日语"
+      "language": "英语/日语",
+      "iso": "392",
+      "role": "负责日本官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "jp-estat",
@@ -341,7 +407,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://www.e-stat.go.jp/en",
-      "language": "英语/日语"
+      "language": "英语/日语",
+      "iso": "392",
+      "role": "负责日本官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "jp-boj",
@@ -351,7 +419,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.boj.or.jp/en/",
-      "language": "英语/日语"
+      "language": "英语/日语",
+      "iso": "392",
+      "role": "日本银行，负责日本货币政策、金融稳定与支付体系，发布利率决议、经济展望和金融统计。"
     },
     {
       "id": "jp-cao",
@@ -361,7 +431,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "policy",
       "url": "https://www.cao.go.jp/en/",
-      "language": "英语/日语"
+      "language": "英语/日语",
+      "iso": "392",
+      "role": "负责日本政策法规、规划与政务信息的发布，提供法律文件、政策解读和公共服务信息。"
     },
     {
       "id": "de-destatis",
@@ -371,7 +443,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://www.destatis.de/EN/",
-      "language": "英语/德语"
+      "language": "英语/德语",
+      "iso": "276",
+      "role": "负责德国官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "de-bundesbank",
@@ -381,7 +455,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.bundesbank.de/en/",
-      "language": "英语/德语"
+      "language": "英语/德语",
+      "iso": "276",
+      "role": "德意志联邦银行，负责德国货币政策执行、金融稳定与支付系统，发布经济统计与政策研究。"
     },
     {
       "id": "de-bmf",
@@ -391,7 +467,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "policy",
       "url": "https://www.bundesfinanzministerium.de/EN/",
-      "language": "英语/德语"
+      "language": "英语/德语",
+      "iso": "276",
+      "role": "负责德国政策法规、规划与政务信息的发布，提供法律文件、政策解读和公共服务信息。"
     },
     {
       "id": "fr-insee",
@@ -401,7 +479,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://www.insee.fr/en/accueil",
-      "language": "英语/法语"
+      "language": "英语/法语",
+      "iso": "250",
+      "role": "负责法国官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "fr-bdf",
@@ -411,7 +491,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.banque-france.fr/en",
-      "language": "英语/法语"
+      "language": "英语/法语",
+      "iso": "250",
+      "role": "负责法国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "ca-statcan",
@@ -421,7 +503,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "statistics",
       "url": "https://www.statcan.gc.ca/en",
-      "language": "英语/法语"
+      "language": "英语/法语",
+      "iso": "124",
+      "role": "负责加拿大官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "ca-boc",
@@ -431,7 +515,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "central-bank",
       "url": "https://www.bankofcanada.ca/",
-      "language": "英语/法语"
+      "language": "英语/法语",
+      "iso": "124",
+      "role": "加拿大银行，负责加拿大货币政策、金融稳定与支付系统，发布利率决议、货币政策报告和金融统计。"
     },
     {
       "id": "au-abs",
@@ -441,7 +527,9 @@ window.SOURCES_DATA = {
       "region": "oceania",
       "type": "statistics",
       "url": "https://www.abs.gov.au/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "036",
+      "role": "负责澳大利亚官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "au-rba",
@@ -451,7 +539,9 @@ window.SOURCES_DATA = {
       "region": "oceania",
       "type": "central-bank",
       "url": "https://www.rba.gov.au/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "036",
+      "role": "负责澳大利亚货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "in-mospi",
@@ -461,7 +551,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://www.mospi.gov.in/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "356",
+      "role": "负责印度官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "in-rbi",
@@ -471,7 +563,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.rbi.org.in/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "356",
+      "role": "负责印度货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "br-ibge",
@@ -481,7 +575,9 @@ window.SOURCES_DATA = {
       "region": "south-america",
       "type": "statistics",
       "url": "https://www.ibge.gov.br/en/",
-      "language": "英语/葡萄牙语"
+      "language": "英语/葡萄牙语",
+      "iso": "076",
+      "role": "负责巴西官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "br-bcb",
@@ -491,7 +587,9 @@ window.SOURCES_DATA = {
       "region": "south-america",
       "type": "central-bank",
       "url": "https://www.bcb.gov.br/en",
-      "language": "英语/葡萄牙语"
+      "language": "英语/葡萄牙语",
+      "iso": "076",
+      "role": "负责巴西货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "mx-inegi",
@@ -501,7 +599,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "statistics",
       "url": "https://www.inegi.org.mx/",
-      "language": "西班牙语"
+      "language": "西班牙语",
+      "iso": "484",
+      "role": "负责墨西哥官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "mx-banxico",
@@ -511,7 +611,9 @@ window.SOURCES_DATA = {
       "region": "north-america",
       "type": "central-bank",
       "url": "https://www.banxico.org.mx/indexen.html",
-      "language": "英语/西班牙语"
+      "language": "英语/西班牙语",
+      "iso": "484",
+      "role": "负责墨西哥货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "kr-kostat",
@@ -521,7 +623,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://kostat.go.kr/eng/",
-      "language": "英语/韩语"
+      "language": "英语/韩语",
+      "iso": "410",
+      "role": "负责韩国官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "kr-bok",
@@ -531,7 +635,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.bok.or.kr/eng/",
-      "language": "英语/韩语"
+      "language": "英语/韩语",
+      "iso": "410",
+      "role": "负责韩国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "sg-singstat",
@@ -541,7 +647,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://www.singstat.gov.sg/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "702",
+      "role": "负责新加坡官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "sg-mas",
@@ -551,7 +659,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.mas.gov.sg/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "702",
+      "role": "负责新加坡货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "it-istat",
@@ -561,7 +671,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://www.istat.it/en/",
-      "language": "英语/意大利语"
+      "language": "英语/意大利语",
+      "iso": "380",
+      "role": "负责意大利官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "it-bdi",
@@ -571,7 +683,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.bancaditalia.it/homepage/index.html",
-      "language": "意大利语/英语"
+      "language": "意大利语/英语",
+      "iso": "380",
+      "role": "负责意大利货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "es-ine",
@@ -581,7 +695,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://www.ine.es/en/",
-      "language": "英语/西班牙语"
+      "language": "英语/西班牙语",
+      "iso": "724",
+      "role": "负责西班牙官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "es-bde",
@@ -591,7 +707,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.bde.es/wbe/en/",
-      "language": "英语/西班牙语"
+      "language": "英语/西班牙语",
+      "iso": "724",
+      "role": "负责西班牙货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "nl-cbs",
@@ -601,7 +719,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://www.cbs.nl/en-gb",
-      "language": "英语/荷兰语"
+      "language": "英语/荷兰语",
+      "iso": "528",
+      "role": "负责荷兰官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "nl-dnb",
@@ -611,7 +731,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.dnb.nl/en/",
-      "language": "英语/荷兰语"
+      "language": "英语/荷兰语",
+      "iso": "528",
+      "role": "负责荷兰货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "ch-bfs",
@@ -621,7 +743,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://www.bfs.admin.ch/bfs/en/home.html",
-      "language": "英语/德语/法语"
+      "language": "英语/德语/法语",
+      "iso": "756",
+      "role": "负责瑞士官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "ch-snb",
@@ -631,7 +755,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.snb.ch/en/",
-      "language": "英语/德语"
+      "language": "英语/德语",
+      "iso": "756",
+      "role": "负责瑞士货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "se-scb",
@@ -641,7 +767,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://www.scb.se/en/",
-      "language": "英语/瑞典语"
+      "language": "英语/瑞典语",
+      "iso": "752",
+      "role": "负责瑞典官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "se-riksbank",
@@ -651,7 +779,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.riksbank.se/en-gb/",
-      "language": "英语/瑞典语"
+      "language": "英语/瑞典语",
+      "iso": "752",
+      "role": "负责瑞典货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "pl-gus",
@@ -661,7 +791,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://stat.gov.pl/en/",
-      "language": "英语/波兰语"
+      "language": "英语/波兰语",
+      "iso": "616",
+      "role": "负责波兰官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "pl-nbp",
@@ -671,7 +803,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://nbp.pl/en/",
-      "language": "英语/波兰语"
+      "language": "英语/波兰语",
+      "iso": "616",
+      "role": "负责波兰货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "za-statssa",
@@ -681,7 +815,9 @@ window.SOURCES_DATA = {
       "region": "africa",
       "type": "statistics",
       "url": "https://www.statssa.gov.za/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "710",
+      "role": "负责南非官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "za-sarb",
@@ -691,7 +827,9 @@ window.SOURCES_DATA = {
       "region": "africa",
       "type": "central-bank",
       "url": "https://www.resbank.co.za/en/home",
-      "language": "英语"
+      "language": "英语",
+      "iso": "710",
+      "role": "负责南非货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "tr-tuik",
@@ -701,7 +839,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://www.tuik.gov.tr/",
-      "language": "土耳其语/英语"
+      "language": "土耳其语/英语",
+      "iso": "792",
+      "role": "负责土耳其官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "tr-tcmb",
@@ -711,7 +851,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.tcmb.gov.tr/",
-      "language": "土耳其语/英语"
+      "language": "土耳其语/英语",
+      "iso": "792",
+      "role": "负责土耳其货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "id-bps",
@@ -721,7 +863,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://www.bps.go.id/en",
-      "language": "印尼语/英语"
+      "language": "印尼语/英语",
+      "iso": "360",
+      "role": "负责印度尼西亚官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "id-bi",
@@ -731,7 +875,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.bi.go.id/en/default.aspx",
-      "language": "印尼语/英语"
+      "language": "印尼语/英语",
+      "iso": "360",
+      "role": "负责印度尼西亚货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "sa-gastat",
@@ -741,7 +887,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://www.stats.gov.sa/en",
-      "language": "英语/阿拉伯语"
+      "language": "英语/阿拉伯语",
+      "iso": "682",
+      "role": "负责沙特阿拉伯官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "sa-sama",
@@ -751,7 +899,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.sama.gov.sa/en-US/Pages/default.aspx",
-      "language": "英语/阿拉伯语"
+      "language": "英语/阿拉伯语",
+      "iso": "682",
+      "role": "负责沙特阿拉伯货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "ru-rosstat",
@@ -761,7 +911,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "statistics",
       "url": "https://rosstat.gov.ru/",
-      "language": "俄语"
+      "language": "俄语",
+      "iso": "643",
+      "role": "负责俄罗斯官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "ru-cbr",
@@ -771,7 +923,9 @@ window.SOURCES_DATA = {
       "region": "europe",
       "type": "central-bank",
       "url": "https://www.cbr.ru/eng/",
-      "language": "英语/俄语"
+      "language": "英语/俄语",
+      "iso": "643",
+      "role": "负责俄罗斯货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "ar-indec",
@@ -781,7 +935,9 @@ window.SOURCES_DATA = {
       "region": "south-america",
       "type": "statistics",
       "url": "https://www.indec.gob.ar/",
-      "language": "西班牙语"
+      "language": "西班牙语",
+      "iso": "032",
+      "role": "负责阿根廷官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "ar-bcra",
@@ -791,7 +947,9 @@ window.SOURCES_DATA = {
       "region": "south-america",
       "type": "central-bank",
       "url": "https://www.bcra.gob.ar/",
-      "language": "西班牙语"
+      "language": "西班牙语",
+      "iso": "032",
+      "role": "负责阿根廷货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "nz-stats",
@@ -801,7 +959,9 @@ window.SOURCES_DATA = {
       "region": "oceania",
       "type": "statistics",
       "url": "https://www.stats.govt.nz/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "554",
+      "role": "负责新西兰官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "nz-rbnz",
@@ -811,7 +971,9 @@ window.SOURCES_DATA = {
       "region": "oceania",
       "type": "central-bank",
       "url": "https://www.rbnz.govt.nz/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "554",
+      "role": "负责新西兰货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "th-nso",
@@ -821,7 +983,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://www.nso.go.th/",
-      "language": "泰语"
+      "language": "泰语",
+      "iso": "764",
+      "role": "负责泰国官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "th-bot",
@@ -831,7 +995,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.bot.or.th/en/home.html",
-      "language": "英语/泰语"
+      "language": "英语/泰语",
+      "iso": "764",
+      "role": "负责泰国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "vn-gso",
@@ -841,7 +1007,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://www.gso.gov.vn/en/",
-      "language": "英语/越南语"
+      "language": "英语/越南语",
+      "iso": "704",
+      "role": "负责越南官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "vn-sbv",
@@ -851,7 +1019,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.sbv.gov.vn/",
-      "language": "越南语/英语"
+      "language": "越南语/英语",
+      "iso": "704",
+      "role": "负责越南货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "ph-psa",
@@ -861,7 +1031,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://psa.gov.ph/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "608",
+      "role": "负责菲律宾官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "ph-bsp",
@@ -871,7 +1043,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.bsp.gov.ph/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "608",
+      "role": "负责菲律宾货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "my-dosm",
@@ -881,7 +1055,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "statistics",
       "url": "https://www.dosm.gov.my/",
-      "language": "英语/马来语"
+      "language": "英语/马来语",
+      "iso": "458",
+      "role": "负责马来西亚官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "my-bnm",
@@ -891,7 +1067,9 @@ window.SOURCES_DATA = {
       "region": "asia",
       "type": "central-bank",
       "url": "https://www.bnm.gov.my/",
-      "language": "英语/马来语"
+      "language": "英语/马来语",
+      "iso": "458",
+      "role": "负责马来西亚货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "ng-nbs",
@@ -901,7 +1079,9 @@ window.SOURCES_DATA = {
       "region": "africa",
       "type": "statistics",
       "url": "https://nigerianstat.gov.ng/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "566",
+      "role": "负责尼日利亚官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "ng-cbn",
@@ -911,7 +1091,9 @@ window.SOURCES_DATA = {
       "region": "africa",
       "type": "central-bank",
       "url": "https://www.cbn.gov.ng/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "566",
+      "role": "负责尼日利亚货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "ke-knbs",
@@ -921,7 +1103,9 @@ window.SOURCES_DATA = {
       "region": "africa",
       "type": "statistics",
       "url": "https://www.knbs.or.ke/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "404",
+      "role": "负责肯尼亚官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "ke-cbk",
@@ -931,7 +1115,9 @@ window.SOURCES_DATA = {
       "region": "africa",
       "type": "central-bank",
       "url": "https://www.centralbank.go.ke/",
-      "language": "英语"
+      "language": "英语",
+      "iso": "404",
+      "role": "负责肯尼亚货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
     {
       "id": "eg-capmas",
@@ -941,7 +1127,9 @@ window.SOURCES_DATA = {
       "region": "africa",
       "type": "statistics",
       "url": "https://www.capmas.gov.eg/",
-      "language": "阿拉伯语/英语"
+      "language": "阿拉伯语/英语",
+      "iso": "818",
+      "role": "负责埃及官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
     {
       "id": "eg-cbe",
@@ -951,7 +1139,9 @@ window.SOURCES_DATA = {
       "region": "africa",
       "type": "central-bank",
       "url": "https://www.cbe.org.eg/en",
-      "language": "英语/阿拉伯语"
+      "language": "英语/阿拉伯语",
+      "iso": "818",
+      "role": "负责埃及货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     }
   ]
 };
