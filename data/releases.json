@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T01:04:28",
+  "updated_at": "2026-12-17T07:23:19",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；其余机构由前端展示官网入口。",
   "feed_count": 29,
   "ok_count": 29,
@@ -36,51 +36,51 @@
   ],
   "items": [
     {
-      "id": "158ecfa0f3ed463f",
+      "id": "d62fd310bf8b3374",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "Park homes: reasons for commission payments",
-      "url": "https://www.gov.uk/government/calls-for-evidence/park-homes-reasons-for-commission-payments",
-      "published_at": "2026-12-16T16:47:29+00:00",
-      "kind": "policy"
-    },
-    {
-      "id": "cd16600c5ff63a96",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Provisional tariff imposed on US imports of LLDPE",
-      "url": "https://www.gov.uk/government/news/provisional-tariff-imposed-on-us-imports-of-lldpe",
-      "published_at": "2026-12-16T16:47:15+00:00",
+      "title": "Prime Minister unveils ten-year plan to reset Britain and take back control for people and places",
+      "url": "https://www.gov.uk/government/news/prime-minister-unveils-ten-year-plan-to-reset-britain-and-take-back-control-for-people-and-places",
+      "published_at": "2026-12-16T22:30:01+00:00",
       "kind": "news"
     },
     {
-      "id": "ae963a1249ad9dbb",
+      "id": "6980dbfc8f52b4c8",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "Home Energy Model: Energy Performance Certificates",
-      "url": "https://www.gov.uk/government/consultations/home-energy-model-energy-performance-certificates",
-      "published_at": "2026-12-16T16:40:07+00:00",
+      "title": "Banning the sale of high-caffeine energy drinks to children",
+      "url": "https://www.gov.uk/government/consultations/banning-the-sale-of-high-caffeine-energy-drinks-to-children",
+      "published_at": "2026-12-16T17:48:32+00:00",
       "kind": "policy"
     },
     {
-      "id": "4fb2f1084e1ac65d",
+      "id": "301e4b2524804416",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "Britain backs business: London chosen for landmark Kazakh and Uzbek listings worth up to £65bn",
-      "url": "https://www.gov.uk/government/news/britain-backs-business-london-chosen-for-landmark-kazakh-and-uzbek-listings-worth-up-to-65bn",
-      "published_at": "2026-12-16T16:16:00+00:00",
+      "title": "Banning the sale of high-caffeine energy drinks to children: final impact assessment",
+      "url": "https://www.gov.uk/government/publications/banning-the-sale-of-high-caffeine-energy-drinks-to-children-final-impact-assessment",
+      "published_at": "2026-12-16T17:46:51+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "faccfd3c57e2489d",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Transforming Whitehaven's former bus station into a thriving business hub",
+      "url": "https://www.gov.uk/government/case-studies/transforming-whitehavens-former-bus-station-into-a-thriving-business-hub",
+      "published_at": "2026-12-16T17:44:00+00:00",
       "kind": "news"
     },
     {
@@ -192,18 +192,6 @@
       "kind": "policy"
     },
     {
-      "id": "fd80f393a84ca5d2",
-      "source_id": "uk-ons",
-      "source_name": "英国国家统计局",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Private rental affordability, England, Wales and Northern Ireland: 2025",
-      "url": "https://www.ons.gov.uk/releases/privaterentalaffordabilityenglandwalesandnorthernireland2025",
-      "published_at": "2026-12-16T09:30:00+00:00",
-      "kind": "data"
-    },
-    {
       "id": "50c70b1bd7adee77",
       "source_id": "uk-ons",
       "source_name": "英国国家统计局",
@@ -212,6 +200,18 @@
       "region": "europe",
       "title": "Contributions to the 12-month rate of CPI(H) by import intensity: November 2026",
       "url": "https://www.ons.gov.uk/releases/contributionstothe12monthrateofcpihbyimportintensitynovember2026",
+      "published_at": "2026-12-16T09:30:00+00:00",
+      "kind": "data"
+    },
+    {
+      "id": "fd80f393a84ca5d2",
+      "source_id": "uk-ons",
+      "source_name": "英国国家统计局",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Private rental affordability, England, Wales and Northern Ireland: 2025",
+      "url": "https://www.ons.gov.uk/releases/privaterentalaffordabilityenglandwalesandnorthernireland2025",
       "published_at": "2026-12-16T09:30:00+00:00",
       "kind": "data"
     },

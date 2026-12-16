@@ -1,6 +1,6 @@
 /* FinGlobe 自动生成的市场行情数据（官方公开源） */
 window.MARKET_DATA = {
-  "updated_at": "2026-12-16T21:29:51",
+  "updated_at": "2026-12-17T07:23:05",
   "quotes": [
     {
       "code": "000001",
@@ -45,17 +45,17 @@ window.MARKET_DATA = {
     {
       "code": "NDX",
       "name": "纳斯达克100",
-      "price": 25728.48,
-      "change_pct": -0.86,
-      "change": -223.15,
+      "price": 26252.68,
+      "change_pct": 2.04,
+      "change": 524.2,
       "source": "Nasdaq"
     },
     {
       "code": "COMP",
       "name": "纳斯达克综合",
-      "price": 23106.43,
-      "change_pct": -0.87,
-      "change": -202.32,
+      "price": 23448.5,
+      "change_pct": 1.48,
+      "change": 342.07,
       "source": "Nasdaq"
     },
     {
@@ -69,9 +69,9 @@ window.MARKET_DATA = {
     {
       "code": "GDAXI",
       "name": "德国DAX30",
-      "price": 24984.23,
-      "change_pct": -0.63,
-      "change": -157.54,
+      "price": 24823.37,
+      "change_pct": -1.27,
+      "change": -318.4,
       "source": "德意志交易所"
     }
   ]
