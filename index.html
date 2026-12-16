@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F14" />
   <title>Finglobe · 世界地图财经看板</title>
-  <link rel="stylesheet" href="css/dashboard.css?v=20261216c" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261216d" />
 </head>
 <body>
   <!-- 液态玻璃光学滤镜（feTurbulence + feDisplacementMap 位移折射；不含高斯模糊） -->
   <svg class="glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <filter id="fg-liquid" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="11" result="rawNoise" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.007 0.010" numOctaves="2" seed="11" result="rawNoise" />
         <!-- 位移贴图归一化为不透明、中性灰（alpha 强制为 1），消除预乘偏移与半透明采样 -->
         <feColorMatrix in="rawNoise" type="matrix"
           values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G" />
+        <!-- 位移最大 ±20px；折射层 .glass-refract 外扩 34px，可见区永不采样越界 -->
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="40" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
@@ -125,6 +126,8 @@
   <!-- 市场抽屉 -->
   <section id="drawer" class="glass glass-strong" aria-label="市场行情">
     <i class="glass-refract" aria-hidden="true"></i>
+    <!-- 拖拽手柄：仅此元素响应拖拽（1:1 跟手 / 松手速度吸附 / 点击收起） -->
+    <button type="button" id="drawer-grip" class="drawer-grip" aria-label="下拉或点击收起行情抽屉" title="下拉或点击收起"><i></i></button>
     <div class="drawer-inner">
       <div class="drawer-head">
         <nav id="region-tabs" class="tab-shell glass-sub" aria-label="市场地区"></nav>
@@ -150,13 +153,14 @@
 
   <div id="fatal" class="glass glass-strong glass-plain" hidden></div>
 
-  <script src="lib/d3.min.js?v=20261216c"></script>
-  <script src="lib/topojson-client.min.js?v=20261216c"></script>
-  <script src="js/data.js?v=20261216c"></script>
-  <script src="data/news.js?v=20261216c"></script>
-  <script src="data/market.js?v=20261216c"></script>
-  <script src="js/glass.js?v=20261216c"></script>
-  <script src="js/map.js?v=20261216c"></script>
-  <script src="js/app.js?v=20261216c"></script>
+  <script src="lib/d3.min.js?v=20261216d"></script>
+  <script src="lib/topojson-client.min.js?v=20261216d"></script>
+  <script src="js/data.js?v=20261216d"></script>
+  <script src="data/news.js?v=20261216d"></script>
+  <script src="data/market.js?v=20261216d"></script>
+  <script src="js/glass.js?v=20261216d"></script>
+  <script src="js/motion.js?v=20261216d"></script>
+  <script src="js/map.js?v=20261216d"></script>
+  <script src="js/app.js?v=20261216d"></script>
 </body>
 </html>

@@ -273,21 +273,20 @@
     renderDock();
     renderDrawer();
     renderCollapsed();
+    syncMotion();
     window.MapView.setSelected(state.selected);
     moveInk($('#range-tabs'));
     moveInk($('#region-tabs'));
   }
 
-  /* 收起状态 → 可见性；selected / marketType / marketRegion 等保持不变 */
+  /* 收起状态 → 可见性/透明度；selected / marketType / marketRegion 等保持不变
+     （面板外层位移由 Motion.Panel 弹簧驱动，把手与所属面板弹簧同步，见 setupMotion） */
   function renderCollapsed() {
     $('#left-panel').classList.toggle('collapsed', state.leftCollapsed);
     $('#right-panel').classList.toggle('collapsed', state.rightCollapsed);
     document.body.classList.toggle('bottom-collapsed', state.bottomCollapsed);
     // 右栏展开时，市场抽屉收进中带，避免两块折射玻璃互相覆盖
     document.body.classList.toggle('right-visible', !state.rightCollapsed);
-    $('#left-handle').classList.toggle('show', state.leftCollapsed);
-    $('#right-handle').classList.toggle('show', state.rightCollapsed);
-    $('#bottom-handle').classList.toggle('show', state.bottomCollapsed);
     const pairs = [
       ['#left-collapse', state.leftCollapsed], ['#left-handle', state.leftCollapsed],
       ['#right-collapse', state.rightCollapsed], ['#right-handle', state.rightCollapsed],
@@ -307,11 +306,26 @@
   }
 
   function renderRight() {
-    const e = D.ENTITIES[state.selected];
     const ev = state.eventId ? NEWS_ITEMS.find(d => d.id === state.eventId) : null;
     // 右栏只可收起/展开：收起时仍持续渲染，展开后内容与状态立即就是最新的
-    if (ev) { renderEventDetail(ev); return; }
+    if (ev) renderEventDetail(ev);
+    else renderEntity(D.ENTITIES[state.selected]);
 
+    // 内容切换：Android decelerate 300ms 淡入 + 轻微上移（只作用于内容层，不动面板外层）
+    const key = `${state.selected}|${state.eventId || ''}`;
+    if (key !== rpViewKey) {
+      const first = rpViewKey === '';
+      rpViewKey = key;
+      if (!first && !state.rightCollapsed) {
+        const box = ev ? $('#rp-event') : $('#rp-entity');
+        box.classList.remove('content-enter');
+        void box.offsetWidth; // 重启动画
+        box.classList.add('content-enter');
+      }
+    }
+  }
+
+  function renderEntity(e) {
     $('#rp-entity').hidden = false;
     $('#rp-event').hidden = true;
     $('#rp-eyebrow').textContent = TYPE_LABEL[e.type] + (e.continent ? ` · ${D.CONTINENT_NAME[e.continent]}` : '');
@@ -475,13 +489,95 @@
   let inkResizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(inkResizeTimer);
-    inkResizeTimer = setTimeout(() => { moveInk($('#range-tabs')); moveInk($('#region-tabs')); }, 150);
+    inkResizeTimer = setTimeout(() => {
+      moveInk($('#range-tabs')); moveInk($('#region-tabs'));
+      if (panels) { panels.left.render(); panels.right.render(); panels.dock.render(); panels.drawer.render(); }
+    }, 150);
   });
+
+  /* ---------- 统一动效：面板弹簧（iOS）+ 抽屉拖拽手柄 + 折射临时降级 ----------
+   * 参数集中在 Motion（js/motion.js）与 CSS motion tokens，不在各面板重复定义。
+   * 展开/收起入口：右栏收起按钮/把手、左栏收起按钮/把手、底部收起按钮/把手、抽屉入口/关闭/拖拽手柄。 */
+
+  let panels = null;
+  let rpViewKey = '';
+  let dragDetach = null;
+
+  function setupMotion() {
+    const M = window.Motion;
+    if (!M) return;
+    // 把手与所属面板弹簧同步：透明度/位移直接由面板进度 p 派生（p=1 展开→把手隐藏；p=0 收起→把手显示）
+    const bindHandle = (handle, kind, icon) => p => {
+      const h = Math.max(0, Math.min(1, 1 - p));
+      handle.style.opacity = h.toFixed(3);
+      handle.style.visibility = h > 0.01 ? 'visible' : 'hidden';
+      handle.style.pointerEvents = h > 0.5 ? 'auto' : 'none';
+      if (kind === 'left') handle.style.transform = `translate3d(${(-p * 34).toFixed(2)}px,0,0)`;
+      else if (kind === 'right') handle.style.transform = `translate3d(${(p * 34).toFixed(2)}px,0,0)`;
+      else handle.style.transform = `translate3d(0,${(p * 46).toFixed(2)}px,0)`;
+      // 收起/展开箭头与所属面板的弹簧同步转动（展开 0° → 收起 180°）
+      if (icon) icon.style.transform = `rotate(${((1 - p) * 180).toFixed(1)}deg)`;
+    };
+    panels = {
+      left: new M.Panel({
+        el: $('#left-panel'), axis: 'x', dir: -1,
+        distance: () => $('#left-panel').offsetWidth + 16,
+        initial: state.leftCollapsed ? 0 : 1,
+        onProgress: bindHandle($('#left-handle'), 'left', $('#left-collapse')),
+      }),
+      right: new M.Panel({
+        el: $('#right-panel'), axis: 'x', dir: 1,
+        distance: () => $('#right-panel').offsetWidth + 16,
+        initial: state.rightCollapsed ? 0 : 1,
+        onProgress: bindHandle($('#right-handle'), 'right', $('#right-collapse')),
+      }),
+      dock: new M.Panel({
+        el: $('#dock'), axis: 'y', dir: 1,
+        distance: () => $('#dock').offsetHeight + 16,
+        initial: state.bottomCollapsed ? 0 : 1,
+        onProgress: bindHandle($('#bottom-handle'), 'bottom', $('#bottom-collapse')),
+      }),
+      drawer: new M.Panel({
+        el: $('#drawer'), axis: 'y', dir: 1, distance: 64,
+        initial: (state.marketDrawerOpen && !state.bottomCollapsed) ? 1 : 0,
+      }),
+    };
+    // 抽屉拖拽手柄：仅手柄响应指针；1:1 跟手 + 越界橡皮筋 0.55 + 松手按位置/速度吸附 + 纯点击收起
+    dragDetach = M.attachDrag({
+      handle: $('#drawer-grip'),
+      panel: panels.drawer,
+      onState: open => {
+        if (state.marketDrawerOpen !== open) { state.marketDrawerOpen = open; update(); }
+      },
+      onTap: () => {
+        if (state.marketDrawerOpen) { state.marketDrawerOpen = false; update(); }
+      },
+    });
+    window.addEventListener('pagehide', e => {
+      if (!e.persisted && dragDetach) { dragDetach(); dragDetach = null; } // 卸载清理监听
+    });
+    syncMotion();
+  }
+
+  /* state → 各面板弹簧目标（只读 state，不改 state）；收起内容用 inert 处理不可聚焦 */
+  function syncMotion() {
+    if (!panels) return;
+    const drawerVisible = state.marketDrawerOpen && !state.bottomCollapsed;
+    panels.left.setTarget(!state.leftCollapsed);
+    panels.right.setTarget(!state.rightCollapsed);
+    panels.dock.setTarget(!state.bottomCollapsed);
+    panels.drawer.setTarget(drawerVisible);
+    $('#left-panel').inert = state.leftCollapsed;
+    $('#right-panel').inert = state.rightCollapsed;
+    $('#dock').inert = state.bottomCollapsed;
+    $('#drawer').inert = !drawerVisible;
+  }
 
   /* ---------- 启动 ---------- */
 
   if (setupMobileGate()) return; // 手机端：只显示玻璃弹窗，不初始化主应用
   buildTop(); buildLeft(); buildLegend(); buildDock(); buildDrawer(); bindChrome();
+  setupMotion();
   window.MapView.init({ onSelect: selectEntity })
     .then(update)
     .catch(err => {
