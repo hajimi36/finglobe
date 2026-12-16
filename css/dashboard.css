@@ -554,6 +554,7 @@ body.is-panel-dragging.is-dragging-y, body.is-panel-dragging.is-dragging-y * { c
   display: flex; align-items: center; justify-content: center;
   color: var(--text-2); font-size: 12px; letter-spacing: 1px; cursor: pointer;
   opacity: 0; pointer-events: none; visibility: hidden;
+  box-shadow: none;
 }
 .collapse-handle:hover { color: var(--text); }
 #left-handle {

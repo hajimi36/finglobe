@@ -31,7 +31,7 @@ uniform sampler2D uMap;
 uniform vec2 uCanvas;   // 视口尺寸（CSS px）
 uniform vec2 uSnap;     // 基础地图快照对应尺寸（CSS px，zoom=1）
 uniform vec4 uRect;     // 面板矩形 x,y,w,h（CSS px）
-uniform float uRadius;  // 面板圆角（CSS px）
+uniform vec4 uRadii;    // 面板四角圆角（CSS px，顺序：左上、右上、右下、左下）
 uniform vec3 uView;     // d3 zoom 变换：translate x, translate y, scale k
 uniform float uDpr;
 uniform float uAlpha;   // 面板当前透明度
@@ -63,9 +63,14 @@ vec3 sampleMap(vec2 screenPos) {
 
 void main() {
   vec2 screen = vec2(gl_FragCoord.x / uDpr, uCanvas.y - gl_FragCoord.y / uDpr);
-  /* 圆角矩形遮罩（与面板 border-radius 对齐，避免四角漏出方角折射） */
-  vec2 q = abs(screen - (uRect.xy + uRect.zw * 0.5)) - (uRect.zw * 0.5 - vec2(uRadius));
-  float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - uRadius;
+  /* 四角独立圆角遮罩（与面板 border-radius 逐角对齐，避免左侧收起把手等非对称圆角漏出方角折射） */
+  vec2 p = screen - (uRect.xy + uRect.zw * 0.5);
+  vec2 halfSize = uRect.zw * 0.5;
+  float r = p.x >= 0.0
+    ? (p.y >= 0.0 ? uRadii.z : uRadii.y)
+    : (p.y >= 0.0 ? uRadii.w : uRadii.x);
+  vec2 q = abs(p) - (halfSize - vec2(r));
+  float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
   if (sd > 0.75) discard;
   float edgeA = 1.0 - smoothstep(-0.75, 0.75, sd);
 
@@ -118,7 +123,7 @@ void main() {
       return false;
     }
     gl.useProgram(prog);
-    ['uMap', 'uCanvas', 'uSnap', 'uRect', 'uRadius', 'uView', 'uDpr', 'uAlpha'].forEach(n => {
+    ['uMap', 'uCanvas', 'uSnap', 'uRect', 'uRadii', 'uView', 'uDpr', 'uAlpha'].forEach(n => {
       uni[n] = gl.getUniformLocation(prog, n);
     });
     buf = gl.createBuffer();
@@ -215,10 +220,16 @@ void main() {
       const sw = Math.min(canvas.width - sx, Math.ceil(r.width * dpr) + 1);
       const sh = Math.min(canvas.height - sy, Math.ceil(r.height * dpr) + 1);
       if (sw <= 0 || sh <= 0) continue;
-      const rad = Math.min(Math.max(0, parseFloat(cs.borderTopLeftRadius) || 0), Math.min(r.width, r.height) / 2);
+      const clampR = v => Math.min(Math.max(0, parseFloat(v) || 0), Math.min(r.width, r.height) / 2);
+      const radii = [
+        clampR(cs.borderTopLeftRadius),
+        clampR(cs.borderTopRightRadius),
+        clampR(cs.borderBottomRightRadius),
+        clampR(cs.borderBottomLeftRadius),
+      ];
       gl.scissor(sx, sy, sw, sh);
       gl.uniform4f(uni.uRect, r.left, r.top, r.width, r.height);
-      gl.uniform1f(uni.uRadius, rad);
+      gl.uniform4f(uni.uRadii, radii[0], radii[1], radii[2], radii[3]);
       gl.uniform1f(uni.uAlpha, op);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
