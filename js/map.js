@@ -98,10 +98,12 @@ window.MapView = (() => {
     zoom = d3.zoom()
       .scaleExtent([1, 6])
       .translateExtent([[0, 0], [W, H]])
+      .on('start', () => setMapMoving(true))
       .on('zoom', e => {
         gMap.attr('transform', e.transform);
         positionHotspots(e.transform);
-      });
+      })
+      .on('end', () => setMapMoving(false));
     svg.call(zoom);
 
     // 事件
@@ -132,6 +134,13 @@ window.MapView = (() => {
       const p = t.apply(projection([d.lon, d.lat]));
       return `translate(${p[0]},${p[1]})`;
     });
+  }
+
+  /* 底图重绘期间（拖动 / 滚轮缩放 / 镜头飞行）：给 body 加 map-moving，
+     玻璃折射层临时降级为无折射色调层（静止后恢复），并通知玻璃高光层复位。 */
+  function setMapMoving(on) {
+    document.body.classList.toggle('map-moving', on);
+    window.dispatchEvent(new CustomEvent('fg:map-moving', { detail: on }));
   }
 
   /* Tooltip 显隐：用 .show 类驱动（进入 decelerate 300ms / 退出 accelerate 200ms，CSS motion token） */

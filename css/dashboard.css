@@ -130,6 +130,21 @@ a { color: inherit; text-decoration: none; }
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+/* 底图重绘期间（地图拖动 / 滚轮缩放 / 镜头飞行）：所有玻璃折射层临时降级为无折射色调层，
+   静止后恢复；避免底图重绘时折射错位/暗块，也避免拖动地图时侧栏折射画面跟着“滑动”的观感 */
+body.map-moving .glass-refract {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* 收起/隐藏态的玻璃不参与折射（不采样背景、不残留合成层） */
+#left-panel.collapsed > .glass-refract,
+#right-panel.collapsed > .glass-refract,
+#drawer:not(.open) > .glass-refract,
+body.bottom-collapsed #dock > .glass-refract,
+body.bottom-collapsed #drawer > .glass-refract {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 /* 数据面板：底色更实，保证正文对比度 */
 .glass-strong > .glass-refract {
   background:

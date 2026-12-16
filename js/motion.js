@@ -44,9 +44,16 @@ window.Motion = (() => {
     render() {
       const p = this.value;
       const off = (1 - p) * this._dist() * this.dir;
-      this.el.style.transform = this.axis === 'x'
-        ? `translate3d(${off.toFixed(2)}px,0,0)`
-        : `translate3d(0,${off.toFixed(2)}px,0)`;
+      /* 静止展开态不保留 transform：面板若有 transform 会成为 CSS backdrop root，
+         其子层 .glass-refract 的 backdrop-filter 只能采样 root 内部，导致地图重绘时
+         折射层错位/出现暗块。仅运动中（配 .is-moving 关闭折射）或停在被收起的屏外位置时写 transform。 */
+      if (!this.moving && !this.dragging && Math.abs(off) < 0.01) {
+        this.el.style.transform = '';
+      } else {
+        this.el.style.transform = this.axis === 'x'
+          ? `translate3d(${off.toFixed(2)}px,0,0)`
+          : `translate3d(0,${off.toFixed(2)}px,0)`;
+      }
       if (this.onProgress) this.onProgress(p, this.moving);
     }
     /* 动画/拖拽期间加 .is-moving：玻璃折射临时降级为色调层（避开动画掉帧/暗块），静止后恢复 */
@@ -88,8 +95,8 @@ window.Motion = (() => {
         this.velocity = 0;
         this._raf = 0;
         this._last = 0;
+        this._setMoving(false); // 先退出运动态，再 render（展开到位时会清除 inline transform）
         this.render();
-        this._setMoving(false);
         return;
       }
       this.render();
@@ -104,8 +111,8 @@ window.Motion = (() => {
       this._stop();
       this.value = this.target = open ? 1 : 0;
       this.velocity = 0;
-      this.render();
       this._setMoving(false);
+      this.render();
     }
     /* 拖拽中：1:1 写入位置（中断当前弹簧，不排队） */
     dragTo(p) {
