@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F14" />
   <title>Finglobe · 世界地图财经看板</title>
-  <link rel="stylesheet" href="css/dashboard.css?v=20261216f" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261216g" />
 </head>
 <body>
   <!-- 液态玻璃光学滤镜（feTurbulence + feDisplacementMap 位移折射；不含高斯模糊） -->
@@ -133,8 +133,8 @@
         <nav id="region-tabs" class="tab-shell glass-sub" aria-label="市场地区"></nav>
         <button id="drawer-close" class="icon-btn gh" title="收起" aria-label="收起行情抽屉">✕</button>
       </div>
-      <table class="quote-table" id="quote-table"></table>
-      <div id="real-quotes" class="real-quotes"></div>
+      <!-- 附属栏内容宿主：各市场类型的内容面板常驻其中，切换时交叉淡入淡出 + 尺寸弹簧 -->
+      <div id="drawer-body" class="drawer-body"></div>
     </div>
   </section>
 
@@ -153,14 +153,14 @@
 
   <div id="fatal" class="glass glass-strong glass-plain" hidden></div>
 
-  <script src="lib/d3.min.js?v=20261216f"></script>
-  <script src="lib/topojson-client.min.js?v=20261216f"></script>
-  <script src="js/data.js?v=20261216f"></script>
-  <script src="data/news.js?v=20261216f"></script>
-  <script src="data/market.js?v=20261216f"></script>
-  <script src="js/glass.js?v=20261216f"></script>
-  <script src="js/motion.js?v=20261216f"></script>
-  <script src="js/map.js?v=20261216f"></script>
-  <script src="js/app.js?v=20261216f"></script>
+  <script src="lib/d3.min.js?v=20261216g"></script>
+  <script src="lib/topojson-client.min.js?v=20261216g"></script>
+  <script src="js/data.js?v=20261216g"></script>
+  <script src="data/news.js?v=20261216g"></script>
+  <script src="data/market.js?v=20261216g"></script>
+  <script src="js/glass.js?v=20261216g"></script>
+  <script src="js/motion.js?v=20261216g"></script>
+  <script src="js/map.js?v=20261216g"></script>
+  <script src="js/app.js?v=20261216g"></script>
 </body>
 </html>

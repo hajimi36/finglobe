@@ -117,11 +117,22 @@
 
   function toggleMarket(type) {
     if (state.marketDrawerOpen && state.marketType === type) {
-      state.marketDrawerOpen = false; // 再次点击入口收起
-    } else {
-      state.marketType = type;
-      state.marketDrawerOpen = true;
+      state.marketDrawerOpen = false; // 同一按钮再次点击：收起（保持现状）
+      update();
+      return;
     }
+    if (state.marketDrawerOpen && state.marketType !== type) {
+      // 已展开时点击另一个底部按钮：同一宿主内直接过渡（内容交叉淡入淡出 + 尺寸弹簧）
+      const from = state.marketType;
+      state.marketType = type;
+      paneSwitchInProgress = true; // update() 内不立即切 active 面板，由 switchPane 接管动画
+      update();                    // 数据 / 底部按钮激活态 / 内容立即更新，不等待动画
+      switchPane(from, type);
+      paneSwitchInProgress = false;
+      return;
+    }
+    state.marketType = type;
+    state.marketDrawerOpen = true;
     update();
   }
 
@@ -234,6 +245,12 @@
       if (b) selectMarketRegion(b.dataset.region);
     });
     $('#drawer-close').addEventListener('click', () => { state.marketDrawerOpen = false; update(); });
+    // 同一宿主 #drawer 内为每个市场类型保留一个内容面板（常驻 DOM，切换不销毁，保留各自状态）
+    $('#drawer-body').innerHTML = D.MARKET_TYPES.map(t => `
+      <div class="market-pane" data-type="${t.id}" aria-hidden="true">
+        <table class="quote-table" data-role="quote"></table>
+        ${t.id === 'stock' ? '<div id="real-quotes" class="real-quotes"></div>' : ''}
+      </div>`).join('');
     // 实时指数卡片：点击定位到对应地区（恢复 v3 分组定位）
     $('#real-quotes').addEventListener('click', e => {
       const b = e.target.closest('.rq-card');
@@ -413,8 +430,12 @@
   }
 
   function renderDock() {
-    document.querySelectorAll('.dock-entry').forEach(b =>
-      b.classList.toggle('active', state.marketDrawerOpen && b.dataset.type === state.marketType));
+    document.querySelectorAll('.dock-entry').forEach(b => {
+      const on = state.marketDrawerOpen && b.dataset.type === state.marketType;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-expanded', String(on));
+      b.setAttribute('aria-controls', 'drawer');
+    });
     const t = D.MARKETS[state.marketType];
     const r = t.regions[state.marketRegion];
     $('#dock-current').textContent = `${t.name} · ${r.name}`;
@@ -425,22 +446,40 @@
     if (!state.marketDrawerOpen) return;
     document.querySelectorAll('.region-tab').forEach(b =>
       b.classList.toggle('active', b.dataset.region === state.marketRegion));
-    const m = D.MARKETS[state.marketType].regions[state.marketRegion];
-    $('#quote-table').innerHTML =
-      `<tr><th>名称</th><th>最新值</th><th>涨跌幅</th><th>单位</th></tr>` +
-      m.rows.map(q => `<tr>
-        <td>${q.name}</td>
-        <td>${q.value.toLocaleString('en-US', { minimumFractionDigits: q.dp, maximumFractionDigits: q.dp })}</td>
-        <td class="${cls(q.change)}">${arrow(q.change)}${q.change >= 0 ? '+' : ''}${q.change.toFixed(2)}%</td>
-        <td class="muted">${q.unit || '—'}</td>
-      </tr>`).join('');
+    renderPaneContents();
+    if (!paneSwitchInProgress) {
+      const cur = document.querySelector('.market-pane.active');
+      if (!cur || cur.dataset.type !== state.marketType) setActivePane(state.marketType);
+    }
+  }
+
+  /* 各市场类型的内容面板按 (type, region) 渲染；key 未变不重写 DOM（保留滚动位置等状态） */
+  function renderPaneContents() {
+    document.querySelectorAll('.market-pane').forEach(pane => {
+      const type = pane.dataset.type;
+      const key = type + '|' + state.marketRegion;
+      if (pane._key === key) return;
+      pane._key = key;
+      const m = D.MARKETS[type].regions[state.marketRegion];
+      pane.querySelector('table').innerHTML =
+        `<tr><th>名称</th><th>最新值</th><th>涨跌幅</th><th>单位</th></tr>` +
+        m.rows.map(q => `<tr>
+          <td>${q.name}</td>
+          <td>${q.value.toLocaleString('en-US', { minimumFractionDigits: q.dp, maximumFractionDigits: q.dp })}</td>
+          <td class="${cls(q.change)}">${arrow(q.change)}${q.change >= 0 ? '+' : ''}${q.change.toFixed(2)}%</td>
+          <td class="muted">${q.unit || '—'}</td>
+        </tr>`).join('');
+    });
     renderRealQuotes();
   }
 
-  /* 实时指数（真实行情 data/market.js）：股票栏目下展示，点击卡片定位地区 */
+  /* 实时指数（真实行情 data/market.js）：常驻在股票内容面板内，点击卡片定位地区 */
   function renderRealQuotes() {
     const box = $('#real-quotes');
-    if (state.marketType !== 'stock' || !QUOTES.length) {
+    const key = 'real|' + (MKT.updated_at || '') + '|' + QUOTES.length;
+    if (box._key === key) return;
+    box._key = key;
+    if (!QUOTES.length) {
       box.hidden = true;
       box.innerHTML = '';
       return;
@@ -455,6 +494,132 @@
         return `<button type="button" class="rq-card glass-sub gh" data-region="${reg}"${reg ? '' : ' disabled'} title="${reg ? '定位到对应地区' : ''}">
           <span class="n">${esc(q.name)}</span><b class="p">${price}</b><span class="c ${p.cls}">${p.txt}</span></button>`;
       }).join('') + `</div>`;
+  }
+
+  /* ---------- 附属栏换栏：同一宿主内容交叉淡入淡出 + 宽高 iOS 弹簧 ----------
+   * 宿主 = #drawer（位置/宽度/底边固定）；内容面板 .market-pane 常驻 DOM。
+   * 切换：旧内容 accelerate 200ms 淡出、新内容 decelerate 300ms 淡入；宿主宽高从当前视觉尺寸/速度
+   * 弹簧过渡到实测目标尺寸（k=322/c=28/m=1，过冲由容器 overflow:hidden 裁切，尺寸不为负）；
+   * 动画期间 .is-moving 临时关闭折射，静止后清 inline 尺寸并恢复。 */
+
+  let paneSwitchInProgress = false;
+  let sizeW = null;
+  let sizeH = null;
+  let pendingPane = null;
+  let paneFadeElapsed = false;
+  let paneReadyTimer = 0;
+
+  function paneEl(type) {
+    return document.querySelector(`.market-pane[data-type="${type}"]`);
+  }
+
+  /* 无动画地设定当前内容面板（首次打开、关闭态切换类型时使用） */
+  function setActivePane(type) {
+    document.querySelectorAll('.market-pane').forEach(p => {
+      const on = p.dataset.type === type;
+      p.classList.toggle('active', on);
+      p.classList.toggle('ready', on);
+      p.classList.remove('pending', 'measuring');
+      p.style.width = '';
+      p.setAttribute('aria-hidden', String(!on));
+    });
+    if (pendingPane) { pendingPane = null; }
+  }
+
+  function ensureSizeSprings() {
+    if (sizeH) return;
+    const M = window.Motion;
+    sizeW = new M.SpringValue({ onUpdate: applyDrawerSize, onRest: checkSizeRest });
+    sizeH = new M.SpringValue({ onUpdate: applyDrawerSize, onRest: checkSizeRest });
+  }
+
+  function applyDrawerSize() {
+    const drawer = $('#drawer');
+    const w = Math.max(0, sizeW.value); // 尺寸不得为负
+    const h = Math.max(0, sizeH.value);
+    drawer.style.width = w.toFixed(2) + 'px';
+    drawer.style.height = h.toFixed(2) + 'px';
+  }
+
+  function checkSizeRest() {
+    if (sizeW.active || sizeH.active) return;
+    finishDrawerResize();
+  }
+
+  function finishDrawerResize() {
+    const drawer = $('#drawer');
+    drawer.style.width = '';
+    drawer.style.height = '';
+    drawer.classList.remove('is-moving'); // 静止后恢复玻璃折射
+    document.querySelectorAll('.market-pane').forEach(p => { p.style.width = ''; });
+    tryEnablePane();
+  }
+
+  /* 新内容成为“当前内容”（可交互）需同时满足：淡入计时结束 + 尺寸弹簧静止 */
+  function tryEnablePane() {
+    if (!pendingPane || !paneFadeElapsed) return;
+    if (sizeH && (sizeW.active || sizeH.active)) return;
+    pendingPane.classList.remove('pending');
+    pendingPane.classList.add('ready'); // 成为当前内容：恢复可交互
+    pendingPane = null;
+  }
+
+  /* 从 from 内容面板过渡到 to */
+  function switchPane(from, to) {
+    const M = window.Motion;
+    const drawer = $('#drawer');
+    const oldPane = paneEl(from);
+    const newPane = paneEl(to);
+    if (!oldPane || !newPane || oldPane === newPane || !drawer.classList.contains('open')) {
+      setActivePane(to); // 兜底：同步切换
+      return;
+    }
+    ensureSizeSprings();
+
+    // 当前视觉尺寸/速度（动画中途再次切换时从这里继续，不跳回起点、不排队）
+    const rect = drawer.getBoundingClientRect();
+    const fromW = sizeW.active ? sizeW.value : rect.width;
+    const fromH = sizeH.active ? sizeH.value : rect.height;
+    const vW = sizeW.active ? sizeW.velocity : 0;
+    const vH = sizeH.active ? sizeH.velocity : 0;
+
+    // 旧内容：立即不可交互并淡出（base .market-pane 状态 = accelerate 200ms）
+    oldPane.classList.remove('active', 'ready', 'pending');
+    oldPane.setAttribute('aria-hidden', 'true');
+
+    // 目标尺寸测量（同一任务内完成、不会绘制中间态；新内容按目标宽度布局，避免过渡中文字重排）
+    newPane.classList.add('measuring');
+    drawer.style.width = '';
+    drawer.style.height = '';
+    const innerCS = getComputedStyle(document.querySelector('.drawer-inner'));
+    const padX = parseFloat(innerCS.paddingLeft) + parseFloat(innerCS.paddingRight);
+    const targetW = drawer.offsetWidth;
+    newPane.style.width = Math.max(0, targetW - 2 - padX) + 'px'; // 2px = 左右玻璃边框
+    const targetH = Math.max(0, drawer.offsetHeight);
+    newPane.classList.remove('measuring');
+
+    // 新内容：进入淡入态（.active = decelerate 300ms，自 opacity 0 + translateY(6px) 进入）；先不可交互
+    newPane.classList.add('active', 'pending');
+    newPane.setAttribute('aria-hidden', 'false');
+    pendingPane = newPane;
+    paneFadeElapsed = false;
+    clearTimeout(paneReadyTimer);
+    paneReadyTimer = setTimeout(() => { paneFadeElapsed = true; tryEnablePane(); }, M.reduced() ? 140 : 300);
+
+    // 尺寸：reduced-motion 或尺寸无变化 → 直接到位；否则弹簧从当前尺寸/速度过渡
+    const sizeChanged = Math.abs(targetW - fromW) > 0.5 || Math.abs(targetH - fromH) > 0.5;
+    if (M.reduced() || !sizeChanged) {
+      drawer.classList.remove('is-moving');
+      sizeW.jumpTo(targetW);
+      sizeH.jumpTo(targetH);
+      return;
+    }
+    drawer.classList.add('is-moving'); // 换栏尺寸动画期间：玻璃折射临时降级色调层，静止恢复
+    sizeW.value = fromW;
+    sizeH.value = fromH;
+    applyDrawerSize();
+    sizeW.setTarget(targetW, vW);
+    sizeH.setTarget(targetH, vH);
   }
 
   /* ---------- 工具 ---------- */

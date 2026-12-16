@@ -410,7 +410,7 @@ body.bottom-collapsed #drawer > .glass-refract {
   transition: opacity var(--motion-medium) var(--ease-decelerate), visibility 0s 0s;
   will-change: transform, opacity;
 }
-.dock-entry { padding: 6px 14px; border-radius: 999px; color: var(--text-2); font-size: 12px; }
+.dock-entry { padding: 6px 14px; border-radius: 999px; color: var(--text-2); font-size: 12px; transition: color var(--motion-short) var(--ease-standard); }
 .dock-entry.active {
   background: linear-gradient(135deg, #5C99FF, #3F7EF2);
   color: #fff; font-weight: 600;
@@ -451,6 +451,38 @@ body.right-visible #drawer {
 #drawer-grip i { width: 40px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .30); transition: background var(--motion-short) var(--ease-standard); }
 #drawer-grip:hover i, #drawer-grip.is-dragging i { background: rgba(255, 255, 255, .55); }
 #drawer-grip.is-dragging { cursor: grabbing; }
+
+/* ---------- 附属栏内容面板：同一宿主内交叉切换 ----------
+ * 旧内容：accelerate 200ms 淡出 + 轻微位移；新内容：decelerate 300ms 淡入 + 轻微位移。
+ * 非 active 面板脱离文档流（absolute），active 面板回到流内决定宿主自然高度；
+ * 切换时宿主宽高由 JS 弹簧驱动（见 app.js switchPane），过冲由 .glass overflow:hidden 裁切。 */
+.drawer-body { position: relative; }
+.market-pane {
+  position: absolute; top: 0; left: 0; width: 100%;
+  max-height: calc(100vh - 220px);
+  overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity var(--motion-short) var(--ease-accelerate),
+              transform var(--motion-short) var(--ease-accelerate),
+              visibility 0s var(--motion-short);
+}
+.market-pane.active {
+  position: relative; top: auto; left: auto;
+  opacity: 1; visibility: visible;
+  transform: none;
+  transition: opacity var(--motion-medium) var(--ease-decelerate),
+              transform var(--motion-medium) var(--ease-decelerate),
+              visibility 0s 0s;
+}
+/* 新内容成为当前内容前不可交互（pending 由 JS 在淡入+尺寸弹簧结束后移除） */
+.market-pane.active.ready { pointer-events: auto; }
+.market-pane.active:not(.ready) { pointer-events: none; }
+/* 目标尺寸测量态：入流但不显示（同一任务内完成，不产生可见跳变） */
+.market-pane.measuring {
+  position: relative; top: auto; left: auto;
+  visibility: hidden; opacity: 0; transform: none; pointer-events: none; transition: none;
+}
 .drawer-inner { padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); }
 #drawer, .glass-scroll { overscroll-behavior: contain; }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
@@ -574,6 +606,10 @@ body.bottom-collapsed #drawer {
     will-change: auto;
   }
   .content-enter, #mobile-gate { animation: none; }
+  .market-pane, .market-pane.active {
+    transition: opacity 120ms ease, visibility 0s 0s;
+    transform: none;
+  }
   .gh::after { transition-duration: 100ms; }
   .glass::after { transition-duration: 100ms; }
   .country { transition: none; }

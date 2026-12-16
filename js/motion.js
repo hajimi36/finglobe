@@ -142,6 +142,74 @@ window.Motion = (() => {
     }
   }
 
+  /* 数值弹簧（单位 px）：用于附属栏换栏时的宽/高尺寸过渡，与 Panel 共用同一组弹簧参数
+     k=322 / c=28 / m=1（response 0.35s、dampingFraction 0.78）；中断时保留当前值+速度继续 */
+  const REST_PX = 0.2;   // 尺寸收敛阈值 px
+  const REST_VP = 5;     // 尺寸速度收敛阈值 px/s
+  class SpringValue {
+    constructor(opts = {}) {
+      this.value = opts.value || 0;
+      this.target = this.value;
+      this.velocity = 0;
+      this.onUpdate = opts.onUpdate || null;
+      this.onRest = opts.onRest || null;
+      this._raf = 0;
+      this._last = 0;
+      this._tick = this._tick.bind(this);
+    }
+    get active() { return !!this._raf; }
+    _start() {
+      if (this._raf) return;
+      this._last = 0;
+      this._raf = requestAnimationFrame(this._tick);
+    }
+    _tick(now) {
+      if (!this._last) this._last = now;
+      const dt = Math.min((now - this._last) / 1000, MAX_DT);
+      this._last = now;
+      const k = SPRING.stiffness, c = SPRING.damping, m = SPRING.mass;
+      let remain = dt;
+      while (remain > 1e-6) {
+        const h = Math.min(SUBSTEP, remain);
+        const a = (-k * (this.value - this.target) - c * this.velocity) / m;
+        this.velocity += a * h;
+        this.value += this.velocity * h;
+        remain -= h;
+      }
+      if (Math.abs(this.value - this.target) < REST_PX && Math.abs(this.velocity) < REST_VP) {
+        this.value = this.target;
+        this.velocity = 0;
+        this._raf = 0;
+        this._last = 0;
+        if (this.onUpdate) this.onUpdate(this.value);
+        if (this.onRest) this.onRest();
+        return;
+      }
+      if (this.onUpdate) this.onUpdate(this.value);
+      this._raf = requestAnimationFrame(this._tick);
+    }
+    stop() {
+      if (this._raf) cancelAnimationFrame(this._raf);
+      this._raf = 0;
+      this._last = 0;
+    }
+    /* 直接到位（reduced-motion / 尺寸未变化） */
+    jumpTo(v) {
+      this.stop();
+      this.value = this.target = v;
+      this.velocity = 0;
+      if (this.onUpdate) this.onUpdate(this.value);
+      if (this.onRest) this.onRest();
+    }
+    /* 指向新目标：动画中再次调用保留当前 value 与 velocity，从当前尺寸/速度继续，不排队不重置 */
+    setTarget(t, velocity) {
+      this.target = t;
+      if (reduced()) { this.jumpTo(t); return; }
+      if (velocity != null) this.velocity = velocity;
+      this._start();
+    }
+  }
+
   /* 拖拽手柄：仅手柄响应指针（内容区不接管）；1:1 跟手 0 延迟；越界橡皮筋 0.55；
      松手按 位置+速度 吸附 0/1 档；pointercancel 回吸最近档位；纯点击（未移动）触发 onTap */
   function attachDrag(opts) {
@@ -233,5 +301,5 @@ window.Motion = (() => {
     };
   }
 
-  return { SPRING, reduced, Panel, attachDrag };
+  return { SPRING, reduced, Panel, SpringValue, attachDrag };
 })();
