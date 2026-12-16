@@ -5,25 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F14" />
   <title>Finglobe · 世界地图财经看板</title>
-  <link rel="stylesheet" href="css/dashboard.css?v=20261216b" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261216c" />
 </head>
 <body>
   <!-- 液态玻璃光学滤镜（feTurbulence + feDisplacementMap 位移折射；不含高斯模糊） -->
   <svg class="glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <filter id="fg-liquid" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="11" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="36" xChannelSelector="R" yChannelSelector="G" />
+      <filter id="fg-liquid" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="11" result="rawNoise" />
+        <!-- 位移贴图归一化为不透明、中性灰（alpha 强制为 1），消除预乘偏移与半透明采样 -->
+        <feColorMatrix in="rawNoise" type="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G" />
       </filter>
     </defs>
   </svg>
 
   <!-- 地图铺满整个视口，所有 UI 均为悬浮层 -->
   <svg id="map" role="img" aria-label="世界地图"></svg>
-  <div id="tooltip" class="glass glass-strong" hidden></div>
+  <div id="tooltip" class="glass glass-strong glass-plain" hidden></div>
 
   <!-- 顶部栏 -->
   <header id="topbar" class="glass">
+    <i class="glass-refract" aria-hidden="true"></i>
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
       <strong>Finglobe</strong>
@@ -44,6 +48,7 @@
 
   <!-- 左侧栏：地区 / 经济体 -->
   <aside id="left-panel" class="glass" aria-label="地区导航">
+    <i class="glass-refract" aria-hidden="true"></i>
     <div class="glass-scroll">
       <div class="panel-head-row">
         <div class="panel-title">地区 / 经济体</div>
@@ -53,8 +58,9 @@
     </div>
   </aside>
 
-  <!-- 右侧栏：详情 + 热点事件 -->
-  <aside id="right-panel" class="glass glass-strong open" aria-label="详情面板">
+  <!-- 右侧栏：详情 + 热点事件（仅可收起，没有关闭） -->
+  <aside id="right-panel" class="glass glass-strong" aria-label="详情面板">
+    <i class="glass-refract" aria-hidden="true"></i>
     <div class="glass-scroll" id="rp-scroll">
       <header class="rp-head">
         <div>
@@ -63,7 +69,6 @@
         </div>
         <div class="rp-actions">
           <button id="right-collapse" class="icon-btn gh" aria-expanded="true" aria-label="收起数据栏" title="收起数据栏">›</button>
-          <button id="rp-close" class="icon-btn gh" title="关闭并回到全球" aria-label="关闭详情面板">✕</button>
         </div>
       </header>
 
@@ -101,6 +106,7 @@
 
   <!-- 图例（真实新闻热度计数 + 全市场涨跌） -->
   <div id="legend" class="glass" aria-label="热度图例">
+    <i class="glass-refract" aria-hidden="true"></i>
     <span class="lg"><i class="dot hot"></i>高热 <b id="lg-hot">0</b></span>
     <span class="lg"><i class="dot warm"></i>升温 <b id="lg-warm">0</b></span>
     <span class="lg"><i class="dot cool"></i>低热 <b id="lg-cool">0</b></span>
@@ -118,6 +124,7 @@
 
   <!-- 市场抽屉 -->
   <section id="drawer" class="glass glass-strong" aria-label="市场行情">
+    <i class="glass-refract" aria-hidden="true"></i>
     <div class="drawer-inner">
       <div class="drawer-head">
         <nav id="region-tabs" class="tab-shell glass-sub" aria-label="市场地区"></nav>
@@ -130,25 +137,26 @@
 
   <!-- 底部 Dock -->
   <footer id="dock" class="glass">
+    <i class="glass-refract" aria-hidden="true"></i>
     <nav id="market-entries" aria-label="市场类型"></nav>
     <div class="dock-meta"><span id="dock-current"></span><span id="dock-breadth"></span><span id="dock-time"></span></div>
     <button id="bottom-collapse" class="icon-btn gh" aria-expanded="true" aria-label="收起市场栏" title="收起市场栏">▾</button>
   </footer>
 
   <!-- 收起状态把手（独立于面板，不随面板滑出） -->
-  <button id="left-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开地区栏">地区</button>
-  <button id="right-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开数据栏">数据</button>
-  <button id="bottom-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开市场栏">市场</button>
+  <button id="left-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开地区栏"><i class="glass-refract" aria-hidden="true"></i><span>地区</span></button>
+  <button id="right-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开数据栏"><i class="glass-refract" aria-hidden="true"></i><span>数据</span></button>
+  <button id="bottom-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开市场栏"><i class="glass-refract" aria-hidden="true"></i><span>市场</span></button>
 
-  <div id="fatal" class="glass glass-strong" hidden></div>
+  <div id="fatal" class="glass glass-strong glass-plain" hidden></div>
 
-  <script src="lib/d3.min.js?v=20261216b"></script>
-  <script src="lib/topojson-client.min.js?v=20261216b"></script>
-  <script src="js/data.js?v=20261216b"></script>
-  <script src="data/news.js?v=20261216b"></script>
-  <script src="data/market.js?v=20261216b"></script>
-  <script src="js/glass.js?v=20261216b"></script>
-  <script src="js/map.js?v=20261216b"></script>
-  <script src="js/app.js?v=20261216b"></script>
+  <script src="lib/d3.min.js?v=20261216c"></script>
+  <script src="lib/topojson-client.min.js?v=20261216c"></script>
+  <script src="js/data.js?v=20261216c"></script>
+  <script src="data/news.js?v=20261216c"></script>
+  <script src="data/market.js?v=20261216c"></script>
+  <script src="js/glass.js?v=20261216c"></script>
+  <script src="js/map.js?v=20261216c"></script>
+  <script src="js/app.js?v=20261216c"></script>
 </body>
 </html>

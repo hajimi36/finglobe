@@ -28,9 +28,10 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
+html { background: #DCE6EE; } /* 底图未绘制前也不露暗色底 */
 body {
   overflow: hidden;
-  background: var(--bg);
+  background: #DCE6EE;
   color: var(--text);
   font: 13px/1.5 -apple-system, "SF Pro Display", Inter, "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
   font-variant-numeric: tabular-nums;
@@ -84,40 +85,56 @@ a { color: inherit; text-decoration: none; }
 }
 .hotspot.active .hotspot-label { opacity: 1; }
 
-/* ---------- 液态玻璃系统（最外层容器） ---------- */
+/* ---------- 液态玻璃系统 ----------
+ * 每个玻璃面板有且仅有一个折射层 .glass-refract（比面板四周外扩 28px），
+ * 由 .glass 的 overflow:hidden + border-radius 裁切。
+ * 外扩安全边距 28px > 位移最大幅度(±15px)，可见区域永远采样在自绘层范围内，
+ * 不会采到透明像素。旧实现直接在 .glass 上做 backdrop-filter：位移在面板边缘
+ * 采样越界 → 透明 → 透出暗色页面底，形成“错误暗块”，现改为自绘折射层。
+ * 不支持 backdrop-filter:url() 的浏览器忽略该声明，自动降级为
+ * “半透明色调 + 位移折射纹理 + 边缘色散 + rim light”，不回退高斯模糊。 */
 .glass {
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  border-radius: 18px;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 18px 48px rgba(2, 8, 18, .42), 0 2px 8px rgba(2, 8, 18, .28);
+}
+.glass-refract {
+  position: absolute;
+  inset: -28px;
+  z-index: 0;
+  pointer-events: none;
   border-radius: 18px;
   background:
     var(--liquid-tex) center / 100% 100% no-repeat,
     linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 44%, rgba(255, 255, 255, .08)),
     var(--glass-fill);
   background-blend-mode: soft-light, normal, normal;
-  /* 位移折射：SVG feTurbulence + feDisplacementMap 对背景做光学扭曲。
-     不支持 backdrop-filter:url() 的浏览器会忽略该声明，自动使用
-     “折射纹理 + 边缘色散 + rim light” 的降级方案，不退回高斯模糊。 */
   -webkit-backdrop-filter: url(#fg-liquid) saturate(150%) brightness(1.04);
   backdrop-filter: url(#fg-liquid) saturate(150%) brightness(1.04);
-  border: 1px solid var(--glass-border);
-  box-shadow:
-    inset 0 1px 0 var(--glass-highlight),
-    inset 0 -1px 0 rgba(255, 255, 255, .06),
-    inset 2px 0 3px -1px rgba(255, 90, 130, .22),   /* 色散 R 边缘 */
-    inset -2px 0 3px -1px rgba(80, 185, 255, .26),  /* 色散 B 边缘 */
-    inset 0 0 26px rgba(120, 180, 255, .08),        /* 环境光 */
-    0 18px 48px rgba(2, 8, 18, .42),
-    0 2px 8px rgba(2, 8, 18, .28);
 }
 /* 数据面板：底色更实，保证正文对比度 */
-.glass-strong {
+.glass-strong > .glass-refract {
   background:
     var(--liquid-tex) center / 100% 100% no-repeat,
     linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 44%, rgba(255, 255, 255, .08)),
     var(--glass-fill-strong);
   background-blend-mode: soft-light, normal, normal;
 }
+/* 不参与折射的玻璃层（Tooltip / 弹窗等会与其他玻璃重叠的浮层）：
+   半透明色调 + 边缘高光 + 阴影，不使用 backdrop-filter */
+.glass-plain {
+  background:
+    var(--liquid-tex) center / 100% 100% no-repeat,
+    linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 44%, rgba(255, 255, 255, .08)),
+    rgba(11, 17, 26, .94);
+  background-blend-mode: soft-light, normal, normal;
+}
+/* 内容层位于折射层之上 */
+.glass > :not(.glass-refract) { position: relative; z-index: 1; }
 /* 1px 斜向 rim light：左上亮、右下弱，带轻微冷暖色散 */
 .glass::before {
   content: "";
@@ -132,12 +149,15 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
   z-index: 4;
 }
-/* 鼠标跟随的镜面高光（位置由 --mx/--my 驱动，glass.js 更新） */
+/* 环境光 + 鼠标跟随的镜面高光（位置由 --mx/--my 驱动，glass.js 更新） */
 .glass::after {
   content: "";
   position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
-  background: radial-gradient(260px circle at var(--mx, 26%) var(--my, -8%),
-    rgba(255, 255, 255, .20), rgba(255, 255, 255, .06) 38%, transparent 66%);
+  background:
+    radial-gradient(260px circle at var(--mx, 26%) var(--my, -8%),
+      rgba(255, 255, 255, .20), rgba(255, 255, 255, .06) 38%, transparent 66%),
+    radial-gradient(120% 90% at 50% 0%, rgba(120, 180, 255, .10), transparent 62%),
+    radial-gradient(120% 90% at 50% 100%, rgba(255, 90, 130, .07), transparent 60%);
   opacity: .55;
   transition: opacity 160ms ease-out;
 }
@@ -240,19 +260,14 @@ a { color: inherit; text-decoration: none; }
 .er-right { display: flex; align-items: center; gap: 8px; }
 .er-right b { font-weight: 600; text-align: right; }
 
-/* ---------- 右侧栏 ---------- */
+/* ---------- 右侧栏（仅可收起，无关闭） ---------- */
 #right-panel {
   position: fixed; right: 12px; top: 76px; bottom: 76px; width: 360px; z-index: 20;
-  transform: translateX(24px); opacity: 0; visibility: hidden; pointer-events: none;
-  transition: transform 220ms var(--ease-panel), opacity 220ms var(--ease-panel), visibility 0s 220ms;
+  transform: none; opacity: 1; visibility: visible; pointer-events: auto;
+  transition: transform 320ms var(--ease-panel), opacity 320ms var(--ease-panel), visibility 0s 0s;
   will-change: transform, opacity;
 }
-#right-panel.open {
-  transform: none; opacity: 1; visibility: visible; pointer-events: auto;
-  transition-duration: 320ms, 320ms, 0s;
-  transition-delay: 0s, 0s, 0s;
-}
-/* 收起 ≠ 关闭：只隐藏，数据状态保留 */
+/* 收起只隐藏：不销毁面板、不清空内容与状态 */
 #right-panel.collapsed {
   transform: translateX(calc(100% + 16px)); opacity: 0; visibility: hidden; pointer-events: none;
   transition-duration: 300ms, 300ms, 0s;
@@ -348,6 +363,12 @@ a { color: inherit; text-decoration: none; }
 #zoom-controls { position: fixed; right: 12px; bottom: 14px; display: flex; gap: 6px; z-index: 26; }
 #zoom-controls button {
   width: 34px; height: 34px; border-radius: 12px; font-size: 16px; color: var(--text);
+  /* 浅色地图上直接悬浮：用深色色调 + 高光，保证按钮可见（不参与折射，避免与面板叠加） */
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 44%, rgba(255, 255, 255, .08)),
+    var(--glass-fill-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 6px 18px rgba(2, 8, 18, .32);
 }
 
 /* ---------- 底部 Dock ---------- */
@@ -381,6 +402,12 @@ a { color: inherit; text-decoration: none; }
   will-change: transform, opacity;
 }
 #drawer.open { transform: none; opacity: 1; pointer-events: auto; visibility: visible; transition-delay: 0s, 0s, 0s; }
+/* 右栏处于展开状态时，抽屉收进左右栏之间的中带：
+   两块折射玻璃不再互相覆盖，同一区域只有一层折射层（避免叠加扭曲） */
+body.right-visible #drawer {
+  left: 272px; right: 372px; margin: 0 auto;
+  width: min(760px, calc(100vw - 668px));
+}
 .drawer-inner { padding: 12px 16px 14px; }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .quote-table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -496,7 +523,7 @@ body.bottom-collapsed #drawer {
     transition: opacity 120ms ease, visibility 0s 0s;
     will-change: auto;
   }
-  #right-panel, #right-panel.open, #right-panel.collapsed,
+  #right-panel, #right-panel.collapsed,
   #left-panel, #left-panel.collapsed,
   #drawer, #drawer.open,
   body.bottom-collapsed #dock, body.bottom-collapsed #drawer,

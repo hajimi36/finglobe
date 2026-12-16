@@ -1,7 +1,8 @@
 /* ============================================================
  * Finglobe 主逻辑：单一 state 驱动所有 UI
- * state = { selected, rightPanelOpen, marketDrawerOpen, marketType, marketRegion, timeRange,
+ * state = { selected, marketDrawerOpen, marketType, marketRegion, timeRange,
  *           leftCollapsed, rightCollapsed, bottomCollapsed, eventId }
+ * 右栏只能收起/展开（rightCollapsed），没有“关闭”操作
  * 地图视角 / 左栏高亮 / 右栏内容 / 底栏 / 市场抽屉全部由它派生
  *
  * 数据来源：
@@ -20,7 +21,6 @@
 
   const state = {
     selected: 'global',
-    rightPanelOpen: true,
     marketDrawerOpen: false,
     marketType: 'stock',
     marketRegion: 'global',
@@ -95,7 +95,7 @@
     const gate = document.createElement('div');
     gate.id = 'mobile-gate';
     gate.innerHTML = `
-      <div class="gate-card glass glass-strong">
+      <div class="gate-card glass glass-strong glass-plain">
         <div class="gate-logo"><span class="brand-dot"></span><strong>Finglobe</strong></div>
         <p>Finglobe 为桌面端设计，手机端暂不支持完整交互。请在电脑浏览器打开以获得完整的金融数据视图。</p>
         <button id="gate-ok" class="gate-btn">我知道了</button>
@@ -110,17 +110,8 @@
   function selectEntity(id) {
     state.selected = id;
     state.eventId = null;
-    state.rightPanelOpen = true;  // 右栏关闭时，点击国家/热点/左栏自动重新打开
-    state.rightCollapsed = false; // 右栏收起时同样自动展开
+    state.rightCollapsed = false; // 右栏收起时，点击国家/热点/左栏自动展开
     window.MapView.flyTo(id);
-    update();
-  }
-
-  function closeRightPanel() {
-    state.rightPanelOpen = false;
-    state.selected = 'global'; // 关闭后回到全球并复位地图
-    state.eventId = null;
-    window.MapView.reset();
     update();
   }
 
@@ -138,7 +129,6 @@
     state.marketRegion = region;
     state.selected = D.REGION_TO_ENTITY[region]; // 地图镜头 / 左栏 / 右栏同步
     state.eventId = null;
-    state.rightPanelOpen = true;
     state.rightCollapsed = false;
     window.MapView.flyTo(state.selected); // 抽屉保持展开
     update();
@@ -252,7 +242,6 @@
   }
 
   function bindChrome() {
-    $('#rp-close').addEventListener('click', closeRightPanel);
     $('#zoom-in').addEventListener('click', () => window.MapView.zoomIn());
     $('#zoom-out').addEventListener('click', () => window.MapView.zoomOut());
     $('#zoom-reset').addEventListener('click', () => window.MapView.reset());
@@ -261,7 +250,7 @@
     $('#right-collapse').addEventListener('click', () => { state.rightCollapsed = true; update(); });
     $('#bottom-collapse').addEventListener('click', () => { state.bottomCollapsed = true; update(); });
     $('#left-handle').addEventListener('click', () => { state.leftCollapsed = false; update(); });
-    $('#right-handle').addEventListener('click', () => { state.rightCollapsed = false; state.rightPanelOpen = true; update(); });
+    $('#right-handle').addEventListener('click', () => { state.rightCollapsed = false; update(); });
     $('#bottom-handle').addEventListener('click', () => { state.bottomCollapsed = false; update(); });
     // 热点事件：点击 → 事件分析详情；返回 → 实体概览
     $('#ev-list').addEventListener('click', e => {
@@ -294,6 +283,8 @@
     $('#left-panel').classList.toggle('collapsed', state.leftCollapsed);
     $('#right-panel').classList.toggle('collapsed', state.rightCollapsed);
     document.body.classList.toggle('bottom-collapsed', state.bottomCollapsed);
+    // 右栏展开时，市场抽屉收进中带，避免两块折射玻璃互相覆盖
+    document.body.classList.toggle('right-visible', !state.rightCollapsed);
     $('#left-handle').classList.toggle('show', state.leftCollapsed);
     $('#right-handle').classList.toggle('show', state.rightCollapsed);
     $('#bottom-handle').classList.toggle('show', state.bottomCollapsed);
@@ -318,9 +309,7 @@
   function renderRight() {
     const e = D.ENTITIES[state.selected];
     const ev = state.eventId ? NEWS_ITEMS.find(d => d.id === state.eventId) : null;
-    $('#right-panel').classList.toggle('open', state.rightPanelOpen);
-    if (!state.rightPanelOpen) return;
-
+    // 右栏只可收起/展开：收起时仍持续渲染，展开后内容与状态立即就是最新的
     if (ev) { renderEventDetail(ev); return; }
 
     $('#rp-entity').hidden = false;
