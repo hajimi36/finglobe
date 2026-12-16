@@ -1,48 +1,48 @@
 /* FinGlobe 自动生成的市场行情数据 */
 window.MARKET_DATA = {
-  "updated_at": "2026-12-16T08:01:04",
+  "updated_at": "2026-12-16T14:34:14",
   "quotes": [
     {
       "code": "000001",
       "name": "上证指数",
-      "price": 3627.56,
-      "change_pct": -0.14,
-      "change": -5.03
+      "price": 3628.49,
+      "change_pct": 0.03,
+      "change": 0.93
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "price": 10771.87,
-      "change_pct": 0.21,
-      "change": 22.99
+      "price": 10829.34,
+      "change_pct": 0.53,
+      "change": 57.47
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "price": 2329.16,
-      "change_pct": 0.28,
-      "change": 6.52
+      "price": 2364.88,
+      "change_pct": 1.53,
+      "change": 35.72
     },
     {
       "code": "000300",
       "name": "沪深300",
-      "price": 3991.33,
-      "change_pct": -0.17,
-      "change": -6.92
+      "price": 4003.21,
+      "change_pct": 0.3,
+      "change": 11.88
     },
     {
       "code": "000688",
       "name": "科创50",
-      "price": 1343.8,
-      "change_pct": 0.8,
-      "change": 10.68
+      "price": 1352.38,
+      "change_pct": 0.64,
+      "change": 8.58
     },
     {
       "code": "HSI",
       "name": "恒生指数",
-      "price": 22126.36,
-      "change_pct": -0.92,
-      "change": -206.01
+      "price": 21973.31,
+      "change_pct": -0.69,
+      "change": -153.05
     },
     {
       "code": "NDX",
@@ -68,9 +68,9 @@ window.MARKET_DATA = {
     {
       "code": "N225",
       "name": "日经225",
-      "price": 57351.0,
-      "change_pct": -1.46,
-      "change": -847.21
+      "price": 58033.11,
+      "change_pct": -0.28,
+      "change": -165.1
     },
     {
       "code": "GDAXI",
