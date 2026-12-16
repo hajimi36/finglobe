@@ -3,11 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0f0e" />
+  <meta name="theme-color" content="#0B0F14" />
   <title>Finglobe · 世界地图财经看板</title>
   <link rel="stylesheet" href="css/dashboard.css" />
 </head>
 <body>
+  <!-- 液态玻璃光学滤镜（feTurbulence + feDisplacementMap 位移折射；不含高斯模糊） -->
+  <svg class="glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="fg-liquid" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="36" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <!-- 地图铺满整个视口，所有 UI 均为悬浮层 -->
   <svg id="map" role="img" aria-label="世界地图"></svg>
   <div id="tooltip" class="glass glass-strong" hidden></div>
@@ -20,8 +30,13 @@
       <span class="brand-sub">世界地图财经看板</span>
     </div>
     <div class="top-stats" id="top-stats"></div>
+    <div class="tb-meta">
+      <div class="tb-cell"><span class="lbl">BEIJING</span><b id="clock">--:--:--</b></div>
+      <div class="tb-cell"><span class="lbl">WINDOW 时段</span><b id="upd-win">--</b></div>
+    </div>
     <nav class="range-tabs tab-shell glass-sub" id="range-tabs" aria-label="时间区间"></nav>
     <div class="top-meta">
+      <span class="live" id="live"><i></i>LIVE</span>
       <span id="update-time"></span>
       <a class="report-link gh" href="report.html">周报</a>
     </div>
@@ -38,9 +53,9 @@
     </div>
   </aside>
 
-  <!-- 右侧栏：详情 -->
+  <!-- 右侧栏：详情 + 热点事件 -->
   <aside id="right-panel" class="glass glass-strong open" aria-label="详情面板">
-    <div class="glass-scroll">
+    <div class="glass-scroll" id="rp-scroll">
       <header class="rp-head">
         <div>
           <div class="rp-eyebrow" id="rp-eyebrow"></div>
@@ -51,15 +66,48 @@
           <button id="rp-close" class="icon-btn gh" title="关闭并回到全球" aria-label="关闭详情面板">✕</button>
         </div>
       </header>
-      <div class="kpi-grid" id="kpi-grid"></div>
-      <div class="chart-block glass-sub">
-        <div class="chart-head"><span id="chart-range-label"></span><b id="chart-change"></b></div>
-        <svg id="chart" viewBox="0 0 320 140" preserveAspectRatio="none" aria-label="趋势图"></svg>
-        <div class="chart-foot"><span id="chart-start"></span><span id="chart-end"></span></div>
+
+      <!-- 实体概览：KPI / 趋势图 / 指标表 / 热点事件 -->
+      <div id="rp-entity">
+        <div class="kpi-grid" id="kpi-grid"></div>
+        <div class="chart-block glass-sub">
+          <div class="chart-head"><span id="chart-range-label"></span><b id="chart-change"></b></div>
+          <svg id="chart" viewBox="0 0 320 140" preserveAspectRatio="none" aria-label="趋势图"></svg>
+          <div class="chart-foot"><span id="chart-start"></span><span id="chart-end"></span></div>
+        </div>
+        <table class="info-table" id="info-table"></table>
+        <section id="rp-events" aria-label="热点事件">
+          <div class="rp-events-head">
+            <span class="eyebrow">热点事件 · HOT EVENTS</span>
+            <span class="ev-count" id="ev-count"></span>
+          </div>
+          <div id="ev-list" class="ev-list"></div>
+        </section>
       </div>
-      <table class="info-table" id="info-table"></table>
+
+      <!-- 事件分析详情（真实新闻数据） -->
+      <div id="rp-event" hidden>
+        <button id="ev-back" class="dp-back gh" type="button">← 返回概览</button>
+        <h3 class="dp-title" id="ev-title"></h3>
+        <div class="ev-tags" id="ev-tags"></div>
+        <section class="dp-section"><span class="eyebrow">01 / 事件概述</span><p id="ev-summary"></p></section>
+        <section class="dp-section"><span class="eyebrow">02 / 市场影响</span><p id="ev-impact"></p></section>
+        <section class="dp-section"><span class="eyebrow">03 / 相关概念</span><div class="chip-row" id="ev-concepts"></div></section>
+        <section class="dp-section"><span class="eyebrow">04 / 风险提示</span><p id="ev-risk"></p></section>
+        <p class="dp-note">以上内容由 AI 基于公开资讯自动整理，仅供学习参考，不构成投资建议。</p>
+      </div>
     </div>
   </aside>
+
+  <!-- 图例（真实新闻热度计数 + 全市场涨跌） -->
+  <div id="legend" class="glass" aria-label="热度图例">
+    <span class="lg"><i class="dot hot"></i>高热 <b id="lg-hot">0</b></span>
+    <span class="lg"><i class="dot warm"></i>升温 <b id="lg-warm">0</b></span>
+    <span class="lg"><i class="dot cool"></i>低热 <b id="lg-cool">0</b></span>
+  </div>
+
+  <!-- 免责声明 -->
+  <div id="disclaim">数据来源：财联社 · 东方财富 · 新浪财经公开渠道 ｜ 仅供学习科研使用，不构成投资建议</div>
 
   <!-- 缩放控件 -->
   <div id="zoom-controls">
@@ -76,13 +124,14 @@
         <button id="drawer-close" class="icon-btn gh" title="收起" aria-label="收起行情抽屉">✕</button>
       </div>
       <table class="quote-table" id="quote-table"></table>
+      <div id="real-quotes" class="real-quotes"></div>
     </div>
   </section>
 
   <!-- 底部 Dock -->
   <footer id="dock" class="glass">
     <nav id="market-entries" aria-label="市场类型"></nav>
-    <div class="dock-meta"><span id="dock-current"></span><span id="dock-time"></span></div>
+    <div class="dock-meta"><span id="dock-current"></span><span id="dock-breadth"></span><span id="dock-time"></span></div>
     <button id="bottom-collapse" class="icon-btn gh" aria-expanded="true" aria-label="收起市场栏" title="收起市场栏">▾</button>
   </footer>
 
@@ -96,6 +145,9 @@
   <script src="lib/d3.min.js"></script>
   <script src="lib/topojson-client.min.js"></script>
   <script src="js/data.js"></script>
+  <script src="data/news.js"></script>
+  <script src="data/market.js"></script>
+  <script src="js/glass.js"></script>
   <script src="js/map.js"></script>
   <script src="js/app.js"></script>
 </body>

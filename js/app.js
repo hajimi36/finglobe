@@ -1,11 +1,22 @@
 /* ============================================================
  * Finglobe 主逻辑：单一 state 驱动所有 UI
- * state = { selected, rightPanelOpen, marketDrawerOpen, marketType, marketRegion, timeRange }
+ * state = { selected, rightPanelOpen, marketDrawerOpen, marketType, marketRegion, timeRange,
+ *           leftCollapsed, rightCollapsed, bottomCollapsed, eventId }
  * 地图视角 / 左栏高亮 / 右栏内容 / 底栏 / 市场抽屉全部由它派生
+ *
+ * 数据来源：
+ * - 真实新闻（data/news.js → window.NEWS_DATA）：热点事件榜 / 事件分析 / 图例 / 时段
+ * - 真实行情（data/market.js → window.MARKET_DATA）：实时指数、市场涨跌家数
+ * - 经济指标与部分市场表格为示例数据（js/data.js → window.FG，标注“示例数据”）
  * ============================================================ */
 (() => {
   const D = window.FG;
   const $ = s => document.querySelector(s);
+
+  const NEWS = window.NEWS_DATA || { items: [] };
+  const MKT = window.MARKET_DATA || { quotes: [] };
+  const NEWS_ITEMS = (NEWS.items || []).filter(it => it && it.region && typeof it.region.lat === 'number' && typeof it.region.lng === 'number');
+  const QUOTES = MKT.quotes || [];
 
   const state = {
     selected: 'global',
@@ -18,10 +29,62 @@
     leftCollapsed: false,
     rightCollapsed: false,
     bottomCollapsed: false,
+    // 事件分析详情（真实新闻）：null = 显示实体概览
+    eventId: null,
   };
 
   const ENTITY_ORDER = ['global', 'CN', 'US', 'asia', 'europe', 'africa', 'north-america', 'south-america', 'oceania'];
   const TYPE_LABEL = { global: '全球概览', country: '国家详情', continent: '大洲概览' };
+
+  /* ---------- 真实新闻事件：国家 / 大洲归类 ---------- */
+
+  const COUNTRY_CONT = {
+    '中国': 'asia', '日本': 'asia', '韩国': 'asia', '印度': 'asia', '新加坡': 'asia', '泰国': 'asia', '越南': 'asia',
+    '印度尼西亚': 'asia', '马来西亚': 'asia', '菲律宾': 'asia', '土耳其': 'asia', '沙特阿拉伯': 'asia', '伊朗': 'asia',
+    '伊拉克': 'asia', '以色列': 'asia', '阿联酋': 'asia', '卡塔尔': 'asia', '巴基斯坦': 'asia', '哈萨克斯坦': 'asia',
+    '中国香港': 'asia', '中国台湾': 'asia', '缅甸': 'asia', '柬埔寨': 'asia', '老挝': 'asia', '蒙古': 'asia', '朝鲜': 'asia',
+    '美国': 'north-america', '加拿大': 'north-america', '墨西哥': 'north-america', '巴拿马': 'north-america', '古巴': 'north-america',
+    '巴西': 'south-america', '阿根廷': 'south-america', '智利': 'south-america', '秘鲁': 'south-america', '哥伦比亚': 'south-america',
+    '委内瑞拉': 'south-america', '玻利维亚': 'south-america', '乌拉圭': 'south-america',
+    '英国': 'europe', '德国': 'europe', '法国': 'europe', '意大利': 'europe', '西班牙': 'europe', '荷兰': 'europe',
+    '瑞士': 'europe', '瑞典': 'europe', '挪威': 'europe', '俄罗斯': 'europe', '乌克兰': 'europe', '波兰': 'europe',
+    '比利时': 'europe', '奥地利': 'europe', '丹麦': 'europe', '芬兰': 'europe', '爱尔兰': 'europe', '葡萄牙': 'europe',
+    '希腊': 'europe', '捷克': 'europe', '匈牙利': 'europe', '罗马尼亚': 'europe', '冰岛': 'europe', '卢森堡': 'europe',
+    '埃及': 'africa', '南非': 'africa', '尼日利亚': 'africa', '肯尼亚': 'africa', '摩洛哥': 'africa', '阿尔及利亚': 'africa',
+    '利比亚': 'africa', '苏丹': 'africa', '埃塞俄比亚': 'africa', '加纳': 'africa', '坦桑尼亚': 'africa',
+    '澳大利亚': 'oceania', '新西兰': 'oceania', '巴布亚新几内亚': 'oceania', '斐济': 'oceania',
+  };
+  function contOfLatLng(lat, lng) {
+    if (lat < 5 && lng > 95) return 'oceania';
+    if (lng > -170 && lng < -30) return lat > 5 ? 'north-america' : 'south-america';
+    if (lng >= -30 && lng < 60) return lat > 35 ? 'europe' : 'africa';
+    return 'asia';
+  }
+  function contOfItem(it) {
+    const c = it.region && it.region.country;
+    if (c && COUNTRY_CONT[c]) return COUNTRY_CONT[c];
+    return contOfLatLng(it.region ? it.region.lat : 0, it.region ? it.region.lng : 0);
+  }
+  function eventsFor(id) {
+    let list = NEWS_ITEMS;
+    if (id === 'CN') list = NEWS_ITEMS.filter(d => d.region.country === '中国');
+    else if (id === 'US') list = NEWS_ITEMS.filter(d => d.region.country === '美国');
+    else if (id !== 'global') list = NEWS_ITEMS.filter(d => contOfItem(d) === id);
+    return list.slice().sort((a, b) => (b.heat || 0) - (a.heat || 0));
+  }
+  const HEAT_LABEL = ['平静', '关注', '低热', '升温', '高热'];
+  function heatBadge(d) {
+    const lv = Math.min(4, Math.max(1, d.heat_level || 1));
+    return `<span class="heat-badge h${lv}">${HEAT_LABEL[lv]} ${Math.round(d.heat || 0)}</span>`;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+  // 真实指数 → 当前 5 个地区（用于点击卡片定位）
+  const QUOTE_REGION = {
+    '000001': 'CN', '399001': 'CN', '399006': 'CN', '000300': 'CN', '000688': 'CN', 'HSI': 'CN',
+    'NDX': 'US', 'DJIA': 'US', 'SPX': 'US', 'GDAXI': 'europe', 'N225': 'asia',
+  };
 
   /* ---------- 手机端拦截：不初始化地图/图表/数据请求 ---------- */
 
@@ -46,6 +109,7 @@
 
   function selectEntity(id) {
     state.selected = id;
+    state.eventId = null;
     state.rightPanelOpen = true;  // 右栏关闭时，点击国家/热点/左栏自动重新打开
     state.rightCollapsed = false; // 右栏收起时同样自动展开
     window.MapView.flyTo(id);
@@ -55,6 +119,7 @@
   function closeRightPanel() {
     state.rightPanelOpen = false;
     state.selected = 'global'; // 关闭后回到全球并复位地图
+    state.eventId = null;
     window.MapView.reset();
     update();
   }
@@ -72,6 +137,7 @@
   function selectMarketRegion(region) {
     state.marketRegion = region;
     state.selected = D.REGION_TO_ENTITY[region]; // 地图镜头 / 左栏 / 右栏同步
+    state.eventId = null;
     state.rightPanelOpen = true;
     state.rightCollapsed = false;
     window.MapView.flyTo(state.selected); // 抽屉保持展开
@@ -98,14 +164,32 @@
       const b = e.target.closest('.range-tab');
       if (b) setTimeRange(b.dataset.range);
     });
-    $('#update-time').textContent = `更新于 ${D.UPDATE_TIME} · 示例数据`;
+    // 顶栏元信息：真实新闻更新时间 / 时段 / 北京时间时钟（恢复 v3 顶栏能力）
+    $('#update-time').textContent = `更新 ${fmtNewsTime(NEWS.updated_at) || D.UPDATE_TIME} · 指标为示例`;
+    $('#upd-win').textContent = fmtWindow(NEWS.last_window);
+    tickClock();
+    setInterval(tickClock, 1000);
+  }
+
+  function tickClock() {
+    const d = new Date(Date.now() + (new Date().getTimezoneOffset() + 480) * 60000); // 北京时间
+    const p = n => String(n).padStart(2, '0');
+    $('#clock').textContent = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
+  function fmtNewsTime(s) { return s ? String(s).replace('T', ' ').slice(5, 16) : ''; }
+  function fmtWindow(win) {
+    if (!win) return '--';
+    const parts = String(win).split('~');
+    if (parts.length === 2) return `${parts[0].trim().slice(5, 16)}–${parts[1].trim().slice(11, 16)}`;
+    return String(win);
   }
 
   function buildLeft() {
     $('#entity-list').innerHTML = ENTITY_ORDER.map(id => {
       const e = D.ENTITIES[id];
+      const cnt = eventsFor(id).length;
       return `<li class="entity-row glass-sub gh" data-id="${id}" tabindex="0" role="button" aria-label="查看${e.name}">
-        <span class="er-name">${e.name}</span>
+        <span class="er-name">${e.name}<i class="er-cnt" title="相关热点事件数">${cnt}</i></span>
         <span class="er-right"><b class="${cls(e.gdpGrowth)}">${arrow(e.gdpGrowth)}${fmtPct(e.gdpGrowth)}</b>
         <i class="risk risk-${e.risk}">${e.risk}</i></span>
       </li>`;
@@ -123,6 +207,18 @@
     });
   }
 
+  /* 图例：真实新闻热度计数（恢复 v3 图例） */
+  function buildLegend() {
+    let h = 0, w = 0, c = 0;
+    NEWS_ITEMS.forEach(d => {
+      const l = d.heat_level || 1;
+      if (l >= 4) h++; else if (l === 3) w++; else c++;
+    });
+    $('#lg-hot').textContent = h;
+    $('#lg-warm').textContent = w;
+    $('#lg-cool').textContent = c;
+  }
+
   function buildDock() {
     $('#market-entries').innerHTML = D.MARKET_TYPES.map(t =>
       `<button class="dock-entry gh" data-type="${t.id}">${t.name}</button>`).join('');
@@ -130,7 +226,13 @@
       const b = e.target.closest('.dock-entry');
       if (b) toggleMarket(b.dataset.type);
     });
-    $('#dock-time').textContent = `更新于 ${D.UPDATE_TIME}`;
+    $('#dock-time').textContent = `更新 ${fmtNewsTime(MKT.updated_at) || D.UPDATE_TIME}`;
+    // 全市场涨跌家数（真实指数）
+    if (QUOTES.length) {
+      const up = QUOTES.filter(q => (q.change_pct || 0) > 0).length;
+      const down = QUOTES.filter(q => (q.change_pct || 0) < 0).length;
+      $('#dock-breadth').innerHTML = `指数 <b class="up">${up}</b>涨 <b class="down">${down}</b>跌`;
+    }
   }
 
   function buildDrawer() {
@@ -142,6 +244,11 @@
       if (b) selectMarketRegion(b.dataset.region);
     });
     $('#drawer-close').addEventListener('click', () => { state.marketDrawerOpen = false; update(); });
+    // 实时指数卡片：点击定位到对应地区（恢复 v3 分组定位）
+    $('#real-quotes').addEventListener('click', e => {
+      const b = e.target.closest('.rq-card');
+      if (b && b.dataset.region) selectMarketRegion(b.dataset.region);
+    });
   }
 
   function bindChrome() {
@@ -156,6 +263,16 @@
     $('#left-handle').addEventListener('click', () => { state.leftCollapsed = false; update(); });
     $('#right-handle').addEventListener('click', () => { state.rightCollapsed = false; state.rightPanelOpen = true; update(); });
     $('#bottom-handle').addEventListener('click', () => { state.bottomCollapsed = false; update(); });
+    // 热点事件：点击 → 事件分析详情；返回 → 实体概览
+    $('#ev-list').addEventListener('click', e => {
+      const b = e.target.closest('.ev-item');
+      if (!b) return;
+      state.eventId = b.dataset.evid;
+      update();
+      const sc = $('#rp-scroll');
+      if (sc) sc.scrollTop = 0;
+    });
+    $('#ev-back').addEventListener('click', () => { state.eventId = null; update(); });
   }
 
   /* ---------- 渲染（全部由 state 派生） ---------- */
@@ -200,9 +317,14 @@
 
   function renderRight() {
     const e = D.ENTITIES[state.selected];
+    const ev = state.eventId ? NEWS_ITEMS.find(d => d.id === state.eventId) : null;
     $('#right-panel').classList.toggle('open', state.rightPanelOpen);
     if (!state.rightPanelOpen) return;
 
+    if (ev) { renderEventDetail(ev); return; }
+
+    $('#rp-entity').hidden = false;
+    $('#rp-event').hidden = true;
     $('#rp-eyebrow').textContent = TYPE_LABEL[e.type] + (e.continent ? ` · ${D.CONTINENT_NAME[e.continent]}` : '');
     $('#rp-title').textContent = e.name;
 
@@ -226,6 +348,41 @@
     ];
     $('#info-table').innerHTML = rows.map(([k, v]) =>
       `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+
+    renderEvents();
+  }
+
+  /* 热点事件列表：真实新闻按当前选中实体过滤、热度降序 */
+  function renderEvents() {
+    const list = eventsFor(state.selected);
+    $('#ev-count').textContent = `${list.length} 条 · 热度降序`;
+    $('#ev-list').innerHTML = list.length
+      ? list.map(d => `<button type="button" class="ev-item glass-sub gh" data-evid="${esc(d.id)}">
+          <span class="ev-title">${esc(d.title)}</span>
+          <span class="ev-meta">${heatBadge(d)}<span>${esc(d.region.country || '')}</span><span>${esc(d.source || '')}</span></span>
+        </button>`).join('')
+      : '<div class="ev-empty">当前时段暂无相关事件</div>';
+  }
+
+  /* 事件分析详情（恢复 v3 事件详情：概述 / 市场影响 / 相关概念 / 风险提示） */
+  function renderEventDetail(ev) {
+    const a = ev.analysis || {};
+    $('#rp-entity').hidden = true;
+    $('#rp-event').hidden = false;
+    $('#rp-eyebrow').textContent = '事件分析 · ' + (ev.category || '综合');
+    $('#rp-title').textContent = ev.region.country || '全球';
+    $('#ev-title').textContent = ev.title || '';
+    $('#ev-tags').innerHTML = heatBadge(ev) +
+      `<span class="chip-tag">${esc(ev.category || '综合')}</span>` +
+      `<span class="chip-tag">${esc(fmtNewsTime(ev.published_at))}</span>` +
+      `<span class="chip-tag">${esc(ev.source || '公开资讯')}</span>`;
+    $('#ev-summary').textContent = a.summary || ev.brief || '暂无';
+    $('#ev-impact').textContent = a.impact || '暂无';
+    const concepts = a.concepts || [];
+    $('#ev-concepts').innerHTML = concepts.length
+      ? concepts.map(c => `<span class="chip-tag">${esc(c)}</span>`).join('')
+      : '<span class="chip-tag">—</span>';
+    $('#ev-risk').textContent = a.risk || '暂无';
   }
 
   function renderChart(e) {
@@ -274,6 +431,27 @@
         <td class="${cls(q.change)}">${arrow(q.change)}${q.change >= 0 ? '+' : ''}${q.change.toFixed(2)}%</td>
         <td class="muted">${q.unit || '—'}</td>
       </tr>`).join('');
+    renderRealQuotes();
+  }
+
+  /* 实时指数（真实行情 data/market.js）：股票栏目下展示，点击卡片定位地区 */
+  function renderRealQuotes() {
+    const box = $('#real-quotes');
+    if (state.marketType !== 'stock' || !QUOTES.length) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    box.hidden = false;
+    box.innerHTML = `
+      <div class="rq-head"><span>实时指数 · 真实行情</span><span class="rq-time">更新 ${esc(fmtNewsTime(MKT.updated_at))}</span></div>
+      <div class="rq-grid">` + QUOTES.map(q => {
+        const p = fmtSigned(q.change_pct);
+        const reg = QUOTE_REGION[q.code] || '';
+        const price = Number(q.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return `<button type="button" class="rq-card glass-sub gh" data-region="${reg}"${reg ? '' : ' disabled'} title="${reg ? '定位到对应地区' : ''}">
+          <span class="n">${esc(q.name)}</span><b class="p">${price}</b><span class="c ${p.cls}">${p.txt}</span></button>`;
+      }).join('') + `</div>`;
   }
 
   /* ---------- 工具 ---------- */
@@ -281,6 +459,10 @@
   function cls(v) { return v >= 0 ? 'up' : 'down'; }
   function fmtPct(v) { return (v >= 0 ? '+' : '') + v.toFixed(1) + '%'; }
   function arrow(v) { return v > 0 ? '▲ ' : v < 0 ? '▼ ' : ''; }
+  function fmtSigned(v) {
+    const n = Number(v) || 0;
+    return { cls: n > 0 ? 'up' : n < 0 ? 'down' : 'flat', txt: (n > 0 ? '▲ +' : n < 0 ? '▼ ' : '') + n.toFixed(2) + '%' };
+  }
 
   /* ---------- 标签选中指示胶囊（只动 transform/opacity） ---------- */
 
@@ -310,7 +492,7 @@
   /* ---------- 启动 ---------- */
 
   if (setupMobileGate()) return; // 手机端：只显示玻璃弹窗，不初始化主应用
-  buildTop(); buildLeft(); buildDock(); buildDrawer(); bindChrome();
+  buildTop(); buildLeft(); buildLegend(); buildDock(); buildDrawer(); bindChrome();
   window.MapView.init({ onSelect: selectEntity })
     .then(update)
     .catch(err => {

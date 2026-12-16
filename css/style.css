@@ -89,16 +89,18 @@ h1, h2, h3, h4, p { margin: 0; }
 
 b, strong { font-weight: 700; }
 
-/* ---------- 面板：液态玻璃 ---------- */
+/* ---------- 面板：无模糊玻璃（半透明色调 + 亮边高光，不用高斯模糊） ---------- */
 .panel {
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(30px) saturate(175%);
-  backdrop-filter: blur(30px) saturate(175%);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.14) 55%),
+    rgba(244, 248, 253, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.82);
   border-radius: var(--radius);
   box-shadow:
-    0 30px 80px -46px rgba(16, 36, 82, 0.42),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 1.5px 0 2px -1px rgba(255, 120, 150, 0.22),
+    inset -1.5px 0 2px -1px rgba(90, 170, 255, 0.26),
+    0 30px 80px -46px rgba(16, 36, 82, 0.42);
 }
 
 /* ---------- 顶部系统栏 ---------- */
@@ -353,12 +355,10 @@ b, strong { font-weight: 700; }
   display: flex;
   gap: 0;
   border: 1px solid rgba(255, 255, 255, 0.85);
-  background: rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.88);
   border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 18px 40px -30px rgba(16, 36, 82, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 18px 40px -30px rgba(16, 36, 82, 0.5);
 }
 .ms-cell {
   display: flex;
@@ -391,11 +391,9 @@ b, strong { font-weight: 700; }
   gap: 7px;
   padding: 6px 10px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 14px 30px -18px rgba(16, 36, 82, 0.55);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 14px 30px -18px rgba(16, 36, 82, 0.55);
   pointer-events: none;
   opacity: 0;
   transform: translate3d(0, 0, 0);
@@ -422,11 +420,9 @@ b, strong { font-weight: 700; }
   width: 288px;
   padding: 13px 14px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 24px 50px -26px rgba(16, 36, 82, 0.55);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 24px 50px -26px rgba(16, 36, 82, 0.55);
   pointer-events: none;
   opacity: 0;
   transform: translateY(6px);
@@ -657,10 +653,8 @@ b, strong { font-weight: 700; }
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-right: 0;
   border-radius: 14px 0 0 14px;
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(24px) saturate(170%);
-  backdrop-filter: blur(24px) saturate(170%);
-  box-shadow: -12px 20px 40px -30px rgba(16, 36, 82, 0.55);
+  background: rgba(246, 250, 255, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), -12px 20px 40px -30px rgba(16, 36, 82, 0.55);
   color: var(--ink);
   cursor: pointer;
   writing-mode: vertical-rl;
@@ -748,9 +742,7 @@ b, strong { font-weight: 700; }
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: rgba(226, 235, 250, 0.34);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: rgba(226, 235, 250, 0.55);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s var(--ease);
@@ -767,11 +759,15 @@ b, strong { font-weight: 700; }
   display: flex;
   flex-direction: column;
   border-radius: 28px;
-  background: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: blur(36px) saturate(180%);
-  backdrop-filter: blur(36px) saturate(180%);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.14) 55%),
+    rgba(244, 248, 253, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 40px 100px -40px rgba(16, 36, 82, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 1.5px 0 2px -1px rgba(255, 120, 150, 0.22),
+    inset -1.5px 0 2px -1px rgba(90, 170, 255, 0.26),
+    0 40px 100px -40px rgba(16, 36, 82, 0.55);
   overflow: hidden;
   opacity: 0;
   transform: translateX(18px);
@@ -941,11 +937,15 @@ b, strong { font-weight: 700; }
 .report-card {
   padding: 24px 26px 20px;
   border-radius: 24px;
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(28px) saturate(170%);
-  backdrop-filter: blur(28px) saturate(170%);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.14) 55%),
+    rgba(248, 251, 255, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 28px 70px -46px rgba(16, 36, 82, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 1.5px 0 2px -1px rgba(255, 120, 150, 0.20),
+    inset -1.5px 0 2px -1px rgba(90, 170, 255, 0.24),
+    0 28px 70px -46px rgba(16, 36, 82, 0.4);
   margin-bottom: var(--gap);
   animation: rise 0.5s var(--ease) both;
 }
