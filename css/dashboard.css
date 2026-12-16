@@ -369,7 +369,33 @@ html.glass-fx-off #glass-fx { display: none; }
 #legend .dot.hot { background: #FF5D5D; box-shadow: 0 0 8px rgba(255, 93, 93, .6); }
 #legend .dot.warm { background: #F5A524; box-shadow: 0 0 8px rgba(245, 165, 36, .5); }
 #legend .dot.cool { background: #4C8DFF; box-shadow: 0 0 8px rgba(76, 141, 255, .6); }
+#legend .dot.src-stat { background: #4C8DFF; box-shadow: 0 0 8px rgba(76, 141, 255, .55); }
+#legend .dot.src-cb { background: #F5A524; box-shadow: 0 0 8px rgba(245, 165, 36, .5); }
+#legend .dot.src-policy { background: #B7C2D0; box-shadow: 0 0 8px rgba(183, 194, 208, .35); }
+#legend .dot.src-reg { background: #FF5D5D; box-shadow: 0 0 8px rgba(255, 93, 93, .55); }
+#legend .dot.src-intl { background: #2ED3A3; box-shadow: 0 0 8px rgba(46, 211, 163, .55); }
 #legend b { color: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* ---------- 右栏：官方来源列表 ---------- */
+#rp-sources { margin-top: 0; }
+.rp-src-note {
+  margin: 0 2px 8px;
+  color: var(--text-3);
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+.src-item {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.src-name {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
 
 /* ---------- 免责声明（浅色地图上的深色小字） ---------- */
 #disclaim {

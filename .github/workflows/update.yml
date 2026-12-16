@@ -1,16 +1,12 @@
-# FinGlobe 每日自动更新（无需本地开机）
+# FinGlobe 官方数据自动更新（无需本地开机）
 # cron 为 UTC 时间：北京 07:00 = UTC 23:00(前一日)，14:00 = 06:00，19:00 = 11:00
-# 使用前在仓库 Settings -> Secrets and variables -> Actions 添加:
-#   DEEPSEEK_API_KEY（必填）
-#   DEEPSEEK_MODEL（可选，默认 deepseek-flash）
-name: FinGlobe Daily Update
+name: FinGlobe Official Data Update
 
 on:
   schedule:
     - cron: "0 23 * * *"   # 北京时间 07:00
     - cron: "0 6 * * *"    # 北京时间 14:00
     - cron: "0 11 * * *"   # 北京时间 19:00
-    - cron: "5 11 * * 0"   # 周日 19:05 周报
   workflow_dispatch:
 
 permissions:
@@ -26,39 +22,19 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: 构建官方来源目录
+        run: python pipeline/build_sources.py
+
       - name: 安装依赖
-        run: |
-          pip install requests
-          pip install akshare || echo "akshare 安装失败，将仅使用新浪财经源"
+        run: pip install -r pipeline/requirements.txt
 
-      - name: 判断当前时段（北京时间）
-        id: pick
-        shell: bash
-        run: |
-          H=$(TZ=Asia/Shanghai date +%H)
-          if [ "$H" -ge 19 ]; then echo "win=evening" >> "$GITHUB_OUTPUT"
-          elif [ "$H" -ge 14 ]; then echo "win=midday" >> "$GITHUB_OUTPUT"
-          elif [ "$H" -ge 7 ]; then echo "win=morning" >> "$GITHUB_OUTPUT"
-          else echo "win=evening" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: 运行时段流水线（一次 API 调用）
-        env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          DEEPSEEK_MODEL: ${{ secrets.DEEPSEEK_MODEL || 'deepseek-flash' }}
-        run: python pipeline/run_daily.py --window ${{ steps.pick.outputs.win }}
-
-      - name: 周日生成周报
-        if: github.event.schedule == '5 11 * * 0'
-        env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          DEEPSEEK_MODEL: ${{ secrets.DEEPSEEK_MODEL || 'deepseek-flash' }}
-        run: python pipeline/run_daily.py --weekly
+      - name: 刷新官方指数行情
+        run: python pipeline/quotes.py
 
       - name: 提交数据更新
         run: |
           git config user.name "finglobe-bot"
           git config user.email "bot@finglobe.local"
           git add data/
-          git commit -m "data: auto update $(TZ=Asia/Shanghai date '+%F %T')" || echo "无变更"
+          git commit -m "data: update official data $(TZ=Asia/Shanghai date '+%F %T')" || echo "无变更"
           git push || echo "推送失败（检查仓库写权限）"

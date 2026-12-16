@@ -1,22 +1,22 @@
 /* ============================================================
  * Finglobe 主逻辑：单一 state 驱动所有 UI
- * state = { selected, marketDrawerOpen, marketType, marketRegion, timeRange,
- *           leftCollapsed, rightCollapsed, bottomCollapsed, eventId }
+ * state = { selected, marketDrawerOpen, marketType, marketRegion,
+ *           leftCollapsed, rightCollapsed, bottomCollapsed }
  * 右栏只能收起/展开（rightCollapsed），没有“关闭”操作
  * 地图视角 / 左栏高亮 / 右栏内容 / 底栏 / 市场抽屉全部由它派生
  *
  * 数据来源：
- * - 真实新闻（data/news.js → window.NEWS_DATA）：热点事件榜 / 事件分析 / 图例 / 时段
- * - 真实行情（data/market.js → window.MARKET_DATA）：实时指数、市场涨跌家数
- * - 经济指标与部分市场表格为示例数据（js/data.js → window.FG，标注“示例数据”）
+ * - 官方来源目录（data/sources.js → window.SOURCES_DATA）：左栏计数 / 右栏来源列表 / 图例
+ * - 官方指数行情（data/market.js → window.MARKET_DATA）：纳斯达克等官方公开行情
+ * - 市场明细表格为示例数据（js/data.js → window.FG，标注“示例数据”）
  * ============================================================ */
 (() => {
   const D = window.FG;
   const $ = s => document.querySelector(s);
 
-  const NEWS = window.NEWS_DATA || { items: [] };
+  const SRC = window.SOURCES_DATA || { items: [], updated_at: '' };
   const MKT = window.MARKET_DATA || { quotes: [] };
-  const NEWS_ITEMS = (NEWS.items || []).filter(it => it && it.region && typeof it.region.lat === 'number' && typeof it.region.lng === 'number');
+  const SOURCES = Array.isArray(SRC.items) ? SRC.items : [];
   const QUOTES = MKT.quotes || [];
 
   const state = {
@@ -24,66 +24,34 @@
     marketDrawerOpen: false,
     marketType: 'stock',
     marketRegion: 'global',
-    timeRange: '1D',
     // 收起状态独立存放：只改可见性，不改数据状态
     leftCollapsed: false,
     rightCollapsed: false,
     bottomCollapsed: false,
-    // 事件分析详情（真实新闻）：null = 显示实体概览
-    eventId: null,
   };
 
   const ENTITY_ORDER = ['global', 'CN', 'US', 'asia', 'europe', 'africa', 'north-america', 'south-america', 'oceania'];
-  const TYPE_LABEL = { global: '全球概览', country: '国家详情', continent: '大洲概览' };
-
-  /* ---------- 真实新闻事件：国家 / 大洲归类 ---------- */
-
-  const COUNTRY_CONT = {
-    '中国': 'asia', '日本': 'asia', '韩国': 'asia', '印度': 'asia', '新加坡': 'asia', '泰国': 'asia', '越南': 'asia',
-    '印度尼西亚': 'asia', '马来西亚': 'asia', '菲律宾': 'asia', '土耳其': 'asia', '沙特阿拉伯': 'asia', '伊朗': 'asia',
-    '伊拉克': 'asia', '以色列': 'asia', '阿联酋': 'asia', '卡塔尔': 'asia', '巴基斯坦': 'asia', '哈萨克斯坦': 'asia',
-    '中国香港': 'asia', '中国台湾': 'asia', '缅甸': 'asia', '柬埔寨': 'asia', '老挝': 'asia', '蒙古': 'asia', '朝鲜': 'asia',
-    '美国': 'north-america', '加拿大': 'north-america', '墨西哥': 'north-america', '巴拿马': 'north-america', '古巴': 'north-america',
-    '巴西': 'south-america', '阿根廷': 'south-america', '智利': 'south-america', '秘鲁': 'south-america', '哥伦比亚': 'south-america',
-    '委内瑞拉': 'south-america', '玻利维亚': 'south-america', '乌拉圭': 'south-america',
-    '英国': 'europe', '德国': 'europe', '法国': 'europe', '意大利': 'europe', '西班牙': 'europe', '荷兰': 'europe',
-    '瑞士': 'europe', '瑞典': 'europe', '挪威': 'europe', '俄罗斯': 'europe', '乌克兰': 'europe', '波兰': 'europe',
-    '比利时': 'europe', '奥地利': 'europe', '丹麦': 'europe', '芬兰': 'europe', '爱尔兰': 'europe', '葡萄牙': 'europe',
-    '希腊': 'europe', '捷克': 'europe', '匈牙利': 'europe', '罗马尼亚': 'europe', '冰岛': 'europe', '卢森堡': 'europe',
-    '埃及': 'africa', '南非': 'africa', '尼日利亚': 'africa', '肯尼亚': 'africa', '摩洛哥': 'africa', '阿尔及利亚': 'africa',
-    '利比亚': 'africa', '苏丹': 'africa', '埃塞俄比亚': 'africa', '加纳': 'africa', '坦桑尼亚': 'africa',
-    '澳大利亚': 'oceania', '新西兰': 'oceania', '巴布亚新几内亚': 'oceania', '斐济': 'oceania',
+  const TYPE_LABEL = { global: '全球官方来源', country: '国家官方来源', continent: '大洲官方来源' };
+  const SOURCE_TYPE_LABEL = {
+    international: '国际组织',
+    statistics: '统计机构',
+    'central-bank': '中央银行',
+    policy: '政策/法规',
+    regulator: '监管机构',
   };
-  function contOfLatLng(lat, lng) {
-    if (lat < 5 && lng > 95) return 'oceania';
-    if (lng > -170 && lng < -30) return lat > 5 ? 'north-america' : 'south-america';
-    if (lng >= -30 && lng < 60) return lat > 35 ? 'europe' : 'africa';
-    return 'asia';
-  }
-  function contOfItem(it) {
-    const c = it.region && it.region.country;
-    if (c && COUNTRY_CONT[c]) return COUNTRY_CONT[c];
-    return contOfLatLng(it.region ? it.region.lat : 0, it.region ? it.region.lng : 0);
-  }
-  function eventsFor(id) {
-    let list = NEWS_ITEMS;
-    if (id === 'CN') list = NEWS_ITEMS.filter(d => d.region.country === '中国');
-    else if (id === 'US') list = NEWS_ITEMS.filter(d => d.region.country === '美国');
-    else if (id !== 'global') list = NEWS_ITEMS.filter(d => contOfItem(d) === id);
-    return list.slice().sort((a, b) => (b.heat || 0) - (a.heat || 0));
-  }
-  const HEAT_LABEL = ['平静', '关注', '低热', '升温', '高热'];
-  function heatBadge(d) {
-    const lv = Math.min(4, Math.max(1, d.heat_level || 1));
-    return `<span class="heat-badge h${lv}">${HEAT_LABEL[lv]} ${Math.round(d.heat || 0)}</span>`;
+  function sourcesFor(id) {
+    if (id === 'global') return SOURCES;
+    if (id === 'CN') return SOURCES.filter(s => s.country === '中国');
+    if (id === 'US') return SOURCES.filter(s => s.country === '美国');
+    return SOURCES.filter(s => s.region === id);
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   }
   // 真实指数 → 当前 5 个地区（用于点击卡片定位）
   const QUOTE_REGION = {
-    '000001': 'CN', '399001': 'CN', '399006': 'CN', '000300': 'CN', '000688': 'CN', 'HSI': 'CN',
-    'NDX': 'US', 'DJIA': 'US', 'SPX': 'US', 'GDAXI': 'europe', 'N225': 'asia',
+    '000001': 'CN', '399001': 'CN', '399006': 'CN', '000300': 'CN', '000688': 'CN',
+    'NDX': 'US', 'COMP': 'US', 'GDAXI': 'europe', 'N225': 'asia',
   };
 
   /* ---------- 手机端拦截：不初始化地图/图表/数据请求 ---------- */
@@ -97,7 +65,7 @@
     gate.innerHTML = `
       <div class="gate-card glass glass-strong glass-plain">
         <div class="gate-logo"><span class="brand-dot"></span><strong>Finglobe</strong></div>
-        <p>Finglobe 为桌面端设计，手机端暂不支持完整交互。请在电脑浏览器打开以获得完整的金融数据视图。</p>
+        <p>Finglobe 的完整交互面向桌面端设计。请在电脑浏览器打开以查看全球官方来源地图与官方指数行情。</p>
         <button id="gate-ok" class="gate-btn">我知道了</button>
       </div>`;
     document.body.appendChild(gate);
@@ -109,9 +77,10 @@
 
   function selectEntity(id) {
     state.selected = id;
-    state.eventId = null;
     state.rightCollapsed = false; // 右栏收起时，点击国家/热点/左栏自动展开
     window.MapView.flyTo(id);
+    const sc = $('#rp-scroll');
+    if (sc) sc.scrollTop = 0;
     update();
   }
 
@@ -139,35 +108,23 @@
   function selectMarketRegion(region) {
     state.marketRegion = region;
     state.selected = D.REGION_TO_ENTITY[region]; // 地图镜头 / 左栏 / 右栏同步
-    state.eventId = null;
     state.rightCollapsed = false;
     window.MapView.flyTo(state.selected); // 抽屉保持展开
-    update();
-  }
-
-  function setTimeRange(r) {
-    state.timeRange = r;
     update();
   }
 
   /* ---------- 一次性构建 ---------- */
 
   function buildTop() {
-    const g = D.ENTITIES.global;
+    const countryCount = new Set(
+      SOURCES.filter(s => s.country && s.country !== '国际组织').map(s => s.country)
+    ).size;
+    const intlCount = SOURCES.filter(s => s.type === 'international').length;
     $('#top-stats').innerHTML = `
-      <span class="chip glass-sub">全球 GDP <b class="${cls(g.gdpGrowth)}">${arrow(g.gdpGrowth)}${fmtPct(g.gdpGrowth)}</b></span>
-      <span class="chip glass-sub">通胀 <b>${g.inflation.toFixed(1)}%</b></span>
-      <span class="chip glass-sub">风险 <b class="risk risk-${g.risk}">${g.risk}</b></span>`;
-    $('#range-tabs').innerHTML = D.RANGES.map(r =>
-      `<button class="range-tab" data-range="${r}">${r}</button>`).join('');
-    ensureInk($('#range-tabs'));
-    $('#range-tabs').addEventListener('click', e => {
-      const b = e.target.closest('.range-tab');
-      if (b) setTimeRange(b.dataset.range);
-    });
-    // 顶栏元信息：真实新闻更新时间 / 时段 / 北京时间时钟（恢复 v3 顶栏能力）
-    $('#update-time').textContent = `更新 ${fmtNewsTime(NEWS.updated_at) || D.UPDATE_TIME} · 指标为示例`;
-    $('#upd-win').textContent = fmtWindow(NEWS.last_window);
+      <span class="chip glass-sub">官方来源 <b>${SOURCES.length}</b></span>
+      <span class="chip glass-sub">国家/地区 <b>${countryCount}</b></span>
+      <span class="chip glass-sub">国际组织 <b>${intlCount}</b></span>`;
+    $('#upd-win').textContent = SRC.updated_at || '—';
     tickClock();
     setInterval(tickClock, 1000);
   }
@@ -178,21 +135,14 @@
     $('#clock').textContent = `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
   }
   function fmtNewsTime(s) { return s ? String(s).replace('T', ' ').slice(5, 16) : ''; }
-  function fmtWindow(win) {
-    if (!win) return '--';
-    const parts = String(win).split('~');
-    if (parts.length === 2) return `${parts[0].trim().slice(5, 16)}–${parts[1].trim().slice(11, 16)}`;
-    return String(win);
-  }
 
   function buildLeft() {
     $('#entity-list').innerHTML = ENTITY_ORDER.map(id => {
       const e = D.ENTITIES[id];
-      const cnt = eventsFor(id).length;
-      return `<li class="entity-row glass-sub gh" data-id="${id}" tabindex="0" role="button" aria-label="查看${e.name}">
-        <span class="er-name">${e.name}<i class="er-cnt" title="相关热点事件数">${cnt}</i></span>
-        <span class="er-right"><b class="${cls(e.gdpGrowth)}">${arrow(e.gdpGrowth)}${fmtPct(e.gdpGrowth)}</b>
-        <i class="risk risk-${e.risk}">${e.risk}</i></span>
+      const cnt = sourcesFor(id).length;
+      return `<li class="entity-row glass-sub gh" data-id="${id}" tabindex="0" role="button" aria-label="查看${e.name}，共 ${cnt} 个官方来源">
+        <span class="er-name">${e.name}</span>
+        <span class="er-right"><b>${cnt}</b><i class="er-cnt">来源</i></span>
       </li>`;
     }).join('');
     $('#entity-list').addEventListener('click', e => {
@@ -208,16 +158,17 @@
     });
   }
 
-  /* 图例：真实新闻热度计数（恢复 v3 图例） */
+  /* 图例：全部官方来源的类型计数 */
   function buildLegend() {
-    let h = 0, w = 0, c = 0;
-    NEWS_ITEMS.forEach(d => {
-      const l = d.heat_level || 1;
-      if (l >= 4) h++; else if (l === 3) w++; else c++;
+    const counts = { statistics: 0, 'central-bank': 0, policy: 0, regulator: 0, international: 0 };
+    SOURCES.forEach(s => {
+      if (Object.prototype.hasOwnProperty.call(counts, s.type)) counts[s.type]++;
     });
-    $('#lg-hot').textContent = h;
-    $('#lg-warm').textContent = w;
-    $('#lg-cool').textContent = c;
+    $('#lg-stat').textContent = counts.statistics;
+    $('#lg-cb').textContent = counts['central-bank'];
+    $('#lg-policy').textContent = counts.policy;
+    $('#lg-reg').textContent = counts.regulator;
+    $('#lg-intl').textContent = counts.international;
   }
 
   function buildDock() {
@@ -269,30 +220,18 @@
     $('#left-handle').addEventListener('click', () => { state.leftCollapsed = false; update(); });
     $('#right-handle').addEventListener('click', () => { state.rightCollapsed = false; update(); });
     $('#bottom-handle').addEventListener('click', () => { state.bottomCollapsed = false; update(); });
-    // 热点事件：点击 → 事件分析详情；返回 → 实体概览
-    $('#ev-list').addEventListener('click', e => {
-      const b = e.target.closest('.ev-item');
-      if (!b) return;
-      state.eventId = b.dataset.evid;
-      update();
-      const sc = $('#rp-scroll');
-      if (sc) sc.scrollTop = 0;
-    });
-    $('#ev-back').addEventListener('click', () => { state.eventId = null; update(); });
   }
 
   /* ---------- 渲染（全部由 state 派生） ---------- */
 
   function update() {
     renderLeft();
-    renderTop();
     renderRight();
     renderDock();
     renderDrawer();
     renderCollapsed();
     syncMotion();
     window.MapView.setSelected(state.selected);
-    moveInk($('#range-tabs'));
     moveInk($('#region-tabs'));
     if (window.GlassFX) window.GlassFX.markDirty(); // 状态/可见性变化后同步重绘玻璃折射
   }
@@ -318,24 +257,17 @@
       li.classList.toggle('active', li.dataset.id === state.selected));
   }
 
-  function renderTop() {
-    document.querySelectorAll('.range-tab').forEach(b =>
-      b.classList.toggle('active', b.dataset.range === state.timeRange));
-  }
-
   function renderRight() {
-    const ev = state.eventId ? NEWS_ITEMS.find(d => d.id === state.eventId) : null;
     // 右栏只可收起/展开：收起时仍持续渲染，展开后内容与状态立即就是最新的
-    if (ev) renderEventDetail(ev);
-    else renderEntity(D.ENTITIES[state.selected]);
+    renderEntity(D.ENTITIES[state.selected]);
 
     // 内容切换：Android decelerate 300ms 淡入 + 轻微上移（只作用于内容层，不动面板外层）
-    const key = `${state.selected}|${state.eventId || ''}`;
+    const key = state.selected;
     if (key !== rpViewKey) {
       const first = rpViewKey === '';
       rpViewKey = key;
       if (!first && !state.rightCollapsed) {
-        const box = ev ? $('#rp-event') : $('#rp-entity');
+        const box = $('#rp-entity');
         box.classList.remove('content-enter');
         void box.offsetWidth; // 重启动画
         box.classList.add('content-enter');
@@ -344,90 +276,25 @@
   }
 
   function renderEntity(e) {
-    $('#rp-entity').hidden = false;
-    $('#rp-event').hidden = true;
     $('#rp-eyebrow').textContent = TYPE_LABEL[e.type] + (e.continent ? ` · ${D.CONTINENT_NAME[e.continent]}` : '');
     $('#rp-title').textContent = e.name;
-
-    const kpis = [
-      ['GDP 增速', fmtPct(e.gdpGrowth), cls(e.gdpGrowth)],
-      ['通胀率', e.inflation.toFixed(1) + '%', ''],
-      ['政策利率', e.policyRate.toFixed(2) + '%', ''],
-      ['失业率', e.unemployment.toFixed(1) + '%', ''],
-    ];
-    $('#kpi-grid').innerHTML = kpis.map(([k, v, c]) =>
-      `<div class="kpi glass-sub"><span>${k}</span><b class="${c}">${v}</b></div>`).join('');
-
-    renderChart(e);
-
-    const rows = [
-      ['贸易差额', `${e.tradeBalance >= 0 ? '+' : ''}${e.tradeBalance.toLocaleString('en-US')} 亿美元`],
-      ['风险等级', `<i class="risk risk-${e.risk}">${e.risk}</i>`],
-      ['所属大洲', e.continent ? D.CONTINENT_NAME[e.continent] : '—'],
-      ['数据区间', D.RANGE_META[state.timeRange].label],
-      ['数据性质', '示例数据 · 仅供演示'],
-    ];
-    $('#info-table').innerHTML = rows.map(([k, v]) =>
-      `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
-
-    renderEvents();
+    renderSources();
   }
 
-  /* 热点事件列表：真实新闻按当前选中实体过滤、热度降序 */
-  function renderEvents() {
-    const list = eventsFor(state.selected);
-    $('#ev-count').textContent = `${list.length} 条 · 热度降序`;
-    $('#ev-list').innerHTML = list.length
-      ? list.map(d => `<button type="button" class="ev-item glass-sub gh" data-evid="${esc(d.id)}">
-          <span class="ev-title">${esc(d.title)}</span>
-          <span class="ev-meta">${heatBadge(d)}<span>${esc(d.region.country || '')}</span><span>${esc(d.source || '')}</span></span>
-        </button>`).join('')
-      : '<div class="ev-empty">当前时段暂无相关事件</div>';
-  }
-
-  /* 事件分析详情（恢复 v3 事件详情：概述 / 市场影响 / 相关概念 / 风险提示） */
-  function renderEventDetail(ev) {
-    const a = ev.analysis || {};
-    $('#rp-entity').hidden = true;
-    $('#rp-event').hidden = false;
-    $('#rp-eyebrow').textContent = '事件分析 · ' + (ev.category || '综合');
-    $('#rp-title').textContent = ev.region.country || '全球';
-    $('#ev-title').textContent = ev.title || '';
-    $('#ev-tags').innerHTML = heatBadge(ev) +
-      `<span class="chip-tag">${esc(ev.category || '综合')}</span>` +
-      `<span class="chip-tag">${esc(fmtNewsTime(ev.published_at))}</span>` +
-      `<span class="chip-tag">${esc(ev.source || '公开资讯')}</span>`;
-    $('#ev-summary').textContent = a.summary || ev.brief || '暂无';
-    $('#ev-impact').textContent = a.impact || '暂无';
-    const concepts = a.concepts || [];
-    $('#ev-concepts').innerHTML = concepts.length
-      ? concepts.map(c => `<span class="chip-tag">${esc(c)}</span>`).join('')
-      : '<span class="chip-tag">—</span>';
-    $('#ev-risk').textContent = a.risk || '暂无';
-  }
-
-  function renderChart(e) {
-    const series = e.indexSeries[state.timeRange];
-    const meta = D.RANGE_META[state.timeRange];
-    const w = 320, h = 140, pad = 10;
-    const min = Math.min(...series), max = Math.max(...series);
-    const span = (max - min) || 1;
-    const px = i => pad + i * (w - 2 * pad) / (series.length - 1);
-    const py = v => h - pad - (v - min) / span * (h - 2 * pad);
-    const line = series.map((v, i) => (i ? 'L' : 'M') + px(i).toFixed(1) + ',' + py(v).toFixed(1)).join('');
-    const area = line + `L${px(series.length - 1)},${h - pad}L${px(0)},${h - pad}Z`;
-    const change = (series[series.length - 1] / series[0] - 1) * 100;
-    const color = change >= 0 ? 'var(--up)' : 'var(--down)'; // 红涨绿跌
-    $('#chart').innerHTML =
-      `<path d="${area}" fill="${color}" opacity="0.12"/>` +
-      `<path d="${line}" fill="none" stroke="${color}" stroke-width="1.6"/>` +
-      `<circle cx="${px(series.length - 1)}" cy="${py(series[series.length - 1])}" r="2.6" fill="${color}"/>`;
-    $('#chart-range-label').textContent = `${e.name}景气指数 · ${meta.label}`;
-    const chg = $('#chart-change');
-    chg.textContent = `${arrow(change)}${change >= 0 ? '+' : ''}${change.toFixed(2)}%`;
-    chg.className = cls(change);
-    $('#chart-start').textContent = meta.start;
-    $('#chart-end').textContent = '现在';
+  function renderSources() {
+    const list = sourcesFor(state.selected);
+    $('#src-count').textContent = `${list.length} 个来源`;
+    $('#src-list').innerHTML = list.length
+      ? list.map(s => `<a class="ev-item glass-sub gh src-item" href="${esc(s.url)}"
+          target="_blank" rel="noopener noreferrer" title="${esc(s.name_en || s.name)}">
+          <span class="src-name">${esc(s.name)}</span>
+          <span class="ev-meta">
+            <span class="chip-tag">${esc(SOURCE_TYPE_LABEL[s.type] || '官方来源')}</span>
+            <span>${esc(s.country === '国际组织' ? '全球' : (s.country || ''))}</span>
+            <span>${esc(s.language || '')}</span>
+          </span>
+        </a>`).join('')
+      : '<div class="ev-empty">当前地区暂无官方来源</div>';
   }
 
   function renderDock() {
@@ -487,7 +354,7 @@
     }
     box.hidden = false;
     box.innerHTML = `
-      <div class="rq-head"><span>实时指数 · 真实行情</span><span class="rq-time">更新 ${esc(fmtNewsTime(MKT.updated_at))}</span></div>
+      <div class="rq-head"><span>官方指数 · 最新行情</span><span class="rq-time">更新 ${esc(fmtNewsTime(MKT.updated_at))}</span></div>
       <div class="rq-grid">` + QUOTES.map(q => {
         const p = fmtSigned(q.change_pct);
         const reg = QUOTE_REGION[q.code] || '';
@@ -659,7 +526,7 @@
   window.addEventListener('resize', () => {
     clearTimeout(inkResizeTimer);
     inkResizeTimer = setTimeout(() => {
-      moveInk($('#range-tabs')); moveInk($('#region-tabs'));
+      moveInk($('#region-tabs'));
       if (panels) { panels.left.render(); panels.right.render(); panels.dock.render(); panels.drawer.render(); }
     }, 150);
   });
