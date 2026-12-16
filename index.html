@@ -30,7 +30,10 @@
   <!-- 左侧栏：地区 / 经济体 -->
   <aside id="left-panel" class="glass" aria-label="地区导航">
     <div class="glass-scroll">
-      <div class="panel-title">地区 / 经济体</div>
+      <div class="panel-head-row">
+        <div class="panel-title">地区 / 经济体</div>
+        <button id="left-collapse" class="icon-btn gh" aria-expanded="true" aria-label="收起地区栏" title="收起地区栏">‹</button>
+      </div>
       <ul id="entity-list"></ul>
     </div>
   </aside>
@@ -43,7 +46,10 @@
           <div class="rp-eyebrow" id="rp-eyebrow"></div>
           <h2 id="rp-title"></h2>
         </div>
-        <button id="rp-close" class="icon-btn gh" title="关闭并回到全球" aria-label="关闭详情面板">✕</button>
+        <div class="rp-actions">
+          <button id="right-collapse" class="icon-btn gh" aria-expanded="true" aria-label="收起数据栏" title="收起数据栏">›</button>
+          <button id="rp-close" class="icon-btn gh" title="关闭并回到全球" aria-label="关闭详情面板">✕</button>
+        </div>
       </header>
       <div class="kpi-grid" id="kpi-grid"></div>
       <div class="chart-block glass-sub">
@@ -77,7 +83,13 @@
   <footer id="dock" class="glass">
     <nav id="market-entries" aria-label="市场类型"></nav>
     <div class="dock-meta"><span id="dock-current"></span><span id="dock-time"></span></div>
+    <button id="bottom-collapse" class="icon-btn gh" aria-expanded="true" aria-label="收起市场栏" title="收起市场栏">▾</button>
   </footer>
+
+  <!-- 收起状态把手（独立于面板，不随面板滑出） -->
+  <button id="left-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开地区栏">地区</button>
+  <button id="right-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开数据栏">数据</button>
+  <button id="bottom-handle" class="collapse-handle glass" aria-expanded="false" aria-label="展开市场栏">市场</button>
 
   <div id="fatal" class="glass glass-strong" hidden></div>
 

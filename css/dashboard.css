@@ -48,29 +48,34 @@ a { color: inherit; text-decoration: none; }
 /* 焦点环：hover 不是唯一操作路径 */
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
-/* ---------- 地图（保持清晰，不加模糊/filter） ---------- */
+/* ---------- 地图（简化底图：平涂、无装饰、不加 blur/filter） ---------- */
 #map { position: fixed; inset: 0; display: block; cursor: grab; }
 #map:active { cursor: grabbing; }
-.ocean { fill: #0D1420; }
-.graticule { fill: none; stroke: rgba(255, 255, 255, .045); stroke-width: .5; }
-.country { fill: #1D2836; stroke: #0B0F14; stroke-width: .5; cursor: pointer; transition: fill .15s; }
-.country:hover { fill: #2C3A4E; }
-.country.sel { fill: rgba(76, 141, 255, .28); stroke: var(--brand); stroke-width: 1; }
+.ocean { fill: #0E141B; }
+.country {
+  fill: #1A2430;
+  stroke: rgba(255, 255, 255, .12);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke; /* 缩放时线宽不变粗 */
+  cursor: pointer;
+  transition: fill .15s;
+}
+.country:hover { fill: #243144; stroke: rgba(255, 255, 255, .35); }
+.country.sel { fill: rgba(76, 141, 255, .16); stroke: var(--brand); }
 
+/* 热点：小号中性圆点，名称只在 hover(Tooltip)/选中时出现 */
 .hotspot { cursor: pointer; }
 .hotspot .hit { fill: transparent; }
-.hotspot .dot { fill: var(--warn); stroke: rgba(0, 0, 0, .55); stroke-width: 1; }
-.hotspot:hover .dot { stroke: #fff; }
-.hotspot.active .dot { fill: #fff; stroke: var(--warn); }
-.hotspot .pulse {
-  fill: none; stroke: var(--warn); stroke-width: 1; opacity: 0; pointer-events: none;
-  transform-box: fill-box; transform-origin: center;
-  animation: fg-pulse 2.4s ease-out infinite;
+.hotspot .dot { fill: var(--flat); stroke: rgba(0, 0, 0, .5); stroke-width: 1; }
+.hotspot:hover .dot { fill: var(--text); }
+.hotspot.active .dot { fill: var(--brand); stroke: #fff; }
+.hotspot-label {
+  font-size: 11px; fill: var(--text);
+  paint-order: stroke; stroke: rgba(11, 15, 20, .85); stroke-width: 3;
+  opacity: 0; transition: opacity 150ms ease-out;
+  pointer-events: none;
 }
-@keyframes fg-pulse {
-  0% { transform: scale(1); opacity: .45; }
-  100% { transform: scale(2.1); opacity: 0; }
-}
+.hotspot.active .hotspot-label { opacity: 1; }
 
 /* ---------- 玻璃系统 ---------- */
 /* 最外层容器：顶栏/左栏/右栏/Dock/抽屉/Tooltip/弹窗 */
@@ -165,9 +170,18 @@ a { color: inherit; text-decoration: none; }
 .tab-shell > button.active { color: #fff; font-weight: 600; }
 
 /* ---------- 左侧栏 ---------- */
-#left-panel { position: fixed; left: 12px; top: 76px; bottom: 76px; width: 260px; z-index: 20; }
+#left-panel {
+  position: fixed; left: 12px; top: 76px; bottom: 76px; width: 260px; z-index: 20;
+  transition: transform 300ms var(--ease-panel), opacity 300ms var(--ease-panel), visibility 0s 0s;
+  will-change: transform, opacity;
+}
+#left-panel.collapsed {
+  transform: translateX(calc(-100% - 16px)); opacity: 0; pointer-events: none; visibility: hidden;
+  transition: transform 300ms var(--ease-panel), opacity 300ms var(--ease-panel), visibility 0s 300ms;
+}
 #left-panel .glass-scroll { padding: 12px; }
-.panel-title { color: var(--text-3); font-size: 11px; letter-spacing: 1px; margin: 2px 4px 10px; }
+.panel-head-row { display: flex; justify-content: space-between; align-items: center; margin: 2px 4px 10px; }
+.panel-title { color: var(--text-3); font-size: 11px; letter-spacing: 1px; }
 #entity-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
 .entity-row {
   display: flex; justify-content: space-between; align-items: center;
@@ -184,16 +198,24 @@ a { color: inherit; text-decoration: none; }
 /* ---------- 右侧栏 ---------- */
 #right-panel {
   position: fixed; right: 12px; top: 76px; bottom: 76px; width: 360px; z-index: 20;
-  transform: translateX(24px); opacity: 0; pointer-events: none;
-  transition: transform 220ms var(--ease-panel), opacity 220ms var(--ease-panel);
+  transform: translateX(24px); opacity: 0; visibility: hidden; pointer-events: none;
+  transition: transform 220ms var(--ease-panel), opacity 220ms var(--ease-panel), visibility 0s 220ms;
   will-change: transform, opacity;
 }
 #right-panel.open {
-  transform: none; opacity: 1; pointer-events: auto;
-  transition-duration: 320ms;
+  transform: none; opacity: 1; visibility: visible; pointer-events: auto;
+  transition-duration: 320ms, 320ms, 0s;
+  transition-delay: 0s, 0s, 0s;
+}
+/* 收起 ≠ 关闭：只隐藏，数据状态保留 */
+#right-panel.collapsed {
+  transform: translateX(calc(100% + 16px)); opacity: 0; visibility: hidden; pointer-events: none;
+  transition-duration: 300ms, 300ms, 0s;
+  transition-delay: 0s, 0s, 300ms;
 }
 #right-panel .glass-scroll { padding: 16px; }
 .rp-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.rp-actions { display: flex; gap: 6px; }
 .rp-eyebrow { color: var(--text-3); font-size: 11px; letter-spacing: 1px; margin-bottom: 4px; }
 .rp-head h2 { font-size: 19px; font-weight: 600; }
 .icon-btn {
@@ -232,6 +254,8 @@ a { color: inherit; text-decoration: none; }
   position: fixed; bottom: 12px; left: 0; right: 0; margin: 0 auto; width: max-content;
   display: flex; align-items: center; gap: 6px;
   padding: 6px 10px; border-radius: 999px; z-index: 25;
+  transition: transform 300ms var(--ease-panel), opacity 300ms var(--ease-panel), visibility 0s 0s;
+  will-change: transform, opacity;
 }
 .dock-entry { padding: 6px 14px; border-radius: 999px; color: var(--text-2); font-size: 12px; }
 .dock-entry.active {
@@ -264,6 +288,48 @@ a { color: inherit; text-decoration: none; }
 .quote-table td:nth-child(2), .quote-table td:nth-child(3),
 .quote-table th:nth-child(2), .quote-table th:nth-child(3),
 .quote-table td:last-child, .quote-table th:last-child { text-align: right; }
+
+/* ---------- 底部栏收起：Dock 与抽屉一起向下隐藏 ---------- */
+body.bottom-collapsed #dock {
+  transform: translateY(calc(100% + 16px)); opacity: 0; pointer-events: none; visibility: hidden;
+  transition: transform 300ms var(--ease-panel), opacity 300ms var(--ease-panel), visibility 0s 300ms;
+}
+body.bottom-collapsed #drawer {
+  transform: translateY(calc(100% + 88px)); opacity: 0; pointer-events: none; visibility: hidden;
+  transition: transform 300ms var(--ease-panel), opacity 300ms var(--ease-panel), visibility 0s 300ms;
+}
+
+/* ---------- 收起把手（独立于面板，不随面板滑出） ---------- */
+.collapse-handle {
+  position: fixed; z-index: 28;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-2); font-size: 12px; letter-spacing: 1px; cursor: pointer;
+  opacity: 0; pointer-events: none; visibility: hidden;
+  transition: transform 300ms var(--ease-panel), opacity 300ms var(--ease-panel), visibility 0s 300ms;
+}
+.collapse-handle.show {
+  opacity: 1; pointer-events: auto; visibility: visible;
+  transition: transform 300ms var(--ease-panel), opacity 300ms var(--ease-panel), visibility 0s 0s;
+}
+.collapse-handle:hover { color: var(--text); }
+#left-handle {
+  left: 0; top: 50%; margin-top: -44px; width: 30px; height: 88px;
+  border-radius: 0 16px 16px 0; writing-mode: vertical-rl;
+  transform: translateX(-105%);
+}
+#left-handle.show { transform: none; }
+#right-handle {
+  right: 0; top: 50%; margin-top: -44px; width: 30px; height: 88px;
+  border-radius: 16px 0 0 16px; writing-mode: vertical-rl;
+  transform: translateX(105%);
+}
+#right-handle.show { transform: none; }
+#bottom-handle {
+  bottom: 12px; left: 0; right: 0; margin: 0 auto; width: max-content; height: 34px; padding: 0 18px;
+  border-radius: 999px;
+  transform: translateY(18px);
+}
+#bottom-handle.show { transform: none; }
 
 /* ---------- Tooltip ---------- */
 #tooltip {
@@ -298,12 +364,20 @@ a { color: inherit; text-decoration: none; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); border-radius: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 
-/* ---------- reduced motion：取消位移/脉冲/镜头动画，仅留 ≤120ms 透明度 ---------- */
+/* ---------- reduced motion：取消位移动画，直接切换，仅留 ≤120ms 透明度 ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .hotspot .pulse { animation: none; }
   .tab-ink { transition: none; will-change: auto; }
-  #right-panel, #drawer { transition: opacity 120ms ease; will-change: auto; }
-  #right-panel, #right-panel.open, #drawer, #drawer.open { transform: none; }
+  #right-panel, #left-panel, #drawer, #dock, .collapse-handle,
+  body.bottom-collapsed #dock, body.bottom-collapsed #drawer {
+    transition: opacity 120ms ease, visibility 0s 0s;
+    will-change: auto;
+  }
+  #right-panel, #right-panel.open, #right-panel.collapsed,
+  #left-panel, #left-panel.collapsed,
+  #drawer, #drawer.open,
+  body.bottom-collapsed #dock, body.bottom-collapsed #drawer,
+  .collapse-handle, .collapse-handle.show { transform: none; }
   .gh::after { transition-duration: 100ms; }
   .country { transition: none; }
+  .hotspot-label { transition-duration: 100ms; }
 }

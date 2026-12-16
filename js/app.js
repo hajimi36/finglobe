@@ -14,6 +14,10 @@
     marketType: 'stock',
     marketRegion: 'global',
     timeRange: '1D',
+    // 收起状态独立存放：只改可见性，不改数据状态
+    leftCollapsed: false,
+    rightCollapsed: false,
+    bottomCollapsed: false,
   };
 
   const ENTITY_ORDER = ['global', 'CN', 'US', 'asia', 'europe', 'africa', 'north-america', 'south-america', 'oceania'];
@@ -42,7 +46,8 @@
 
   function selectEntity(id) {
     state.selected = id;
-    state.rightPanelOpen = true; // 右栏关闭时，点击国家/热点/左栏自动重新打开
+    state.rightPanelOpen = true;  // 右栏关闭时，点击国家/热点/左栏自动重新打开
+    state.rightCollapsed = false; // 右栏收起时同样自动展开
     window.MapView.flyTo(id);
     update();
   }
@@ -68,6 +73,7 @@
     state.marketRegion = region;
     state.selected = D.REGION_TO_ENTITY[region]; // 地图镜头 / 左栏 / 右栏同步
     state.rightPanelOpen = true;
+    state.rightCollapsed = false;
     window.MapView.flyTo(state.selected); // 抽屉保持展开
     update();
   }
@@ -143,6 +149,13 @@
     $('#zoom-in').addEventListener('click', () => window.MapView.zoomIn());
     $('#zoom-out').addEventListener('click', () => window.MapView.zoomOut());
     $('#zoom-reset').addEventListener('click', () => window.MapView.reset());
+    // 收起/展开：只切换可见性，不动数据状态
+    $('#left-collapse').addEventListener('click', () => { state.leftCollapsed = true; update(); });
+    $('#right-collapse').addEventListener('click', () => { state.rightCollapsed = true; update(); });
+    $('#bottom-collapse').addEventListener('click', () => { state.bottomCollapsed = true; update(); });
+    $('#left-handle').addEventListener('click', () => { state.leftCollapsed = false; update(); });
+    $('#right-handle').addEventListener('click', () => { state.rightCollapsed = false; state.rightPanelOpen = true; update(); });
+    $('#bottom-handle').addEventListener('click', () => { state.bottomCollapsed = false; update(); });
   }
 
   /* ---------- 渲染（全部由 state 派生） ---------- */
@@ -153,9 +166,26 @@
     renderRight();
     renderDock();
     renderDrawer();
+    renderCollapsed();
     window.MapView.setSelected(state.selected);
     moveInk($('#range-tabs'));
     moveInk($('#region-tabs'));
+  }
+
+  /* 收起状态 → 可见性；selected / marketType / marketRegion 等保持不变 */
+  function renderCollapsed() {
+    $('#left-panel').classList.toggle('collapsed', state.leftCollapsed);
+    $('#right-panel').classList.toggle('collapsed', state.rightCollapsed);
+    document.body.classList.toggle('bottom-collapsed', state.bottomCollapsed);
+    $('#left-handle').classList.toggle('show', state.leftCollapsed);
+    $('#right-handle').classList.toggle('show', state.rightCollapsed);
+    $('#bottom-handle').classList.toggle('show', state.bottomCollapsed);
+    const pairs = [
+      ['#left-collapse', state.leftCollapsed], ['#left-handle', state.leftCollapsed],
+      ['#right-collapse', state.rightCollapsed], ['#right-handle', state.rightCollapsed],
+      ['#bottom-collapse', state.bottomCollapsed], ['#bottom-handle', state.bottomCollapsed],
+    ];
+    for (const [sel, collapsed] of pairs) $(sel).setAttribute('aria-expanded', String(!collapsed));
   }
 
   function renderLeft() {

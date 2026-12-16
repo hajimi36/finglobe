@@ -79,7 +79,6 @@ window.MapView = (() => {
     svg.append('rect').attr('class', 'ocean').attr('width', W).attr('height', H);
 
     gMap = svg.append('g').attr('class', 'gmap');
-    gMap.append('path').attr('class', 'graticule').attr('d', path(d3.geoGraticule10()));
 
     gMap.append('g').attr('class', 'countries')
       .selectAll('path').data(features).join('path')
@@ -92,8 +91,8 @@ window.MapView = (() => {
       .each(function () {
         const g = d3.select(this);
         g.append('circle').attr('class', 'hit').attr('r', 14); // 命中区域 28px
-        g.append('circle').attr('class', 'pulse').attr('r', 4.5); // 脉冲环：只动 opacity/scale
-        g.append('circle').attr('class', 'dot').attr('r', 4.5);
+        g.append('circle').attr('class', 'dot').attr('r', 4);
+        g.append('text').attr('class', 'hotspot-label').attr('x', 9).attr('y', 4).text(d => d.name);
       });
 
     zoom = d3.zoom()
