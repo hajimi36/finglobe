@@ -134,9 +134,10 @@ window.MapView = (() => {
     });
   }
 
+  /* Tooltip 显隐：用 .show 类驱动（进入 decelerate 300ms / 退出 accelerate 200ms，CSS motion token） */
   function showTip(text, x, y) {
     tooltip.textContent = text;
-    tooltip.hidden = false;
+    tooltip.classList.add('show');
     const r = tooltip.getBoundingClientRect();
     let left = x + 14, top = y + 14;
     if (left + r.width > window.innerWidth - 8) left = x - r.width - 14;
@@ -144,7 +145,7 @@ window.MapView = (() => {
     tooltip.style.left = left + 'px';
     tooltip.style.top = top + 'px';
   }
-  function hideTip() { tooltip.hidden = true; }
+  function hideTip() { tooltip.classList.remove('show'); }
 
   // 镜头飞行：450ms ease-out；全球 = 复位
   function flyTo(id) {
