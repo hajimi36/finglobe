@@ -8,6 +8,12 @@
     "cn-pbc": [
       {"url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/2986536/index.html"}
     ],
+    "hk-censtatd": [
+      {"url": "https://www.censtatd.gov.hk/data/en/press_release/rss.xml", "kind": "data"}
+    ],
+    "hk-sfc": [
+      {"url": "https://www.sfc.hk/en/RSS-Feeds/Press-releases", "kind": "policy"}
+    ],
     "us-fed": [
       {"url": "https://www.federalreserve.gov/feeds/press_all.xml"}
     ],
@@ -30,6 +36,9 @@
     "uk-hmt": [
       {"url": "https://www.gov.uk/government/organisations/hm-treasury.atom"}
     ],
+    "ae-dfsa": [
+      {"url": "https://www.dfsa.ae/rss", "kind": "policy"}
+    ],
     "eu-ecb": [
       {"url": "https://www.ecb.europa.eu/rss/press.html"}
     ],
@@ -38,6 +47,15 @@
     ],
     "jp-boj": [
       {"url": "https://www.boj.or.jp/en/rss/whatsnew.xml"}
+    ],
+    "lu-bcl": [
+      {"url": "https://www.bcl.lu/en/support/rss/00_rssfeed.rss"}
+    ],
+    "lu-cssf": [
+      {"url": "https://www.cssf.lu/en/feed/publications?content_type=press-release", "kind": "policy"}
+    ],
+    "lu-mfin": [
+      {"url": "https://mfin.gouvernement.lu/en/actualites.rss", "kind": "policy"}
     ],
     "de-bundesbank": [
       {"url": "https://www.bundesbank.de/service/rss/en/633306/feed.rss"}
@@ -68,6 +86,10 @@
     ]
   },
   "apis": {
+    "hk-hkma": {
+      "type": "hkma_press",
+      "url": "https://api.hkma.gov.hk/public/press-releases?lang=en&offset=0"
+    },
     "us-federal-register": {
       "type": "federal_register",
       "url": "https://www.federalregister.gov/api/v1/documents.json",

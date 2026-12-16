@@ -83,11 +83,11 @@ window.FG = (() => {
     { name: '巴黎',     lon: 2.35,    lat: 48.86,  target: 'c:250' },
     { name: '上海',     lon: 121.47,  lat: 31.23,  target: 'c:156' },
     { name: '深圳',     lon: 114.06,  lat: 22.54,  target: 'c:156' },
-    { name: '香港',     lon: 114.17,  lat: 22.32,  target: 'c:156' },
+    { name: '香港',     lon: 114.17,  lat: 22.32,  target: 'c:344' },
     { name: '东京',     lon: 139.69,  lat: 35.69,  target: 'c:392' },
     { name: '新加坡',   lon: 103.85,  lat: 1.29,   target: 'c:702' },
     { name: '悉尼',     lon: 151.21,  lat: -33.87, target: 'c:036' },
-    { name: '迪拜',     lon: 55.27,   lat: 25.20,  target: 'asia' },
+    { name: '迪拜',     lon: 55.27,   lat: 25.20,  target: 'c:784' },
     { name: '圣保罗',   lon: -46.63,  lat: -23.55, target: 'c:076' },
   ];
 

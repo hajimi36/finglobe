@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "note": "官方一级来源目录：仅收录各国政府部门、统计机构、中央银行、监管机构及官方国际组织的网站入口，不包含媒体、自媒体、商业数据库和聚合站。仅提供目录与跳转，不采集页面内容；使用数据前请核对各来源官网的条款与许可。",
   "items": [
     {"id": "worldbank", "name": "世界银行公开数据", "name_en": "World Bank Open Data", "country": "国际组织", "region": "global", "type": "international", "url": "https://data.worldbank.org/", "language": "英语"},
@@ -96,6 +96,24 @@
     {"id": "ke-knbs", "name": "肯尼亚国家统计局", "name_en": "Kenya National Bureau of Statistics", "country": "肯尼亚", "region": "africa", "type": "statistics", "url": "https://www.knbs.or.ke/", "language": "英语"},
     {"id": "ke-cbk", "name": "肯尼亚中央银行", "name_en": "Central Bank of Kenya", "country": "肯尼亚", "region": "africa", "type": "central-bank", "url": "https://www.centralbank.go.ke/", "language": "英语"},
     {"id": "eg-capmas", "name": "埃及中央公共动员与统计局", "name_en": "CAPMAS", "country": "埃及", "region": "africa", "type": "statistics", "url": "https://www.capmas.gov.eg/", "language": "阿拉伯语/英语"},
-    {"id": "eg-cbe", "name": "埃及中央银行", "name_en": "Central Bank of Egypt", "country": "埃及", "region": "africa", "type": "central-bank", "url": "https://www.cbe.org.eg/en", "language": "英语/阿拉伯语"}
-  ]
+    {"id": "eg-cbe", "name": "埃及中央银行", "name_en": "Central Bank of Egypt", "country": "埃及", "region": "africa", "type": "central-bank", "url": "https://www.cbe.org.eg/en", "language": "英语/阿拉伯语"},
+    {"id": "hk-censtatd", "name": "香港政府统计处", "name_en": "Census and Statistics Department", "country": "香港", "region": "asia", "type": "statistics", "url": "https://www.censtatd.gov.hk/en/", "language": "中文/英文"},
+    {"id": "hk-hkma", "name": "香港金融管理局", "name_en": "Hong Kong Monetary Authority", "country": "香港", "region": "asia", "type": "central-bank", "url": "https://www.hkma.gov.hk/eng/", "language": "中文/英文"},
+    {"id": "hk-sfc", "name": "香港证券及期货事务监察委员会", "name_en": "Securities and Futures Commission", "country": "香港", "region": "asia", "type": "regulator", "url": "https://www.sfc.hk/en/", "language": "中文/英文"},
+    {"id": "hk-fstb", "name": "香港财经事务及库务局", "name_en": "Financial Services and the Treasury Bureau", "country": "香港", "region": "asia", "type": "policy", "url": "https://www.fstb.gov.hk/en/", "language": "中文/英文"},
+    {"id": "ae-fcsc", "name": "阿联酋联邦竞争力与统计中心", "name_en": "Federal Competitiveness and Statistics Centre", "country": "阿联酋", "region": "asia", "type": "statistics", "url": "https://fcsc.gov.ae/en-us", "language": "英语/阿拉伯语"},
+    {"id": "ae-cbuae", "name": "阿联酋中央银行", "name_en": "Central Bank of the UAE", "country": "阿联酋", "region": "asia", "type": "central-bank", "url": "https://centralbank.ae/en/", "language": "英语/阿拉伯语"},
+    {"id": "ae-cma", "name": "阿联酋资本市场管理局", "name_en": "UAE Capital Market Authority", "country": "阿联酋", "region": "asia", "type": "regulator", "url": "https://www.uaecma.gov.ae/en/home", "language": "英语/阿拉伯语"},
+    {"id": "ae-dfsa", "name": "迪拜金融服务管理局", "name_en": "Dubai Financial Services Authority", "country": "阿联酋", "region": "asia", "type": "regulator", "url": "https://www.dfsa.ae/", "language": "英语"},
+    {"id": "ae-mof", "name": "阿联酋财政部", "name_en": "Ministry of Finance of the UAE", "country": "阿联酋", "region": "asia", "type": "policy", "url": "https://mof.gov.ae/en/", "language": "英语/阿拉伯语"},
+    {"id": "lu-statec", "name": "卢森堡统计局", "name_en": "STATEC", "country": "卢森堡", "region": "europe", "type": "statistics", "url": "https://statistiques.public.lu/en.html", "language": "法语/英语"},
+    {"id": "lu-bcl", "name": "卢森堡中央银行", "name_en": "Banque centrale du Luxembourg", "country": "卢森堡", "region": "europe", "type": "central-bank", "url": "https://www.bcl.lu/en/", "language": "法语/英语"},
+    {"id": "lu-cssf", "name": "卢森堡金融业监管委员会", "name_en": "Commission de Surveillance du Secteur Financier", "country": "卢森堡", "region": "europe", "type": "regulator", "url": "https://www.cssf.lu/en/", "language": "法语/英语"},
+    {"id": "lu-mfin", "name": "卢森堡财政部", "name_en": "Ministry of Finance of Luxembourg", "country": "卢森堡", "region": "europe", "type": "policy", "url": "https://mfin.gouvernement.lu/en.html", "language": "法语/英语"},
+    {"id": "ie-cso", "name": "爱尔兰中央统计局", "name_en": "Central Statistics Office", "country": "爱尔兰", "region": "europe", "type": "statistics", "url": "https://www.cso.ie/en/", "language": "英语"},
+    {"id": "ie-cbi", "name": "爱尔兰中央银行", "name_en": "Central Bank of Ireland", "country": "爱尔兰", "region": "europe", "type": "central-bank", "url": "https://www.centralbank.ie/", "language": "英语"},
+    {"id": "ie-finance", "name": "爱尔兰财政部", "name_en": "Department of Finance", "country": "爱尔兰", "region": "europe", "type": "policy", "url": "https://www.gov.ie/en/department-of-finance/", "language": "英语"},
+    {"id": "ie-ntma", "name": "爱尔兰国家财政管理局", "name_en": "National Treasury Management Agency", "country": "爱尔兰", "region": "europe", "type": "policy", "url": "https://www.ntma.ie/", "language": "英语"}
+  ],
+  "finance_order": ["美国", "英国", "香港", "新加坡", "中国", "日本", "瑞士", "德国", "法国", "欧盟", "加拿大", "澳大利亚", "荷兰", "韩国", "阿联酋", "卢森堡", "爱尔兰", "印度", "巴西", "意大利", "西班牙", "瑞典", "墨西哥", "南非", "沙特阿拉伯", "土耳其", "俄罗斯", "波兰", "印度尼西亚", "泰国", "马来西亚", "新西兰", "越南", "菲律宾", "阿根廷", "尼日利亚", "肯尼亚", "埃及"]
 }

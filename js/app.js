@@ -38,11 +38,8 @@
     bottomCollapsed: false,
   };
 
-  const REGION_LABEL = {
-    global: '国际组织', asia: '亚洲', europe: '欧洲', africa: '非洲',
-    'north-america': '北美洲', 'south-america': '南美洲', oceania: '大洋洲',
-  };
-  const REGION_ORDER = ['asia', 'europe', 'africa', 'north-america', 'south-america', 'oceania'];
+  const FINANCE_ORDER = Array.isArray(SRC.finance_order) ? SRC.finance_order : [];
+  const FINANCE_RANK = new Map(FINANCE_ORDER.map((name, i) => [name, i]));
   const SOURCE_TYPE_ORDER = ['statistics', 'central-bank', 'policy', 'regulator', 'international'];
   const TYPE_LABEL = {
     global: '全球官方来源', country: '国家官方来源',
@@ -289,18 +286,17 @@
       <span class="er-name">全球</span>
       <span class="er-right"><b>${SOURCES.length}</b><i class="er-cnt">机构</i></span>
     </li>`;
-    for (const region of REGION_ORDER) {
-      const rows = Array.from(COUNTRY_MAP.values())
-        .filter(g => g.region === region)
-        .sort((a, b) => collator.compare(a.name, b.name));
-      if (!rows.length) continue;
-      html += `<li class="left-group-title"><span>${REGION_LABEL[region]}</span><i>${rows.length}</i></li>`;
-      html += rows.map(g => `<li class="entity-row country-row glass-sub gh" data-place="${g.key}"
-        tabindex="0" role="button" aria-label="查看${g.name}的政府机构，共 ${g.sources.length} 家">
-        <span class="er-name">${g.name}</span>
-        <span class="er-right"><b>${g.sources.length}</b><i class="er-cnt">机构</i></span>
-      </li>`).join('');
-    }
+    const rows = Array.from(COUNTRY_MAP.values()).filter(g => g.key !== 'intl');
+    rows.sort((a, b) => {
+      const ra = FINANCE_RANK.has(a.name) ? FINANCE_RANK.get(a.name) : 10000;
+      const rb = FINANCE_RANK.has(b.name) ? FINANCE_RANK.get(b.name) : 10000;
+      return (ra - rb) || collator.compare(a.name, b.name);
+    });
+    html += rows.map(g => `<li class="entity-row country-row glass-sub gh" data-place="${g.key}"
+      tabindex="0" role="button" aria-label="查看${g.name}的政府机构，共 ${g.sources.length} 家">
+      <span class="er-name">${g.name}</span>
+      <span class="er-right"><b>${g.sources.length}</b><i class="er-cnt">机构</i></span>
+    </li>`).join('');
     const intl = COUNTRY_MAP.get('intl');
     if (intl) {
       html += '<li class="left-separator" role="presentation"></li>';

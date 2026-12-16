@@ -184,8 +184,22 @@ def fetch_feed(url: str, timeout: int = 25):
 
 
 def fetch_api(source_id: str, spec: dict, now_utc: datetime):
-    if spec.get("type") != "federal_register":
-        raise ValueError("unsupported api type: %r" % spec.get("type"))
+    kind = spec.get("type")
+    if kind == "hkma_press":
+        r = requests.get(spec["url"], headers=UA, timeout=25)
+        r.raise_for_status()
+        payload = r.json()
+        out = []
+        for row in payload.get("result", {}).get("records", []):
+            title = clean_text(row.get("title") or "")
+            url = row.get("link") or ""
+            date = parse_date(row.get("date") or "")
+            if not title or not date:
+                continue
+            out.append({"title": title, "url": url, "published": date})
+        return out
+    if kind != "federal_register":
+        raise ValueError("unsupported api type: %r" % kind)
     per_page = int(spec.get("per_page", 5))
     days = int(spec.get("days", 365))
     since = (now_utc - timedelta(days=days)).strftime("%Y-%m-%d")

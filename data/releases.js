@@ -1,10 +1,11 @@
 /* FinGlobe 自动生成，请勿手工编辑；配置源 pipeline/release_feeds.json，由 pipeline/fetch_releases.py 生成 */
 window.RELEASES_DATA = {
-  "updated_at": "2026-12-17T00:43:56",
+  "updated_at": "2026-12-17T01:04:28",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；其余机构由前端展示官网入口。",
-  "feed_count": 22,
-  "ok_count": 22,
+  "feed_count": 29,
+  "ok_count": 29,
   "configured_sources": [
+    "ae-dfsa",
     "br-bcb",
     "ca-boc",
     "cn-nbs",
@@ -12,9 +13,15 @@ window.RELEASES_DATA = {
     "de-bundesbank",
     "eu-ecb",
     "eu-esma",
+    "hk-censtatd",
+    "hk-hkma",
+    "hk-sfc",
     "it-istat",
     "jp-boj",
     "kr-bok",
+    "lu-bcl",
+    "lu-cssf",
+    "lu-mfin",
     "nz-rbnz",
     "se-riksbank",
     "uk-boe",
@@ -29,6 +36,30 @@ window.RELEASES_DATA = {
     "wto"
   ],
   "items": [
+    {
+      "id": "158ecfa0f3ed463f",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Park homes: reasons for commission payments",
+      "url": "https://www.gov.uk/government/calls-for-evidence/park-homes-reasons-for-commission-payments",
+      "published_at": "2026-12-16T16:47:29+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "cd16600c5ff63a96",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Provisional tariff imposed on US imports of LLDPE",
+      "url": "https://www.gov.uk/government/news/provisional-tariff-imposed-on-us-imports-of-lldpe",
+      "published_at": "2026-12-16T16:47:15+00:00",
+      "kind": "news"
+    },
     {
       "id": "ae963a1249ad9dbb",
       "source_id": "uk-gov",
@@ -50,31 +81,7 @@ window.RELEASES_DATA = {
       "region": "europe",
       "title": "Britain backs business: London chosen for landmark Kazakh and Uzbek listings worth up to £65bn",
       "url": "https://www.gov.uk/government/news/britain-backs-business-london-chosen-for-landmark-kazakh-and-uzbek-listings-worth-up-to-65bn",
-      "published_at": "2026-12-16T16:16:35+00:00",
-      "kind": "news"
-    },
-    {
-      "id": "46cefbb2b1b0e9d1",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Russia is escalating its war, not winding it down: UK statement to the FSC",
-      "url": "https://www.gov.uk/government/speeches/russia-is-escalating-its-war-not-winding-it-down-uk-statement-to-the-fsc",
-      "published_at": "2026-12-16T16:08:26+00:00",
-      "kind": "news"
-    },
-    {
-      "id": "545b9ef2717c74c4",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Revised notice to improve: TEC Partnership",
-      "url": "https://www.gov.uk/government/publications/notice-to-improve-tec-partnership",
-      "published_at": "2026-12-16T16:00:01+00:00",
+      "published_at": "2026-12-16T16:16:00+00:00",
       "kind": "news"
     },
     {
@@ -171,6 +178,18 @@ window.RELEASES_DATA = {
       "title": "Announcement of the publication of the Governor's interview transcript",
       "url": "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview",
       "published_at": "2026-12-16T10:00:00+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "ba539c9bf2e63a43",
+      "source_id": "lu-cssf",
+      "source_name": "卢森堡金融业监管委员会",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Opening of the Indian market to the distribution of Luxembourg investment funds",
+      "url": "https://www.cssf.lu/en/2026/12/opening-of-the-indian-market-to-the-distribution-of-luxembourg-investment-funds/",
+      "published_at": "2026-12-16T09:40:40+00:00",
       "kind": "policy"
     },
     {
@@ -294,6 +313,18 @@ window.RELEASES_DATA = {
       "kind": "policy"
     },
     {
+      "id": "bea7d93775f98659",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "HKMCA and Lok Sin Tong Collaborate on Public Education Activities to Promote Retirement Planning",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261216-3/",
+      "published_at": "2026-12-16T00:00:00+00:00",
+      "kind": "data"
+    },
+    {
       "id": "49d9791fce7a25d8",
       "source_id": "us-federal-register",
       "source_name": "美国联邦公报",
@@ -414,6 +445,18 @@ window.RELEASES_DATA = {
       "kind": "policy"
     },
     {
+      "id": "5a3ecb6d3a070a19",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Thematic Household Survey Report No. 88 published",
+      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=6933&r=rss",
+      "published_at": "2026-12-15T16:00:00+00:00",
+      "kind": "data"
+    },
+    {
       "id": "aad02cf1a02ad355",
       "source_id": "ca-boc",
       "source_name": "加拿大银行",
@@ -498,6 +541,54 @@ window.RELEASES_DATA = {
       "kind": "data"
     },
     {
+      "id": "49152c79712dd776",
+      "source_id": "hk-sfc",
+      "source_name": "香港证券及期货事务监察委员会",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "SFC bans Pun Ko Fung for life for serious misconduct",
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR213",
+      "published_at": "2026-12-15T08:43:16+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "a33634bfc557600c",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "HKEX and HKMA launch digital payment solution for derivatives After-Hours Trading",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261215-5/",
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "c8f2084ee1fd7c68",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Exchange Fund Bills Tender Results",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261215-4/",
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "07000e76e69306f2",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "HKMA and ICC sign agreement to establish global trade finance hub in Hong Kong",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261215-3/",
+      "published_at": "2026-12-15T00:00:00+00:00",
+      "kind": "data"
+    },
+    {
       "id": "9992004cf2c7474d",
       "source_id": "jp-boj",
       "source_name": "日本银行",
@@ -544,6 +635,42 @@ window.RELEASES_DATA = {
       "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121514500148849/index.html",
       "published_at": "2026-12-14T16:00:00+00:00",
       "kind": "data"
+    },
+    {
+      "id": "012956fc62dda466",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Results of 2026 Annual Survey of Companies in Hong Kong with Parent Companies Located outside Hong Kong",
+      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=6931&r=rss",
+      "published_at": "2026-12-14T16:00:00+00:00",
+      "kind": "data"
+    },
+    {
+      "id": "293a8a84fe870031",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "New feature article “Hong Kong’s Air Cargo Statistics, 2016 to 2025” published",
+      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=6932&r=rss",
+      "published_at": "2026-12-14T16:00:00+00:00",
+      "kind": "data"
+    },
+    {
+      "id": "a4c1e58e9f4b4bbf",
+      "source_id": "lu-cssf",
+      "source_name": "卢森堡金融业监管委员会",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Profit and loss account of credit institutions as at 30 September 2026 (only in French)",
+      "url": "https://www.cssf.lu/en/2026/12/profit-and-loss-account-of-credit-institutions-as-at-30-september-2026/",
+      "published_at": "2026-12-14T15:01:17+00:00",
+      "kind": "policy"
     },
     {
       "id": "ce7ec34e15878a41",
@@ -618,6 +745,18 @@ window.RELEASES_DATA = {
       "kind": "data"
     },
     {
+      "id": "5870d33aefe670b6",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Provisional statistics on index of industrial production and producer price index for manufacturing and waste management sectors for third quarter of 2026",
+      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5832&r=rss",
+      "published_at": "2026-12-13T16:00:00+00:00",
+      "kind": "data"
+    },
+    {
       "id": "6f70a16a69123420",
       "source_id": "us-sec",
       "source_name": "美国证券交易委员会",
@@ -664,6 +803,18 @@ window.RELEASES_DATA = {
       "url": "https://www.bundesbank.de/en/press/press-releases/german-balance-of-payments-in-october-2026-945124",
       "published_at": "2026-12-11T13:30:00+00:00",
       "kind": "data"
+    },
+    {
+      "id": "f9d9529c6741d3b7",
+      "source_id": "lu-mfin",
+      "source_name": "卢森堡财政部",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Le ministre des Finances, Gilles Roth, a participé à la réunion de l'Eurogroupe à Bruxelles le 10 décembre 2026.",
+      "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B10-roth-ue-conseil.html",
+      "published_at": "2026-12-11T13:28:32+00:00",
+      "kind": "policy"
     },
     {
       "id": "9328849292453686",
@@ -759,6 +910,18 @@ window.RELEASES_DATA = {
       "title": "RBNZ encourages New Zealanders to consider second banking relationship to strengthen resilience",
       "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/rbnz-encourages-new-zealanders-to-consider-second-banking-relationship-to-strengthen-resilience",
       "published_at": "2026-12-10T11:00:00+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "6ccf9a1dd1d6b50a",
+      "source_id": "hk-sfc",
+      "source_name": "香港证券及期货事务监察委员会",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "New speech by Kelvin Wong: Speech at the ceremony of HKEJ’s Listed Company Awards of Excellence 2026",
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR212",
+      "published_at": "2026-12-10T08:10:23+00:00",
       "kind": "policy"
     },
     {
@@ -858,6 +1021,42 @@ window.RELEASES_DATA = {
       "kind": "policy"
     },
     {
+      "id": "709b947ed1fb5132",
+      "source_id": "hk-sfc",
+      "source_name": "香港证券及期货事务监察委员会",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "SFC bans Xu Tao for 21 months",
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR210",
+      "published_at": "2026-12-09T08:30:42+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "07456d2077e72e05",
+      "source_id": "hk-sfc",
+      "source_name": "香港证券及期货事务监察委员会",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "New speech by Kelvin Wong: Panel Moderator’s Remarks at 2026 Global Forum on Private Pensions",
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR211",
+      "published_at": "2026-12-09T07:02:27+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "9224492b0aa1b9f5",
+      "source_id": "lu-mfin",
+      "source_name": "卢森堡财政部",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "9e réunion de la Commission intergouvernementale franco-luxembourgeoise pour le renforcement de la coopération transfrontalière",
+      "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B09-commission-intergouvernementale.html",
+      "published_at": "2026-12-08T23:00:00+00:00",
+      "kind": "policy"
+    },
+    {
       "id": "596d3499bf288cac",
       "source_id": "us-bea",
       "source_name": "美国经济分析局",
@@ -906,6 +1105,30 @@ window.RELEASES_DATA = {
       "kind": "data"
     },
     {
+      "id": "2edcf84abed1f2cf",
+      "source_id": "lu-mfin",
+      "source_name": "卢森堡财政部",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Participation de Gilles Roth à l'Economic Dialogue sur le label Finance Europe à Berlin",
+      "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B08-roth-berlin.html",
+      "published_at": "2026-12-08T08:06:18+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "ceb3cddeb771786c",
+      "source_id": "lu-mfin",
+      "source_name": "卢森堡财政部",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "\"Grâce à la réforme fiscale, nous voulons faire en sorte que le travail soit davantage récompensé\"",
+      "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Binterviews%2B2026%2B12-decembre%2B04-roth-impots.html",
+      "published_at": "2026-12-04T08:00:00+00:00",
+      "kind": "policy"
+    },
+    {
       "id": "618fd658d5f13da0",
       "source_id": "us-bea",
       "source_name": "美国经济分析局",
@@ -915,6 +1138,66 @@ window.RELEASES_DATA = {
       "title": "GDP by County and Personal Income by County, 2025",
       "url": "http://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
       "published_at": "2026-12-02T13:30:00+00:00",
+      "kind": "data"
+    },
+    {
+      "id": "36c4111dd9815deb",
+      "source_id": "lu-cssf",
+      "source_name": "卢森堡金融业监管委员会",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Global situation of undertakings for collective investment at the end of October 2026",
+      "url": "https://www.cssf.lu/en/2026/12/global-situation-of-undertakings-for-collective-investment-at-the-end-of-october-2026/",
+      "published_at": "2026-12-02T09:53:01+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "4dff5281f3a47c8d",
+      "source_id": "lu-bcl",
+      "source_name": "卢森堡中央银行",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Taux d'intérêt",
+      "url": "http://www.bcl.lu/en/Media-and-News/Press-releases/2026/12/taux/index.html",
+      "published_at": "2026-12-02T09:16:00+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "7dcee43c37e84937",
+      "source_id": "lu-bcl",
+      "source_name": "卢森堡中央银行",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Consumer confidence survey",
+      "url": "http://www.bcl.lu/en/Media-and-News/Press-releases/2026/12/enquete/index.html",
+      "published_at": "2026-12-01T08:55:00+00:00",
+      "kind": "data"
+    },
+    {
+      "id": "06a15d42e34f5477",
+      "source_id": "lu-bcl",
+      "source_name": "卢森堡中央银行",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Evolution of reserve requirement",
+      "url": "http://www.bcl.lu/en/Media-and-News/Press-releases/2026/11/reserves/index.html",
+      "published_at": "2026-11-30T09:44:00+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "2a373078acbb2ea7",
+      "source_id": "lu-bcl",
+      "source_name": "卢森堡中央银行",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Evolution of credit institutions’ balance sheet",
+      "url": "http://www.bcl.lu/en/Media-and-News/Press-releases/2026/11/somme/index.html",
+      "published_at": "2026-11-30T09:33:00+00:00",
       "kind": "data"
     },
     {
@@ -1002,6 +1285,18 @@ window.RELEASES_DATA = {
       "kind": "policy"
     },
     {
+      "id": "3dad9bafb2f1c331",
+      "source_id": "lu-cssf",
+      "source_name": "卢森堡金融业监管委员会",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Global situation of undertakings for collective investment at the end of September 2026",
+      "url": "https://www.cssf.lu/en/2026/11/global-situation-of-undertakings-for-collective-investment-at-the-end-of-september-2026/",
+      "published_at": "2026-11-04T08:08:59+00:00",
+      "kind": "policy"
+    },
+    {
       "id": "41496abb32a9d662",
       "source_id": "br-bcb",
       "source_name": "巴西中央银行",
@@ -1048,6 +1343,54 @@ window.RELEASES_DATA = {
       "url": "https://www.who.int/news/item/27-08-2020-new-who-technical-package-health-data-for-covid-19-response",
       "published_at": "2026-10-10T07:49:45+00:00",
       "kind": "data"
+    },
+    {
+      "id": "bf50d86ffaf215f0",
+      "source_id": "ae-dfsa",
+      "source_name": "迪拜金融服务管理局",
+      "country": "阿联酋",
+      "iso": "784",
+      "region": "asia",
+      "title": "Notice of Amendments to Legislation: October 2026",
+      "url": "https://www.dfsa.ae/news/notice-amendments-legislation-october-2026",
+      "published_at": "2026-10-01T14:23:47+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "776abdfa12700c4d",
+      "source_id": "ae-dfsa",
+      "source_name": "迪拜金融服务管理局",
+      "country": "阿联酋",
+      "iso": "784",
+      "region": "asia",
+      "title": "DFSA Chief Executive Mark Steward appointed Vice Chair of the International Organization of Securities Commissions’ Growth and Emerging Markets Committee",
+      "url": "https://www.dfsa.ae/news/dfsa-chief-executive-mark-steward-appointed-vice-chair-international-organization-securities-commissions-growth-and-emerging-mar",
+      "published_at": "2026-09-23T05:14:41+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "5491ca594256fab6",
+      "source_id": "ae-dfsa",
+      "source_name": "迪拜金融服务管理局",
+      "country": "阿联酋",
+      "iso": "784",
+      "region": "asia",
+      "title": "Ministry of Economy and Tourism, Capital Market Authority, and the DFSA launch first joint Quality Management audit inspections to strengthen capital markets financial oversight",
+      "url": "https://www.dfsa.ae/news/ministry-economy-and-tourism-capital-market-authority-and-dfsa-launch-first-joint-quality-management-audit-inspections-strengthe",
+      "published_at": "2026-05-06T08:16:50+00:00",
+      "kind": "policy"
+    },
+    {
+      "id": "245e48bb236cc931",
+      "source_id": "ae-dfsa",
+      "source_name": "迪拜金融服务管理局",
+      "country": "阿联酋",
+      "iso": "784",
+      "region": "asia",
+      "title": "DFSA announces temporary regulatory relief measures to support the DIFC financial services community",
+      "url": "https://www.dfsa.ae/news/dfsa-announces-temporary-regulatory-relief-measures-support-difc-financial-services-community",
+      "published_at": "2026-04-09T10:30:00+00:00",
+      "kind": "policy"
     }
   ]
 };
