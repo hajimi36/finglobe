@@ -44,9 +44,8 @@ window.Motion = (() => {
     render() {
       const p = this.value;
       const off = (1 - p) * this._dist() * this.dir;
-      /* 静止展开态不保留 transform：面板若有 transform 会成为 CSS backdrop root，
-         其子层 .glass-refract 的 backdrop-filter 只能采样 root 内部，导致地图重绘时
-         折射层错位/出现暗块。仅运动中（配 .is-moving 关闭折射）或停在被收起的屏外位置时写 transform。 */
+      /* 静止展开态不保留 transform：面板静止时保持无 transform 的普通层，
+         仅运动中（配 .is-moving）或停在被收起的屏外位置时写 transform。 */
       if (!this.moving && !this.dragging && Math.abs(off) < 0.01) {
         this.el.style.transform = '';
       } else {

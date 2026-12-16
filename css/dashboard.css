@@ -1,7 +1,6 @@
 /* ============================================================
  * Finglobe 世界地图财经看板 · 液态玻璃 + 浅色地图
- * 无高斯模糊：玻璃质感 = SVG 位移折射(backdrop-filter:url) + 位移折射纹理
- *                   + 边缘色散 + rim light + 鼠标跟随镜面高光
+ * 无高斯模糊、无实时 backdrop-filter：玻璃质感 = 自绘静态折射纹理 + 色散 + rim light + 跟随高光
  * ============================================================ */
 :root {
   --bg: #0B0F14;
@@ -49,8 +48,6 @@ body {
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 a { color: inherit; text-decoration: none; }
 
-.glass-defs { position: fixed; width: 0; height: 0; pointer-events: none; }
-
 /* 语义色只作用于数字、箭头和小标签 */
 .up { color: var(--up); }
 .down { color: var(--down); }
@@ -95,13 +92,13 @@ a { color: inherit; text-decoration: none; }
 .hotspot.active .hotspot-label { opacity: 1; }
 
 /* ---------- 液态玻璃系统 ----------
- * 每个玻璃面板有且仅有一个折射层 .glass-refract（比面板四周外扩 34px），
- * 由 .glass 的 overflow:hidden + border-radius 裁切。
- * 外扩安全边距 34px > 位移最大幅度(±20px)，可见区域永远采样在自绘层范围内，
- * 不会采到透明像素。旧实现直接在 .glass 上做 backdrop-filter：位移在面板边缘
- * 采样越界 → 透明 → 透出暗色页面底，形成“错误暗块”，现改为自绘折射层。
- * 不支持 backdrop-filter:url() 的浏览器忽略该声明，自动降级为
- * “半透明色调 + 位移折射纹理 + 边缘色散 + rim light”，不回退高斯模糊。 */
+ * 稳定液态玻璃：不使用任何实时 backdrop-filter / SVG 滤镜采样（避免底图重绘时
+ * 合成黑块）；玻璃质感由自绘静态层组成：
+ *   .glass-refract —— 半透明色调 + 位移折射纹理（feTurbulence+feDisplacementMap 生成的
+ *                     静态 data-URI 纹理，soft-light 混合；一次性解码，不随交互重算）
+ *   .glass::before —— 1px 斜向 rim light + 色散（冷暖色边）
+ *   .glass::after  —— 环境光 + 仅作用于指针所在面板的跟随高光
+ * 采用“纯色调 + 边缘高光 + 自绘折射纹理”稳定方案，不回退高斯模糊。 */
 .glass {
   position: relative;
   isolation: isolate;
@@ -117,33 +114,13 @@ a { color: inherit; text-decoration: none; }
   z-index: 0;
   pointer-events: none;
   border-radius: 18px;
+  /* 自绘静态液态玻璃层：不采样底图、不引用 SVG 滤镜（backdrop-filter 完全移除）。
+     background 中的 --liquid-tex 是离线一次性生成的位移折射纹理，交互/重绘时零重算。 */
   background:
     var(--liquid-tex) center / 100% 100% no-repeat,
     linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 44%, rgba(255, 255, 255, .08)),
     var(--glass-fill);
   background-blend-mode: soft-light, normal, normal;
-  -webkit-backdrop-filter: url(#fg-liquid) saturate(150%) brightness(1.04);
-  backdrop-filter: url(#fg-liquid) saturate(150%) brightness(1.04);
-}
-/* 面板弹簧/拖拽动画期间：折射临时降级为色调层（避免动画帧内重算折射掉帧/暗块），静止后自动恢复 */
-.is-moving > .glass-refract {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-/* 底图重绘期间（地图拖动 / 滚轮缩放 / 镜头飞行）：所有玻璃折射层临时降级为无折射色调层，
-   静止后恢复；避免底图重绘时折射错位/暗块，也避免拖动地图时侧栏折射画面跟着“滑动”的观感 */
-body.map-moving .glass-refract {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-/* 收起/隐藏态的玻璃不参与折射（不采样背景、不残留合成层） */
-#left-panel.collapsed > .glass-refract,
-#right-panel.collapsed > .glass-refract,
-#drawer:not(.open) > .glass-refract,
-body.bottom-collapsed #dock > .glass-refract,
-body.bottom-collapsed #drawer > .glass-refract {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 /* 数据面板：底色更实，保证正文对比度 */
 .glass-strong > .glass-refract {
