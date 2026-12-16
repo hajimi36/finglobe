@@ -27,6 +27,8 @@ window.MapView = (() => {
   let W, H, svg, gMap, gHot, projection, path, zoom;
   let features = [];
   let selected = 'global';
+  let hoverIso = null;            // 当前悬停国家 iso（用于玻璃折射快照同步）
+  let curT = d3.zoomIdentity;     // 当前 d3 zoom 变换（供 GlassFX 实时反算采样坐标）
   let onSelect = () => {};
   let tooltip;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -83,7 +85,7 @@ window.MapView = (() => {
     gMap.append('g').attr('class', 'countries')
       .selectAll('path').data(features).join('path')
       .attr('class', 'country')
-      .attr('d', d => path(d.f));
+      .attr('d', d => { d._d = path(d.f); d._p2d = null; return d._d; });
 
     gHot = svg.append('g').attr('class', 'hotspots');
     gHot.selectAll('g.hotspot').data(window.FG.HOTSPOTS).join('g')
@@ -100,8 +102,10 @@ window.MapView = (() => {
       .translateExtent([[0, 0], [W, H]])
       .on('start', () => setMapMoving(true))
       .on('zoom', e => {
+        curT = e.transform;
         gMap.attr('transform', e.transform);
         positionHotspots(e.transform);
+        if (window.GlassFX) window.GlassFX.markDirty(); // 玻璃内折射实时跟随地图平移/缩放
       })
       .on('end', () => setMapMoving(false));
     svg.call(zoom);
@@ -114,8 +118,12 @@ window.MapView = (() => {
         if (e.defaultPrevented) return; // 拖拽结束时抑制 click
         onSelect(COUNTRY_ENTITY[d.iso] || d.continent);
       })
+      .on('mouseenter', function (e, d) { hoverIso = d.iso; if (window.GlassFX) window.GlassFX.rebuild(); })
       .on('mousemove', function (e, d) { showTip(d.name, e.clientX, e.clientY); })
-      .on('mouseleave', hideTip);
+      .on('mouseleave', function (e, d) {
+        if (hoverIso !== null) { hoverIso = null; if (window.GlassFX) window.GlassFX.rebuild(); }
+        hideTip();
+      });
     gHot.selectAll('g.hotspot')
       .on('click', function (e, d) {
         e.stopPropagation();
@@ -126,7 +134,56 @@ window.MapView = (() => {
       .on('mouseleave', hideTip);
 
     positionHotspots(d3.zoomIdentity);
+    curT = d3.zoomIdentity;
     setSelected(selected);
+    initGlassFX();
+  }
+
+  /* ---------- GlassFX：实时背景折射（自绘离屏地图快照 + WebGL 位移采样，无 blur） ---------- */
+  function initGlassFX() {
+    if (!window.GlassFX) return;
+    const ok = window.GlassFX.attach({
+      getView: () => curT,
+      drawSnapshot: drawBaseSnapshot,
+    });
+    if (ok) window.GlassFX.rebuild();
+  }
+
+  /* 绘制基础地图快照（zoom=1 投影坐标，CSS px）：颜色/状态与页面 SVG 一致，供玻璃面板实时采样折射。
+     仅在地图样式（选中/悬停/尺寸）变化时重建；平移/缩放由着色器按 curT 反算，不需要重建。 */
+  function drawBaseSnapshot(ctx, w, h) {
+    ctx.fillStyle = '#DCE6EE';
+    ctx.fillRect(0, 0, w, h);
+    const isSel = iso => {
+      if (selected === 'global') return false;
+      if (selected === 'CN') return iso === '156';
+      if (selected === 'US') return iso === '840';
+      const f = features.find(x => x.iso === iso);
+      return !!f && f.continent === selected;
+    };
+    for (const d of features) {
+      if (!d._d) continue;
+      const p = d._p2d || (d._p2d = new Path2D(d._d));
+      const sel = isSel(d.iso);
+      ctx.fillStyle = '#F4F7FA';
+      ctx.fill(p);
+      if (d.iso === hoverIso) { ctx.fillStyle = '#FFFFFF'; ctx.fill(p); }
+      if (sel) { ctx.fillStyle = 'rgba(76,141,255,.20)'; ctx.fill(p); }
+      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = sel ? '#4C8DFF' : (d.iso === hoverIso ? 'rgba(21,38,58,.48)' : 'rgba(21,38,58,.16)');
+      ctx.stroke(p);
+    }
+    for (const s of (window.FG && window.FG.HOTSPOTS) || []) {
+      const p = projection([s.lon, s.lat]);
+      if (!p) continue;
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], 4, 0, Math.PI * 2);
+      ctx.fillStyle = s.target === selected ? '#4C8DFF' : '#5A6C80';
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.stroke();
+    }
   }
 
   function positionHotspots(t) {
@@ -204,6 +261,7 @@ window.MapView = (() => {
       return d.continent === id;
     });
     svg.selectAll('g.hotspot').classed('active', d => d.target === id);
+    if (window.GlassFX) window.GlassFX.rebuild(); // 选中态变化 → 重建折射快照
   }
 
   function zoomIn() { svg.transition().duration(200).call(zoom.scaleBy, 1.5); }

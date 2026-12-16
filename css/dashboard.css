@@ -91,6 +91,18 @@ a { color: inherit; text-decoration: none; }
 }
 .hotspot.active .hotspot-label { opacity: 1; }
 
+/* ---------- 实时玻璃折射层（GlassFX WebGL 叠加画布） ----------
+ * 位于地图之上、所有 .glass 面板之下；按各面板实时矩形绘制位移折射的地图内容。
+ * WebGL 不可用时（html.glass-fx-off）隐藏，面板仅保留自绘色调+纹理静态降级（无 blur）。 */
+#glass-fx {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  z-index: 5; pointer-events: none; display: block;
+}
+html.glass-fx-off #glass-fx { display: none; }
+
+/* 滚动态：面板内滚动时同步重绘折射采样区域 */
+.glass-scroll { scroll-behavior: auto; }
+
 /* ---------- 液态玻璃系统 ----------
  * 稳定液态玻璃：不使用任何实时 backdrop-filter / SVG 滤镜采样（避免底图重绘时
  * 合成黑块）；玻璃质感由自绘静态层组成：

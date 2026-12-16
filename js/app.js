@@ -294,6 +294,7 @@
     window.MapView.setSelected(state.selected);
     moveInk($('#range-tabs'));
     moveInk($('#region-tabs'));
+    if (window.GlassFX) window.GlassFX.markDirty(); // 状态/可见性变化后同步重绘玻璃折射
   }
 
   /* 收起状态 → 可见性/透明度；selected / marketType / marketRegion 等保持不变
@@ -524,6 +525,7 @@
       p.setAttribute('aria-hidden', String(!on));
     });
     if (pendingPane) { pendingPane = null; }
+    if (window.GlassFX) window.GlassFX.markDirty();
   }
 
   function ensureSizeSprings() {
@@ -539,6 +541,7 @@
     const h = Math.max(0, sizeH.value);
     drawer.style.width = w.toFixed(2) + 'px';
     drawer.style.height = h.toFixed(2) + 'px';
+    if (window.GlassFX) window.GlassFX.markDirty(); // 抽屉尺寸弹簧期间玻璃折射采样区同步跟随
   }
 
   function checkSizeRest() {
@@ -552,6 +555,7 @@
     drawer.style.height = '';
     drawer.classList.remove('is-moving'); // 静止后恢复玻璃折射
     document.querySelectorAll('.market-pane').forEach(p => { p.style.width = ''; });
+    if (window.GlassFX) window.GlassFX.markDirty();
     tryEnablePane();
   }
 
@@ -682,6 +686,8 @@
       else handle.style.transform = `translate3d(0,${(p * 46).toFixed(2)}px,0)`;
       // 收起/展开箭头与所属面板的弹簧同步转动（展开 0° → 收起 180°）
       if (icon) icon.style.transform = `rotate(${((1 - p) * 180).toFixed(1)}deg)`;
+      // 面板位移/尺寸变化时，实时重绘玻璃折射叠加层（玻璃内折射与面板同帧移动）
+      if (window.GlassFX) window.GlassFX.markDirty();
     };
     panels = {
       left: new M.Panel({
@@ -705,6 +711,7 @@
       drawer: new M.Panel({
         el: $('#drawer'), axis: 'y', dir: 1, distance: 64,
         initial: (state.marketDrawerOpen && !state.bottomCollapsed) ? 1 : 0,
+        onProgress: () => { if (window.GlassFX) window.GlassFX.markDirty(); },
       }),
     };
     // 拖拽手柄（底部抽屉 + 左右侧栏共用同一 Motion.attachDrag：同一套阈值/橡皮筋/速度吸附/弹簧/取消逻辑）
