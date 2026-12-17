@@ -361,6 +361,31 @@
 .nt-item-time { flex: none; color: #B8C4D0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nt-item-time i { font-style: normal; color: #9CC6FF; }
 .nt-empty { padding: 10px 4px 3px; color: var(--text-3); font-size: 11px; }
+.nt-city {
+  margin-top: 8px; padding: 8px 9px 7px; border-radius: 10px;
+  border: 1px solid rgba(47, 107, 255, .18);
+  background: linear-gradient(135deg, rgba(47, 107, 255, .085), rgba(47, 107, 255, .025));
+}
+.nt-city-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  color: #1D4ED8; font-size: 10px; font-weight: 650; letter-spacing: .04em;
+}
+.nt-city-head > span:last-child { color: var(--text-3); font-size: 9px; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
+.nt-city-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.nt-city-inst { padding-top: 6px; border-top: 1px solid rgba(14, 26, 43, .08); }
+.nt-city-inst:first-child { padding-top: 0; border-top: 0; }
+.nt-city-top { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 6px; }
+.nt-city-name { color: var(--text); font-size: 11.5px; font-weight: 650; line-height: 1.4; text-decoration: none; }
+a.nt-city-name:hover { color: #1D4ED8; }
+.nt-city-kind { color: var(--text-3); font-size: 9.5px; line-height: 1.4; }
+.nt-city-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.nt-city-link {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px 7px; border: 1px solid rgba(14, 26, 43, .10); border-radius: 6px;
+  background: rgba(255, 255, 255, .62); color: #1D4ED8;
+  font-size: 9.5px; font-weight: 600; line-height: 1.45; text-decoration: none;
+}
+.nt-city-link:hover { background: #fff; border-color: rgba(47, 107, 255, .34); }
 
 /* ============================================================
  * 关注、对比模式与来源覆盖空白
