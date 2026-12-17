@@ -91,7 +91,7 @@
     leaving = true;
     document.body.classList.add('cover-leaving');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(() => { window.location.href = 'index.html?v=20261218o'; }, reduce ? 0 : 520);
+    setTimeout(() => { window.location.href = 'index.html?v=20261218p'; }, reduce ? 0 : 520);
   }
 
   // 只有“进入 FinGlobe”按钮才能进入；封面背景、文字、时间条都不触发跳转

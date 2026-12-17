@@ -122,6 +122,14 @@
 .cc-world-btn:hover { color: #123AD6; border-color: #9DB8EA; background: #fff; }
 .cc-world-btn span { font-size: 12px; line-height: 1; }
 .cc-action-note { color: #8A97A8; font-size: 9px; line-height: 1.4; }
+.cc-social-note {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 7px; color: #7B8798; font-size: 9.5px; line-height: 1.4;
+}
+.cc-heat-swatch {
+  flex: none; display: inline-block; width: 11px; height: 11px; box-sizing: border-box;
+  border: 1.5px solid #E6A134; border-radius: 50%; background: transparent;
+}
 
 /* ============================================================
  * 顶部搜索：国家 / 机构 / 官方发布标题
@@ -217,6 +225,17 @@
   box-shadow: 0 0 0 1px rgba(47, 107, 255, .42), 0 0 22px rgba(47, 107, 255, .28);
   background: rgba(47, 107, 255, .16) !important;
 }
+/* 社区热度作为独立的第二指标：只有外圈细环，不参与官方指标定大小 */
+.node .node-heatring {
+  fill: none;
+  stroke: #EEA233;
+  stroke-width: 1.25;
+  opacity: .9;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+.node:hover .node-heatring { stroke: #FF9F1A; opacity: 1; }
+.node.quiet .node-heatring { opacity: .5; }
 @media (max-width: 1480px) {
   .map-search { flex-basis: 202px; min-width: 150px; }
 }
@@ -242,6 +261,18 @@
 .nt-name { color: var(--text); font-size: 15px; font-weight: 650; letter-spacing: .01em; white-space: nowrap; }
 .nt-counts { color: var(--text-3); font-size: 10px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .nt-counts b { color: var(--text); font-size: 11px; font-weight: 650; }
+.nt-split {
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: nowrap;
+  margin-top: 8px; padding: 6px 8px; border-radius: 8px;
+  background: rgba(255, 255, 255, .07);
+  color: var(--text-2); font-size: 10.5px; line-height: 1.45;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.nt-split-item { display: inline-flex; align-items: baseline; gap: 3px; }
+.nt-split-item em { color: var(--text-3); font-style: normal; font-size: 10px; }
+.nt-split-item b { color: var(--text); font-size: 12px; font-weight: 650; }
+.nt-split-item.is-hot em, .nt-split-item.is-hot b { color: #FFBE6A; }
+.nt-sep { color: var(--text-3); opacity: .65; }
 .nt-trend {
   display: inline-flex; align-items: center;
   margin-top: 7px; padding: 4px 8px; border-radius: 7px;

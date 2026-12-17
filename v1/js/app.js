@@ -537,6 +537,7 @@
         <button type="button" class="cc-world-btn" id="cc-world-view">全球视图 <span aria-hidden="true">↺</span></button>
         <span class="cc-action-note">缩放后可一键复位</span>
       </div>
+      <div class="cc-social-note"><i class="cc-heat-swatch" aria-hidden="true"></i>外圈细环 = 社区热度，独立于节点大小</div>
       <div class="cc-note" id="cc-note"></div>`;
     card.addEventListener('click', e => {
       const b = e.target.closest('button[data-query]');

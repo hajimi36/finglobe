@@ -35,6 +35,10 @@ window.MapView = (() => {
     'c:eu': [4.35, 50.85],      // 布鲁塞尔
     'intl': [6.13, 46.23],      // 国际组织（日内瓦）
   };
+  const socialCountries = (window.SOCIAL_DATA && Array.isArray(window.SOCIAL_DATA.countries))
+    ? window.SOCIAL_DATA.countries : [];
+  const socialHeatByKey = new Map(socialCountries.map(c => [String(c.key), Number(c.heat || 0)]));
+  const socialMaxHeat = Math.max(1, ...socialHeatByKey.values());
 
   let W, H, svg, gMap, gLand, gFlows, gNodes, projection, path, zoom;
   let features = [];
@@ -135,11 +139,7 @@ window.MapView = (() => {
 
   function buildNodes() {
     if (window.FGQuery) return buildQueryNodes();
-    const social = window.SOCIAL_DATA || {};
-    const heatByKey = new Map(
-      (Array.isArray(social.countries) ? social.countries : [])
-        .map(c => [String(c.key), Number(c.heat || 0)])
-    );
+    const heatByKey = socialHeatByKey;
     const base = (window.FG && window.FG.HOTSPOTS) || [];
     const baseTargets = new Set(base.map(h => h.target));
     const nodes = base.map(h => ({
@@ -224,6 +224,7 @@ window.MapView = (() => {
 
     function addNode(name, lon, lat, target, isCity) {
       const m = metrics.get(target) || { sources: 0, releases: 0, latestTs: null, ageDays: null, latestText: '' };
+      const heat = socialHeatByKey.get(target) || 0;
       const hasData = metric === 'releases'
         ? m.releases > 0
         : metric === 'sources'
@@ -247,6 +248,7 @@ window.MapView = (() => {
       }
       const trendText = trendShort(m.trend, metric);
       if (trendText) tip += ` · ${trendText}`;
+      if (heat > 0) tip += ` · 社区热度 ${heat}`;
       nodes.push({
         name, lon, lat, target, isCity,
         value, hasData,
@@ -258,6 +260,7 @@ window.MapView = (() => {
         recent: m.recent || [],
         latestRel: m.latestRel || null,
         trend: m.trend || null,
+        heat,
         tip,
       });
     }
@@ -278,6 +281,7 @@ window.MapView = (() => {
     for (const n of nodes) if (n.hasData) maxValue = Math.max(maxValue, n.value);
     for (const n of nodes) {
       n.r = n.hasData ? 3.9 + 8.0 * Math.sqrt(n.value / Math.max(1, maxValue)) : 3.2;
+      n.heatRingR = n.heat > 0 ? n.r + 3.8 + 3.0 * Math.sqrt(n.heat / socialMaxHeat) : 0;
       n.quiet = !n.hasData || (metric !== 'updated' && n.value === 0);
       n.pulse = n.hasData && n.value > 0;
     }
@@ -476,8 +480,9 @@ window.MapView = (() => {
       g.append('circle').attr('class', 'node-hit').attr('r', d.r + 14);
       g.append('circle').attr('class', 'node-halo').attr('r', d.r * 2.35);
       g.append('circle').attr('class', 'node-pulse').attr('r', d.r * 1.9);
+      if (d.heat > 0) g.append('circle').attr('class', 'node-heatring').attr('r', d.heatRingR);
       g.append('circle').attr('class', 'node-dot').attr('r', d.r);
-      g.append('text').attr('class', 'node-label').attr('x', d.r + 7).attr('y', 4).text(d.name);
+      g.append('text').attr('class', 'node-label').attr('x', d.r + (d.heat > 0 ? 15 : 7)).attr('y', 4).text(d.name);
     });
   }
 
@@ -603,6 +608,7 @@ window.MapView = (() => {
   function renderNodeTip(d) {
     const recent = Array.isArray(d.recent) ? d.recent.slice(0, 3) : [];
     const latest = d.latestRel || recent[0] || null;
+    const heat = Number(d.heat || 0);
     const items = recent.map(r => `<a class="nt-item" href="${escHtml(safeHref(r.url))}" target="_blank" rel="noopener noreferrer" title="${escHtml(r.title || '')}">
         <span class="nt-item-title">${escHtml(r.title_zh || r.title || '官方发布')}</span>
         <span class="nt-item-meta"><span class="nt-item-source">${escHtml(r.source_name || '')}</span><span class="nt-item-time">${escHtml(fmtTipTime(r.published_at))} <i aria-hidden="true">↗</i></span></span>
@@ -620,8 +626,9 @@ window.MapView = (() => {
       : '';
     return `<div class="nt-head">
         <span class="nt-name">${escHtml(d.name)}</span>
-        <span class="nt-counts"><b>${d.releaseCount || 0}</b> 条发布 · <b>${d.sourceCount || 0}</b> 家来源</span>
+        <span class="nt-counts"><b>${d.sourceCount || 0}</b> 家官方来源</span>
       </div>
+      <div class="nt-split" title="社区热度来自公开社区聚合，独立于官方发布与当前筛选"><span class="nt-split-item"><em>官方发布</em> <b>${d.releaseCount || 0}</b> 条</span><span class="nt-sep">/</span><span class="nt-split-item${heat > 0 ? ' is-hot' : ''}"><em>社区热度</em> <b>${heat}</b></span></div>
       ${trendLine}
       ${latestLine}
       <div class="nt-section"><span>最近发布</span>${originLink}</div>
