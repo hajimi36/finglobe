@@ -345,24 +345,33 @@
     });
   }
 
-  /* 图例：全部官方来源的类型计数 */
+  /* 极简地图图例：来源总数、社区热度命中数、示意资金流通道数 */
   function buildLegend() {
-    const counts = { statistics: 0, 'central-bank': 0, policy: 0, regulator: 0, international: 0 };
-    SOURCES.forEach(s => {
-      if (Object.prototype.hasOwnProperty.call(counts, s.type)) counts[s.type]++;
-    });
-    $('#lg-stat').textContent = counts.statistics;
-    $('#lg-cb').textContent = counts['central-bank'];
-    $('#lg-policy').textContent = counts.policy;
-    $('#lg-reg').textContent = counts.regulator;
-    $('#lg-intl').textContent = counts.international;
+    $('#lg-total').textContent = SOURCES.length;
+    const heat = $('#lg-heat');
+    if (heat) heat.textContent = Number(SOCIAL.matched_release_count || 0);
+    const flow = $('#lg-flow');
+    if (flow) {
+      const routes = window.FLOWS_DATA && Array.isArray(window.FLOWS_DATA.routes)
+        ? window.FLOWS_DATA.routes : [];
+      flow.textContent = String(routes.length).padStart(2, '0');
+    }
   }
 
-  function buildHeatLegend() {
-    const el = $('#heat-legend');
-    if (!el) return;
-    const hasHeat = SOCIAL.available && (SOCIAL.countries || []).some(c => Number(c.heat || 0) > 0);
-    el.hidden = !hasHeat;
+  function buildCapitalCard() {
+    const card = $('#capital-card');
+    if (!card) return;
+    const data = window.FLOWS_DATA || {};
+    const routes = Array.isArray(data.routes) ? data.routes.slice() : [];
+    if (!routes.length) {
+      card.hidden = true;
+      return;
+    }
+    routes.sort((a, b) => Number(b.weight || 0) - Number(a.weight || 0));
+    $('#cc-count').textContent = String(routes.length).padStart(2, '0');
+    $('#cc-top').textContent = `${routes[0].from} → ${routes[0].to}`;
+    card.title = 'Global Capital Flows · 24H（illustrative network）';
+    card.hidden = false;
   }
 
   function buildDock() {
@@ -1094,7 +1103,7 @@
   /* ---------- 启动 ---------- */
 
   if (setupMobileGate()) return; // 手机端：只显示玻璃弹窗，不初始化主应用
-  buildTop(); buildLeft(); buildLegend(); buildHeatLegend(); buildDock(); buildDrawer(); bindChrome();
+  buildTop(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome();
   setupMotion();
   window.MapView.init({ onSelect: selectEntity })
     .then(update)

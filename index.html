@@ -5,14 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F14" />
   <title>Finglobe · 全球官方来源与机构动态</title>
-  <link rel="stylesheet" href="css/dashboard.css?v=20261217e" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261217f" />
 </head>
 <body>
   <!-- 地图铺满整个视口，所有 UI 均为悬浮层 -->
-  <svg id="map" role="img" aria-label="世界地图"></svg>
+  <svg id="map" role="img" aria-label="世界地图数据示意（无国界）"></svg>
   <!-- 实时玻璃折射层：在地图之上、所有 .glass 面板之下；WebGL 位移采样地图快照（无 blur） -->
   <canvas id="glass-fx" aria-hidden="true"></canvas>
   <div id="tooltip" class="glass glass-strong glass-plain"></div>
+  <aside id="capital-card" class="capital-card" aria-label="Global Capital Flows · 24H">
+    <div class="cc-head"><span class="cc-eyebrow">Global Capital Flows</span><span class="cc-window">· 24H</span></div>
+    <div class="cc-main"><strong id="cc-count">00</strong><span>corridors</span></div>
+    <div class="cc-route"><i class="cc-dot"></i><span id="cc-top">—</span></div>
+    <div class="cc-note">Illustrative network</div>
+  </aside>
 
   <!-- 顶部栏 -->
   <header id="topbar" class="glass">
@@ -131,22 +137,15 @@
   </div>
 
   <!-- 图例：官方来源类型计数 -->
-  <div id="legend" class="glass" aria-label="官方来源类型图例">
-    <i class="glass-refract" aria-hidden="true"></i>
-    <span class="lg"><i class="dot src-stat"></i>统计 <b id="lg-stat">0</b></span>
-    <span class="lg"><i class="dot src-cb"></i>央行 <b id="lg-cb">0</b></span>
-    <span class="lg"><i class="dot src-policy"></i>政策 <b id="lg-policy">0</b></span>
-    <span class="lg"><i class="dot src-reg"></i>监管 <b id="lg-reg">0</b></span>
-    <span class="lg"><i class="dot src-intl"></i>国际 <b id="lg-intl">0</b></span>
-  </div>
-  <div id="heat-legend" aria-label="社区讨论热度图例" hidden>
-    <i class="heat-legend-dot" aria-hidden="true"></i>
-    <span>社区讨论热度</span>
-    <span class="heat-legend-sub">聚合公开社区</span>
+  <!-- 极简地图图例 -->
+  <div id="legend" aria-label="地图图例">
+    <span class="lg"><i class="lg-dot"></i>官方来源 <b id="lg-total">0</b></span>
+    <span class="lg"><i class="lg-ring"></i>社区热度 <b id="lg-heat">0</b></span>
+    <span class="lg"><i class="lg-dash"></i>资金流 · 24H <b id="lg-flow">0</b><em>示意</em></span>
   </div>
 
   <!-- 免责声明 -->
-  <div id="disclaim">来源只索引官网入口 ｜ 近期动态来自各机构官方 RSS/API ｜ 社区热度为公开社区聚合 ｜ 仅供学习科研使用</div>
+  <div id="disclaim">底图为数据示意 · 不含国界 ｜ 官方动态来自机构 RSS/API ｜ 社区热度为公开社区聚合 ｜ 仅供学习科研</div>
 
   <!-- 缩放控件 -->
   <div id="zoom-controls">
@@ -207,17 +206,18 @@
     </section>
   </div>
 
-  <script src="lib/d3.min.js?v=20261217e"></script>
-  <script src="lib/topojson-client.min.js?v=20261217e"></script>
-  <script src="js/data.js?v=20261217e"></script>
-  <script src="data/sources.js?v=20261217e"></script>
-  <script src="data/releases.js?v=20261217e"></script>
-  <script src="data/social.js?v=20261217e"></script>
-  <script src="data/market.js?v=20261217e"></script>
-  <script src="js/glass.js?v=20261217e"></script>
-  <script src="js/motion.js?v=20261217e"></script>
-  <script src="js/glassfx.js?v=20261217e"></script>
-  <script src="js/map.js?v=20261217e"></script>
-  <script src="js/app.js?v=20261217e"></script>
+  <script src="lib/d3.min.js?v=20261217f"></script>
+  <script src="lib/topojson-client.min.js?v=20261217f"></script>
+  <script src="js/data.js?v=20261217f"></script>
+  <script src="data/sources.js?v=20261217f"></script>
+  <script src="data/releases.js?v=20261217f"></script>
+  <script src="data/social.js?v=20261217f"></script>
+  <script src="data/flows.js?v=20261217f"></script>
+  <script src="data/market.js?v=20261217f"></script>
+  <script src="js/glass.js?v=20261217f"></script>
+  <script src="js/motion.js?v=20261217f"></script>
+  <script src="js/glassfx.js?v=20261217f"></script>
+  <script src="js/map.js?v=20261217f"></script>
+  <script src="js/app.js?v=20261217f"></script>
 </body>
 </html>

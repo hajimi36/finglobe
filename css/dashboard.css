@@ -7,7 +7,7 @@
   --text: #EEF2F7;
   --text-2: #B8C4D0;
   --text-3: #A5B2C0;
-  --brand: #4C8DFF;
+  --brand: #2F6BFF;
   --up: #FF8C8C;    /* 红涨 */
   --down: #2ED3A3;  /* 绿跌 */
   --warn: #F5A524;
@@ -255,8 +255,8 @@ html.glass-fx-off #glass-fx { display: none; }
 .tb-cell { display: flex; flex-direction: column; line-height: 1.25; }
 .tb-cell .lbl { font-size: 9px; font-weight: 600; letter-spacing: .12em; color: var(--text-3); }
 .tb-cell b { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.live { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; color: var(--down); }
-.live i { width: 6px; height: 6px; border-radius: 50%; background: var(--down); box-shadow: 0 0 8px rgba(46, 211, 163, .85); animation: fg-live 2.4s ease-in-out infinite; }
+.live { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; color: var(--brand); }
+.live i { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 8px rgba(47, 107, 255, .85); }
 @keyframes fg-live { 50% { opacity: .35; } }
 .top-meta { display: flex; align-items: center; gap: 12px; color: var(--text-3); font-size: 11px; white-space: nowrap; }
 .report-link { padding: 5px 12px; border-radius: 999px; font-size: 12px; border: 1px solid var(--glass-border); color: var(--text-2); }
@@ -1104,4 +1104,244 @@ body.bottom-collapsed #drawer {
 
 @media (prefers-reduced-motion: reduce) {
   .agency-modal, .agency-card { transition: none; }
+}
+
+/* ============================================================
+ * 纸雕地图 / 极简数据层
+ * 浅色纸张地图 + 单一强调色；国界不绘制，仅保留海岸线，
+ * 采用纯数据示意的底图，避免展示争议边界细节。
+ * ============================================================ */
+:root {
+  --map-ocean: #F4F6F8;
+  --map-land: #FFFFFF;
+  --map-coast: #E4E8ED;
+  --map-ink: #1D2A38;
+  --map-muted: #6C7886;
+  --map-accent: var(--brand);
+}
+
+html, body { background: var(--map-ocean); }
+body {
+  font-family: Inter, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", "Noto Sans SC", sans-serif;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+#map {
+  background: var(--map-ocean);
+  -webkit-mask-image: radial-gradient(ellipse 88% 84% at 50% 47%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 84% at 50% 47%, #000 62%, transparent 100%);
+}
+.ocean { fill: var(--map-ocean); }
+.gmap { shape-rendering: geometricPrecision; }
+.graticule {
+  fill: none;
+  stroke: rgba(34, 60, 86, .10);
+  stroke-width: .6;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.land {
+  filter: drop-shadow(0 2.5px 3px rgba(20, 38, 58, .14));
+}
+.country {
+  fill: var(--map-land);
+  stroke: none;
+  cursor: pointer;
+}
+.country:hover { fill: #FCFDFE; }
+.country.sel {
+  fill: rgba(47, 107, 255, .045);
+  stroke: none;
+}
+.coastline {
+  fill: none;
+  stroke: var(--map-coast);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+/* 单一强调色城市节点：4px 实心点 + 12% 透明光晕，半径随热度变化 */
+.node-layer { pointer-events: none; }
+.node { cursor: pointer; }
+.node .node-hit { fill: transparent; pointer-events: all; }
+.node .node-halo {
+  fill: rgba(47, 107, 255, .12);
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--motion-medium) var(--ease-decelerate), opacity var(--motion-medium) var(--ease-standard);
+}
+.node .node-dot {
+  fill: var(--map-accent);
+  stroke: #FFFFFF;
+  stroke-width: 1;
+  transition: fill var(--motion-short) var(--ease-standard), opacity var(--motion-short) var(--ease-standard);
+}
+.node .node-pulse {
+  fill: none;
+  stroke: rgba(47, 107, 255, .46);
+  stroke-width: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.node:hover .node-halo { transform: scale(1.3); }
+.node:hover .node-dot { fill: #2C63EB; }
+.node.active .node-halo { fill: rgba(47, 107, 255, .18); }
+.node.pulse .node-pulse { animation: nodePulse 1.5s ease-out 1; }
+.node.quiet { opacity: .55; }
+.node.dim { opacity: .34; }
+.node.active { opacity: 1; }
+.node-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  fill: var(--map-ink);
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, .94);
+  stroke-width: 3;
+  opacity: 0;
+  transition: opacity 160ms var(--ease-standard);
+  pointer-events: none;
+}
+.node.city .node-label { opacity: .64; }
+.node.country .node-label { opacity: 0; }
+.node.active .node-label, .node:hover .node-label { opacity: 1; }
+.node .node-dot, .node .node-halo { animation: nodeAppear .55s var(--ease-decelerate) both; animation-delay: calc(var(--i, 0) * 28ms); }
+@keyframes nodePulse {
+  0% { transform: scale(.8); opacity: .55; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+@keyframes nodeAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 资金流：示意网络；1px 大圆贝塞尔，源→目标渐隐，慢速稀疏虚线 */
+.flows { pointer-events: none; }
+.flow { transition: opacity 320ms var(--ease-standard); }
+.flow-base, .flow-dash, .flow-grow {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.flow-base { stroke-width: 1; opacity: .36; }
+.flow-dash {
+  stroke: var(--map-accent);
+  stroke-width: 1;
+  stroke-dasharray: 1 14;
+  stroke-linecap: round;
+  opacity: .52;
+  animation: flowDash 13s linear infinite;
+}
+.flow-grow {
+  stroke-width: 1.6;
+  opacity: 0;
+  transition: stroke-dashoffset 950ms var(--ease-decelerate), opacity 280ms var(--ease-standard);
+}
+.flow.active .flow-grow { opacity: .88; }
+.flow.active .flow-base { opacity: .55; }
+.flow.active .flow-dash { opacity: .8; }
+.flow.dim { opacity: .14; }
+@keyframes flowDash {
+  to { stroke-dashoffset: -90; }
+}
+
+/* 纸雕地图上的极简指标卡 */
+#capital-card {
+  position: fixed;
+  left: 304px;
+  top: 84px;
+  z-index: 24;
+  width: 214px;
+  padding: 14px 16px 12px;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid var(--map-coast);
+  border-radius: 2px;
+  box-shadow: 0 12px 32px rgba(24, 40, 58, .08), inset 0 1px 0 rgba(255, 255, 255, .92);
+  color: var(--map-ink);
+  pointer-events: none;
+}
+#capital-card[hidden] { display: none; }
+#capital-card .cc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--map-muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+#capital-card .cc-window { color: var(--map-accent); letter-spacing: .06em; }
+#capital-card .cc-main { display: flex; align-items: baseline; gap: 7px; margin-top: 12px; }
+#capital-card .cc-main strong {
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -.04em;
+  color: var(--map-ink);
+  font-variant-numeric: tabular-nums;
+}
+#capital-card .cc-main span { color: #7C8895; font-size: 10px; letter-spacing: .03em; }
+#capital-card .cc-route {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 11px;
+  padding-top: 9px;
+  border-top: 1px solid #E9EDF2;
+  color: #3C4A59;
+  font-size: 10.5px;
+}
+#capital-card .cc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--map-accent); }
+#capital-card .cc-note { margin-top: 7px; color: #98A4B1; font-size: 9px; letter-spacing: .03em; }
+
+/* 极简底条 */
+#legend {
+  left: 12px;
+  bottom: 14px;
+  gap: 17px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, .78);
+  border: 1px solid rgba(218, 225, 233, .92);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(24, 40, 58, .06);
+  color: #5F6C7A;
+  font-size: 10.5px;
+  pointer-events: none;
+}
+#legend .lg { color: #5F6C7A; font-size: 10.5px; }
+#legend b { color: var(--map-ink); font-size: 11px; }
+#legend .lg em { margin-left: 4px; color: #8E9AA7; font-size: 9.5px; font-style: normal; }
+#legend .lg-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--map-accent);
+  box-shadow: 0 0 0 3px rgba(47, 107, 255, .10);
+}
+#legend .lg-ring {
+  width: 9px; height: 9px; border-radius: 50%;
+  border: 1px solid rgba(47, 107, 255, .55);
+  background: rgba(47, 107, 255, .10);
+}
+#legend .lg-dash {
+  width: 19px; height: 1px;
+  background: linear-gradient(90deg, rgba(47, 107, 255, .10), rgba(47, 107, 255, .82), rgba(47, 107, 255, .10));
+}
+
+/* 数据符号统一到强调色；红/绿只留给涨跌数字 */
+.heat-badge.h4 { background: rgba(47, 107, 255, .30); color: #DCE7FF; }
+.heat-badge.h3 { background: rgba(47, 107, 255, .22); color: #C7D8FF; }
+.heat-badge.h2 { background: rgba(47, 107, 255, .15); color: #B4CBFF; }
+.heat-badge.h1 { background: rgba(47, 107, 255, .09); color: #9DB8F5; }
+.chip-tag.rel-data { color: #C2D5FF; border-color: rgba(47, 107, 255, .38); background: rgba(47, 107, 255, .12); }
+.chip-tag.rel-policy { color: #C3CDD8; border-color: rgba(183, 194, 208, .28); background: rgba(183, 194, 208, .08); }
+
+@media (prefers-reduced-motion: reduce) {
+  .node .node-dot, .node .node-halo, .node.pulse .node-pulse, .flow-dash { animation: none; }
+  .flow, .flow-grow, .node .node-halo { transition-duration: 100ms; }
 }
