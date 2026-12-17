@@ -171,13 +171,13 @@ html.glass-fx-off #glass-fx { display: none; }
   background-blend-mode: soft-light, normal, normal;
 }
 /* 不参与折射的玻璃层（Tooltip / 弹窗等会与其他玻璃重叠的浮层）：
-   半透明色调 + 边缘高光 + 阴影，不使用 backdrop-filter */
+   干净的半透明深色 + 边缘高光 + 阴影；不叠加液面纹理、不使用 backdrop-filter，
+   避免纹理在深色弹窗上形成不规则暗块。 */
 .glass-plain {
   background:
-    var(--liquid-tex) center / 100% 100% no-repeat,
     linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 44%, rgba(255, 255, 255, .08)),
     rgba(11, 17, 26, .94);
-  background-blend-mode: soft-light, normal, normal;
+  background-blend-mode: normal, normal;
 }
 /* 滚动内容层：填充玻璃面板并在内部滚动，收起/展开不销毁 → 滚动位置保留 */
 .glass-scroll { position: relative; z-index: 1; height: 100%; overflow-y: auto; overscroll-behavior: contain; }
