@@ -114,6 +114,107 @@
 .cc-action-note { color: #8A97A8; font-size: 9px; line-height: 1.4; }
 
 /* ============================================================
+ * 顶部搜索：国家 / 机构 / 官方发布标题
+ * ============================================================ */
+.map-search {
+  flex: 0 1 246px;
+  min-width: 170px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 2px;
+  padding: 0 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10);
+  transition: background .16s ease, border-color .16s ease;
+}
+.map-search:focus-within {
+  background: rgba(255, 255, 255, .12);
+  border-color: rgba(136, 176, 255, .58);
+}
+.ms-icon { flex: none; display: inline-flex; color: var(--text-3); }
+#map-search-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+}
+#map-search-input::placeholder { color: var(--text-3); }
+#map-search-input::-webkit-search-cancel-button { display: none; }
+.ms-clear {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--text-3);
+  background: rgba(255, 255, 255, .08);
+  font-size: 14px;
+  line-height: 1;
+}
+.ms-clear:hover { color: var(--text); background: rgba(255, 255, 255, .18); }
+
+#map-search-results {
+  position: fixed;
+  z-index: 80;
+  max-height: min(440px, calc(100vh - 140px));
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 16px;
+}
+#map-search-results[hidden] { display: none; }
+.ms-result {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 9px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background .12s ease;
+}
+.ms-result:hover, .ms-result.active { background: rgba(255, 255, 255, .10); }
+.ms-kind {
+  flex: none;
+  min-width: 32px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  line-height: 1.25;
+  text-align: center;
+  font-weight: 600;
+}
+.ms-kind-place { color: #A9C8FF; background: rgba(47, 107, 255, .18); }
+.ms-kind-agency { color: #8FE3D0; background: rgba(46, 211, 163, .12); }
+.ms-kind-release { color: #CDD8E6; background: rgba(165, 178, 192, .13); }
+.ms-result-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ms-result-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text); font-size: 12px; font-weight: 600; line-height: 1.4; }
+.ms-result-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-3); font-size: 10px; line-height: 1.45; }
+.ms-empty { padding: 13px 12px; color: var(--text-3); font-size: 11.5px; }
+.release-card.search-hit {
+  border-color: rgba(92, 153, 255, .85) !important;
+  box-shadow: 0 0 0 1px rgba(47, 107, 255, .42), 0 0 22px rgba(47, 107, 255, .28);
+  background: rgba(47, 107, 255, .16) !important;
+}
+@media (max-width: 1480px) {
+  .map-search { flex-basis: 202px; min-width: 150px; }
+}
+@media (max-width: 1200px) {
+  .map-search { flex-basis: 158px; min-width: 130px; }
+}
+
+/* ============================================================
  * 地图节点详情卡：发布/来源数字 + 最近 3 条官方发布 + 原文入口
  * ============================================================ */
 #tooltip.node-tip {

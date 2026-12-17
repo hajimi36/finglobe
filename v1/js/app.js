@@ -41,6 +41,8 @@
     rightCollapsed: false,
     bottomCollapsed: false,
   };
+  let searchResults = [];
+  let searchActive = -1;
 
   const FINANCE_ORDER = Array.isArray(SRC.finance_order) ? SRC.finance_order : [];
   const FINANCE_RANK = new Map(FINANCE_ORDER.map((name, i) => [name, i]));
@@ -69,6 +71,15 @@
     '826': 'GB', '840': 'US',
   };
   const ALPHA2_ISO = Object.fromEntries(Object.entries(ISO_ALPHA2).map(([iso, a2]) => [a2, iso]));
+  const SEARCH_ALIASES = [
+    ['美联储', ['联邦储备', 'federal reserve']],
+    ['联准会', ['联邦储备', 'federal reserve']],
+    ['欧洲央行', ['欧洲中央', 'european central bank', 'ecb']],
+    ['欧央行', ['欧洲中央', 'european central bank', 'ecb']],
+    ['日本央行', ['日本银行', 'bank of japan', 'boj']],
+    ['英国央行', ['英格兰银行', 'bank of england', 'boe']],
+    ['中国人民银行', ['人民银行', "people's bank of china", 'pboc']],
+  ];
 
   function normalizePlace(id) {
     if (id === 'CN') return 'c:156';
@@ -583,6 +594,227 @@
       : '发布类型 × 机构类型联合筛选；每次只按一个指标定节点大小。';
   }
 
+  /* ---------- 顶部搜索：国家 / 机构 / 官方发布标题 ---------- */
+  function normSearch(value) {
+    return String(value == null ? '' : value).toLowerCase().replace(/\s+/g, '');
+  }
+
+  function searchTerms(raw) {
+    const q = normSearch(raw);
+    const terms = new Set([q]);
+    for (const [alias, list] of SEARCH_ALIASES) {
+      const a = normSearch(alias);
+      if (q.includes(a) || a.includes(q)) {
+        for (const t of list) terms.add(normSearch(t));
+      }
+    }
+    return { q, terms: [...terms].filter(Boolean) };
+  }
+
+  function buildSearchResults(raw) {
+    const { q, terms } = searchTerms(raw);
+    if (!q) return [];
+    const items = [];
+    function match(label, extra) {
+      const nl = normSearch(label);
+      const ne = normSearch(extra);
+      let score = 0;
+      if (nl === q) score = 100;
+      else if (nl.startsWith(q)) score = 90;
+      else if (nl.includes(q)) score = 80;
+      else if (terms.some(t => nl.includes(t))) score = 70;
+      else if (terms.some(t => ne.includes(t))) score = 50;
+      return score;
+    }
+    const globalScore = match('全球', '世界 world global');
+    if (globalScore) items.push({ type: 'place', id: 'global', label: '全球', sub: '全球官方来源', score: globalScore });
+    for (const g of COUNTRY_MAP.values()) {
+      const score = match(g.name, `${g.name} ${g.key} ${g.iso || ''} ${g.key === 'intl' ? '国际组织' : '国家地区 country'}`);
+      if (score) items.push({ type: 'place', id: g.key, label: g.name, sub: g.key === 'intl' ? '国际组织' : '国家 / 地区', score });
+    }
+    const sourcePool = QUERY ? QUERY.sources() : SOURCES;
+    for (const s of sourcePool) {
+      const score = match(s.name, `${s.name} ${s.name_en || ''} ${s.id} ${s.country || ''}`);
+      if (score) items.push({
+        type: 'agency', id: s.id, label: s.name,
+        sub: `${SOURCE_TYPE_LABEL[s.type] || '官方来源'} · ${s.country || ''}`,
+        score: score + 2,
+      });
+    }
+    const releasePool = QUERY ? QUERY.releases() : RELEASES;
+    for (const r of releasePool) {
+      const title = r.title_zh || r.title || '官方发布';
+      const score = match(title, `${r.title || ''} ${r.title_zh || ''} ${r.source_name || ''}`);
+      if (score) items.push({
+        type: 'release', id: r.id, rel: r, label: title,
+        sub: `${r.source_name || ''} · ${fmtDate(r.published_at)}`, score,
+      });
+    }
+    const order = { place: 0, agency: 1, release: 2 };
+    items.sort((a, b) => (b.score - a.score) || (order[a.type] - order[b.type]) || a.label.localeCompare(b.label, 'zh-Hans-CN'));
+    return items.slice(0, 10);
+  }
+
+  function positionSearchPanel() {
+    const box = $('#map-search');
+    const panel = $('#map-search-results');
+    if (!box || !panel) return;
+    const r = box.getBoundingClientRect();
+    const width = Math.min(380, window.innerWidth - 16);
+    panel.style.width = width + 'px';
+    panel.style.left = Math.max(8, Math.min(r.left, window.innerWidth - width - 8)) + 'px';
+    panel.style.top = (r.bottom + 8) + 'px';
+  }
+
+  function closeSearchResults() {
+    const panel = $('#map-search-results');
+    const input = $('#map-search-input');
+    if (panel) panel.hidden = true;
+    if (input) input.setAttribute('aria-expanded', 'false');
+    searchActive = -1;
+  }
+
+  function setSearchActive(index) {
+    const panel = $('#map-search-results');
+    if (!panel) return;
+    const buttons = [...panel.querySelectorAll('[data-ms-index]')];
+    if (!buttons.length) { searchActive = -1; return; }
+    searchActive = Math.max(0, Math.min(buttons.length - 1, index));
+    buttons.forEach((b, i) => b.classList.toggle('active', i === searchActive));
+    buttons[searchActive].scrollIntoView({ block: 'nearest' });
+  }
+
+  function renderSearchResults() {
+    const input = $('#map-search-input');
+    const panel = $('#map-search-results');
+    if (!input || !panel) return;
+    const raw = input.value.trim();
+    searchResults = raw ? buildSearchResults(raw) : [];
+    searchActive = -1;
+    if (!raw) { closeSearchResults(); panel.innerHTML = ''; return; }
+    if (!searchResults.length) {
+      panel.innerHTML = '<div class="ms-empty">没有找到匹配项</div>';
+    } else {
+      const typeLabel = { place: '位置', agency: '机构', release: '发布' };
+      panel.innerHTML = searchResults.map((it, i) => `<button type="button" class="ms-result" role="option" data-ms-index="${i}">
+        <span class="ms-kind ms-kind-${it.type}">${typeLabel[it.type]}</span>
+        <span class="ms-result-body">
+          <span class="ms-result-title">${esc(it.label)}</span>
+          <span class="ms-result-sub">${esc(it.sub)}</span>
+        </span>
+      </button>`).join('');
+    }
+    panel.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    positionSearchPanel();
+  }
+
+  function chooseSearchResult(index) {
+    const it = searchResults[index];
+    if (!it) return;
+    const input = $('#map-search-input');
+    if (input) { input.value = it.label; input.blur(); }
+    closeSearchResults();
+    if (it.type === 'place') {
+      if (it.id === 'global') resetToGlobalView();
+      else selectEntity(it.id);
+      return;
+    }
+    if (it.type === 'agency') {
+      const s = SOURCE_BY_ID.get(it.id);
+      if (!s) return;
+      const country = countryKeyOf(s);
+      openAgency(it.id, 'search');
+      window.MapView.flyTo(country);
+      return;
+    }
+    if (it.type === 'release') {
+      const rel = it.rel;
+      const s = rel && SOURCE_BY_ID.get(rel.source_id);
+      if (!s) return;
+      const country = countryKeyOf(s);
+      state.selected = country;
+      state.flyoutCountry = null;
+      state.subpanel = { kind: 'agency', country, agencyId: s.id };
+      state.modalAgency = null;
+      state.rightCollapsed = false;
+      window.MapView.flyTo(country);
+      update();
+      setTimeout(() => {
+        const card = document.querySelector(`#release-list .release-card[data-release-id="${rel.id}"]`);
+        if (!card) return;
+        card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        card.classList.add('search-hit');
+        setTimeout(() => card.classList.remove('search-hit'), 2600);
+      }, 520);
+    }
+  }
+
+  function buildSearch() {
+    const topbar = $('#topbar');
+    const stats = $('#top-stats');
+    if (!topbar || $('#map-search')) return;
+    const box = document.createElement('div');
+    box.id = 'map-search';
+    box.className = 'map-search';
+    box.setAttribute('role', 'search');
+    box.innerHTML = `<span class="ms-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.2"></circle><path d="m15.5 15.5 4.7 4.7"></path></svg></span>
+      <input id="map-search-input" type="search" autocomplete="off" spellcheck="false"
+        placeholder="搜索国家、机构或官方标题" aria-label="搜索国家、机构和官方发布标题"
+        aria-controls="map-search-results" aria-expanded="false" />
+      <button type="button" id="map-search-clear" class="ms-clear" aria-label="清除搜索" title="清除搜索" hidden>×</button>`;
+    if (stats) stats.insertAdjacentElement('afterend', box); else topbar.appendChild(box);
+    const panel = document.createElement('div');
+    panel.id = 'map-search-results';
+    panel.className = 'map-search-results glass glass-strong glass-plain';
+    panel.setAttribute('role', 'listbox');
+    panel.setAttribute('aria-label', '搜索结果');
+    panel.hidden = true;
+    document.body.appendChild(panel);
+    const input = $('#map-search-input');
+    const clear = $('#map-search-clear');
+    input.addEventListener('input', () => {
+      clear.hidden = !input.value;
+      renderSearchResults();
+    });
+    input.addEventListener('focus', () => { if (input.value.trim()) renderSearchResults(); });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if ($('#map-search-results').hidden) renderSearchResults();
+        setSearchActive(searchActive + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSearchActive(searchActive - 1);
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (searchActive < 0 && searchResults.length) chooseSearchResult(0);
+        else chooseSearchResult(searchActive);
+      } else if (e.key === 'Escape') {
+        closeSearchResults();
+        input.blur();
+      }
+    });
+    clear.addEventListener('click', () => {
+      input.value = '';
+      clear.hidden = true;
+      searchResults = [];
+      closeSearchResults();
+      input.focus();
+    });
+    panel.addEventListener('click', e => {
+      const b = e.target.closest('[data-ms-index]');
+      if (b) chooseSearchResult(Number(b.dataset.msIndex));
+    });
+    document.addEventListener('pointerdown', e => {
+      if (e.target.closest && (e.target.closest('#map-search') || e.target.closest('#map-search-results'))) return;
+      closeSearchResults();
+    });
+    window.addEventListener('resize', () => {
+      if (!panel.hidden) positionSearchPanel();
+    });
+  }
+
   function buildDock() {
     $('#market-entries').innerHTML = D.MARKET_TYPES.map(t =>
       `<button class="dock-entry gh" data-type="${t.id}">${t.name}</button>`).join('');
@@ -863,6 +1095,7 @@
       ? `<span class="heat-badge ${heatTier(rel)}" title="社区讨论热度（仅用于给官方发布排序）" aria-label="社区讨论热度 ${heat}">热度 ${heat}</span>`
       : '';
     return `<a class="release-card glass-sub gh" href="${esc(rel.url)}"
+      data-release-id="${esc(rel.id || '')}"
       data-title-zh="${esc(rel.title_zh || '')}" data-title-original="${esc(rel.title || '')}"
       data-source-name="${esc(rel.source_name || '')}"
       target="_blank" rel="noopener noreferrer">
@@ -1384,7 +1617,7 @@
 
   if (setupMobileGate()) return; // 手机端只显示不适配提示，不初始化主应用
   const initialHashView = applyHashView();
-  buildTop(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome(); bindReleaseTranslation();
+  buildTop(); buildSearch(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome(); bindReleaseTranslation();
   setupMotion();
   window.MapView.init({ onSelect: selectEntity })
     .then(() => {
