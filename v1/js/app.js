@@ -809,6 +809,8 @@
     card.hidden = false;
     card.setAttribute('aria-label', '官方发布数据筛选');
     card.innerHTML = `
+      <i class="glass-refract" aria-hidden="true"></i>
+      <div class="cc-content">
       <div class="cc-context"><span class="cc-window" id="cc-window"></span></div>
       <div class="cc-batch" id="cc-batch" title="数据每天 07:00 / 14:00 / 19:00 更新">
         <div class="cc-batch-head"><span class="cc-batch-label">本轮更新</span><span class="cc-batch-time" id="cc-batch-time"></span><span class="cc-batch-cadence" title="每天 3 次定时更新">每日 07:00 / 14:00 / 19:00</span></div>
@@ -844,7 +846,8 @@
         <button type="button" id="export-map-png" class="cc-export-btn gh">导出地图 PNG</button>
         <button type="button" id="copy-citation" class="cc-export-btn gh">复制数据引用</button>
       </div>
-      <div class="cc-note" id="cc-note"></div>`;
+      <div class="cc-note" id="cc-note"></div>
+      </div>`;
     card.addEventListener('click', e => {
       const b = e.target.closest('button[data-query]');
       if (!b || !QUERY) return;
@@ -1528,6 +1531,8 @@
 
   function update() {
     if (state.leftCollapsed && state.flyoutCountry) state.flyoutCountry = null;
+    const capitalCard = $('#capital-card');
+    if (capitalCard) capitalCard.hidden = !!state.flyoutCountry;
     hideReleaseTranslation();
     renderLeft();
     renderFlyout();

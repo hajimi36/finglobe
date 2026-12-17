@@ -483,19 +483,19 @@
 .release-empty strong { color: var(--text); font-size: 13px; }
 
 /* ============================================================
- * 官方发布数据卡：只保留官方发布数，深色玻璃风格并避让左侧机构栏
+ * 官方发布数据卡：液态玻璃、回到原位置；左侧机构栏弹出时由 JS hidden 隐藏
  * ============================================================ */
 #capital-card {
-  left: clamp(620px, calc(50vw - 52px), calc(100vw - 708px));
-  top: 104px;
-  width: clamp(220px, calc(100vw - 1004px), 336px);
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .025) 44%, rgba(255, 255, 255, .06)),
-    rgba(11, 17, 26, .92);
-  border-color: rgba(255, 255, 255, .16);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .12);
+  left: 304px;
+  top: 84px;
+  width: clamp(214px, calc(100vw - 688px), 336px);
+  border-radius: 18px;
+  background: transparent;
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-edge-shadow), var(--glass-lift-shadow);
   color: var(--text);
 }
+#capital-card .cc-content { position: relative; z-index: 1; }
 #capital-card .cc-context { display: flex; justify-content: flex-end; min-height: 13px; margin-bottom: 3px; }
 #capital-card .cc-window { max-width: 100%; color: #A9C8FF; font-size: 9.5px; font-weight: 500; letter-spacing: .02em; }
 #capital-card .cc-batch { background: rgba(255, 255, 255, .055); border-color: rgba(255, 255, 255, .11); }
