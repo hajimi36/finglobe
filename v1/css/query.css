@@ -375,6 +375,7 @@
   background: linear-gradient(135deg, rgba(76, 141, 255, .22), rgba(76, 141, 255, .06) 62%);
 }
 #entity-list .entity-row.compare-selected .er-name::after { content: " ✓"; color: #A9C8FF; font-size: 10px; }
+#entity-list .entity-row.compare-disabled { opacity: .45; cursor: not-allowed; }
 #entity-list .entity-row.fav-hidden { display: none !important; }
 .fav-spacer { flex: none; width: 18px; height: 18px; }
 .left-tools { display: flex; gap: 6px; margin: 0 4px 8px; }

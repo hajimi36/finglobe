@@ -39,6 +39,11 @@ window.MapView = (() => {
     ? window.SOCIAL_DATA.countries : [];
   const socialHeatByKey = new Map(socialCountries.map(c => [String(c.key), Number(c.heat || 0)]));
   const socialMaxHeat = Math.max(1, ...socialHeatByKey.values());
+  // 深圳与香港在地图上相距很近，轻微错开后减少点选误触
+  const NODE_OFFSET = {
+    '深圳': [-4.8, -3.6],
+    '香港': [4.8, 3.6],
+  };
   const sourceById = new Map(
     (((window.SOURCES_DATA || {}).items) || []).map(s => [s.id, s])
   );
@@ -318,6 +323,13 @@ window.MapView = (() => {
       .filter(f => f.fromNode && f.toNode);
   }
 
+  function projectedNodePoint(n) {
+    const p = projection([n.lon, n.lat]);
+    if (!p) return null;
+    const off = NODE_OFFSET[n.name];
+    return off ? [p[0] + off[0], p[1] + off[1]] : p;
+  }
+
   function draw() {
     W = window.innerWidth;
     H = window.innerHeight;
@@ -401,13 +413,33 @@ window.MapView = (() => {
     initGlassFX();
   }
 
+  function nearestNodeAtClient(x, y) {
+    if (!gNodes) return null;
+    let best = null;
+    let bestDistance = Infinity;
+    gNodes.selectAll('g.node').each(function (n) {
+      const hit = this.querySelector('.node-hit');
+      if (!hit) return;
+      const rect = hit.getBoundingClientRect();
+      const dx = x - (rect.left + rect.width / 2);
+      const dy = y - (rect.top + rect.height / 2);
+      const distance = dx * dx + dy * dy;
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        best = n;
+      }
+    });
+    return best;
+  }
+
   function bindNodeEvents() {
     if (!gNodes) return;
     gNodes.selectAll('g.node')
       .on('click', function (e, d) {
         e.stopPropagation();
         if (e.defaultPrevented) return;
-        onSelect(d.target);
+        const picked = nearestNodeAtClient(e.clientX, e.clientY) || d;
+        onSelect(picked.target);
       })
       .on('mousemove', function (e, d) {
         if (document.body.classList.contains('map-moving')) return;
@@ -424,8 +456,8 @@ window.MapView = (() => {
     gFlows.selectAll('*').remove();
     const accent = '#2F6BFF';
     flows.forEach((flow, i) => {
-      const fromP = projection([flow.fromNode.lon, flow.fromNode.lat]);
-      const toP = projection([flow.toNode.lon, flow.toNode.lat]);
+    const fromP = projectedNodePoint(flow.fromNode);
+    const toP = projectedNodePoint(flow.toNode);
       if (!fromP || !toP) return;
       const interp = d3.geoInterpolate(
         [flow.fromNode.lon, flow.fromNode.lat],
@@ -529,7 +561,7 @@ window.MapView = (() => {
       ctx.stroke(coast);
     }
     for (const n of mapNodes) {
-      const p = projection([n.lon, n.lat]);
+      const p = projectedNodePoint(n);
       if (!p) continue;
       ctx.beginPath();
       ctx.arc(p[0], p[1], n.r * 2.35, 0, Math.PI * 2);
@@ -545,7 +577,7 @@ window.MapView = (() => {
   function positionNodes(t) {
     if (!gNodes) return;
     gNodes.selectAll('g.node').attr('transform', d => {
-      const p = t.apply(projection([d.lon, d.lat]));
+      const p = t.apply(projectedNodePoint(d));
       return `translate(${p[0]},${p[1]})`;
     });
   }
@@ -575,13 +607,13 @@ window.MapView = (() => {
     clearTipTimer();
     tipTimer = setTimeout(() => {
       if (!tooltip.matches(':hover')) hideTip();
-    }, 260);
+    }, 700);
   }
   function placeTip(x, y) {
     const r = tooltip.getBoundingClientRect();
-    let left = x + 14, top = y + 14;
-    if (left + r.width > window.innerWidth - 8) left = x - r.width - 14;
-    if (top + r.height > window.innerHeight - 8) top = y - r.height - 14;
+    let left = x + 8, top = y + 8;
+    if (left + r.width > window.innerWidth - 8) left = x - r.width - 8;
+    if (top + r.height > window.innerHeight - 8) top = y - r.height - 8;
     left = Math.max(8, left);
     top = Math.max(8, top);
     tooltip.style.left = left + 'px';

@@ -234,6 +234,10 @@
       only: state.favoritesOnly,
     });
   }
+  function favoritePlaceSummary() {
+    const places = [...favorites.places].filter(k => k !== 'intl').length;
+    return `${places} 个国家/地区${favorites.places.has('intl') ? '、国际组织' : ''}`;
+  }
   function refreshFavoritesUI() {
     document.querySelectorAll('[data-fav-place]').forEach(btn => {
       const id = normalizePlace(btn.dataset.favPlace);
@@ -266,7 +270,7 @@
     if (favOnly) {
       favOnly.setAttribute('aria-pressed', String(state.favoritesOnly));
       favOnly.classList.toggle('active', state.favoritesOnly);
-      favOnly.title = `只看已关注（${favorites.places.size} 个国家/地区，${favorites.sources.size} 家机构）`;
+      favOnly.title = `只看已关注（${favoritePlaceSummary()}，${favorites.sources.size} 家机构）`;
     }
   }
   function commitFavoritesChange() {
@@ -321,7 +325,7 @@
   }
   function toggleCompareKey(key) {
     key = normalizePlace(key);
-    if (!state.compareMode || !key || key === 'global') return;
+    if (!state.compareMode || !key || key === 'global' || key === 'intl') return;
     const at = state.compareKeys.indexOf(key);
     if (at >= 0) state.compareKeys.splice(at, 1);
     else if (state.compareKeys.length >= 3) return;
@@ -338,12 +342,14 @@
       toggle.textContent = state.compareMode ? `对比中 ${state.compareKeys.length}` : '对比';
     }
     document.querySelectorAll('#entity-list .entity-row').forEach(li => {
-      li.classList.toggle('compare-selected', state.compareMode && state.compareKeys.includes(li.dataset.place));
+      const place = li.dataset.place;
+      li.classList.toggle('compare-selected', state.compareMode && state.compareKeys.includes(place));
+      li.classList.toggle('compare-disabled', state.compareMode && (place === 'global' || place === 'intl'));
     });
     const hint = $('#left-hint');
     if (hint) {
       if (state.compareMode) hint.textContent = `对比模式：已选 ${state.compareKeys.length}/3 · 点击国家或地区选择`;
-      else if (state.favoritesOnly) hint.textContent = `只看关注 · 已收藏 ${favorites.places.size} 个国家/地区、${favorites.sources.size} 家机构`;
+      else if (state.favoritesOnly) hint.textContent = `只看关注 · 已收藏 ${favoritePlaceSummary()}、${favorites.sources.size} 家机构`;
       else hint.textContent = '按金融中心重要性排序 · 点击国家查看机构';
     }
     panel.hidden = !state.compareMode;
@@ -355,7 +361,7 @@
     $('#compare-note').textContent = `当前筛选：${QUERY.labelOf(QUERY.WINDOWS, q.window)} · ${QUERY.labelOf(QUERY.KINDS, q.kind)} · ${QUERY.labelOf(QUERY.SOURCE_TYPES, q.sourceType)}。数字与结构按同一筛选范围计算。`;
     const body = $('#compare-body');
     if (state.compareKeys.length < 2) {
-      body.innerHTML = '<div class="cmp-empty glass-sub">请从左侧选择 2–3 个国家或地区。<br>选好后，这里会并排显示发布数、来源数、类型结构和最新发布。</div>';
+      body.innerHTML = '<div class="cmp-empty glass-sub">请从左侧选择 2–3 个国家或地区（国际组织不参与国家对比）。<br>选好后，这里会并排显示发布数、来源数、类型结构和最新发布。</div>';
       return;
     }
     const metrics = QUERY.countryMetrics();
