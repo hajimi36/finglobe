@@ -298,64 +298,6 @@
     else favorites.sources.add(id);
     commitFavoritesChange();
   }
-  function exportFavoriteBookmarks() {
-    const btn = $('#export-bookmarks');
-    if (!favorites.places.size && !favorites.sources.size) {
-      const hint = $('#left-hint');
-      if (hint) hint.textContent = '还没有关注，先点击星标收藏国家或机构';
-      setTimeout(renderCompare, 1800);
-      return;
-    }
-    const now = Math.floor(Date.now() / 1000);
-    const collator = new Intl.Collator('zh-Hans-CN');
-    const places = [...favorites.places]
-      .filter(k => k !== 'global')
-      .sort((a, b) => collator.compare(COUNTRY_MAP.get(a)?.name || a, COUNTRY_MAP.get(b)?.name || b));
-    const sources = [...favorites.sources]
-      .map(id => SOURCE_BY_ID.get(id))
-      .filter(Boolean)
-      .sort((a, b) => collator.compare(a.name, b.name));
-    const siteBase = location.origin + location.pathname;
-    const lines = [
-      '<!DOCTYPE NETSCAPE-Bookmark-file-1>',
-      '<!-- FinGlobe 关注导出，可导入 Chrome / Edge / Firefox 收藏夹。 -->',
-      '<META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=UTF-8">',
-      '<TITLE>FinGlobe 关注</TITLE>',
-      '<H1>FinGlobe 关注</H1>',
-      '<DL><p>',
-      `  <DT><H3 ADD_DATE="${now}" LAST_MODIFIED="${now}">FinGlobe 关注</H3>`,
-      '  <DL><p>',
-    ];
-    if (places.length) {
-      lines.push('    <DT><H3 ADD_DATE="' + now + '">国家 / 地区</H3>', '    <DL><p>');
-      for (const key of places) {
-        const name = (COUNTRY_MAP.get(key) && COUNTRY_MAP.get(key).name) || key;
-        const param = countryParam(key);
-        if (!param) continue;
-        lines.push(`      <DT><A HREF="${esc(siteBase + '#country=' + encodeURIComponent(param))}" ADD_DATE="${now}">${esc(name)}</A>`);
-      }
-      lines.push('    </DL><p>');
-    }
-    if (sources.length) {
-      lines.push('    <DT><H3 ADD_DATE="' + now + '">机构</H3>', '    <DL><p>');
-      for (const s of sources) {
-        lines.push(`      <DT><A HREF="${esc(s.url)}" ADD_DATE="${now}">${esc(agencyLabel(s))}</A>`);
-      }
-      lines.push('    </DL><p>');
-    }
-    lines.push('  </DL><p>', '</DL><p>');
-    const blob = new Blob([lines.join('\n')], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-    a.href = url;
-    a.download = `finglobe-favorites-${stamp}.html`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-    flashButton(btn, '已导出 ✓');
-  }
   function setFavoritesOnly(on) {
     state.favoritesOnly = !!on;
     if (state.favoritesOnly) {
@@ -1412,8 +1354,6 @@
     if (favOnlyToggle) favOnlyToggle.addEventListener('click', () => setFavoritesOnly(!state.favoritesOnly));
     const compareToggle = $('#compare-toggle');
     if (compareToggle) compareToggle.addEventListener('click', toggleCompareMode);
-    const exportBookmarks = $('#export-bookmarks');
-    if (exportBookmarks) exportBookmarks.addEventListener('click', exportFavoriteBookmarks);
     const compareClose = $('#compare-close');
     if (compareClose) compareClose.addEventListener('click', () => { state.compareMode = false; state.compareKeys = []; renderCompare(); });
     const compareBody = $('#compare-body');
