@@ -10,6 +10,7 @@ and matched public posts are saved in data/social_heat.json for auditing.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
@@ -590,6 +591,7 @@ def write_outputs(releases, sources, item_results, country_rows, platform_status
     detail = {
         "updated_at": now_iso,
         "window_days": window_days,
+        "available": bool(active_platforms),
         "note": "后台审计文件：包含平台名称、搜索词与公开帖子明细；页面只加载 data/social.js 的聚合值。",
         "platforms": platform_status,
         "items": detail_items,
@@ -615,16 +617,72 @@ def country_key(rel: dict, source_by_id: dict) -> str:
     return "c:name:" + country
 
 
+def result_from_detail(item: dict):
+    breakdown = item.get("breakdown") or {}
+    empty = {"posts": 0, "score": 0, "comments": 0, "engagement": 0}
+    return {
+        "heat": int(item.get("heat") or 0),
+        "queries": item.get("queries") or {},
+        "breakdown": {
+            "hn": breakdown.get("hn") or dict(empty),
+            "lemmy": breakdown.get("lemmy") or dict(empty),
+        },
+        "matches": item.get("matches") or {"hn": [], "lemmy": []},
+    }
+
+
 def main():
     global _lemmy_hosts
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true", help="忽略已有缓存，重新查询全部官方发布")
+    args = ap.parse_args()
+
     releases = load_json(RELEASES_PATH)
     sources = load_json(SOURCES_PATH)
-    source_by_id = {s["id"]: s for s in sources.get("items", [])}
+    items = releases.get("items", [])
     now = datetime.now(timezone.utc)
     start = now - timedelta(days=WINDOW_DAYS)
     start_ts = int(start.timestamp())
 
-    print(f"[social] 窗口 {WINDOW_DAYS} 天；官方发布 {len(releases.get('items', []))} 条")
+    old_detail = {}
+    if SOCIAL_DETAIL_PATH.exists():
+        try:
+            old_detail = load_json(SOCIAL_DETAIL_PATH)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[social] 旧热度缓存不可读，重新查询：{exc}", file=sys.stderr)
+    old_by_id = {
+        it.get("release_id"): it
+        for it in old_detail.get("items", [])
+        if it.get("release_id")
+    }
+    old_available = bool(old_detail.get("available")) or any(
+        p.get("status") == "ok" for p in old_detail.get("platforms", [])
+    )
+    force = bool(args.force or not old_detail or not old_available)
+    new_items = [rel for rel in items if force or rel["id"] not in old_by_id]
+    cached_count = len(items) - len(new_items)
+    print(
+        f"[social] 窗口 {WINDOW_DAYS} 天；官方发布 {len(items)} 条，"
+        f"新增 {len(new_items)} 条，复用缓存 {cached_count} 条"
+    )
+    if not new_items:
+        stale = [rid for rid in old_by_id if rid not in {rel["id"] for rel in items}]
+        if stale and old_available:
+            print(f"[social] 没有新发布，仅清理 {len(stale)} 条已下线条目")
+            item_results = {
+                rel["id"]: result_from_detail(old_by_id[rel["id"]])
+                for rel in items
+                if rel["id"] in old_by_id
+            }
+            platform_status = old_detail.get("platforms") or []
+            ui = write_outputs(releases, sources, item_results, [], platform_status, now, WINDOW_DAYS)
+            print(
+                f"[social] 清理后 {ui['matched_release_count']} 条发布有讨论热度，最高 {ui['max_heat']}"
+            )
+        else:
+            print("[social] 没有新的官方发布，跳过热度查询与写入（复用已有数据）")
+        return
+
     hn_ok = hn_algolia_available()
     hn_mode = "algolia" if hn_ok else "firebase-fallback"
     hn_corpus = []
@@ -651,9 +709,19 @@ def main():
     }
     print(f"[social] Lemmy: {'可用实例 ' + ', '.join(_lemmy_hosts) if lemmy_ok else '不可达'}")
 
-    prepared = {}
-    for rel in releases.get("items", []):
-        prepared[rel["id"]] = prepare_release(rel)
+    if not hn_ok and not lemmy_ok:
+        if old_available:
+            print("[social] 所有平台不可达，保留已有热度数据，不覆盖排行榜与地图", file=sys.stderr)
+            return
+        print("[social] 所有平台不可达，本次不会写入热度", file=sys.stderr)
+
+    prepared = {rel["id"]: prepare_release(rel) for rel in new_items}
+    new_ids = {rel["id"] for rel in new_items}
+    item_results = {
+        rel["id"]: result_from_detail(old_by_id[rel["id"]])
+        for rel in items
+        if rel["id"] not in new_ids and rel["id"] in old_by_id
+    }
 
     def process(rel):
         rid = rel["id"]
@@ -705,10 +773,8 @@ def main():
         result["heat"] = int(result["breakdown"]["hn"]["engagement"] + result["breakdown"]["lemmy"]["engagement"])
         return rid, result
 
-    item_results = {}
-    items = releases.get("items", [])
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = [pool.submit(process, rel) for rel in items]
+        futures = [pool.submit(process, rel) for rel in new_items]
         done = 0
         for fut in as_completed(futures):
             rid, result = fut.result()
@@ -725,8 +791,7 @@ def main():
         lemmy_status.update({"status": "ok", "matched_posts": sum(len(v.get("matches", {}).get("lemmy", [])) for v in item_results.values())})
     platform_status = [hn_status, lemmy_status]
 
-    country_rows = []
-    ui = write_outputs(releases, sources, item_results, country_rows, platform_status, now, WINDOW_DAYS)
+    ui = write_outputs(releases, sources, item_results, [], platform_status, now, WINDOW_DAYS)
     print(
         f"[social] 写入 data/social.js 与 data/social_heat.json："
         f"{ui['matched_release_count']} 条发布有讨论热度，最高 {ui['max_heat']}"

@@ -327,7 +327,8 @@ def main():
     for sid in missing:
         print("[releases] warning: feed configured for unknown source %s" % sid)
 
-    # 旧数据仅在网络失败时兜底，避免临时故障导致前端突然空白。
+    # 旧数据参与增量合并：旧条目即使不在最新 feed 中也参与合并，再按发布时间
+    # 保留每源最新 limit 条；ID 与 source+url 去重。网络失败时同样作为兜底。
     old_items = {}
     if OUT_JSON.exists():
         try:
@@ -350,13 +351,35 @@ def main():
 
     items = []
     ok_count = 0
+    new_count = 0
     for sid in sorted(results):
         got, ok = results[sid]
         if ok:
             ok_count += 1
-        elif not got and old_items.get(sid):
-            got = old_items[sid]
-        for it in got[: args.limit]:
+        elif not got:
+            got = []
+        old = old_items.get(sid, [])
+        old_ids = {it.get("id") for it in old}
+        new_count += sum(1 for it in got if it.get("id") not in old_ids)
+        # source + url 也必须唯一：避免同一条政策在标题/时间微调后重复进入列表。
+        merged = {}
+        for it in old + got:
+            iid = it.get("id")
+            if not iid or iid in merged:
+                continue
+            key = (it.get("source_id"), it.get("url"))
+            if any((x.get("source_id"), x.get("url")) == key for x in merged.values()):
+                continue
+            published = parse_date(it.get("published_at") or "")
+            if published and now_utc - published > timedelta(days=MAX_AGE_DAYS):
+                continue
+            merged[iid] = it
+        combined = sorted(
+            merged.values(),
+            key=lambda x: x.get("published_at") or "",
+            reverse=True,
+        )
+        for it in combined[: args.limit]:
             items.append(it)
     items.sort(key=lambda x: x.get("published_at") or "", reverse=True)
 
@@ -375,8 +398,8 @@ def main():
         "window.RELEASES_DATA = %s;\n" % json.dumps(payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
     )
-    print("[releases] 已写入 data/releases.json 与 data/releases.js，共 %d 条，源 %d/%d 成功" % (
-        len(items), ok_count, len(configured),
+    print("[releases] 已写入 data/releases.json 与 data/releases.js，共 %d 条，新增 %d 条，源 %d/%d 成功" % (
+        len(items), new_count, ok_count, len(configured),
     ))
     if not items:
         print("[releases] 当前没有可用条目", file=sys.stderr)

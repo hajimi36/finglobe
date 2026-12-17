@@ -101,9 +101,11 @@ python pipeline/fetch_releases.py
 
 会生成 `data/releases.json` 与 `data/releases.js`；单个源失败不会阻塞其他源，全部源不可用时尽量保留已有数据。不依赖任何 AI API。
 
+官方发布采用增量合并：读取旧 `data/releases.json`，同一来源按发布日期保留最新 `--limit`（默认 4）条，ID 与 `source + url` 双重去重；已经存在的数据/政策不重复加入，只有新出现的条目会进入列表。
+
 ## 五、公开社区讨论热度
 
-`pipeline/fetch_social.py` 为每条官方发布查询公开社区讨论，并生成：
+`pipeline/fetch_social.py` 只对新增官方发布查询公开社区讨论，并生成：
 
 - 前端聚合文件 `data/social.js`：发布热度、全局热度排名、国家/地区聚合热度；
 - 后台审计文件 `data/social_heat.json`：平台名称、搜索词、互动计数和匹配到的公开帖子明细。
@@ -119,6 +121,12 @@ python pipeline/fetch_releases.py
 
 ```powershell
 python pipeline/fetch_social.py
+```
+
+查询默认跳过 `data/social_heat.json` 中已存在的发布，旧条目复用已有热度；没有新增官方发布时不会重新请求平台、不覆盖排行榜和地图。需要全量重算时加 `--force`：
+
+```powershell
+python pipeline/fetch_social.py --force
 ```
 
 ## 六、官方指数行情
@@ -142,7 +150,7 @@ python pipeline/quotes.py
 
 ## 七、每日自动更新
 
-`.github/workflows/update.yml` 每天北京时间 07:00 / 14:00 / 19:00 自动：
+`.github/workflows/update.yml` 每天北京时间 07:00 / 13:00 / 17:00 自动：
 
 1. 构建官方来源目录；
 2. 刷新官方指数行情；

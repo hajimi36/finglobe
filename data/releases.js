@@ -1,9 +1,9 @@
 /* FinGlobe 自动生成，请勿手工编辑；配置源 pipeline/release_feeds.json，由 pipeline/fetch_releases.py 生成 */
 window.RELEASES_DATA = {
-  "updated_at": "2026-12-17T07:23:19",
+  "updated_at": "2026-12-17T13:25:23",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；其余机构由前端展示官网入口。",
   "feed_count": 29,
-  "ok_count": 29,
+  "ok_count": 15,
   "configured_sources": [
     "ae-dfsa",
     "br-bcb",
@@ -193,18 +193,6 @@ window.RELEASES_DATA = {
       "kind": "policy"
     },
     {
-      "id": "50c70b1bd7adee77",
-      "source_id": "uk-ons",
-      "source_name": "英国国家统计局",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Contributions to the 12-month rate of CPI(H) by import intensity: November 2026",
-      "url": "https://www.ons.gov.uk/releases/contributionstothe12monthrateofcpihbyimportintensitynovember2026",
-      "published_at": "2026-12-16T09:30:00+00:00",
-      "kind": "data"
-    },
-    {
       "id": "fd80f393a84ca5d2",
       "source_id": "uk-ons",
       "source_name": "英国国家统计局",
@@ -213,6 +201,18 @@ window.RELEASES_DATA = {
       "region": "europe",
       "title": "Private rental affordability, England, Wales and Northern Ireland: 2025",
       "url": "https://www.ons.gov.uk/releases/privaterentalaffordabilityenglandwalesandnorthernireland2025",
+      "published_at": "2026-12-16T09:30:00+00:00",
+      "kind": "data"
+    },
+    {
+      "id": "50c70b1bd7adee77",
+      "source_id": "uk-ons",
+      "source_name": "英国国家统计局",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Contributions to the 12-month rate of CPI(H) by import intensity: November 2026",
+      "url": "https://www.ons.gov.uk/releases/contributionstothe12monthrateofcpihbyimportintensitynovember2026",
       "published_at": "2026-12-16T09:30:00+00:00",
       "kind": "data"
     },

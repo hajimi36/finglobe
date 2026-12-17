@@ -1,6 +1,7 @@
 {
-  "updated_at": "2026-12-17T04:44:58.375937+00:00",
+  "updated_at": "2026-12-17T05:25:30.824505+00:00",
   "window_days": 30,
+  "available": true,
   "note": "后台审计文件：包含平台名称、搜索词与公开帖子明细；页面只加载 data/social.js 的聚合值。",
   "platforms": [
     {
@@ -31,13 +32,13 @@
   ],
   "items": [
     {
-      "release_id": "158ecfa0f3ed463f",
-      "title": "Park homes: reasons for commission payments",
+      "release_id": "d62fd310bf8b3374",
+      "title": "Prime Minister unveils ten-year plan to reset Britain and take back control for people and places",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-16T16:47:29+00:00",
+      "published_at": "2026-12-16T22:30:01+00:00",
       "heat": 0,
       "rank": 4,
       "queries": {
@@ -47,10 +48,10 @@
         },
         "lemmy": {
           "queries": [
-            "uk government payments",
-            "uk government park homes"
+            "uk government prime minister unveils ten",
+            "uk government prime minister"
           ],
-          "used_query": "uk government park homes"
+          "used_query": "uk government prime minister"
         }
       },
       "breakdown": {
@@ -73,13 +74,13 @@
       }
     },
     {
-      "release_id": "cd16600c5ff63a96",
-      "title": "Provisional tariff imposed on US imports of LLDPE",
+      "release_id": "6980dbfc8f52b4c8",
+      "title": "Banning the sale of high-caffeine energy drinks to children",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-16T16:47:15+00:00",
+      "published_at": "2026-12-16T17:48:32+00:00",
       "heat": 0,
       "rank": 5,
       "queries": {
@@ -89,10 +90,10 @@
         },
         "lemmy": {
           "queries": [
-            "uk government tariff",
-            "uk government provisional tariff"
+            "uk government banning sale high caffeine",
+            "uk government banning sale"
           ],
-          "used_query": "uk government provisional tariff"
+          "used_query": "uk government banning sale"
         }
       },
       "breakdown": {
@@ -115,13 +116,13 @@
       }
     },
     {
-      "release_id": "ae963a1249ad9dbb",
-      "title": "Home Energy Model: Energy Performance Certificates",
+      "release_id": "301e4b2524804416",
+      "title": "Banning the sale of high-caffeine energy drinks to children: final impact assessment",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-16T16:40:07+00:00",
+      "published_at": "2026-12-16T17:46:51+00:00",
       "heat": 0,
       "rank": 6,
       "queries": {
@@ -131,10 +132,10 @@
         },
         "lemmy": {
           "queries": [
-            "uk government home energy model performance",
-            "uk government home energy"
+            "uk government banning sale high caffeine",
+            "uk government banning sale"
           ],
-          "used_query": "uk government home energy"
+          "used_query": "uk government banning sale"
         }
       },
       "breakdown": {
@@ -157,13 +158,13 @@
       }
     },
     {
-      "release_id": "4fb2f1084e1ac65d",
-      "title": "Britain backs business: London chosen for landmark Kazakh and Uzbek listings worth up to £65bn",
+      "release_id": "faccfd3c57e2489d",
+      "title": "Transforming Whitehaven's former bus station into a thriving business hub",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-16T16:16:00+00:00",
+      "published_at": "2026-12-16T17:44:00+00:00",
       "heat": 0,
       "rank": 7,
       "queries": {
@@ -173,10 +174,10 @@
         },
         "lemmy": {
           "queries": [
-            "uk government britain backs business london",
-            "uk government britain backs"
+            "uk government transforming whitehaven's former bus",
+            "uk government transforming whitehaven's"
           ],
-          "used_query": "uk government britain backs"
+          "used_query": "uk government transforming whitehaven's"
         }
       },
       "breakdown": {

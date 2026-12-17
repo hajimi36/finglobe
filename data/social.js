@@ -1,30 +1,30 @@
 window.SOCIAL_DATA = {
-  "updated_at": "2026-12-17T04:44:58.375937+00:00",
+  "updated_at": "2026-12-17T05:25:30.824505+00:00",
   "window_days": 30,
   "available": true,
   "platform_count": 2,
   "matched_release_count": 3,
   "max_heat": 153,
   "items": {
-    "158ecfa0f3ed463f": {
+    "d62fd310bf8b3374": {
       "heat": 0,
       "rank": 4,
       "posts": 0,
       "comments": 0
     },
-    "cd16600c5ff63a96": {
+    "6980dbfc8f52b4c8": {
       "heat": 0,
       "rank": 5,
       "posts": 0,
       "comments": 0
     },
-    "ae963a1249ad9dbb": {
+    "301e4b2524804416": {
       "heat": 0,
       "rank": 6,
       "posts": 0,
       "comments": 0
     },
-    "4fb2f1084e1ac65d": {
+    "faccfd3c57e2489d": {
       "heat": 0,
       "rank": 7,
       "posts": 0,
