@@ -5,7 +5,7 @@
  * ============================================================ */
 .cover-body {
   overflow: hidden;
-  cursor: pointer;
+  cursor: default;
   background: var(--map-ocean, #F4F6F8);
 }
 .cover-body #map {
@@ -190,6 +190,7 @@
   box-shadow: 0 20px 44px rgba(47, 107, 255, .34), 0 3px 10px rgba(2, 8, 18, .30),
     inset 0 1px 0 rgba(255, 255, 255, .46), inset 0 -1px 0 rgba(5, 22, 70, .28);
   color: #fff;
+  cursor: pointer;
   text-decoration: none;
   overflow: hidden;
   transition: transform .28s var(--ease-decelerate, cubic-bezier(.05, .7, .1, 1)), box-shadow .28s ease, filter .28s ease;

@@ -91,24 +91,13 @@
     leaving = true;
     document.body.classList.add('cover-leaving');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(() => { window.location.href = 'index.html?v=20261218a'; }, reduce ? 0 : 520);
+    setTimeout(() => { window.location.href = 'index.html?v=20261218c'; }, reduce ? 0 : 520);
   }
 
-  // 点击封面任意处进入（顶栏本身除外），保留“进入 FinGlobe”链接的语义与键盘可访问性
-  document.addEventListener('click', e => {
+  // 只有“进入 FinGlobe”按钮才能进入；封面背景、文字、时间条都不触发跳转
+  const enterBtn = document.getElementById('enter-btn');
+  if (enterBtn) enterBtn.addEventListener('click', e => {
     if (leaving || e.button !== 0) return;
-    const hitEnter = e.target.closest && e.target.closest('#enter-btn');
-    const hitCover = e.target.closest && e.target.closest('#cover');
-    if (!hitEnter && !hitCover) return;
-    e.preventDefault();
-    enterSite();
-  });
-
-  // 键盘：Enter / 空格也能进入；焦点在链接上时交给链接原生的 click
-  document.addEventListener('keydown', e => {
-    if (e.defaultPrevented || e.repeat) return;
-    if (e.key !== 'Enter' && e.key !== ' ') return;
-    if (e.target && e.target.closest && e.target.closest('#enter-btn')) return;
     e.preventDefault();
     enterSite();
   });

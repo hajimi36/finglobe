@@ -1,6 +1,6 @@
 # FinGlobe 开始封面 · 交付包
 
-给 `https://hajimi36.github.io/finglobe/` 增加一个开始封面：访问根入口先看到封面，**点击任意处或“进入 FinGlobe”按钮后才进入现有网站**。
+给 `https://hajimi36.github.io/finglobe/` 增加一个开始封面：访问根入口先看到封面，**只有点击“进入 FinGlobe”按钮才进入现有网站**。
 
 风格与当前线上 v1 保持一致：深色液态玻璃 + 浅色纸雕世界地图 + 品牌蓝 `#2F6BFF`，并直接复用官网现有的地图、数据与统计口径。
 **官方数据版：封面背景只保留官方来源节点与标签，不加载、不显示资金流图层。**
@@ -44,7 +44,7 @@ finglobe-cover/
    - 访问 `https://hajimi36.github.io/finglobe/` → 跳到 `/finglobe/v1/cover.html`
    - 页面应显示“以官方为源，看见世界此刻。”与三张数据卡（会自动读取数据：当前为 112 / 38 / 9）
    - 封面上的“官方发布热度榜”会自动轮播真实官方发布标题（当前第一条为 美联储 FOMC 声明）
-   - 点击封面任意处，或点击“进入 FinGlobe”按钮 / 按 Enter → 进入 `/finglobe/v1/index.html`
+- 只有点击“进入 FinGlobe”按钮 → 进入 `/finglobe/v1/index.html`
    - 手机宽度（≥390px）不出现横向滚动，卡片完整可读
 
 ## 实现说明
@@ -57,7 +57,7 @@ finglobe-cover/
   - 国际组织 = `type === 'international'` 的数量
   - 官方发布条 = `RELEASES_DATA.items` 按 `SOCIAL_DATA.items[id].heat` 降序取前 5 条轮播；无热度数据时按发布时间降序
   - 更新时间 = `RELEASES_DATA.updated_at || SOURCES_DATA.updated_at` 的日期部分
-- **进入行为**：除顶部栏之外，点击 `#cover` 内任意位置、点击 `#enter-btn`、按 Enter / 空格都可进入；带 520ms 离场动效（透明度、位移、轻微模糊）后跳转到 `index.html`；`prefers-reduced-motion` 下立即跳转。监听 `pageshow`，从网站返回命中 bfcache 时复位离场状态。
+- **进入行为**：只有点击 `#enter-btn` 才进入；封面背景、文字和顶部栏均不触发跳转；带 520ms 离场动效（透明度、位移、轻微模糊）后跳转到 `index.html`；`prefers-reduced-motion` 下立即跳转。监听 `pageshow`，从网站返回命中 bfcache 时复位离场状态。
 - **根入口**：`files/index.html` 是纯静态 `meta refresh`，`url=v1/cover.html`；无自动进入网站逻辑。
 
 ## 本地验证记录
