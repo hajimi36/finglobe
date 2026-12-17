@@ -1170,10 +1170,12 @@ body {
 .graticule {
   fill: none;
   stroke: rgba(34, 60, 86, .10);
-  stroke-width: .6;
-  stroke-dasharray: 1 5;
+  /* 地图放大到国家级时，dashed + non-scaling-stroke 会让渲染线程持续卡死；
+     改成随地图缩放的实线，k=1 时约 .28px、k=3.56 时约 1px。 */
+  stroke-width: .28;
+  stroke-dasharray: none;
   stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
+  vector-effect: none;
   pointer-events: none;
 }
 .land {
