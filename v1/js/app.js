@@ -173,6 +173,25 @@
     'NDX': 'US', 'COMP': 'US', 'GDAXI': 'europe', 'N225': 'asia',
   };
 
+  /* ---------- 手机端拦截：手机/平板不适配完整地图交互 ---------- */
+
+  function setupMobileGate() {
+    const coarse = window.matchMedia('(pointer: coarse)').matches && window.innerWidth <= 768;
+    const mobileUA = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    if (!coarse && !mobileUA) return false;
+    const gate = document.createElement('div');
+    gate.id = 'mobile-gate';
+    gate.innerHTML = `
+      <div class="gate-card glass glass-strong glass-plain">
+        <div class="gate-logo"><span class="brand-dot"></span><strong>Finglobe</strong></div>
+        <p>Finglobe 的完整交互面向桌面端设计。<br>手机端不适合查看完整地图，<br>请在电脑浏览器打开。</p>
+        <button id="gate-ok" class="gate-btn">我知道了</button>
+      </div>`;
+    document.body.appendChild(gate);
+    $('#gate-ok').addEventListener('click', () => gate.classList.add('static'));
+    return true;
+  }
+
   /* ---------- 状态变更入口 ---------- */
 
   function selectEntity(id) {
@@ -1145,6 +1164,7 @@
 
   /* ---------- 启动 ---------- */
 
+  if (setupMobileGate()) return; // 手机端只显示不适配提示，不初始化主应用
   buildTop(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome(); bindReleaseTranslation();
   setupMotion();
   window.MapView.init({ onSelect: selectEntity })
