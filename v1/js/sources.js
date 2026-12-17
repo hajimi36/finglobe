@@ -97,7 +97,7 @@
           <span class="src-type src-type-${esc(item.type)}">${esc(typeLabel)}</span>
           <span class="src-region">${esc(item.country)}${regionLabel ? ' · ' + esc(regionLabel) : ''}</span>
         </div>
-        <h2 class="src-name">${esc(item.name)}</h2>
+        <h2 class="src-name">${esc(item.name)}${item.abbr ? `（${esc(item.abbr)}）` : ''}</h2>
         <p class="src-en">${esc(item.name_en || '')}</p>
         <p class="src-focus">${esc(TYPE_FOCUS[item.type] || '官方公开信息入口')}</p>
         <div class="src-foot">

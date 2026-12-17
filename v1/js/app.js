@@ -91,6 +91,15 @@
     ['英国央行', ['英格兰银行', 'bank of england', 'boe']],
     ['中国人民银行', ['人民银行', "people's bank of china", 'pboc']],
   ];
+  function agencyLabel(s) {
+    if (!s) return '';
+    const abbr = String(s.abbr || '').trim();
+    return abbr ? `${s.name}（${abbr}）` : s.name;
+  }
+  function releaseSourceLabel(rel) {
+    const s = rel && SOURCE_BY_ID.get(rel.source_id);
+    return s ? agencyLabel(s) : ((rel && rel.source_name) || '');
+  }
 
   function normalizePlace(id) {
     if (id === 'CN') return 'c:156';
@@ -371,7 +380,7 @@
       const legend = kindOrder.map(k => `<span class="cmp-kind"><i class="cmp-dot cmp-${k}"></i>${esc(RELEASE_KIND_LABEL[k] || k)} <b>${counts[k]}</b><em>${pct(counts[k])}</em></span>`).join('');
       const latest = m.latestRel;
       const latestHtml = latest
-        ? `<div class="cmp-latest"><div class="cmp-latest-top"><span>最新发布</span><time>${esc(m.latestText || fmtDate(latest.published_at))}</time></div><b>${esc(latest.source_name || '')}</b><p>${esc(latest.title_zh || latest.title || '')}</p></div>`
+        ? `<div class="cmp-latest"><div class="cmp-latest-top"><span>最新发布</span><time>${esc(m.latestText || fmtDate(latest.published_at))}</time></div><b>${esc(releaseSourceLabel(latest))}</b><p>${esc(latest.title_zh || latest.title || '')}</p></div>`
         : '<div class="cmp-latest is-empty">当前筛选下暂无发布</div>';
       return `<article class="cmp-card glass-sub">
         <header class="cmp-card-head">
@@ -1116,9 +1125,10 @@
       ? (QUERY.get().metric === 'sources' ? QUERY.coverageSources() : QUERY.sources())
       : SOURCES;
     for (const s of sourcePool) {
-      const score = match(s.name, `${s.name} ${s.name_en || ''} ${s.id} ${s.country || ''}`);
+      const label = agencyLabel(s);
+      const score = match(label, `${label} ${s.name} ${s.name_en || ''} ${s.abbr || ''} ${s.id} ${s.country || ''}`);
       if (score) items.push({
-        type: 'agency', id: s.id, label: s.name,
+        type: 'agency', id: s.id, label,
         sub: `${SOURCE_TYPE_LABEL[s.type] || '官方来源'} · ${s.country || ''}`,
         score: score + 2,
       });
@@ -1129,7 +1139,7 @@
       const score = match(title, `${r.title || ''} ${r.title_zh || ''} ${r.source_name || ''}`);
       if (score) items.push({
         type: 'release', id: r.id, rel: r, label: title,
-        sub: `${r.source_name || ''} · ${fmtDate(r.published_at)}`, score,
+        sub: `${releaseSourceLabel(r)} · ${fmtDate(r.published_at)}`, score,
       });
     }
     const order = { place: 0, agency: 1, release: 2 };
@@ -1554,7 +1564,7 @@
       ? list.map(s => `<div class="src-row">
           <button type="button" class="ev-item glass-sub gh src-item"
             data-source="${esc(s.id)}" title="${esc(s.name_en || s.name)}">
-            <span class="src-name">${esc(s.name)}</span>
+            <span class="src-name">${esc(agencyLabel(s))}</span>
             <span class="ev-meta">
               <span class="chip-tag">${esc(SOURCE_TYPE_LABEL[s.type] || '官方来源')}</span>
               <span>${esc(s.country === '国际组织' ? '全球' : (s.country || ''))}</span>
@@ -1585,7 +1595,7 @@
           <button type="button" class="agency-row glass-sub gh" data-source="${esc(s.id)}"
             title="${esc(s.name_en || s.name)}">
             <span class="agency-main">
-              <span class="agency-name">${esc(s.name)}</span>
+              <span class="agency-name">${esc(agencyLabel(s))}</span>
               <span class="agency-domain">${esc(hostOf(s.url))}</span>
             </span>
             <span class="agency-side">
@@ -1620,7 +1630,7 @@
       target="_blank" rel="noopener noreferrer">
       <span class="release-kicker">
         <span class="chip-tag rel-${esc(kind)}">${esc(RELEASE_KIND_LABEL[kind] || '发布')}</span>
-        ${showSource ? `<span class="release-source">${esc(rel.source_name || '')}</span>` : ''}
+        ${showSource ? `<span class="release-source">${esc(releaseSourceLabel(rel))}</span>` : ''}
         ${heatBadge}
         <time>${esc(fmtDate(rel.published_at))}</time>
         <span class="release-go">↗</span>
@@ -1632,7 +1642,7 @@
   function fallbackLink(s) {
     return `<a class="fallback-link glass-sub gh" href="${esc(s.url)}"
       target="_blank" rel="noopener noreferrer">
-      <span class="fallback-name">${esc(s.name)}</span>
+        <span class="fallback-name">${esc(agencyLabel(s))}</span>
       <span class="fallback-domain">${esc(hostOf(s.url))}</span>
       <span class="release-go">↗</span>
     </a>`;
@@ -1660,7 +1670,7 @@
       ? `机构简介 · ${s.country === '国际组织' ? '国际组织' : s.country}`
       : `${g.key === 'intl' ? '国际组织' : (g.key === 'c:eu' ? '地区' : '国家')}近期发布 · OFFICIAL RELEASES`;
     $('#rp-sub-title').textContent = sp.kind === 'agency'
-      ? s.name
+      ? agencyLabel(s)
       : `${g.name} · 近期数据与政策`;
     const profile = $('#rp-sub-profile');
     if (profile) {
@@ -1787,7 +1797,7 @@
       setTimeout(() => { const c = $('#agency-close'); if (c) c.focus(); }, 0);
     }
     $('#agency-modal-eyebrow').textContent = '政府机构简介 · AGENCY PROFILE';
-    $('#agency-modal-title').textContent = s.name;
+    $('#agency-modal-title').textContent = agencyLabel(s);
     $('#agency-modal-en').textContent = s.name_en || '';
     $('#agency-tags').innerHTML = [
       `<span class="chip-tag">${esc(SOURCE_TYPE_LABEL[s.type] || '官方来源')}</span>`,

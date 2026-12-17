@@ -39,6 +39,14 @@ window.MapView = (() => {
     ? window.SOCIAL_DATA.countries : [];
   const socialHeatByKey = new Map(socialCountries.map(c => [String(c.key), Number(c.heat || 0)]));
   const socialMaxHeat = Math.max(1, ...socialHeatByKey.values());
+  const sourceById = new Map(
+    (((window.SOURCES_DATA || {}).items) || []).map(s => [s.id, s])
+  );
+  function sourceLabelForRelease(rel) {
+    const s = rel && sourceById.get(rel.source_id);
+    const name = (rel && rel.source_name) || (s && s.name) || '';
+    return s && s.abbr ? `${name}（${s.abbr}）` : name;
+  }
 
   let W, H, svg, gMap, gLand, gFlows, gNodes, projection, path, zoom;
   let features = [];
@@ -622,10 +630,10 @@ window.MapView = (() => {
     const headerCount = metric === 'sources' ? (d.coverageCount || 0) : (d.sourceCount || 0);
     const items = recent.map(r => `<a class="nt-item" href="${escHtml(safeHref(r.url))}" target="_blank" rel="noopener noreferrer" title="${escHtml(r.title || '')}">
         <span class="nt-item-title">${escHtml(r.title_zh || r.title || '官方发布')}</span>
-        <span class="nt-item-meta"><span class="nt-item-source">${escHtml(r.source_name || '')}</span><span class="nt-item-time">${escHtml(fmtTipTime(r.published_at))} <i aria-hidden="true">↗</i></span></span>
+        <span class="nt-item-meta"><span class="nt-item-source">${escHtml(sourceLabelForRelease(r))}</span><span class="nt-item-time">${escHtml(fmtTipTime(r.published_at))} <i aria-hidden="true">↗</i></span></span>
       </a>`).join('');
     const latestLine = latest
-      ? `<div class="nt-latest"><span>最新机构</span><b>${escHtml(latest.source_name || '')}</b><time>${escHtml(fmtTipTime(latest.published_at))}</time></div>`
+      ? `<div class="nt-latest"><span>最新机构</span><b>${escHtml(sourceLabelForRelease(latest))}</b><time>${escHtml(fmtTipTime(latest.published_at))}</time></div>`
       : '<div class="nt-latest nt-latest-empty">当前筛选下暂无官方发布</div>';
     const originLink = latest
       ? `<a class="nt-origin-link" href="${escHtml(safeHref(latest.url))}" target="_blank" rel="noopener noreferrer">原文入口 <i aria-hidden="true">↗</i></a>`
