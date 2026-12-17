@@ -275,9 +275,42 @@ window.MapView = (() => {
         [flow.fromNode.lon, flow.fromNode.lat],
         [flow.toNode.lon, flow.toNode.lat]
       );
-      const pts = d3.range(0, 49).map(t => projection(interp(t / 48))).filter(Boolean);
-      if (pts.length < 2) return;
-      const d = d3.line().curve(d3.curveBasis)(pts);
+      /* 跨日界线的大圆航线必须在 ±180° 处断开：
+         否则东京→纽约会从太平洋一侧直接拉一条穿过整个地图的弦。 */
+      const geo = d3.range(0, 49).map(t => interp(t / 48));
+      const chunks = [];
+      let cur = [geo[0]];
+      for (let j = 1; j < geo.length; j++) {
+        const prev = geo[j - 1], next = geo[j];
+        if (Math.abs(next[0] - prev[0]) > 180) {
+          // 沿较短的经度方向跨过日界线，并补上 ±180° 两个贴边端点。
+          if (prev[0] > next[0]) {
+            const delta = (next[0] + 360) - prev[0];
+            const f = delta ? (180 - prev[0]) / delta : 0;
+            const lat = prev[1] + (next[1] - prev[1]) * f;
+            cur.push([180, lat]);
+            chunks.push(cur);
+            cur = [[-180, lat], next];
+          } else {
+            const delta = (prev[0] + 360) - next[0];
+            const f = delta ? (prev[0] + 180) / delta : 0;
+            const lat = prev[1] + (next[1] - prev[1]) * f;
+            cur.push([-180, lat]);
+            chunks.push(cur);
+            cur = [[180, lat], next];
+          }
+        } else {
+          cur.push(next);
+        }
+      }
+      chunks.push(cur);
+      const projected = chunks
+        .map(chunk => chunk.map(c => projection(c)).filter(Boolean))
+        .filter(chunk => chunk.length >= 2);
+      if (!projected.length) return;
+      const d = projected
+        .map(chunk => d3.line().curve(d3.curveBasis)(chunk))
+        .join(' ');
       const gid = `flow-gradient-${i}`;
       const gradient = defs.append('linearGradient')
         .attr('id', gid)
