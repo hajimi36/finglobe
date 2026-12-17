@@ -321,7 +321,7 @@ html.glass-fx-off #glass-fx { display: none; }
   opacity: 0; visibility: hidden; pointer-events: none;
   transition: opacity var(--motion-short) var(--ease-accelerate), visibility 0s var(--motion-short);
 }
-#right-panel .glass-scroll { padding: 16px; }
+#right-panel .glass-scroll { padding: 16px 16px 46px; }
 .rp-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
 .rp-actions { display: flex; gap: 6px; }
 .rp-eyebrow { color: var(--text-3); font-size: 11px; letter-spacing: 1px; margin-bottom: 4px; }
@@ -870,8 +870,23 @@ body.bottom-collapsed #drawer {
   will-change: transform, opacity;
 }
 #rp-subpanel .glass-scroll {
-  padding: 16px;
+  padding: 16px 16px 46px;
   height: 100%;
+}
+#right-panel .rp-footnote {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 6;
+  padding: 9px 16px 10px;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 0 0 17px 17px;
+  background: rgba(11, 17, 26, .95);
+  color: rgba(230, 238, 250, .55);
+  font-size: 10px;
+  line-height: 1.45;
+  pointer-events: none;
 }
 .rp-back-pill {
   height: 28px;
