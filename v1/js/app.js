@@ -563,7 +563,8 @@
     state.selected = country;
     if (from === 'flyout' || state.flyoutCountry) state.flyoutCountry = country;
     state.subpanel = { kind: 'agency', country, agencyId: id };
-    state.modalAgency = id;
+    // 机构简介在右侧副栏展示，不再打开居中弹窗
+    state.modalAgency = null;
     state.rightCollapsed = false;
     if (changed) window.MapView.flyTo(country);
     const subSc = $('#rp-sub-scroll');
@@ -1537,6 +1538,15 @@
     $('#global-heat-list').innerHTML = hot.map(rel => releaseCard(rel, true)).join('');
   }
 
+  function emptySourcesHtml() {
+    const watchOnly = QUERY && QUERY.get().favoritesOnly;
+    return `<div class="ev-empty ev-empty-rich">
+      <strong>暂无官方机构</strong>
+      <span>${watchOnly ? '当前处于“只看关注”，还没有符合筛选的已关注机构。' : '当前筛选下没有可展示的机构，或该地区尚未收录。'}</span>
+      <span>官方来源目录共 ${SOURCES.length} 家；可切换左侧其他地区，${watchOnly ? '或取消“只看关注”' : '或清空筛选'}后再查看。</span>
+    </div>`;
+  }
+
   function renderSources() {
     const list = displaySourcesFor(state.selected);
     $('#src-count').textContent = `${list.length} 个来源`;
@@ -1553,7 +1563,7 @@
           </button>
           <button type="button" class="fav-btn src-fav gh" data-fav-source="${esc(s.id)}" aria-pressed="false" aria-label="关注${esc(s.name)}" title="关注${esc(s.name)}">☆</button>
         </div>`).join('')
-      : '<div class="ev-empty">当前地区暂无官方来源</div>';
+      : emptySourcesHtml();
   }
 
   function renderFlyout() {
@@ -1584,7 +1594,7 @@
             </span>
           </button>
           <button type="button" class="fav-btn flyout-fav gh" data-fav-source="${esc(s.id)}" aria-pressed="false" aria-label="关注${esc(s.name)}" title="关注${esc(s.name)}">☆</button>
-        </div>`).join('') : '<div class="ev-empty">该地区暂无政府机构</div>';
+        </div>`).join('') : '<div class="ev-empty">该地区暂未收录官方机构</div>';
       const body = $('#flyout-body');
       if (!first && !state.leftCollapsed) {
         body.classList.remove('content-enter');
@@ -1647,11 +1657,36 @@
     const feedTotal = Number(REL.feed_count || 0);
     const stampText = stamp ? `更新 ${stamp}` : '';
     $('#rp-sub-eyebrow').textContent = sp.kind === 'agency'
-      ? `机构近期发布 · ${s.country === '国际组织' ? '国际组织' : s.country}`
+      ? `机构简介 · ${s.country === '国际组织' ? '国际组织' : s.country}`
       : `${g.key === 'intl' ? '国际组织' : (g.key === 'c:eu' ? '地区' : '国家')}近期发布 · OFFICIAL RELEASES`;
     $('#rp-sub-title').textContent = sp.kind === 'agency'
       ? s.name
       : `${g.name} · 近期数据与政策`;
+    const profile = $('#rp-sub-profile');
+    if (profile) {
+      if (sp.kind === 'agency') {
+        const feedText = CONFIGURED_FEEDS.has(s.id)
+          ? (items.length
+            ? `已接入官方 RSS/API · 当前显示 ${items.length} 条近期发布`
+            : '已接入官方 RSS/API · 当前筛选下没有可显示的近期条目')
+          : '暂未提供可用的官方 RSS/API；可前往官网查看最新发布。';
+        profile.innerHTML = `<div class="sub-profile-en">${esc(s.name_en || '')}</div>
+          <div class="sub-profile-tags">
+            <span class="chip-tag">${esc(SOURCE_TYPE_LABEL[s.type] || '官方来源')}</span>
+            <span class="chip-tag">${esc(s.country === '国际组织' ? '国际组织' : (s.country || ''))}</span>
+            <span class="chip-tag">${esc(s.language || '')}</span>
+            <span class="chip-tag">${esc(hostOf(s.url))}</span>
+          </div>
+          <p class="sub-profile-label">职能简介 · ROLE</p>
+          <p class="sub-profile-role">${esc(s.role || '暂无职能简介')}</p>
+          <p class="sub-profile-feed">${esc(feedText)}</p>
+          <a class="sub-profile-link gh" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">前往官网 <span aria-hidden="true">↗</span></a>`;
+        profile.hidden = false;
+      } else {
+        profile.hidden = true;
+        profile.innerHTML = '';
+      }
+    }
     const subFav = $('#rp-sub-fav');
     if (subFav) {
       if (sp.kind === 'agency') {
@@ -1703,6 +1738,12 @@
         html = `<div class="release-empty glass-sub">
           <p>${configured ? '已接入官方 RSS/API，但当前没有可显示的近期条目。' : '该机构暂未提供可用的官方 RSS/API。'}</p>
           ${fallbackLink(s)}
+        </div>`;
+      } else if (!scopedSources.length) {
+        html = `<div class="release-empty glass-sub">
+          <p><strong>暂无官方机构</strong></p>
+          <p class="release-empty-note">当前筛选下没有可展示的机构，或该地区尚未收录。</p>
+          <p class="release-empty-note">官方来源目录共 ${SOURCES.length} 家；可切换左侧其他地区，或清空筛选后再查看。</p>
         </div>`;
       } else {
         const anyConfigured = scopedSources.some(src => CONFIGURED_FEEDS.has(src.id));

@@ -455,3 +455,29 @@
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .cmp-latest.is-empty { color: var(--text-3); font-size: 10.5px; }
+
+/* 机构简介附属栏（取代居中弹窗）与“暂无机构”状态 */
+.sub-profile {
+  margin: 0 0 14px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+}
+.sub-profile-en { color: var(--text-3); font-size: 10.5px; line-height: 1.45; }
+.sub-profile-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.sub-profile-label { margin: 11px 0 4px; color: var(--text-3); font-size: 9.5px; letter-spacing: .04em; }
+.sub-profile-role { margin: 0; color: var(--text-2); font-size: 11.5px; line-height: 1.65; }
+.sub-profile-feed { margin: 8px 0 0; color: var(--text-3); font-size: 10px; line-height: 1.5; }
+.sub-profile-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 10px; padding: 6px 13px; border-radius: 999px;
+  color: #fff; background: linear-gradient(135deg, #3E78F5, #2F6BFF);
+  text-decoration: none; font-size: 10.5px; font-weight: 600;
+  box-shadow: 0 3px 9px rgba(47, 107, 255, .24);
+}
+.sub-profile-link:hover { filter: brightness(1.08); }
+.sub-profile-link span { font-size: 12px; line-height: 1; }
+.ev-empty-rich { display: flex; flex-direction: column; gap: 5px; padding: 14px 12px; border-radius: 12px; line-height: 1.6; }
+.ev-empty-rich strong { color: var(--text); font-size: 12.5px; font-weight: 600; }
+.ev-empty-rich span { color: var(--text-3); font-size: 10.5px; }
+.release-empty-note { margin: 5px 0 0 !important; color: var(--text-3); font-size: 10.5px; line-height: 1.55; }
+.release-empty strong { color: var(--text); font-size: 13px; }
