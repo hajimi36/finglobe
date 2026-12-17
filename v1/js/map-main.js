@@ -1,7 +1,7 @@
 /* ============================================================
  * 主站地图适配层：用 map-upgrade 的三层 canvas 引擎替换旧 SVG 地图
  * 同时保留 v1 app.js 使用的 MapView API（init / flyTo / setSelected / zoom）
- * 并把新地图的 base/atmo 画布交给现有 GlassFX 做面板折射
+ * 浅色主题使用 CSS backdrop-filter 高斯模糊；HTML 上的 glass-fx-off 会关闭 GlassFX
  * ============================================================ */
 (() => {
   let map = null;
@@ -32,6 +32,7 @@
     }
 
     const initial = window.FGHeat ? window.FGHeat.initialHubId(new Date()) : 'london';
+    const useGlassFX = !!window.GlassFX && !document.documentElement.classList.contains('glass-fx-off');
     map = window.FGMap(fx, stage, {
       initial,
       onSelect(hubId) {
@@ -44,10 +45,10 @@
         if (window.FGHeat) window.FGHeat.onHover(hub, e);
       },
       onViewChange() {
-        if (window.GlassFX) window.GlassFX.markDirty();
+        if (useGlassFX) window.GlassFX.markDirty();
       },
       onLayout() {
-        if (glassReady && window.GlassFX) window.GlassFX.rebuild();
+        if (glassReady && useGlassFX) window.GlassFX.rebuild();
       },
     });
 
@@ -58,7 +59,7 @@
       });
     }
 
-    if (window.GlassFX) {
+    if (useGlassFX) {
       const drawSnapshot = (ctx, W, H) => {
         const base = document.getElementById('map-base');
         if (base) ctx.drawImage(base, 0, 0, W, H);
