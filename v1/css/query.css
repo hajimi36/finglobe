@@ -390,6 +390,7 @@
 .left-tool:hover { color: var(--text); background: rgba(255, 255, 255, .09); }
 .left-tool.active { color: #FFD080; border-color: rgba(255, 200, 90, .45); background: rgba(255, 190, 80, .10); }
 #compare-toggle.active { color: #BBD4FF; border-color: rgba(100, 150, 255, .6); background: rgba(47, 107, 255, .18); }
+#capital-card-toggle[aria-expanded="true"] { color: #1D4ED8; border-color: rgba(47, 107, 255, .38); background: rgba(47, 107, 255, .09); }
 #left-panel .panel-hint { min-height: 15px; }
 
 .fav-btn {

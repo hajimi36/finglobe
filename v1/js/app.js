@@ -43,6 +43,7 @@
     favoritesOnly: false,
     compareMode: false,
     compareKeys: [],
+    dataCardCollapsed: false,
   };
   let searchResults = [];
   let searchActive = -1;
@@ -1360,6 +1361,11 @@
     if (favOnlyToggle) favOnlyToggle.addEventListener('click', () => setFavoritesOnly(!state.favoritesOnly));
     const compareToggle = $('#compare-toggle');
     if (compareToggle) compareToggle.addEventListener('click', toggleCompareMode);
+    const capitalCardToggle = $('#capital-card-toggle');
+    if (capitalCardToggle) capitalCardToggle.addEventListener('click', () => {
+      state.dataCardCollapsed = !state.dataCardCollapsed;
+      update();
+    });
     const compareClose = $('#compare-close');
     if (compareClose) compareClose.addEventListener('click', () => { state.compareMode = false; state.compareKeys = []; renderCompare(); });
     const compareBody = $('#compare-body');
@@ -1478,7 +1484,14 @@
   function update() {
     if (state.leftCollapsed && state.flyoutCountry) state.flyoutCountry = null;
     const capitalCard = $('#capital-card');
-    if (capitalCard) capitalCard.hidden = !!state.flyoutCountry;
+    if (capitalCard) {
+      capitalCard.hidden = !!state.leftCollapsed || !!state.flyoutCountry || !!state.dataCardCollapsed;
+    }
+    const capitalCardToggle = $('#capital-card-toggle');
+    if (capitalCardToggle) {
+      capitalCardToggle.setAttribute('aria-expanded', String(!state.dataCardCollapsed));
+      capitalCardToggle.textContent = state.dataCardCollapsed ? '发布卡 ▸' : '发布卡 ▾';
+    }
     hideReleaseTranslation();
     renderLeft();
     renderFlyout();
