@@ -1,0 +1,99 @@
+/* ============================================================
+ * 左上角官方数据查询卡
+ * 指标切换：官方发布数 / 官方来源覆盖 / 最近更新
+ * 筛选：发布类型（政策/数据/新闻）+ 机构类型
+ * ============================================================ */
+#capital-card {
+  width: clamp(214px, calc(100vw - 688px), 336px);
+  padding: 13px 14px 12px;
+  border-radius: 14px;
+  pointer-events: auto;
+}
+#capital-card .cc-head { gap: 8px; }
+#capital-card .cc-window {
+  max-width: 52%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: none;
+  letter-spacing: .01em;
+  font-weight: 500;
+}
+
+.cc-metric-tabs {
+  display: flex;
+  gap: 3px;
+  margin-top: 10px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #F0F3F8;
+  border: 1px solid #E5EAF1;
+}
+.cc-metric-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 3px;
+  border-radius: 7px;
+  color: #526174;
+  font-size: 10.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.cc-metric-tab:hover { color: #1D2A38; background: rgba(255, 255, 255, .66); }
+.cc-metric-tab.active {
+  color: #fff;
+  font-weight: 650;
+  background: linear-gradient(135deg, #3E78F5, #2F6BFF);
+  box-shadow: 0 3px 8px rgba(47, 107, 255, .25), inset 0 1px 0 rgba(255, 255, 255, .30);
+}
+
+#capital-card .cc-main { margin-top: 11px; gap: 6px; }
+#capital-card .cc-main strong { font-size: 31px; }
+#capital-card .cc-main strong.is-date { font-size: 23px; letter-spacing: -.02em; }
+#capital-card .cc-main span { color: #7A8699; font-size: 10px; }
+.cc-metric-note {
+  margin-top: 4px;
+  color: #4D5F75;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.cc-filter { margin-top: 9px; }
+.cc-filter-label {
+  display: block;
+  margin-bottom: 4px;
+  color: #7A8699;
+  font-size: 9.5px;
+  letter-spacing: .05em;
+}
+.cc-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.cc-chip {
+  padding: 4px 7px;
+  border: 1px solid #D9E2EC;
+  border-radius: 7px;
+  background: rgba(246, 249, 252, .92);
+  color: #4D5F75;
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.cc-chip:hover { color: #1D2A38; border-color: #B8C7D9; background: #fff; }
+.cc-chip.active {
+  color: #fff;
+  font-weight: 600;
+  border-color: #2F6BFF;
+  background: #2F6BFF;
+}
+
+#capital-card .cc-note {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid #E9EDF2;
+  color: #8A97A8;
+  font-size: 9px;
+  line-height: 1.5;
+}

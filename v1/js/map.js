@@ -33,6 +33,7 @@ window.MapView = (() => {
     'c:344': [114.17, 22.32],   // 香港
     'c:702': [103.85, 1.29],    // 新加坡
     'c:eu': [4.35, 50.85],      // 布鲁塞尔
+    'intl': [6.13, 46.23],      // 国际组织（日内瓦）
   };
 
   let W, H, svg, gMap, gLand, gFlows, gNodes, projection, path, zoom;
@@ -91,6 +92,17 @@ window.MapView = (() => {
       mapNodes = buildNodes();
       flows = buildFlows();
       draw();
+      if (window.FGQuery) {
+        window.FGQuery.subscribe(() => {
+          hideTip();
+          mapNodes = buildNodes();
+          if (!gNodes) return;
+          renderNodes();
+          bindNodeEvents();
+          positionNodes(curT);
+          setSelected(selected);
+        });
+      }
       window.addEventListener('mouseup', e => {
         requestAnimationFrame(() => updateDragTip(e.clientX, e.clientY));
       }, { passive: true });
@@ -117,6 +129,7 @@ window.MapView = (() => {
   }
 
   function buildNodes() {
+    if (window.FGQuery) return buildQueryNodes();
     const social = window.SOCIAL_DATA || {};
     const heatByKey = new Map(
       (Array.isArray(social.countries) ? social.countries : [])
@@ -152,6 +165,79 @@ window.MapView = (() => {
     for (const n of nodes) {
       n.r = 4 + 5.4 * Math.sqrt(Math.max(0, n.heat) / maxHeat);
       n.quiet = n.heat <= 0;
+    }
+    nodes.sort((a, b) => (a.r - b.r) || String(a.name).localeCompare(String(b.name)));
+    return nodes;
+  }
+
+  function fmtAge(days) {
+    if (!Number.isFinite(days)) return '';
+    if (days < 1) return '今天';
+    return `${Math.floor(days)} 天前`;
+  }
+
+  /* 主站查询模式：节点始终只按当前选中的官方指标定大小 */
+  function buildQueryNodes() {
+    const Q = window.FGQuery;
+    const metric = Q.get().metric;
+    const metrics = Q.countryMetrics();
+    const base = (window.FG && window.FG.HOTSPOTS) || [];
+    const nodes = [];
+    const seenTargets = new Set();
+
+    function addNode(name, lon, lat, target, isCity) {
+      const m = metrics.get(target) || { sources: 0, releases: 0, latestTs: null, ageDays: null, latestText: '' };
+      const hasData = metric === 'releases'
+        ? m.releases > 0
+        : metric === 'sources'
+          ? m.sources > 0
+          : m.latestTs != null;
+      const value = metric === 'releases'
+        ? m.releases
+        : metric === 'sources'
+          ? m.sources
+          : (m.ageDays || 0);
+      const ageText = m.latestTs ? fmtAge(m.ageDays) : '';
+      let tip;
+      if (metric === 'releases') {
+        tip = `${name} · 官方发布 ${m.releases} 条${m.latestTs ? ` · 最近 ${m.latestText}` : ''}`;
+      } else if (metric === 'sources') {
+        tip = `${name} · 官方来源覆盖 ${m.sources} 家`;
+      } else {
+        tip = m.latestTs
+          ? `${name} · 最近更新 ${m.latestText}（${ageText}）`
+          : `${name} · 暂无匹配发布`;
+      }
+      nodes.push({
+        name, lon, lat, target, isCity,
+        value, hasData,
+        releaseCount: m.releases || 0,
+        sourceCount: m.sources || 0,
+        latestTs: m.latestTs || null,
+        ageDays: m.ageDays,
+        latestText: m.latestText || '',
+        tip,
+      });
+    }
+
+    for (const h of base) {
+      addNode(h.name, h.lon, h.lat, h.target, true);
+      seenTargets.add(h.target);
+    }
+    for (const [key, m] of metrics) {
+      if (seenTargets.has(key)) continue;
+      const coord = coordsForCountry(key);
+      if (!coord) continue;
+      addNode(m.name, coord[0], coord[1], key, false);
+      seenTargets.add(key);
+    }
+
+    let maxValue = 0;
+    for (const n of nodes) if (n.hasData) maxValue = Math.max(maxValue, n.value);
+    for (const n of nodes) {
+      n.r = n.hasData ? 3.9 + 8.0 * Math.sqrt(n.value / Math.max(1, maxValue)) : 3.2;
+      n.quiet = !n.hasData || (metric !== 'updated' && n.value === 0);
+      n.pulse = n.hasData && n.value > 0;
     }
     nodes.sort((a, b) => (a.r - b.r) || String(a.name).localeCompare(String(b.name)));
     return nodes;
@@ -239,18 +325,7 @@ window.MapView = (() => {
       })
       .on('mouseleave', function (e) { if (!e.buttons) hideTip(); });
 
-    gNodes.selectAll('g.node')
-      .on('click', function (e, d) {
-        e.stopPropagation();
-        if (e.defaultPrevented) return;
-        onSelect(d.target);
-      })
-      .on('mousemove', function (e, d) {
-        if (document.body.classList.contains('map-moving')) return;
-        const suffix = d.heat > 0 ? ` · 社区热度 ${d.heat}` : '';
-        showTip(`${d.name}${suffix}`, e.clientX, e.clientY);
-      })
-      .on('mouseleave', e => { if (!e.buttons) hideTip(); });
+    bindNodeEvents();
 
     positionNodes(d3.zoomIdentity);
     curT = d3.zoomIdentity;
@@ -262,6 +337,22 @@ window.MapView = (() => {
       animateCoastline();
     }
     initGlassFX();
+  }
+
+  function bindNodeEvents() {
+    if (!gNodes) return;
+    gNodes.selectAll('g.node')
+      .on('click', function (e, d) {
+        e.stopPropagation();
+        if (e.defaultPrevented) return;
+        onSelect(d.target);
+      })
+      .on('mousemove', function (e, d) {
+        if (document.body.classList.contains('map-moving')) return;
+        const text = d.tip || `${d.name}${d.heat > 0 ? ` · 社区热度 ${d.heat}` : ''}`;
+        showTip(text, e.clientX, e.clientY);
+      })
+      .on('mouseleave', e => { if (!e.buttons) hideTip(); });
   }
 
   function renderFlows(defs) {
@@ -333,7 +424,7 @@ window.MapView = (() => {
   function renderNodes() {
     gNodes.selectAll('*').remove();
     const nodes = gNodes.selectAll('g.node').data(mapNodes).join('g')
-      .attr('class', d => `node${d.isCity ? ' city' : ' country'}${d.quiet ? ' quiet' : ''}${d.heat > 0 ? ' pulse' : ''}`)
+      .attr('class', d => `node${d.isCity ? ' city' : ' country'}${d.quiet ? ' quiet' : ''}${(d.pulse || d.heat > 0) ? ' pulse' : ''}`)
       .attr('style', (d, i) => `--i:${i}`);
     nodes.each(function (d) {
       const g = d3.select(this);
@@ -429,8 +520,7 @@ window.MapView = (() => {
     if (nodeEl) {
       const d = d3.select(nodeEl).datum();
       if (d) {
-        const suffix = d.heat > 0 ? ` · 社区热度 ${d.heat}` : '';
-        showTip(`${d.name}${suffix}`, x, y);
+        showTip(d.tip || `${d.name}${d.heat > 0 ? ` · 社区热度 ${d.heat}` : ''}`, x, y);
         return;
       }
     }

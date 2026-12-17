@@ -26,6 +26,7 @@
   const SOURCE_BY_ID = new Map(SOURCES.map(s => [s.id, s]));
   const CONFIGURED_FEEDS = new Set(Array.isArray(REL.configured_sources) ? REL.configured_sources : []);
   const SOCIAL_ITEMS = SOCIAL.items && typeof SOCIAL.items === 'object' ? SOCIAL.items : {};
+  const QUERY = window.FGQuery;
 
   const state = {
     selected: 'global',
@@ -55,7 +56,7 @@
     policy: '政策/法规',
     regulator: '监管机构',
   };
-  const RELEASE_KIND_LABEL = { data: '数据', policy: '政策', news: '发布' };
+  const RELEASE_KIND_LABEL = { data: '数据', policy: '政策', news: '新闻' };
 
   function normalizePlace(id) {
     if (id === 'CN') return 'c:156';
@@ -91,9 +92,11 @@
 
   function sourcesFor(id) {
     id = normalizePlace(id);
-    if (id === 'global') return SOURCES;
-    if (COUNTRY_MAP.has(id)) return COUNTRY_MAP.get(id).sources;
-    return SOURCES.filter(s => s.region === id);
+    let list;
+    if (id === 'global') list = SOURCES;
+    else if (COUNTRY_MAP.has(id)) list = COUNTRY_MAP.get(id).sources;
+    else list = SOURCES.filter(s => s.region === id);
+    return QUERY ? list.filter(QUERY.sourcePass) : list;
   }
 
   function placeInfo(id) {
@@ -284,17 +287,22 @@
   /* ---------- 一次性构建 ---------- */
 
   function buildTop() {
-    const countryCount = new Set(
-      SOURCES.filter(s => s.country && s.country !== '国际组织').map(s => s.country)
-    ).size;
-    const intlCount = SOURCES.filter(s => s.type === 'international').length;
-    $('#top-stats').innerHTML = `
-      <span class="chip glass-sub">官方来源 <b>${SOURCES.length}</b></span>
-      <span class="chip glass-sub">国家/地区 <b>${countryCount}</b></span>
-      <span class="chip glass-sub">国际组织 <b>${intlCount}</b></span>`;
+    renderTopStats();
     $('#upd-win').textContent = String(REL.updated_at || SRC.updated_at || '—').slice(0, 10);
     tickClock();
     setInterval(tickClock, 1000);
+  }
+
+  function renderTopStats() {
+    const activeSources = QUERY ? QUERY.sources() : SOURCES;
+    const countryCount = new Set(
+      activeSources.filter(s => s.country && s.country !== '国际组织').map(s => s.country)
+    ).size;
+    const intlCount = activeSources.filter(s => s.type === 'international').length;
+    $('#top-stats').innerHTML = `
+      <span class="chip glass-sub">官方来源 <b>${activeSources.length}</b></span>
+      <span class="chip glass-sub">国家/地区 <b>${countryCount}</b></span>
+      <span class="chip glass-sub">国际组织 <b>${intlCount}</b></span>`;
   }
 
   function tickClock() {
@@ -306,17 +314,19 @@
 
   function buildLeft() {
     const collator = new Intl.Collator('zh-Hans-CN');
+    const globalCount = sourcesFor('global').length;
     let html = `<li class="entity-row global-row glass-sub gh${state.selected === 'global' ? ' active' : ''}"
-      data-place="global" tabindex="0" role="button" aria-label="查看全球官方来源，共 ${SOURCES.length} 个">
+      data-place="global" tabindex="0" role="button" aria-label="查看全球官方来源，共 ${globalCount} 个">
       <span class="er-name">全球</span>
-      <span class="er-right"><b>${SOURCES.length}</b><i class="er-cnt">机构</i></span>
+      <span class="er-right"><b>${globalCount}</b><i class="er-cnt">机构</i></span>
     </li>`;
     const intl = COUNTRY_MAP.get('intl');
     if (intl) {
+      const intlCount = sourcesFor('intl').length;
       html += `<li class="entity-row country-row intl-row glass-sub gh" data-place="intl"
-        tabindex="0" role="button" aria-label="查看国际组织政府机构，共 ${intl.sources.length} 家">
+        tabindex="0" role="button" aria-label="查看国际组织政府机构，共 ${intlCount} 家">
         <span class="er-name">国际组织</span>
-        <span class="er-right"><b>${intl.sources.length}</b><i class="er-cnt">机构</i></span>
+        <span class="er-right"><b>${intlCount}</b><i class="er-cnt">机构</i></span>
       </li>`;
       html += '<li class="left-separator" role="presentation"></li>';
     }
@@ -326,11 +336,14 @@
       const rb = FINANCE_RANK.has(b.name) ? FINANCE_RANK.get(b.name) : 10000;
       return (ra - rb) || collator.compare(a.name, b.name);
     });
-    html += rows.map(g => `<li class="entity-row country-row glass-sub gh" data-place="${g.key}"
-      tabindex="0" role="button" aria-label="查看${g.name}的政府机构，共 ${g.sources.length} 家">
+    html += rows.map(g => {
+      const n = sourcesFor(g.key).length;
+      return `<li class="entity-row country-row glass-sub gh" data-place="${g.key}"
+      tabindex="0" role="button" aria-label="查看${g.name}的政府机构，共 ${n} 家">
       <span class="er-name">${g.name}</span>
-      <span class="er-right"><b>${g.sources.length}</b><i class="er-cnt">机构</i></span>
-    </li>`).join('');
+      <span class="er-right"><b>${n}</b><i class="er-cnt">机构</i></span>
+    </li>`;
+    }).join('');
     $('#entity-list').innerHTML = html;
     $('#entity-list').addEventListener('click', e => {
       const li = e.target.closest('.entity-row');
@@ -345,11 +358,20 @@
     });
   }
 
-  /* 极简地图图例：来源总数、社区热度命中数、示意资金流通道数 */
+  function refreshLeftCounts() {
+    document.querySelectorAll('#entity-list .entity-row').forEach(li => {
+      const b = li.querySelector('.er-right b');
+      if (b) b.textContent = String(sourcesFor(li.dataset.place).length);
+    });
+  }
+
+  /* 极简地图图例：来源总数、当前节点指标、示意资金流通道数 */
   function buildLegend() {
-    $('#lg-total').textContent = SOURCES.length;
-    const heat = $('#lg-heat');
-    if (heat) heat.textContent = Number(SOCIAL.matched_release_count || 0);
+    const sum = QUERY ? QUERY.summary() : { sourceCount: SOURCES.length };
+    const q = QUERY ? QUERY.get() : { metric: 'releases' };
+    $('#lg-total').textContent = sum.sourceCount;
+    const metric = $('#lg-metric');
+    if (metric) metric.textContent = QUERY ? QUERY.labelOf(QUERY.METRICS, q.metric) : '官方发布数';
     const flow = $('#lg-flow');
     if (flow) {
       const routes = window.FLOWS_DATA && Array.isArray(window.FLOWS_DATA.routes)
@@ -361,17 +383,80 @@
   function buildCapitalCard() {
     const card = $('#capital-card');
     if (!card) return;
-    const data = window.FLOWS_DATA || {};
-    const routes = Array.isArray(data.routes) ? data.routes.slice() : [];
-    if (!routes.length) {
-      card.hidden = true;
-      return;
-    }
-    routes.sort((a, b) => Number(b.weight || 0) - Number(a.weight || 0));
-    $('#cc-count').textContent = String(routes.length).padStart(2, '0');
-    $('#cc-top').textContent = `${routes[0].from} → ${routes[0].to}`;
-    card.title = '全球资金流向示意 · 24小时（示意网络，非真实资金流数据）';
+    card.title = '官方数据视图：切换节点大小指标，按发布类型与机构类型筛选';
     card.hidden = false;
+    card.setAttribute('aria-label', '官方数据视图与筛选');
+    card.innerHTML = `
+      <div class="cc-head"><span class="cc-eyebrow">官方数据视图</span><span class="cc-window" id="cc-window"></span></div>
+      <div class="cc-metric-tabs" role="tablist" aria-label="节点大小指标">
+        ${QUERY.METRICS.map(o => `<button type="button" class="cc-metric-tab" data-query="metric" data-value="${o.value}" role="tab" aria-selected="false">${o.label}</button>`).join('')}
+      </div>
+      <div class="cc-main"><strong id="cc-value">—</strong><span id="cc-unit"></span></div>
+      <div class="cc-metric-note" id="cc-metric-note"></div>
+      <div class="cc-filter">
+        <span class="cc-filter-label">发布类型</span>
+        <div class="cc-chips" role="group" aria-label="按发布类型筛选">
+          ${QUERY.KINDS.map(o => `<button type="button" class="cc-chip" data-query="kind" data-value="${o.value}" aria-pressed="false">${o.label}</button>`).join('')}
+        </div>
+      </div>
+      <div class="cc-filter">
+        <span class="cc-filter-label">机构类型</span>
+        <div class="cc-chips" role="group" aria-label="按机构类型筛选">
+          ${QUERY.SOURCE_TYPES.map(o => `<button type="button" class="cc-chip" data-query="sourceType" data-value="${o.value}" aria-pressed="false">${o.label}</button>`).join('')}
+        </div>
+      </div>
+      <div class="cc-note" id="cc-note"></div>`;
+    card.addEventListener('click', e => {
+      const b = e.target.closest('button[data-query]');
+      if (!b || !QUERY) return;
+      QUERY.set({ [b.dataset.query]: b.dataset.value });
+    });
+    renderQueryCard();
+    if (QUERY) {
+      QUERY.subscribe(() => {
+        renderQueryCard();
+        renderTopStats();
+        refreshLeftCounts();
+        buildLegend();
+        update();
+      });
+    }
+  }
+
+  function renderQueryCard() {
+    if (!QUERY) return;
+    const q = QUERY.get();
+    const sum = QUERY.summary();
+    const metricLabel = QUERY.labelOf(QUERY.METRICS, q.metric);
+    document.querySelectorAll('#capital-card [data-query]').forEach(btn => {
+      const on = q[btn.dataset.query] === btn.dataset.value;
+      btn.classList.toggle('active', on);
+      if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', String(on));
+      if (btn.hasAttribute('aria-selected')) btn.setAttribute('aria-selected', String(on));
+    });
+    const valueEl = $('#cc-value');
+    const unitEl = $('#cc-unit');
+    const noteEl = $('#cc-metric-note');
+    if (!valueEl || !unitEl || !noteEl) return;
+    valueEl.classList.remove('is-date');
+    if (q.metric === 'releases') {
+      valueEl.textContent = String(sum.releaseCount);
+      unitEl.textContent = '条官方发布';
+      noteEl.textContent = '节点越大 = 匹配发布的条数越多';
+    } else if (q.metric === 'sources') {
+      valueEl.textContent = String(sum.sourceCount);
+      unitEl.textContent = '家官方来源';
+      noteEl.textContent = '节点越大 = 官方来源覆盖越多';
+    } else {
+      valueEl.textContent = sum.latestText || '—';
+      valueEl.classList.add('is-date');
+      unitEl.textContent = '最近更新';
+      noteEl.textContent = '节点越大 = 离上次更新越久';
+    }
+    $('#cc-window').textContent = `${QUERY.labelOf(QUERY.KINDS, q.kind)} · ${QUERY.labelOf(QUERY.SOURCE_TYPES, q.sourceType)}`;
+    $('#cc-note').textContent = (q.kind !== 'all' || q.sourceType !== 'all')
+      ? '筛选同时作用于节点、数字和右侧列表；节点只按当前指标定大小。'
+      : '发布类型 × 机构类型联合筛选；每次只按一个指标定节点大小。';
   }
 
   function buildDock() {
@@ -582,8 +667,9 @@
   function renderGlobalHeat() {
     const sec = $('#rp-global-heat');
     if (!sec) return;
+    const pool = QUERY ? QUERY.releases() : RELEASES;
     const hot = state.selected === 'global'
-      ? sortReleasesByHeat(RELEASES.filter(rel => heatOf(rel) > 0)).slice(0, 5)
+      ? sortReleasesByHeat(pool.filter(rel => heatOf(rel) > 0)).slice(0, 5)
       : [];
     sec.hidden = !hot.length;
     if (!hot.length) return;
@@ -612,14 +698,16 @@
     if (!place) return;
     const g = COUNTRY_MAP.get(place);
     if (!g) return;
+    const list = sourcesFor(place);
+    const q = QUERY ? QUERY.get() : { kind: 'all', sourceType: 'all' };
     $('#flyout-title').textContent = g.name;
-    $('#flyout-count').textContent = `${g.sources.length} 家`;
+    $('#flyout-count').textContent = `${list.length} 家`;
     $('#flyout-eyebrow').textContent = g.key === 'intl' ? '国际组织 · AGENCIES' : '政府机构 · AGENCIES';
-    const key = g.key;
+    const key = `${g.key}|${q.kind}|${q.sourceType}`;
     if (key !== flyViewKey) {
       const first = flyViewKey === '';
       flyViewKey = key;
-      $('#flyout-list').innerHTML = g.sources.length ? g.sources.map(s => `
+      $('#flyout-list').innerHTML = list.length ? list.map(s => `
         <button type="button" class="agency-row glass-sub gh" data-source="${esc(s.id)}"
           title="${esc(s.name_en || s.name)}">
           <span class="agency-main">
@@ -681,9 +769,12 @@
     const s = sp.kind === 'agency' ? SOURCE_BY_ID.get(sp.agencyId) : null;
     if (sp.kind === 'agency' && !s) return;
 
+    const scopedSources = sourcesFor(sp.country);
+    const pool = QUERY ? QUERY.releases() : RELEASES;
+    const q = QUERY ? QUERY.get() : { kind: 'all', sourceType: 'all' };
     const rawItems = sp.kind === 'agency'
-      ? RELEASES.filter(r => r.source_id === sp.agencyId)
-      : RELEASES.filter(r => releaseCountryKey(r) === sp.country);
+      ? pool.filter(r => r.source_id === sp.agencyId)
+      : pool.filter(r => releaseCountryKey(r) === sp.country);
     const items = sortReleasesByHeat(rawItems);
     const stamp = fmtUpdate(REL.updated_at);
     const feedTotal = Number(REL.feed_count || 0);
@@ -723,7 +814,7 @@
       }
     }
 
-    const key = `${sp.kind}|${sp.country}|${sp.agencyId || ''}`;
+    const key = `${sp.kind}|${sp.country}|${sp.agencyId || ''}|${q.kind}|${q.sourceType}`;
     if (key !== subViewKey) {
       const first = subViewKey === '';
       subViewKey = key;
@@ -737,10 +828,10 @@
           ${fallbackLink(s)}
         </div>`;
       } else {
-        const anyConfigured = g.sources.some(src => CONFIGURED_FEEDS.has(src.id));
+        const anyConfigured = scopedSources.some(src => CONFIGURED_FEEDS.has(src.id));
         html = `<div class="release-empty glass-sub">
           <p>${anyConfigured ? '该地区暂时没有可显示的近期条目，以下为官网入口。' : '该地区机构暂未接入可用的官方 RSS/API，以下为官网入口。'}</p>
-          <div class="fallback-list">${g.sources.map(fallbackLink).join('')}</div>
+          <div class="fallback-list">${scopedSources.map(fallbackLink).join('')}</div>
         </div>`;
       }
       $('#release-list').innerHTML = html;
@@ -787,7 +878,7 @@
       `<span class="chip-tag">${esc(hostOf(s.url))}</span>`,
     ].join('');
     $('#agency-role').textContent = s.role || '';
-    const n = RELEASES.filter(r => r.source_id === id).length;
+    const n = (QUERY ? QUERY.releases() : RELEASES).filter(r => r.source_id === id).length;
     $('#agency-feed-note').textContent = CONFIGURED_FEEDS.has(id)
       ? (n ? `已接入官方 RSS/API · 当前显示 ${n} 条近期发布` : '已接入官方 RSS/API · 暂时没有近期条目')
       : '暂未接入可用的官方 RSS/API，点击下方按钮前往官网查看最新发布。';
