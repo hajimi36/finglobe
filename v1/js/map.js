@@ -164,7 +164,7 @@ window.MapView = (() => {
       heat: heatByKey.get(h.target) || 0,
     }));
     // 有热度、但没有对应城市节点的国家/地区，补一个聚合节点
-    for (const c of (Array.isArray(social.countries) ? social.countries : [])) {
+    for (const c of socialCountries) {
       const key = String(c.key || '');
       const heat = Number(c.heat || 0);
       if (!(heat > 0) || key === 'intl' || baseTargets.has(key)) continue;
