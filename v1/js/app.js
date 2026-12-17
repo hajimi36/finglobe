@@ -351,7 +351,7 @@
     routes.sort((a, b) => Number(b.weight || 0) - Number(a.weight || 0));
     $('#cc-count').textContent = String(routes.length).padStart(2, '0');
     $('#cc-top').textContent = `${routes[0].from} → ${routes[0].to}`;
-    card.title = 'Global Capital Flows · 24H（illustrative network）';
+    card.title = '全球资金流向示意 · 24小时（示意网络，非真实资金流数据）';
     card.hidden = false;
   }
 

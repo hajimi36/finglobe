@@ -1329,6 +1329,7 @@ body.map-moving .node-pulse { animation-play-state: paused; }
   font-size: 10.5px;
 }
 #capital-card .cc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--map-accent); }
+#capital-card .cc-route-label { color: #8390A0; font-size: 9.5px; letter-spacing: .02em; }
 #capital-card .cc-note { margin-top: 7px; color: #98A4B1; font-size: 9px; letter-spacing: .03em; }
 
 /* 极简底条 */
