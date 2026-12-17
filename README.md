@@ -53,6 +53,7 @@
 - 资金流：`data/flows.js` 的示意路线用 `d3.geoInterpolate` 大圆采样、`curveBasis` 贝塞尔路径、1px 渐变描边和慢速稀疏虚线；选中节点时相关弧线生长，其他节点/弧线降低透明度。未使用 3D 地球、粒子或大型气泡。
 - 指标卡与字体：`Global Capital Flows · 24H` 指标卡；Inter 字体栈、`font-variant-numeric: tabular-nums`；底部极简图例。
 - 交互与动效：海岸线描边生长、节点依次淡入、节点一次性心跳、`easeBackOut` 镜头回弹、hover 环扩张；`prefers-reduced-motion` 有降级。
+- 玻璃 UI：参考 [yzrt 纯 CSS 液态玻璃](https://gitee.com/greyd097/yzrt/tree/master/%E7%BA%AFCSS%E6%B6%B2%E6%80%81%E7%8E%BB%E7%92%83) 的多层 inset 高光/暗边结构，增强 `.glass`、`.glass-sub` 和来源页卡片的边缘厚度；保留本站自研 GlassFX 实时折射与指针高光，不使用 `backdrop-filter`，避免弹窗黑块。
 
 ## 三、官方来源目录
 
