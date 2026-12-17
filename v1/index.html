@@ -1,91 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="glass-fx-off">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#F5F6F8" />
+  <meta name="theme-color" content="#0B0F14" />
   <title>Finglobe · 全球官方来源与机构动态</title>
-  <link rel="stylesheet" href="css/dashboard.css?v=20261218g" />
-  <link rel="stylesheet" href="css/heat-ui.css?v=20261218g" />
-  <link rel="stylesheet" href="css/light-theme.css?v=20261218g" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261217z3" />
 </head>
 <body>
   <!-- 地图铺满整个视口，所有 UI 均为悬浮层 -->
-  <div id="map-stage" class="map-stage">
-    <div id="map-layers" class="map-layers">
-      <canvas id="map-base" aria-hidden="true"></canvas>
-      <canvas id="map-atmo" aria-hidden="true"></canvas>
-      <canvas id="map" role="img" aria-label="点阵世界地图：展示全球 12 个金融中心的官方发布数量与昼夜晨昏线，不含国界"></canvas>
-    </div>
-    <div class="map-tip" id="map-tip" role="tooltip" aria-hidden="true"></div>
-    <div class="map-meta">
-      <div class="mm-head">
-        <span class="mm-title">
-          <i aria-hidden="true"></i>全球官方发布
-          <span class="mm-sub">· <b id="hub-count">12</b> 个金融中心</span>
-        </span>
-        <span class="mm-total"><b id="period-total">--</b><span class="mm-unit">条发布</span></span>
-      </div>
-      <div class="period-tabs" role="tablist" aria-label="统计窗口">
-        <button type="button" class="period-tab is-active" data-period="24H" role="tab" aria-selected="true">24H</button>
-        <button type="button" class="period-tab" data-period="7D" role="tab" aria-selected="false">7D</button>
-        <button type="button" class="period-tab" data-period="30D" role="tab" aria-selected="false">30D</button>
-      </div>
-    </div>
-  </div>
+  <svg id="map" role="img" aria-label="世界地图数据示意（无国界）"></svg>
   <!-- 实时玻璃折射层：在地图之上、所有 .glass 面板之下；WebGL 位移采样地图快照（无 blur） -->
   <canvas id="glass-fx" aria-hidden="true"></canvas>
   <div id="tooltip" class="glass glass-strong glass-plain"></div>
-  <div id="heat-ui" class="heat-ui">
-    <article class="focus-card" id="focus-card" aria-live="polite">
-      <div class="fc-head">
-        <span class="fc-label">焦点市场 <em>FOCUS</em></span>
-        <span class="status-pill" id="fc-status" data-state="交易中"><i aria-hidden="true"></i><span>交易中</span></span>
-      </div>
-      <div class="fc-city">
-        <div class="fc-city-name">
-          <h2 id="fc-name">伦敦</h2>
-          <span id="fc-en">London</span>
-        </div>
-        <div class="fc-clock">
-          <b id="fc-time">--:--</b>
-          <small>LOCAL</small>
-        </div>
-      </div>
-      <div class="fc-rule" aria-hidden="true"></div>
-      <div class="fc-metrics">
-        <div class="fc-metric">
-          <span class="m-label" id="fc-release-label">24H 官方发布</span>
-          <div class="m-line"><b class="accent" id="fc-releases">0</b><span class="m-unit">条</span></div>
-        </div>
-        <div class="fc-metric">
-          <span class="m-label">覆盖官方来源</span>
-          <div class="m-line"><b id="fc-sources">0</b><span class="m-unit">家</span></div>
-        </div>
-      </div>
-      <div class="fc-foot">
-        <div class="fc-spark">
-          <svg viewBox="0 0 104 34" width="104" height="34" aria-hidden="true">
-            <defs>
-              <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#2F6BFF" stop-opacity=".22" />
-                <stop offset="1" stop-color="#2F6BFF" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path id="spark-area" d="" fill="url(#spark-fill)" />
-            <path id="spark-line" d="" fill="none" stroke="#2F6BFF" stroke-width="1.6"
-              stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-          <span id="spark-cap">累计发布 · 24H</span>
-        </div>
-        <div class="fc-counter">
-          <span>最新发布</span>
-          <b id="fc-counter">—</b>
-        </div>
-      </div>
-    </article>
-    <div class="sessions" id="sessions" role="group" aria-label="交易时段"></div>
-  </div>
+  <aside id="capital-card" class="capital-card" aria-label="全球资金流向示意 · 24小时">
+    <div class="cc-head"><span class="cc-eyebrow">全球资金流向</span><span class="cc-window">· 24小时</span></div>
+    <div class="cc-main"><strong id="cc-count">00</strong><span>条示意线路</span></div>
+    <div class="cc-route"><i class="cc-dot"></i><span class="cc-route-label">最热线路</span><span id="cc-top">—</span></div>
+    <div class="cc-note">示意网络 · 非真实资金流数据</div>
+  </aside>
   <aside id="release-translation" class="release-translation" role="tooltip" aria-hidden="true">
     <div class="rt-eyebrow" id="rt-eyebrow">标题中文翻译 · TITLE TRANSLATION</div>
     <div class="rt-source" id="rt-source"></div>
@@ -210,11 +143,12 @@
     </div>
   </div>
 
+  <!-- 图例：官方来源类型计数 -->
+  <!-- 极简地图图例 -->
   <div id="legend" aria-label="地图图例">
-    <span class="lg"><i class="lg-hub"></i>官方发布节点</span>
-    <span class="lg"><i class="lg-pulse"></i>发布脉冲</span>
-    <span class="lg"><i class="lg-band"></i>交易时段</span>
-    <span class="lg-note">等积投影 · 官方公开数据</span>
+    <span class="lg"><i class="lg-dot"></i>官方来源 <b id="lg-total">0</b></span>
+    <span class="lg"><i class="lg-ring"></i>社区热度 <b id="lg-heat">0</b></span>
+      <span class="lg"><i class="lg-dash"></i>资金流 · 24小时 <b id="lg-flow">0</b><em>示意</em></span>
   </div>
 
   <!-- 免责声明 -->
@@ -279,22 +213,18 @@
     </section>
   </div>
 
-  <script src="lib/d3.min.js?v=20261218g"></script>
-  <script src="lib/topojson-client.min.js?v=20261218g"></script>
-  <script src="js/data.js?v=20261218g"></script>
-  <script src="data/sources.js?v=20261218g"></script>
-  <script src="data/releases.js?v=20261218g"></script>
-  <script src="data/social.js?v=20261218g"></script>
-  <script src="data/market.js?v=20261218g"></script>
-  <script src="js/heat-data.js?v=20261218g"></script>
-  <script src="data/world.js?v=20261218g"></script>
-  <script src="data/places.js?v=20261218g"></script>
-  <script src="js/glass.js?v=20261218g"></script>
-  <script src="js/motion.js?v=20261218g"></script>
-  <script src="js/glassfx.js?v=20261218g"></script>
-  <script src="js/heat-map.js?v=20261218g"></script>
-  <script src="js/heat-ui.js?v=20261218g"></script>
-  <script src="js/map-main.js?v=20261218g"></script>
-  <script src="js/app.js?v=20261218g"></script>
+  <script src="lib/d3.min.js?v=20261217z3"></script>
+  <script src="lib/topojson-client.min.js?v=20261217z3"></script>
+  <script src="js/data.js?v=20261217z3"></script>
+  <script src="data/sources.js?v=20261217z3"></script>
+  <script src="data/releases.js?v=20261217z3"></script>
+  <script src="data/social.js?v=20261217z3"></script>
+  <script src="data/flows.js?v=20261217z3"></script>
+  <script src="data/market.js?v=20261217z3"></script>
+  <script src="js/glass.js?v=20261217z3"></script>
+  <script src="js/motion.js?v=20261217z3"></script>
+  <script src="js/glassfx.js?v=20261217z3"></script>
+  <script src="js/map.js?v=20261217z3"></script>
+  <script src="js/app.js?v=20261217z3"></script>
 </body>
 </html>
