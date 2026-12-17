@@ -262,6 +262,9 @@
 .node.gap .node-halo { fill: rgba(127, 145, 170, .10); }
 .node.gap .node-dot { fill: #F5F8FD; stroke: #6986B5; stroke-width: 1.1; stroke-dasharray: 2 2; }
 .node.gap:hover .node-dot { fill: #E8F0FF; }
+/* 没有匹配发布的地区：小灰点 */
+.node.quiet .node-dot { fill: #B5BECB; stroke: rgba(255, 255, 255, .85); }
+.node.quiet .node-halo { fill: rgba(144, 156, 172, .10); }
 /* 地图上的收藏高亮 */
 .node.favorite .node-halo { fill: rgba(245, 190, 80, .18); }
 .node.favorite .node-dot { stroke: #FFD27A; }

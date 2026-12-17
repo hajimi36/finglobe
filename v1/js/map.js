@@ -232,11 +232,13 @@ window.MapView = (() => {
         : metric === 'sources'
           ? coverage > 0
           : m.latestTs != null;
+      // 最近更新时间：越大 = 越近更新；越久未更新 → 值越小 → 节点越小
+      const recencyValue = m.latestTs ? 1 / (1 + Math.max(0, m.ageDays || 0)) : 0;
       const value = metric === 'releases'
         ? m.releases
         : metric === 'sources'
           ? coverage
-          : (m.ageDays || 0);
+          : recencyValue;
       const ageText = m.latestTs ? fmtAge(m.ageDays) : '';
       let tip;
       if (metric === 'releases') {

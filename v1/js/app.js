@@ -1042,7 +1042,7 @@
       valueEl.textContent = sum.latestText || '—';
       valueEl.classList.add('is-date');
       unitEl.textContent = '最近更新';
-      noteEl.textContent = '节点越大 = 离上次更新越久';
+      noteEl.textContent = '节点越大 = 离上次更新越近；小灰点 = 暂无匹配发布';
     }
     $('#cc-window').textContent =
       `${QUERY.labelOf(QUERY.WINDOWS, q.window)} · ${QUERY.labelOf(QUERY.KINDS, q.kind)} · ${QUERY.labelOf(QUERY.SOURCE_TYPES, q.sourceType)}`;
