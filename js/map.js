@@ -92,6 +92,9 @@ window.MapView = (() => {
       mapNodes = buildNodes();
       flows = buildFlows();
       draw();
+      window.addEventListener('mouseup', e => {
+        requestAnimationFrame(() => updateDragTip(e.clientX, e.clientY));
+      }, { passive: true });
       window.addEventListener('resize', debounce(() => { draw(); reset(); }, 150));
     });
   }
@@ -212,8 +215,16 @@ window.MapView = (() => {
         gMap.attr('transform', e.transform);
         positionNodes(e.transform);
         if (window.GlassFX) window.GlassFX.markDirty();
+        if (e.sourceEvent && e.sourceEvent.buttons === 1) {
+          updateDragTip(e.sourceEvent.clientX, e.sourceEvent.clientY);
+        }
       })
-      .on('end', () => setMapMoving(false));
+      .on('end', e => {
+        setMapMoving(false);
+        if (e.sourceEvent && e.sourceEvent.type === 'mouseup') {
+          updateDragTip(e.sourceEvent.clientX, e.sourceEvent.clientY);
+        }
+      });
     svg.call(zoom);
 
     svg.on('click', () => onSelect('global'));
@@ -228,7 +239,7 @@ window.MapView = (() => {
       .on('mousemove', function (e, d) { showTip(d.name, e.clientX, e.clientY); })
       .on('mouseleave', function (e, d) {
         if (hoverIso !== null) { hoverIso = null; if (window.GlassFX) window.GlassFX.rebuild(); }
-        hideTip();
+        if (!e.buttons) hideTip();
       });
 
     gNodes.selectAll('g.node')
@@ -241,7 +252,7 @@ window.MapView = (() => {
         const suffix = d.heat > 0 ? ` · 社区热度 ${d.heat}` : '';
         showTip(`${d.name}${suffix}`, e.clientX, e.clientY);
       })
-      .on('mouseleave', hideTip);
+      .on('mouseleave', e => { if (!e.buttons) hideTip(); });
 
     positionNodes(d3.zoomIdentity);
     curT = d3.zoomIdentity;
@@ -379,6 +390,30 @@ window.MapView = (() => {
     tooltip.style.top = top + 'px';
   }
   function hideTip() { tooltip.classList.remove('show'); }
+
+  function updateDragTip(x, y) {
+    const el = document.elementFromPoint(x, y);
+    if (!el || !el.closest || !el.closest('#map')) { hideTip(); return; }
+    const nodeEl = el.closest && el.closest('g.node');
+    if (nodeEl) {
+      const d = d3.select(nodeEl).datum();
+      if (d) {
+        const suffix = d.heat > 0 ? ` · 社区热度 ${d.heat}` : '';
+        showTip(`${d.name}${suffix}`, x, y);
+        return;
+      }
+    }
+    const countryEl = el.closest && el.closest('path.country');
+    if (countryEl) {
+      const d = d3.select(countryEl).datum();
+      if (d) { showTip(d.name, x, y); return; }
+    }
+    if (document.body.classList.contains('map-moving') && tooltip.classList.contains('show')) {
+      showTip(tooltip.textContent, x, y);
+      return;
+    }
+    hideTip();
+  }
 
   function viewForExtent(ext, fill = 0.72) {
     if (!ext) return null;
