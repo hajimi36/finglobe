@@ -71,6 +71,12 @@ window.FGQuery = (() => {
     const s = SOURCE_BY_ID.get(r.source_id);
     return !!s && s.type === state.sourceType;
   }
+  function releaseScopePass(r) {
+    if (state.kind !== 'all' && r.kind !== state.kind) return false;
+    if (state.sourceType === 'all') return true;
+    const s = SOURCE_BY_ID.get(r.source_id);
+    return !!s && s.type === state.sourceType;
+  }
   function sources() { return SOURCES.filter(sourcePass); }
   function releases() { return RELEASES.filter(releasePass); }
 
@@ -92,6 +98,57 @@ window.FGQuery = (() => {
       if (!Number.isFinite(ts) || ts < ANCHOR - hours * 3600e3) return false;
     }
     return true;
+  }
+
+  // 趋势只在当前筛选范围有足够历史时比较：上期 = 当前窗口之前等长的一段
+  let trendMemo = { key: '', value: null };
+  function trendData() {
+    const key = `${state.kind}|${state.sourceType}|${state.window}`;
+    if (trendMemo.key === key && trendMemo.value) return trendMemo.value;
+    const hours = WINDOW_HOURS[state.window] || 0;
+    const value = {
+      window: state.window, hours,
+      prevStart: hours ? ANCHOR - 2 * hours * 3600e3 : null,
+      prevEnd: hours ? ANCHOR - hours * 3600e3 : null,
+      globalComplete: false, globalPrevReleases: 0, globalPrevSources: 0, globalPrevLatestTs: null,
+      byKey: new Map(),
+    };
+    if (!hours) { trendMemo = { key, value }; return value; }
+
+    const previousSources = new Set();
+    let prevLatest = null;
+    for (const r of RELEASES) {
+      if (!releaseScopePass(r)) continue;
+      const ts = Date.parse(r.published_at || '');
+      if (!Number.isFinite(ts)) continue;
+      const key = releaseCountryKey(r);
+      if (!key) continue;
+      let b = value.byKey.get(key);
+      if (!b) {
+        b = { earliest: Infinity, prevReleases: 0, prevSourceSet: new Set(), prevLatestTs: null };
+        value.byKey.set(key, b);
+      }
+      if (ts < b.earliest) b.earliest = ts;
+      if (ts >= value.prevStart && ts < value.prevEnd) {
+        b.prevReleases += 1;
+        b.prevSourceSet.add(r.source_id);
+        if (!b.prevLatestTs || ts > b.prevLatestTs) b.prevLatestTs = ts;
+        value.globalPrevReleases += 1;
+        previousSources.add(r.source_id);
+        if (!prevLatest || ts > prevLatest) prevLatest = ts;
+      }
+    }
+    const globalEarliest = Math.min(...[...value.byKey.values()].map(b => b.earliest).filter(Number.isFinite));
+    value.globalComplete = Number.isFinite(globalEarliest) && globalEarliest <= value.prevStart;
+    value.globalPrevSources = previousSources.size;
+    value.globalPrevLatestTs = prevLatest;
+    for (const b of value.byKey.values()) {
+      b.complete = Number.isFinite(b.earliest) && b.earliest <= value.prevStart;
+      b.prevSources = b.prevSourceSet.size;
+      delete b.prevSourceSet;
+    }
+    trendMemo = { key, value };
+    return value;
   }
 
   function fmtBeijing(ts) {
@@ -132,6 +189,21 @@ window.FGQuery = (() => {
       m.latestRel = m.recent[0] || null;
       m.ageDays = m.latestTs ? Math.max(0, (ANCHOR - m.latestTs) / 86400000) : null;
       m.latestText = m.latestTs ? fmtBeijing(m.latestTs) : '';
+      const trend = trendData();
+      const b = trend.byKey.get(m.key);
+      if (trend.hours) {
+        const available = !!trend.globalComplete;
+        m.trend = {
+          available, hours: trend.hours,
+          releaseDelta: available ? m.releases - (b ? b.prevReleases : 0) : null,
+          sourceDelta: available ? m.sources - (b ? b.prevSources : 0) : null,
+          latestDeltaDays: available && m.latestTs && b && b.prevLatestTs
+            ? (m.latestTs - b.prevLatestTs) / 86400000
+            : null,
+        };
+      } else {
+        m.trend = null;
+      }
     }
     return map;
   }
@@ -148,6 +220,19 @@ window.FGQuery = (() => {
     for (const s of activeSources) {
       if (s.country && s.country !== '国际组织') countrySet.add(s.country);
     }
+    const t = trendData();
+    let trend = null;
+    if (t.hours) {
+      const available = !!t.globalComplete;
+      trend = {
+        available, hours: t.hours,
+        releaseDelta: available ? activeReleases.length - t.globalPrevReleases : null,
+        sourceDelta: available ? activeSources.length - t.globalPrevSources : null,
+        latestDeltaDays: available && latestTs && t.globalPrevLatestTs
+          ? (latestTs - t.globalPrevLatestTs) / 86400000
+          : null,
+      };
+    }
     return {
       sourceCount: activeSources.length,
       releaseCount: activeReleases.length,
@@ -156,6 +241,7 @@ window.FGQuery = (() => {
       latestTs,
       latestText: latestTs ? fmtBeijing(latestTs) : '',
       anchor: ANCHOR,
+      trend,
     };
   }
 

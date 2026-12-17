@@ -180,6 +180,38 @@ window.MapView = (() => {
     if (days < 1) return '今天';
     return `${Math.floor(days)} 天前`;
   }
+  function signedDelta(value, digits = 0) {
+    if (!Number.isFinite(value)) return '—';
+    const abs = Math.abs(value).toFixed(digits);
+    if (Math.abs(value) < 1e-9) return Number(abs).toString();
+    return `${value > 0 ? '+' : '−'}${abs}`;
+  }
+  function periodZh(hours) {
+    if (hours === 24) return '前24小时';
+    if (hours === 168) return '前7天';
+    if (hours === 720) return '前30天';
+    return '';
+  }
+  function trendShort(trend, metric, withPeriod = false) {
+    if (!trend) return '';
+    const period = withPeriod && periodZh(trend.hours) ? `（${periodZh(trend.hours)}）` : '';
+    if (!trend.available) return `较上期${period} · 覆盖不足`;
+    if (metric === 'releases') return `较上期${period} ${signedDelta(trend.releaseDelta)} 条`;
+    if (metric === 'sources') return `较上期${period} ${signedDelta(trend.sourceDelta)} 家`;
+    if (metric === 'updated') {
+      return trend.latestDeltaDays == null
+        ? `较上期${period} —`
+        : `较上期${period} ${signedDelta(trend.latestDeltaDays, 1)} 天`;
+    }
+    return '';
+  }
+  function trendDirection(trend, metric) {
+    if (!trend || !trend.available) return '';
+    const value = metric === 'releases' ? trend.releaseDelta
+      : metric === 'sources' ? trend.sourceDelta
+        : trend.latestDeltaDays;
+    return value > 0 ? ' is-up' : value < 0 ? ' is-down' : '';
+  }
 
   /* 主站查询模式：节点始终只按当前选中的官方指标定大小 */
   function buildQueryNodes() {
@@ -213,6 +245,8 @@ window.MapView = (() => {
           ? `${name} · 最近更新 ${m.latestText}（${ageText}）`
           : `${name} · 暂无匹配发布`;
       }
+      const trendText = trendShort(m.trend, metric);
+      if (trendText) tip += ` · ${trendText}`;
       nodes.push({
         name, lon, lat, target, isCity,
         value, hasData,
@@ -223,6 +257,7 @@ window.MapView = (() => {
         latestText: m.latestText || '',
         recent: m.recent || [],
         latestRel: m.latestRel || null,
+        trend: m.trend || null,
         tip,
       });
     }
@@ -578,10 +613,16 @@ window.MapView = (() => {
     const originLink = latest
       ? `<a class="nt-origin-link" href="${escHtml(safeHref(latest.url))}" target="_blank" rel="noopener noreferrer">原文入口 <i aria-hidden="true">↗</i></a>`
       : '';
+    const metric = window.FGQuery ? window.FGQuery.get().metric : 'releases';
+    const trendText = trendShort(d.trend, metric, true);
+    const trendLine = trendText
+      ? `<div class="nt-trend${trendDirection(d.trend, metric)}${d.trend && d.trend.available ? '' : ' is-muted'}">${escHtml(trendText)}</div>`
+      : '';
     return `<div class="nt-head">
         <span class="nt-name">${escHtml(d.name)}</span>
         <span class="nt-counts"><b>${d.releaseCount || 0}</b> 条发布 · <b>${d.sourceCount || 0}</b> 家来源</span>
       </div>
+      ${trendLine}
       ${latestLine}
       <div class="nt-section"><span>最近发布</span>${originLink}</div>
       ${items ? `<div class="nt-list">${items}</div>` : '<div class="nt-empty">当前筛选下暂无官方发布</div>'}`;

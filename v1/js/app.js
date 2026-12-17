@@ -513,7 +513,7 @@
       <div class="cc-metric-tabs" role="tablist" aria-label="节点大小指标">
         ${QUERY.METRICS.map(o => `<button type="button" class="cc-metric-tab" data-query="metric" data-value="${o.value}" role="tab" aria-selected="false">${o.label}</button>`).join('')}
       </div>
-      <div class="cc-main"><strong id="cc-value">—</strong><span id="cc-unit"></span></div>
+      <div class="cc-main"><strong id="cc-value">—</strong><span id="cc-unit"></span><span id="cc-delta" class="cc-delta"></span></div>
       <div class="cc-metric-note" id="cc-metric-note"></div>
       <div class="cc-filter">
         <span class="cc-filter-label">时间窗口</span>
@@ -557,6 +557,30 @@
     }
   }
 
+  function signedNumber(value, digits = 0) {
+    if (!Number.isFinite(value)) return '—';
+    const abs = Math.abs(value).toFixed(digits);
+    if (Math.abs(value) < 1e-9) return Number(abs).toString();
+    return `${value > 0 ? '+' : '−'}${abs}`;
+  }
+  function deltaTextFor(trend, metric) {
+    if (!trend) return '';
+    if (!trend.available) return '较上期 · 覆盖不足';
+    if (metric === 'releases') return `较上期 ${signedNumber(trend.releaseDelta)} 条`;
+    if (metric === 'sources') return `较上期 ${signedNumber(trend.sourceDelta)} 家`;
+    if (metric === 'updated') {
+      return trend.latestDeltaDays == null ? '较上期 —' : `较上期 ${signedNumber(trend.latestDeltaDays, 1)} 天`;
+    }
+    return '';
+  }
+  function deltaClassFor(trend, metric) {
+    if (!trend || !trend.available) return ' is-muted';
+    const value = metric === 'releases' ? trend.releaseDelta
+      : metric === 'sources' ? trend.sourceDelta
+        : trend.latestDeltaDays;
+    return value > 0 ? ' is-up' : value < 0 ? ' is-down' : '';
+  }
+
   function renderQueryCard() {
     if (!QUERY) return;
     const q = QUERY.get();
@@ -592,6 +616,13 @@
     $('#cc-note').textContent = (q.kind !== 'all' || q.sourceType !== 'all')
       ? '筛选同时作用于节点、数字和右侧列表；节点只按当前指标定大小。'
       : '发布类型 × 机构类型联合筛选；每次只按一个指标定节点大小。';
+    const deltaEl = $('#cc-delta');
+    if (deltaEl) {
+      const deltaText = deltaTextFor(sum.trend, q.metric);
+      deltaEl.textContent = deltaText;
+      deltaEl.className = 'cc-delta' + deltaClassFor(sum.trend, q.metric);
+      deltaEl.hidden = !deltaText;
+    }
   }
 
   /* ---------- 顶部搜索：国家 / 机构 / 官方发布标题 ---------- */
