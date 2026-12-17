@@ -89,7 +89,7 @@ window.FGQuery = (() => {
     function ensure(key, s) {
       let m = map.get(key);
       if (!m) {
-        m = { key, name: s.country, iso: s.iso || '', region: s.region || 'global', sources: 0, releases: 0, latestTs: null };
+        m = { key, name: s.country, iso: s.iso || '', region: s.region || 'global', sources: 0, releases: 0, latestTs: null, recent: [] };
         map.set(key, m);
       }
       return m;
@@ -105,10 +105,14 @@ window.FGQuery = (() => {
       let m = map.get(key);
       if (!m) m = ensure(key, { country: r.country || '未知地区', iso: r.iso || '', region: r.region || 'global' });
       m.releases += 1;
+      m.recent.push(r);
       const ts = Date.parse(r.published_at || '');
       if (Number.isFinite(ts) && (!m.latestTs || ts > m.latestTs)) m.latestTs = ts;
     }
     for (const m of map.values()) {
+      m.recent.sort((a, b) => Date.parse(b.published_at || '') - Date.parse(a.published_at || ''));
+      m.recent = m.recent.slice(0, 3);
+      m.latestRel = m.recent[0] || null;
       m.ageDays = m.latestTs ? Math.max(0, (ANCHOR - m.latestTs) / 86400000) : null;
       m.latestText = m.latestTs ? fmtBeijing(m.latestTs) : '';
     }

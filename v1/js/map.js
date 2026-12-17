@@ -46,6 +46,7 @@ window.MapView = (() => {
   let curT = d3.zoomIdentity;
   let onSelect = () => {};
   let tooltip;
+  let tipTimer = 0;
   let mapNodes = [];
   let flows = [];
   let chartDrawn = false;
@@ -54,6 +55,10 @@ window.MapView = (() => {
   function init(callbacks) {
     onSelect = callbacks.onSelect;
     tooltip = document.getElementById('tooltip');
+    if (tooltip) {
+      tooltip.addEventListener('mouseenter', () => clearTipTimer());
+      tooltip.addEventListener('mouseleave', () => scheduleHideTip());
+    }
     svg = d3.select('#map');
     return Promise.all([
       fetch('data/geo/countries-110m.json').then(r => r.json()),
@@ -216,6 +221,8 @@ window.MapView = (() => {
         latestTs: m.latestTs || null,
         ageDays: m.ageDays,
         latestText: m.latestText || '',
+        recent: m.recent || [],
+        latestRel: m.latestRel || null,
         tip,
       });
     }
@@ -349,10 +356,13 @@ window.MapView = (() => {
       })
       .on('mousemove', function (e, d) {
         if (document.body.classList.contains('map-moving')) return;
-        const text = d.tip || `${d.name}${d.heat > 0 ? ` · 社区热度 ${d.heat}` : ''}`;
-        showTip(text, e.clientX, e.clientY);
+        if (window.FGQuery && d.tip) {
+          showNodeTip(d, e.clientX, e.clientY);
+          return;
+        }
+        showTip(d.tip || `${d.name}${d.heat > 0 ? ` · 社区热度 ${d.heat}` : ''}`, e.clientX, e.clientY);
       })
-      .on('mouseleave', e => { if (!e.buttons) hideTip(); });
+      .on('mouseleave', e => { if (!e.buttons) scheduleHideTip(); });
   }
 
   function renderFlows(defs) {
@@ -501,17 +511,95 @@ window.MapView = (() => {
     window.dispatchEvent(new CustomEvent('fg:map-moving', { detail: on }));
   }
 
-  function showTip(text, x, y) {
-    tooltip.textContent = text;
-    tooltip.classList.add('show');
+  function clearTipTimer() {
+    if (tipTimer) { clearTimeout(tipTimer); tipTimer = 0; }
+  }
+  function scheduleHideTip() {
+    clearTipTimer();
+    tipTimer = setTimeout(() => {
+      if (!tooltip.matches(':hover')) hideTip();
+    }, 260);
+  }
+  function placeTip(x, y) {
     const r = tooltip.getBoundingClientRect();
     let left = x + 14, top = y + 14;
     if (left + r.width > window.innerWidth - 8) left = x - r.width - 14;
     if (top + r.height > window.innerHeight - 8) top = y - r.height - 14;
+    left = Math.max(8, left);
+    top = Math.max(8, top);
     tooltip.style.left = left + 'px';
     tooltip.style.top = top + 'px';
   }
-  function hideTip() { tooltip.classList.remove('show'); }
+  function showTip(text, x, y) {
+    clearTipTimer();
+    tooltip.classList.remove('node-tip');
+    tooltip.dataset.tipKey = '';
+    tooltip.textContent = text;
+    tooltip.classList.add('show');
+    placeTip(x, y);
+  }
+  function hideTip() {
+    clearTipTimer();
+    tooltip.classList.remove('show');
+    tooltip.dataset.tipKey = '';
+  }
+
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
+  }
+  function safeHref(url) {
+    try {
+      const u = new URL(String(url || ''), window.location.href);
+      return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '#';
+    } catch (_) {
+      return '#';
+    }
+  }
+  function fmtTipTime(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (!Number.isFinite(d.getTime())) return String(iso).slice(0, 10);
+    const t = new Date(d.getTime() + 8 * 3600e3);
+    const p = n => String(n).padStart(2, '0');
+    return `${p(t.getUTCMonth() + 1)}-${p(t.getUTCDate())} ${p(t.getUTCHours())}:${p(t.getUTCMinutes())}`;
+  }
+  function renderNodeTip(d) {
+    const recent = Array.isArray(d.recent) ? d.recent.slice(0, 3) : [];
+    const latest = d.latestRel || recent[0] || null;
+    const items = recent.map(r => `<a class="nt-item" href="${escHtml(safeHref(r.url))}" target="_blank" rel="noopener noreferrer" title="${escHtml(r.title || '')}">
+        <span class="nt-item-title">${escHtml(r.title_zh || r.title || '官方发布')}</span>
+        <span class="nt-item-meta"><span class="nt-item-source">${escHtml(r.source_name || '')}</span><span class="nt-item-time">${escHtml(fmtTipTime(r.published_at))} <i aria-hidden="true">↗</i></span></span>
+      </a>`).join('');
+    const latestLine = latest
+      ? `<div class="nt-latest"><span>最新机构</span><b>${escHtml(latest.source_name || '')}</b><time>${escHtml(fmtTipTime(latest.published_at))}</time></div>`
+      : '<div class="nt-latest nt-latest-empty">当前筛选下暂无官方发布</div>';
+    const originLink = latest
+      ? `<a class="nt-origin-link" href="${escHtml(safeHref(latest.url))}" target="_blank" rel="noopener noreferrer">原文入口 <i aria-hidden="true">↗</i></a>`
+      : '';
+    return `<div class="nt-head">
+        <span class="nt-name">${escHtml(d.name)}</span>
+        <span class="nt-counts"><b>${d.releaseCount || 0}</b> 条发布 · <b>${d.sourceCount || 0}</b> 家来源</span>
+      </div>
+      ${latestLine}
+      <div class="nt-section"><span>最近发布</span>${originLink}</div>
+      ${items ? `<div class="nt-list">${items}</div>` : '<div class="nt-empty">当前筛选下暂无官方发布</div>'}`;
+  }
+  function showNodeTip(d, x, y) {
+    if (!window.FGQuery) {
+      showTip(d.name, x, y);
+      return;
+    }
+    clearTipTimer();
+    const key = `${d.target}|${d.name}`;
+    if (tooltip.dataset.tipKey !== key) {
+      tooltip.innerHTML = renderNodeTip(d);
+      tooltip.dataset.tipKey = key;
+    }
+    tooltip.classList.add('node-tip', 'show');
+    placeTip(x, y);
+  }
 
   function updateDragTip(x, y) {
     const el = document.elementFromPoint(x, y);
