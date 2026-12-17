@@ -39,6 +39,20 @@ window.RELEASES_DATA = {
     "who",
     "wto"
   ],
+  "batch": {
+    "new_count": 5,
+    "countries": [
+      "英国",
+      "日本",
+      "阿联酋"
+    ],
+    "sources": [
+      "英国政府网",
+      "日本银行",
+      "迪拜金融服务管理局"
+    ],
+    "previous_updated_at": "2026-12-17T14:09:59"
+  },
   "items": [
     {
       "id": "ac4f7cc96f83495b",

@@ -245,6 +245,27 @@ window.FGQuery = (() => {
     };
   }
 
+  function batchInfo() {
+    const b = REL.batch;
+    const count = b && b.new_count != null ? Number(b.new_count) : NaN;
+    let previousText = '';
+    if (b && b.previous_updated_at) {
+      const raw = String(b.previous_updated_at);
+      const hasZone = /(?:Z|[+-]\d\d:?\d\d)$/.test(raw);
+      const ts = Date.parse(hasZone ? raw : raw + '+08:00');
+      previousText = Number.isFinite(ts) ? fmtBeijing(ts) : '';
+    }
+    return {
+      available: !!b && Number.isFinite(count),
+      newCount: Number.isFinite(count) ? count : null,
+      countries: b && Array.isArray(b.countries) ? b.countries.filter(Boolean) : [],
+      sources: b && Array.isArray(b.sources) ? b.sources.filter(Boolean) : [],
+      updatedTs: ANCHOR,
+      updatedText: fmtBeijing(ANCHOR),
+      previousUpdatedText: previousText,
+    };
+  }
+
   function get() { return { ...state }; }
 
   function set(patch) {
@@ -280,7 +301,7 @@ window.FGQuery = (() => {
   }
 
   return {
-    get, set, subscribe, sources, releases, countryMetrics, summary,
+    get, set, subscribe, sources, releases, countryMetrics, summary, batch: batchInfo,
     sourcePass,
     sourceCountryKey, releaseCountryKey,
     METRICS, KINDS, SOURCE_TYPES, WINDOWS, labelOf,

@@ -510,6 +510,10 @@
     card.setAttribute('aria-label', '官方数据视图与筛选');
     card.innerHTML = `
       <div class="cc-head"><span class="cc-eyebrow">官方数据视图</span><span class="cc-window" id="cc-window"></span></div>
+      <div class="cc-batch" id="cc-batch" title="数据每天 07:00 / 14:00 / 19:00 更新">
+        <div class="cc-batch-head"><span class="cc-batch-label">本轮更新</span><span class="cc-batch-time" id="cc-batch-time"></span><span class="cc-batch-cadence" title="每天 3 次定时更新">每日 07:00 / 14:00 / 19:00</span></div>
+        <div class="cc-batch-detail" id="cc-batch-detail"></div>
+      </div>
       <div class="cc-metric-tabs" role="tablist" aria-label="节点大小指标">
         ${QUERY.METRICS.map(o => `<button type="button" class="cc-metric-tab" data-query="metric" data-value="${o.value}" role="tab" aria-selected="false">${o.label}</button>`).join('')}
       </div>
@@ -581,6 +585,12 @@
         : trend.latestDeltaDays;
     return value > 0 ? ' is-up' : value < 0 ? ' is-down' : '';
   }
+  function batchCountriesText(countries) {
+    const names = [...new Set((countries || []).map(c => String(c).trim()).filter(Boolean))];
+    if (!names.length) return '无新增国家';
+    if (names.length <= 4) return names.join(' / ');
+    return `${names.slice(0, 4).join(' / ')} 等 ${names.length} 国`;
+  }
 
   function renderQueryCard() {
     if (!QUERY) return;
@@ -623,6 +633,17 @@
       deltaEl.textContent = deltaText;
       deltaEl.className = 'cc-delta' + deltaClassFor(sum.trend, q.metric);
       deltaEl.hidden = !deltaText;
+    }
+    const batchEl = $('#cc-batch');
+    if (batchEl) {
+      const b = QUERY.batch();
+      const timeEl = $('#cc-batch-time');
+      const detailEl = $('#cc-batch-detail');
+      if (timeEl) timeEl.textContent = b.updatedText || '';
+      if (detailEl) detailEl.textContent = b.available
+        ? `新增 ${b.newCount} 条 · 涉及 ${batchCountriesText(b.countries)}`
+        : '本轮新增明细暂不可用';
+      batchEl.title = `数据每天 07:00 / 14:00 / 19:00 更新${b.previousUpdatedText ? `；上次更新 ${b.previousUpdatedText}` : ''}`;
     }
   }
 

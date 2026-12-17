@@ -496,13 +496,18 @@ def main():
     # 旧数据参与增量合并：旧条目即使不在最新 feed 中也参与合并，再按发布时间
     # 保留每源最新 limit 条；ID 与 source+url 去重。网络失败时同样作为兜底。
     old_items = {}
+    old_payload = {}
+    old_all_ids = set()
     if OUT_JSON.exists():
         try:
             old_payload = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+            old_all_ids = {it.get("id") for it in old_payload.get("items", []) if it.get("id")}
             for item in old_payload.get("items", []):
                 old_items.setdefault(item.get("source_id"), []).append(item)
         except Exception:
             old_items = {}
+            old_payload = {}
+            old_all_ids = set()
 
     def worker(sid):
         source = sources.get(sid)
@@ -554,6 +559,26 @@ def main():
             item.pop("title_zh", None)
     ensure_title_zh(items)
 
+    # 本轮更新批次：只比较进入最终发布列表的新增条目，按发布时间从新到旧去重国家。
+    new_items = [it for it in items if it.get("id") and it.get("id") not in old_all_ids]
+    batch_countries = []
+    batch_sources = []
+    for it in new_items:
+        country = (it.get("country") or "").strip()
+        source_name = (it.get("source_name") or "").strip()
+        if country and country not in batch_countries:
+            batch_countries.append(country)
+        if source_name and source_name not in batch_sources:
+            batch_sources.append(source_name)
+    batch = {
+        "new_count": len(new_items),
+        "countries": batch_countries,
+        "sources": batch_sources,
+        "previous_updated_at": old_payload.get("updated_at", "") if old_payload else "",
+    } if old_payload else None
+    if batch is not None:
+        new_count = batch["new_count"]
+
     payload = {
         "updated_at": config.now_cn().isoformat(timespec="seconds"),
         "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
@@ -563,6 +588,7 @@ def main():
         },
         "feed_count": len(configured),
         "ok_count": ok_count,
+        **({"batch": batch} if batch is not None else {}),
         "configured_sources": sorted(configured),
         "items": items,
     }

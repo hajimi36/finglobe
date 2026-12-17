@@ -19,6 +19,18 @@
   letter-spacing: .01em;
   font-weight: 500;
 }
+.cc-batch {
+  margin-top: 8px;
+  padding: 7px 9px 8px;
+  border-radius: 9px;
+  background: rgba(47, 107, 255, .055);
+  border: 1px solid rgba(47, 107, 255, .12);
+}
+.cc-batch-head { display: flex; align-items: baseline; gap: 6px; }
+.cc-batch-label { color: #2F63D8; font-size: 10px; font-weight: 650; }
+.cc-batch-time { color: #617084; font-size: 10px; font-variant-numeric: tabular-nums; }
+.cc-batch-cadence { margin-left: auto; color: #8A97A8; font-size: 9px; white-space: nowrap; }
+.cc-batch-detail { margin-top: 3px; color: #4D5F75; font-size: 10px; line-height: 1.45; }
 
 .cc-metric-tabs {
   display: flex;
