@@ -736,19 +736,13 @@
     });
   }
 
-  /* 极简地图图例：来源总数、当前节点指标、示意资金流通道数 */
+  /* 极简地图图例：来源总数、当前节点指标 */
   function buildLegend() {
     const sum = QUERY ? QUERY.summary() : { sourceCount: SOURCES.length };
     const q = QUERY ? QUERY.get() : { metric: 'releases' };
     $('#lg-total').textContent = displaySourcesFor('global').length;
     const metric = $('#lg-metric');
     if (metric) metric.textContent = QUERY ? QUERY.labelOf(QUERY.METRICS, q.metric) : '官方发布数';
-    const flow = $('#lg-flow');
-    if (flow) {
-      const routes = window.FLOWS_DATA && Array.isArray(window.FLOWS_DATA.routes)
-        ? window.FLOWS_DATA.routes : [];
-      flow.textContent = String(routes.length).padStart(2, '0');
-    }
   }
 
   function buildCapitalCard() {

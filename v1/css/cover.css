@@ -15,9 +15,6 @@
 }
 .cover-body.map-ready #map { opacity: 1; }
 .cover-body #tooltip { display: none; }
-/* 官方数据站不展示示意资金流：隐藏地图的 flow 图层，只保留官方来源节点与标签 */
-.cover-body .flows { display: none !important; }
-
 /* 左侧暗场：让地图右侧保持明亮，同时把视线让给入口卡片 */
 .cover-veil {
   position: fixed;

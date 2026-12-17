@@ -2,7 +2,7 @@
  * 地图视图：纸雕底图 + 等积投影 + 单一强调色数据层
  * 底图：Natural Earth countries-110m (TopoJSON)
  * 视觉：白色陆地 / 浅灰海洋 / 仅海岸线 / 5°点阵经纬网 / 轻微投影
- * 数据：城市节点（半径映射热度）+ 大圆贝塞尔资金流（示意）
+ * 数据：官方发布节点（半径映射指标）
  * ============================================================ */
 window.MapView = (() => {
   const HOME_EXTENT = [[80, -16], [178, 58]]; // 初始视野：亚太
@@ -53,7 +53,7 @@ window.MapView = (() => {
     return s && s.abbr ? `${name}（${s.abbr}）` : name;
   }
 
-  let W, H, svg, gMap, gLand, gFlows, gNodes, projection, path, zoom;
+  let W, H, svg, gMap, gLand, gNodes, projection, path, zoom;
   let features = [];
   let featureByIso = {};
   let sourceIsos = new Set();
@@ -65,7 +65,6 @@ window.MapView = (() => {
   let tooltip;
   let tipTimer = 0;
   let mapNodes = [];
-  let flows = [];
   let chartDrawn = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -112,7 +111,6 @@ window.MapView = (() => {
       };
       coastline = topojson.mesh(landTopology, landTopology.objects.land, (a, b) => a === b);
       mapNodes = buildNodes();
-      flows = buildFlows();
       draw();
       if (window.FGQuery) {
         window.FGQuery.subscribe(() => {
@@ -310,19 +308,6 @@ window.MapView = (() => {
     return nodes;
   }
 
-  function buildFlows() {
-    const data = window.FLOWS_DATA || {};
-    const routes = Array.isArray(data.routes) ? data.routes : [];
-    const byName = new Map(mapNodes.map(n => [n.name, n]));
-    return routes
-      .map(route => ({
-        ...route,
-        fromNode: byName.get(route.from),
-        toNode: byName.get(route.to),
-      }))
-      .filter(f => f.fromNode && f.toNode);
-  }
-
   function projectedNodePoint(n) {
     const p = projection([n.lon, n.lat]);
     if (!p) return null;
@@ -341,7 +326,6 @@ window.MapView = (() => {
     svg.selectAll('*').remove();
 
     svg.append('rect').attr('class', 'ocean').attr('width', W).attr('height', H);
-    const defs = svg.append('defs');
 
     gMap = svg.append('g').attr('class', 'gmap');
     const graticule = d3.geoGraticule().step([5, 5])();
@@ -358,9 +342,6 @@ window.MapView = (() => {
 
     coastlineD = coastline ? path(coastline) : '';
     gMap.append('path').attr('class', 'coastline').attr('d', coastlineD);
-
-    gFlows = gMap.append('g').attr('class', 'flows');
-    renderFlows(defs);
 
     gNodes = svg.append('g').attr('class', 'node-layer');
     renderNodes();
@@ -450,72 +431,6 @@ window.MapView = (() => {
         showTip(d.tip || `${d.name}${d.heat > 0 ? ` · 社区热度 ${d.heat}` : ''}`, e.clientX, e.clientY);
       })
       .on('mouseleave', e => { if (!e.buttons) scheduleHideTip(); });
-  }
-
-  function renderFlows(defs) {
-    gFlows.selectAll('*').remove();
-    const accent = '#2F6BFF';
-    flows.forEach((flow, i) => {
-    const fromP = projectedNodePoint(flow.fromNode);
-    const toP = projectedNodePoint(flow.toNode);
-      if (!fromP || !toP) return;
-      const interp = d3.geoInterpolate(
-        [flow.fromNode.lon, flow.fromNode.lat],
-        [flow.toNode.lon, flow.toNode.lat]
-      );
-      /* 跨日界线的大圆航线必须在 ±180° 处断开：
-         否则东京→纽约会从太平洋一侧直接拉一条穿过整个地图的弦。 */
-      const geo = d3.range(0, 49).map(t => interp(t / 48));
-      const chunks = [];
-      let cur = [geo[0]];
-      for (let j = 1; j < geo.length; j++) {
-        const prev = geo[j - 1], next = geo[j];
-        if (Math.abs(next[0] - prev[0]) > 180) {
-          // 沿较短的经度方向跨过日界线，并补上 ±180° 两个贴边端点。
-          if (prev[0] > next[0]) {
-            const delta = (next[0] + 360) - prev[0];
-            const f = delta ? (180 - prev[0]) / delta : 0;
-            const lat = prev[1] + (next[1] - prev[1]) * f;
-            cur.push([180, lat]);
-            chunks.push(cur);
-            cur = [[-180, lat], next];
-          } else {
-            const delta = (prev[0] + 360) - next[0];
-            const f = delta ? (prev[0] + 180) / delta : 0;
-            const lat = prev[1] + (next[1] - prev[1]) * f;
-            cur.push([-180, lat]);
-            chunks.push(cur);
-            cur = [[180, lat], next];
-          }
-        } else {
-          cur.push(next);
-        }
-      }
-      chunks.push(cur);
-      const projected = chunks
-        .map(chunk => chunk.map(c => projection(c)).filter(Boolean))
-        .filter(chunk => chunk.length >= 2);
-      if (!projected.length) return;
-      const d = projected
-        .map(chunk => d3.line().curve(d3.curveBasis)(chunk))
-        .join(' ');
-      const gid = `flow-gradient-${i}`;
-      const gradient = defs.append('linearGradient')
-        .attr('id', gid)
-        .attr('gradientUnits', 'userSpaceOnUse')
-        .attr('x1', fromP[0]).attr('y1', fromP[1])
-        .attr('x2', toP[0]).attr('y2', toP[1]);
-      gradient.append('stop').attr('offset', '0%').attr('stop-color', accent).attr('stop-opacity', '.56');
-      gradient.append('stop').attr('offset', '38%').attr('stop-color', accent).attr('stop-opacity', '.42');
-      gradient.append('stop').attr('offset', '72%').attr('stop-color', accent).attr('stop-opacity', '.22');
-      gradient.append('stop').attr('offset', '100%').attr('stop-color', accent).attr('stop-opacity', '.03');
-      const fg = gFlows.append('g').attr('class', 'flow').datum(flow);
-      fg.append('path').attr('class', 'flow-base').attr('d', d).attr('stroke', `url(#${gid})`);
-      fg.append('path').attr('class', 'flow-dash').attr('d', d);
-      const grow = fg.append('path').attr('class', 'flow-grow').attr('d', d).attr('stroke', `url(#${gid})`);
-      const len = grow.node().getTotalLength();
-      grow.attr('data-len', len).style('stroke-dasharray', `${len} ${len}`).style('stroke-dashoffset', len);
-    });
   }
 
   function renderNodes() {
@@ -777,14 +692,6 @@ window.MapView = (() => {
     svg.selectAll('g.node')
       .classed('active', d => d.target === id)
       .classed('dim', d => hasSelection && d.target !== id);
-    svg.selectAll('g.flow').each(function (d) {
-      const active = hasSelection && (d.fromNode.target === id || d.toNode.target === id);
-      const g = d3.select(this);
-      g.classed('active', active).classed('dim', hasSelection && !active);
-      const grow = g.select('.flow-grow');
-      const len = Number(grow.attr('data-len') || 0);
-      if (len) grow.style('stroke-dashoffset', active ? 0 : len);
-    });
     if (window.GlassFX) window.GlassFX.rebuild();
   }
 

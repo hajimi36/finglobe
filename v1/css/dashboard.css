@@ -1206,7 +1206,6 @@ body.map-moving #map {
   mask-image: none;
 }
 body.map-moving .gmap { shape-rendering: optimizeSpeed; }
-body.map-moving .flow-dash,
 body.map-moving .node-pulse { animation-play-state: paused; }
 
 /* 单一强调色城市节点：4px 实心点 + 12% 透明光晕，半径随热度变化 */
@@ -1267,35 +1266,6 @@ body.map-moving .node-pulse { animation-play-state: paused; }
   to { opacity: 1; }
 }
 
-/* 资金流：示意网络；1px 大圆贝塞尔，源→目标渐隐，慢速稀疏虚线 */
-.flows { pointer-events: none; }
-.flow { transition: opacity 320ms var(--ease-standard); }
-.flow-base, .flow-dash, .flow-grow {
-  fill: none;
-  vector-effect: non-scaling-stroke;
-}
-.flow-base { stroke-width: 1; opacity: .36; }
-.flow-dash {
-  stroke: var(--map-accent);
-  stroke-width: 1;
-  stroke-dasharray: 1 14;
-  stroke-linecap: round;
-  opacity: .52;
-  animation: flowDash 13s linear infinite;
-}
-.flow-grow {
-  stroke-width: 1.6;
-  opacity: 0;
-  transition: stroke-dashoffset 950ms var(--ease-decelerate), opacity 280ms var(--ease-standard);
-}
-.flow.active .flow-grow { opacity: .88; }
-.flow.active .flow-base { opacity: .55; }
-.flow.active .flow-dash { opacity: .8; }
-.flow.dim { opacity: .14; }
-@keyframes flowDash {
-  to { stroke-dashoffset: -90; }
-}
-
 /* 纸雕地图上的极简指标卡 */
 #capital-card {
   position: fixed;
@@ -1334,18 +1304,6 @@ body.map-moving .node-pulse { animation-play-state: paused; }
   font-variant-numeric: tabular-nums;
 }
 #capital-card .cc-main span { color: #7C8895; font-size: 10px; letter-spacing: .03em; }
-#capital-card .cc-route {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 11px;
-  padding-top: 9px;
-  border-top: 1px solid #E9EDF2;
-  color: #3C4A59;
-  font-size: 10.5px;
-}
-#capital-card .cc-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--map-accent); }
-#capital-card .cc-route-label { color: #8390A0; font-size: 9.5px; letter-spacing: .02em; }
 #capital-card .cc-note { margin-top: 7px; color: #98A4B1; font-size: 9px; letter-spacing: .03em; }
 
 /* 极简底条 */
@@ -1375,11 +1333,6 @@ body.map-moving .node-pulse { animation-play-state: paused; }
   border: 1px solid rgba(47, 107, 255, .55);
   background: rgba(47, 107, 255, .10);
 }
-#legend .lg-dash {
-  width: 19px; height: 1px;
-  background: linear-gradient(90deg, rgba(47, 107, 255, .10), rgba(47, 107, 255, .82), rgba(47, 107, 255, .10));
-}
-
 /* 数据符号统一到强调色；红/绿只留给涨跌数字 */
 .heat-badge.h4 { background: rgba(47, 107, 255, .30); color: #DCE7FF; }
 .heat-badge.h3 { background: rgba(47, 107, 255, .22); color: #C7D8FF; }
@@ -1389,8 +1342,8 @@ body.map-moving .node-pulse { animation-play-state: paused; }
 .chip-tag.rel-policy { color: #C3CDD8; border-color: rgba(183, 194, 208, .28); background: rgba(183, 194, 208, .08); }
 
 @media (prefers-reduced-motion: reduce) {
-  .node .node-dot, .node .node-halo, .node.pulse .node-pulse, .flow-dash { animation: none; }
-  .flow, .flow-grow, .node .node-halo { transition-duration: 100ms; }
+  .node .node-dot, .node .node-halo, .node.pulse .node-pulse { animation: none; }
+  .node .node-halo { transition-duration: 100ms; }
 }
 
 /* 右栏发布卡片的标题附属栏：与主 UI 一致的深灰液态玻璃，悬停弹出、移出收回 */
