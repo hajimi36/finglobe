@@ -173,25 +173,6 @@
     'NDX': 'US', 'COMP': 'US', 'GDAXI': 'europe', 'N225': 'asia',
   };
 
-  /* ---------- 手机端拦截：不初始化地图/图表/数据请求 ---------- */
-
-  function setupMobileGate() {
-    const coarse = window.matchMedia('(pointer: coarse)').matches && window.innerWidth <= 768;
-    const mobileUA = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
-    if (!coarse && !mobileUA) return false;
-    const gate = document.createElement('div');
-    gate.id = 'mobile-gate';
-    gate.innerHTML = `
-      <div class="gate-card glass glass-strong glass-plain">
-        <div class="gate-logo"><span class="brand-dot"></span><strong>Finglobe</strong></div>
-        <p>Finglobe 的完整交互面向桌面端设计。请在电脑浏览器打开以查看全球官方来源地图与官方指数行情。</p>
-        <button id="gate-ok" class="gate-btn">我知道了</button>
-      </div>`;
-    document.body.appendChild(gate);
-    $('#gate-ok').addEventListener('click', () => gate.classList.add('static')); // 留下静态说明页
-    return true;
-  }
-
   /* ---------- 状态变更入口 ---------- */
 
   function selectEntity(id) {
@@ -1164,7 +1145,6 @@
 
   /* ---------- 启动 ---------- */
 
-  if (setupMobileGate()) return; // 手机端：只显示玻璃弹窗，不初始化主应用
   buildTop(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome(); bindReleaseTranslation();
   setupMotion();
   window.MapView.init({ onSelect: selectEntity })

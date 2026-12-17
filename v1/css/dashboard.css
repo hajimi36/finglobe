@@ -684,22 +684,6 @@ body.bottom-collapsed #drawer {
   padding: 24px 32px; text-align: center; line-height: 1.8; z-index: 100;
 }
 
-/* ---------- 手机端拦截弹窗（仅移动端渲染） ---------- */
-#mobile-gate {
-  position: fixed; inset: 0; z-index: 200;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--bg); padding: 24px;
-  animation: fg-pop-in var(--motion-medium) var(--ease-decelerate); /* 弹层进入：Android decelerate */
-}
-.gate-card { max-width: 420px; padding: 28px; text-align: center; }
-.gate-logo { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 18px; margin-bottom: 14px; }
-.gate-card p { color: var(--text); font-size: 14px; line-height: 1.8; margin-bottom: 18px; }
-.gate-btn {
-  padding: 8px 28px; border-radius: 999px; font-size: 13px;
-  background: linear-gradient(135deg, #5C99FF, #3F7EF2); color: #fff; font-weight: 600;
-}
-#mobile-gate.static .gate-btn { display: none; }
-
 /* ---------- 滚动条 ---------- */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .16); border-radius: 4px; }
@@ -724,7 +708,7 @@ body.bottom-collapsed #drawer {
     transition: opacity 120ms ease, visibility 0s 0s;
     will-change: auto;
   }
-  .content-enter, #mobile-gate { animation: none; }
+  .content-enter { animation: none; }
   .market-pane, .market-pane.active {
     transition: opacity 120ms ease, visibility 0s 0s;
     transform: none;
