@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T05:59:10.511975+00:00",
+  "updated_at": "2026-12-17T06:08:26.341739+00:00",
   "window_days": 30,
   "available": true,
   "note": "后台审计文件：只保存平台名称、搜索词与聚合计数；不保存社区帖子标题、链接或正文。页面只加载 data/social.js 的聚合值。",
@@ -8,7 +8,7 @@
       "id": "hn",
       "name": "Hacker News",
       "status": "ok",
-      "mode": "firebase-fallback",
+      "mode": "algolia",
       "error": "",
       "matched_stories": 0
     },
@@ -32,6 +32,47 @@
   ],
   "items": [
     {
+      "release_id": "57c83a3a26249b82",
+      "title": "Flow of Funds Accounts (3rd Quarter 2026, Preliminary Figures)",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "country_key": "c:392",
+      "published_at": "2026-12-16T23:50:00+00:00",
+      "heat": 0,
+      "rank": 4,
+      "queries": {
+        "hn": {
+          "queries": [
+            "boj flow funds accounts 3rd quarter",
+            "boj flow funds"
+          ],
+          "used_query": "boj flow funds"
+        },
+        "lemmy": {
+          "queries": [
+            "boj flow funds accounts 3rd quarter",
+            "boj flow funds"
+          ],
+          "used_query": "boj flow funds"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
       "release_id": "d62fd310bf8b3374",
       "title": "Prime Minister unveils ten-year plan to reset Britain and take back control for people and places",
       "source_id": "uk-gov",
@@ -40,7 +81,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T22:30:01+00:00",
       "heat": 0,
-      "rank": 4,
+      "rank": 5,
       "queries": {
         "hn": {
           "queries": [],
@@ -78,7 +119,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T17:48:32+00:00",
       "heat": 0,
-      "rank": 5,
+      "rank": 6,
       "queries": {
         "hn": {
           "queries": [],
@@ -116,7 +157,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T17:46:51+00:00",
       "heat": 0,
-      "rank": 6,
+      "rank": 7,
       "queries": {
         "hn": {
           "queries": [],
@@ -154,7 +195,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T17:44:00+00:00",
       "heat": 0,
-      "rank": 7,
+      "rank": 8,
       "queries": {
         "hn": {
           "queries": [],
@@ -192,7 +233,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T14:43:09+00:00",
       "heat": 0,
-      "rank": 8,
+      "rank": 9,
       "queries": {
         "hn": {
           "queries": [],
@@ -230,7 +271,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-16T14:30:24+00:00",
       "heat": 0,
-      "rank": 9,
+      "rank": 10,
       "queries": {
         "hn": {
           "queries": [],
@@ -268,7 +309,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T14:30:00+00:00",
       "heat": 0,
-      "rank": 10,
+      "rank": 11,
       "queries": {
         "hn": {
           "queries": [],
@@ -306,7 +347,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-16T13:43:20+00:00",
       "heat": 0,
-      "rank": 11,
+      "rank": 12,
       "queries": {
         "hn": {
           "queries": [],
@@ -344,7 +385,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-16T10:30:56+00:00",
       "heat": 0,
-      "rank": 12,
+      "rank": 13,
       "queries": {
         "hn": {
           "queries": [],
@@ -382,7 +423,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T10:00:06+00:00",
       "heat": 0,
-      "rank": 13,
+      "rank": 14,
       "queries": {
         "hn": {
           "queries": [],
@@ -420,7 +461,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T10:00:06+00:00",
       "heat": 0,
-      "rank": 14,
+      "rank": 15,
       "queries": {
         "hn": {
           "queries": [],
@@ -458,7 +499,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T10:00:00+00:00",
       "heat": 0,
-      "rank": 15,
+      "rank": 16,
       "queries": {
         "hn": {
           "queries": [],
@@ -495,7 +536,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-16T09:40:40+00:00",
       "heat": 0,
-      "rank": 16,
+      "rank": 17,
       "queries": {
         "hn": {
           "queries": [],
@@ -533,7 +574,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T09:30:00+00:00",
       "heat": 0,
-      "rank": 17,
+      "rank": 18,
       "queries": {
         "hn": {
           "queries": [],
@@ -571,7 +612,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T09:30:00+00:00",
       "heat": 0,
-      "rank": 18,
+      "rank": 19,
       "queries": {
         "hn": {
           "queries": [],
@@ -609,7 +650,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T09:30:00+00:00",
       "heat": 0,
-      "rank": 19,
+      "rank": 20,
       "queries": {
         "hn": {
           "queries": [],
@@ -647,7 +688,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-16T09:30:00+00:00",
       "heat": 0,
-      "rank": 20,
+      "rank": 21,
       "queries": {
         "hn": {
           "queries": [],
@@ -685,7 +726,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-16T09:23:55+00:00",
       "heat": 0,
-      "rank": 21,
+      "rank": 22,
       "queries": {
         "hn": {
           "queries": [],
@@ -723,7 +764,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-16T09:00:10+00:00",
       "heat": 0,
-      "rank": 22,
+      "rank": 23,
       "queries": {
         "hn": {
           "queries": [],
@@ -760,7 +801,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-16T08:46:04+00:00",
       "heat": 0,
-      "rank": 23,
+      "rank": 24,
       "queries": {
         "hn": {
           "queries": [],
@@ -798,7 +839,7 @@
       "country_key": "c:752",
       "published_at": "2026-12-16T08:30:15+00:00",
       "heat": 0,
-      "rank": 24,
+      "rank": 25,
       "queries": {
         "hn": {
           "queries": [],
@@ -835,7 +876,7 @@
       "country_key": "c:752",
       "published_at": "2026-12-16T08:29:00+00:00",
       "heat": 0,
-      "rank": 25,
+      "rank": 26,
       "queries": {
         "hn": {
           "queries": [],
@@ -873,7 +914,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-16T08:00:00+00:00",
       "heat": 0,
-      "rank": 26,
+      "rank": 27,
       "queries": {
         "hn": {
           "queries": [],
@@ -911,7 +952,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-16T00:00:00+00:00",
       "heat": 0,
-      "rank": 27,
+      "rank": 28,
       "queries": {
         "hn": {
           "queries": [],
@@ -949,7 +990,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-16T00:00:00+00:00",
       "heat": 0,
-      "rank": 28,
+      "rank": 29,
       "queries": {
         "hn": {
           "queries": [],
@@ -987,7 +1028,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-16T00:00:00+00:00",
       "heat": 0,
-      "rank": 29,
+      "rank": 30,
       "queries": {
         "hn": {
           "queries": [],
@@ -1025,7 +1066,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-16T00:00:00+00:00",
       "heat": 0,
-      "rank": 30,
+      "rank": 31,
       "queries": {
         "hn": {
           "queries": [],
@@ -1063,7 +1104,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-16T00:00:00+00:00",
       "heat": 0,
-      "rank": 31,
+      "rank": 32,
       "queries": {
         "hn": {
           "queries": [],
@@ -1101,7 +1142,7 @@
       "country_key": "intl",
       "published_at": "2026-12-16T00:00:00+00:00",
       "heat": 0,
-      "rank": 32,
+      "rank": 33,
       "queries": {
         "hn": {
           "queries": [],
@@ -1138,7 +1179,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-15T18:00:14+00:00",
       "heat": 0,
-      "rank": 33,
+      "rank": 34,
       "queries": {
         "hn": {
           "queries": [],
@@ -1176,7 +1217,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-15T17:01:17+00:00",
       "heat": 0,
-      "rank": 34,
+      "rank": 35,
       "queries": {
         "hn": {
           "queries": [],
@@ -1214,7 +1255,7 @@
       "country_key": "c:124",
       "published_at": "2026-12-15T17:00:42+00:00",
       "heat": 0,
-      "rank": 35,
+      "rank": 36,
       "queries": {
         "hn": {
           "queries": [],
@@ -1251,7 +1292,7 @@
       "country_key": "c:124",
       "published_at": "2026-12-15T16:00:09+00:00",
       "heat": 0,
-      "rank": 36,
+      "rank": 37,
       "queries": {
         "hn": {
           "queries": [],
@@ -1289,7 +1330,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-15T16:00:00+00:00",
       "heat": 0,
-      "rank": 37,
+      "rank": 38,
       "queries": {
         "hn": {
           "queries": [],
@@ -1326,7 +1367,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-15T16:00:00+00:00",
       "heat": 0,
-      "rank": 38,
+      "rank": 39,
       "queries": {
         "hn": {
           "queries": [],
@@ -1364,7 +1405,7 @@
       "country_key": "c:124",
       "published_at": "2026-12-15T14:35:23+00:00",
       "heat": 0,
-      "rank": 39,
+      "rank": 40,
       "queries": {
         "hn": {
           "queries": [],
@@ -1402,7 +1443,7 @@
       "country_key": "c:124",
       "published_at": "2026-12-15T14:35:15+00:00",
       "heat": 0,
-      "rank": 40,
+      "rank": 41,
       "queries": {
         "hn": {
           "queries": [],
@@ -1439,7 +1480,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-15T12:57:59+00:00",
       "heat": 0,
-      "rank": 41,
+      "rank": 42,
       "queries": {
         "hn": {
           "queries": [],
@@ -1477,7 +1518,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-15T10:00:05+00:00",
       "heat": 0,
-      "rank": 42,
+      "rank": 43,
       "queries": {
         "hn": {
           "queries": [],
@@ -1515,7 +1556,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-15T10:00:04+00:00",
       "heat": 0,
-      "rank": 43,
+      "rank": 44,
       "queries": {
         "hn": {
           "queries": [],
@@ -1553,7 +1594,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-15T10:00:03+00:00",
       "heat": 0,
-      "rank": 44,
+      "rank": 45,
       "queries": {
         "hn": {
           "queries": [],
@@ -1591,7 +1632,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-15T10:00:02+00:00",
       "heat": 0,
-      "rank": 45,
+      "rank": 46,
       "queries": {
         "hn": {
           "queries": [],
@@ -1629,7 +1670,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-15T08:43:16+00:00",
       "heat": 0,
-      "rank": 46,
+      "rank": 47,
       "queries": {
         "hn": {
           "queries": [],
@@ -1667,7 +1708,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-15T00:00:00+00:00",
       "heat": 0,
-      "rank": 47,
+      "rank": 48,
       "queries": {
         "hn": {
           "queries": [],
@@ -1705,7 +1746,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-15T00:00:00+00:00",
       "heat": 0,
-      "rank": 48,
+      "rank": 49,
       "queries": {
         "hn": {
           "queries": [],
@@ -1743,7 +1784,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-15T00:00:00+00:00",
       "heat": 0,
-      "rank": 49,
+      "rank": 50,
       "queries": {
         "hn": {
           "queries": [],
@@ -1781,7 +1822,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-14T23:50:00+00:00",
       "heat": 0,
-      "rank": 50,
+      "rank": 51,
       "queries": {
         "hn": {
           "queries": [],
@@ -1819,7 +1860,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-14T16:45:00+00:00",
       "heat": 0,
-      "rank": 51,
+      "rank": 52,
       "queries": {
         "hn": {
           "queries": [],
@@ -1894,7 +1935,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-14T16:00:00+00:00",
       "heat": 0,
-      "rank": 52,
+      "rank": 53,
       "queries": {
         "hn": {
           "queries": [],
@@ -1931,7 +1972,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-14T16:00:00+00:00",
       "heat": 0,
-      "rank": 53,
+      "rank": 54,
       "queries": {
         "hn": {
           "queries": [],
@@ -1969,7 +2010,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-14T16:00:00+00:00",
       "heat": 0,
-      "rank": 54,
+      "rank": 55,
       "queries": {
         "hn": {
           "queries": [],
@@ -2007,7 +2048,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-14T15:01:17+00:00",
       "heat": 0,
-      "rank": 55,
+      "rank": 56,
       "queries": {
         "hn": {
           "queries": [],
@@ -2045,7 +2086,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-14T15:00:00+00:00",
       "heat": 0,
-      "rank": 56,
+      "rank": 57,
       "queries": {
         "hn": {
           "queries": [],
@@ -2083,7 +2124,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-14T08:00:00+00:00",
       "heat": 0,
-      "rank": 57,
+      "rank": 58,
       "queries": {
         "hn": {
           "queries": [],
@@ -2121,7 +2162,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-14T08:00:00+00:00",
       "heat": 0,
-      "rank": 58,
+      "rank": 59,
       "queries": {
         "hn": {
           "queries": [],
@@ -2133,43 +2174,6 @@
             "boj japanese government"
           ],
           "used_query": "boj japanese government"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "772bff7d9edaf1be",
-      "title": "Bank of Japan Accounts (December 10)",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "country_key": "c:392",
-      "published_at": "2026-12-14T01:00:00+00:00",
-      "heat": 0,
-      "rank": 59,
-      "queries": {
-        "hn": {
-          "queries": [],
-          "used_query": "firebase top/new stories"
-        },
-        "lemmy": {
-          "queries": [
-            "boj accounts 10"
-          ],
-          "used_query": "boj accounts 10"
         }
       },
       "breakdown": {

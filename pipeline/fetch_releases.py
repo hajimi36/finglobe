@@ -14,9 +14,11 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import hashlib
+import html
 import json
 import re
 import sys
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -41,6 +43,27 @@ UA = {
 }
 MAX_AGE_DAYS = 365
 FUTURE_TOLERANCE = timedelta(days=1)
+TRANSLATE_URL = "https://clients5.google.com/translate_a/t"
+TRANSLATE_FALLBACK_URL = "https://api.mymemory.translated.net/get"
+TRANSLATE_TIMEOUT = 25
+TRANSLATE_BATCH_ITEMS = 12
+TRANSLATE_BATCH_CHARS = 2200
+CJK_RE = re.compile(r"[\u3400-\u9fff]")
+KANA_RE = re.compile(r"[\u3040-\u30ff]")
+HANGUL_RE = re.compile(r"[\u1100-\u11ff\uac00-\ud7af]")
+# 机器翻译后的金融术语校正；只在标题中文结果上做轻量后处理。
+TRANSLATION_FIXES = (
+    ("总督采访笔录", "行长采访实录"),
+    ("总督", "行长"),
+    ("副州长", "副行长"),
+    ("州长", "行长"),
+    ("指数挂钩库存股", "通胀挂钩国债"),
+    ("综合磁带提供商", "统一行情数据提供商"),
+    ("资助再保险", "融资型再保险"),
+    ("香港年会", "香港年金公司"),
+    ("考试峰会", "检查峰会"),
+    ("媒体报道：大温哥华", "媒体见面会：大温哥华"),
+)
 
 DATA_KEYWORDS = (
     "data", "statistic", "indicator", "gdp", "inflation", "cpi", "ppi", "price",
@@ -237,6 +260,116 @@ def classify(title: str, forced: str | None, source_type: str) -> str:
     return "news"
 
 
+def translation_batches(titles: list[str]):
+    batch = []
+    size = 0
+    for title in titles:
+        add = len(title) + 12
+        if batch and (len(batch) >= TRANSLATE_BATCH_ITEMS or size + add > TRANSLATE_BATCH_CHARS):
+            yield batch
+            batch = []
+            size = 0
+        batch.append(title)
+        size += add
+    if batch:
+        yield batch
+
+
+def translate_google(titles: list[str]) -> list[str]:
+    params = [("client", "dict-chrome-ex"), ("sl", "auto"), ("tl", "zh-CN")]
+    params += [("q", title) for title in titles]
+    r = requests.get(TRANSLATE_URL, params=params, headers=UA, timeout=TRANSLATE_TIMEOUT)
+    r.raise_for_status()
+    data = r.json()
+    if isinstance(data, str):
+        data = [data]
+    if isinstance(data, list) and data and isinstance(data[0], list):
+        data = [row[0] if isinstance(row, list) and row else row for row in data]
+    if not isinstance(data, list) or len(data) != len(titles):
+        raise ValueError("translation response shape mismatch")
+    return [html.unescape(str(value)).strip() for value in data]
+
+
+def translate_mymemory(title: str) -> str:
+    r = requests.get(
+        TRANSLATE_FALLBACK_URL,
+        params={"q": title, "langpair": "autodetect|zh-CN"},
+        headers=UA,
+        timeout=TRANSLATE_TIMEOUT,
+    )
+    r.raise_for_status()
+    data = r.json()
+    if str(data.get("responseStatus")) != "200":
+        raise ValueError("mymemory status %s" % data.get("responseStatus"))
+    return html.unescape((data.get("responseData") or {}).get("translatedText") or "").strip()
+
+
+def normalize_title_zh(value: str) -> str:
+    text = html.unescape(str(value or "")).strip()
+    for old, new in TRANSLATION_FIXES:
+        text = text.replace(old, new)
+    return text
+
+
+def translate_titles(titles: list[str]) -> dict[str, str]:
+    unique = []
+    for title in titles:
+        if title and title not in unique:
+            unique.append(title)
+    result: dict[str, str] = {}
+    for batch in translation_batches(unique):
+        try:
+            translated = translate_google(batch)
+        except Exception as exc:  # noqa: BLE001
+            print("[releases] 主翻译接口失败，回退逐条翻译：%s" % exc, file=sys.stderr)
+            continue
+        for title, value in zip(batch, translated):
+            if value:
+                result[title] = normalize_title_zh(value)
+    for title in unique:
+        if title in result:
+            continue
+        try:
+            value = translate_mymemory(title)
+            if value:
+                result[title] = normalize_title_zh(value)
+        except Exception as exc:  # noqa: BLE001
+            print("[releases] 标题翻译失败：%s (%s)" % (title[:80], exc), file=sys.stderr)
+        time.sleep(0.12)
+    return result
+
+
+def is_chinese_title(title: str) -> bool:
+    return bool(CJK_RE.search(title)) and not KANA_RE.search(title) and not HANGUL_RE.search(title)
+
+
+def ensure_title_zh(items: list[dict]):
+    pending = []
+    for item in items:
+        title = (item.get("title") or "").strip()
+        if item.get("title_zh"):
+            item["title_zh"] = normalize_title_zh(item["title_zh"])
+            continue
+        if not title:
+            continue
+        if is_chinese_title(title):
+            item["title_zh"] = title
+        else:
+            pending.append(title)
+    translations = translate_titles(pending)
+    for item in items:
+        if item.get("title_zh"):
+            continue
+        title = (item.get("title") or "").strip()
+        if title in translations:
+            item["title_zh"] = translations[title]
+    translated = sum(1 for item in items if item.get("title_zh"))
+    if pending:
+        print("[releases] 标题翻译：本次请求 %d 条，当前 %d/%d 条有中文标题" % (
+            len(set(pending)), translated, len(items)
+        ))
+
+
 def make_item(source, title, url, date, kind, existing_ids, now_utc: datetime):
     age = now_utc - date
     if age > timedelta(days=MAX_AGE_DAYS) or age < -FUTURE_TOLERANCE:
@@ -314,6 +447,7 @@ def fetch_source(source, cfg, now_utc, limit=4):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=4, help="每个机构最多保留的条目数")
+    ap.add_argument("--retranslate", action="store_true", help="忽略已有 title_zh，重新翻译全部标题")
     args = ap.parse_args()
 
     cfg = json.loads(FEEDS_FILE.read_text(encoding="utf-8"))
@@ -382,10 +516,18 @@ def main():
         for it in combined[: args.limit]:
             items.append(it)
     items.sort(key=lambda x: x.get("published_at") or "", reverse=True)
+    if args.retranslate:
+        for item in items:
+            item.pop("title_zh", None)
+    ensure_title_zh(items)
 
     payload = {
         "updated_at": config.now_cn().isoformat(timespec="seconds"),
-        "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；其余机构由前端展示官网入口。",
+        "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
+        "translation": {
+            "field": "title_zh",
+            "note": "标题中文翻译由机器翻译生成，仅供阅读参考，以官方原文为准。",
+        },
         "feed_count": len(configured),
         "ok_count": ok_count,
         "configured_sources": sorted(configured),

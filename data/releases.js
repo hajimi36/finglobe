@@ -1,9 +1,13 @@
 /* FinGlobe 自动生成，请勿手工编辑；配置源 pipeline/release_feeds.json，由 pipeline/fetch_releases.py 生成 */
 window.RELEASES_DATA = {
-  "updated_at": "2026-12-17T13:25:23",
-  "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；其余机构由前端展示官网入口。",
+  "updated_at": "2026-12-17T14:09:59",
+  "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
+  "translation": {
+    "field": "title_zh",
+    "note": "标题中文翻译由机器翻译生成，仅供阅读参考，以官方原文为准。"
+  },
   "feed_count": 29,
-  "ok_count": 15,
+  "ok_count": 29,
   "configured_sources": [
     "ae-dfsa",
     "br-bcb",
@@ -37,6 +41,19 @@ window.RELEASES_DATA = {
   ],
   "items": [
     {
+      "id": "57c83a3a26249b82",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "iso": "392",
+      "region": "asia",
+      "title": "Flow of Funds Accounts (3rd Quarter 2026, Preliminary Figures)",
+      "url": "http://www.boj.or.jp/en/statistics/sj/sj.htm",
+      "published_at": "2026-12-16T23:50:00+00:00",
+      "kind": "policy",
+      "title_zh": "资金流量账户（2026 年第三季度，初步数据）"
+    },
+    {
       "id": "d62fd310bf8b3374",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
@@ -46,7 +63,8 @@ window.RELEASES_DATA = {
       "title": "Prime Minister unveils ten-year plan to reset Britain and take back control for people and places",
       "url": "https://www.gov.uk/government/news/prime-minister-unveils-ten-year-plan-to-reset-britain-and-take-back-control-for-people-and-places",
       "published_at": "2026-12-16T22:30:01+00:00",
-      "kind": "news"
+      "kind": "news",
+      "title_zh": "首相公布了重建英国并夺回对人民和地方的控制权的十年计划"
     },
     {
       "id": "6980dbfc8f52b4c8",
@@ -58,7 +76,8 @@ window.RELEASES_DATA = {
       "title": "Banning the sale of high-caffeine energy drinks to children",
       "url": "https://www.gov.uk/government/consultations/banning-the-sale-of-high-caffeine-energy-drinks-to-children",
       "published_at": "2026-12-16T17:48:32+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "禁止向儿童销售高咖啡因能量饮料"
     },
     {
       "id": "301e4b2524804416",
@@ -70,7 +89,8 @@ window.RELEASES_DATA = {
       "title": "Banning the sale of high-caffeine energy drinks to children: final impact assessment",
       "url": "https://www.gov.uk/government/publications/banning-the-sale-of-high-caffeine-energy-drinks-to-children-final-impact-assessment",
       "published_at": "2026-12-16T17:46:51+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "禁止向儿童销售高咖啡因能量饮料：最终影响评估"
     },
     {
       "id": "faccfd3c57e2489d",
@@ -82,7 +102,8 @@ window.RELEASES_DATA = {
       "title": "Transforming Whitehaven's former bus station into a thriving business hub",
       "url": "https://www.gov.uk/government/case-studies/transforming-whitehavens-former-bus-station-into-a-thriving-business-hub",
       "published_at": "2026-12-16T17:44:00+00:00",
-      "kind": "news"
+      "kind": "news",
+      "title_zh": "将怀特黑文的前巴士站改造成繁荣的商业中心"
     },
     {
       "id": "f0d56c2434107bb7",
@@ -94,7 +115,8 @@ window.RELEASES_DATA = {
       "title": "Millions urged to take steps to receive £100 Household Energy Payment from government they are entitled to this winter",
       "url": "https://www.gov.uk/government/news/millions-urged-to-take-steps-to-receive-100-household-energy-payment-from-government-they-are-entitled-to-this-winter",
       "published_at": "2026-12-16T14:43:09+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "敦促数百万人采取措施，从政府领取今年冬天有权领取的 100 英镑家庭能源补贴"
     },
     {
       "id": "136da001f8711169",
@@ -106,7 +128,8 @@ window.RELEASES_DATA = {
       "title": "SEC Charges Investment Adviser RTW with Repeat Beneficial Ownership Reporting Violations During Contested Director Election",
       "url": "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested",
       "published_at": "2026-12-16T14:30:24+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "SEC 指控投资顾问 RTW 在有争议的董事选举期间多次违规报告实益所有权"
     },
     {
       "id": "aaac5fa383167129",
@@ -118,7 +141,8 @@ window.RELEASES_DATA = {
       "title": "Index-linked Treasury Stock",
       "url": "https://www.bankofengland.co.uk/news/2026/december/index-linked-treasury-stock-dec-2026",
       "published_at": "2026-12-16T14:30:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "通胀挂钩国债"
     },
     {
       "id": "ce0773948fbe2101",
@@ -130,7 +154,8 @@ window.RELEASES_DATA = {
       "title": "ESMA signs Memorandum of Understanding with the International Financial Services Centres Authority",
       "url": "https://www.esma.europa.eu/press-news/esma-news/esma-signs-memorandum-understanding-international-financial-services-centres",
       "published_at": "2026-12-16T13:43:20+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "ESMA 与国际金融服务中心管理局签署谅解备忘录"
     },
     {
       "id": "08d2a2628533ba95",
@@ -142,7 +167,8 @@ window.RELEASES_DATA = {
       "title": "Foreign trade and industrial import prices – October 2025",
       "url": "https://www.istat.it/en/press-release/foreign-trade-and-industrial-import-prices-october-2025-2/",
       "published_at": "2026-12-16T10:30:56+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "外贸和工业品进口价格 – 2025 年 10 月"
     },
     {
       "id": "b9dba0f3fda28992",
@@ -154,7 +180,8 @@ window.RELEASES_DATA = {
       "title": "Official Statistics: Database of forecasts for the UK economy",
       "url": "https://www.gov.uk/government/statistics/database-of-forecasts-for-the-uk-economy",
       "published_at": "2026-12-16T10:00:06+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "官方统计：英国经济预测数据库"
     },
     {
       "id": "d0bb9df600db0c78",
@@ -166,7 +193,8 @@ window.RELEASES_DATA = {
       "title": "Official Statistics: Forecasts for the UK economy: December 2026",
       "url": "https://www.gov.uk/government/statistics/forecasts-for-the-uk-economy-december-2026",
       "published_at": "2026-12-16T10:00:06+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "官方统计：英国经济预测：2026 年 12 月"
     },
     {
       "id": "e16aa58618f45d31",
@@ -178,7 +206,8 @@ window.RELEASES_DATA = {
       "title": "Announcement of the publication of the Governor's interview transcript",
       "url": "https://www.bankofengland.co.uk/news/2026/december/statement-announcing-governors-interview",
       "published_at": "2026-12-16T10:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "关于公布行长采访实录的公告"
     },
     {
       "id": "ba539c9bf2e63a43",
@@ -190,7 +219,8 @@ window.RELEASES_DATA = {
       "title": "Opening of the Indian market to the distribution of Luxembourg investment funds",
       "url": "https://www.cssf.lu/en/2026/12/opening-of-the-indian-market-to-the-distribution-of-luxembourg-investment-funds/",
       "published_at": "2026-12-16T09:40:40+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "印度市场向卢森堡投资基金的分销开放"
     },
     {
       "id": "fd80f393a84ca5d2",
@@ -202,7 +232,8 @@ window.RELEASES_DATA = {
       "title": "Private rental affordability, England, Wales and Northern Ireland: 2025",
       "url": "https://www.ons.gov.uk/releases/privaterentalaffordabilityenglandwalesandnorthernireland2025",
       "published_at": "2026-12-16T09:30:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "英格兰、威尔士和北爱尔兰私人租赁负担能力：2025 年"
     },
     {
       "id": "50c70b1bd7adee77",
@@ -214,7 +245,8 @@ window.RELEASES_DATA = {
       "title": "Contributions to the 12-month rate of CPI(H) by import intensity: November 2026",
       "url": "https://www.ons.gov.uk/releases/contributionstothe12monthrateofcpihbyimportintensitynovember2026",
       "published_at": "2026-12-16T09:30:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "按进口强度划分的对 CPI(H) 12 个月率的贡献：2026 年 11 月"
     },
     {
       "id": "72c7dffc7ec45891",
@@ -226,7 +258,8 @@ window.RELEASES_DATA = {
       "title": "Private rent and house prices, UK: December 2026",
       "url": "https://www.ons.gov.uk/releases/privaterentandhousepricesukdecember2026",
       "published_at": "2026-12-16T09:30:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "英国私人租金和房价：2026 年 12 月"
     },
     {
       "id": "dde8ec64bb6150ba",
@@ -238,7 +271,8 @@ window.RELEASES_DATA = {
       "title": "Business Register and Employment Survey (BRES): revised results 2024 for the UK",
       "url": "https://www.ons.gov.uk/releases/businessregisterandemploymentsurveybresrevisedresults2024fortheuk",
       "published_at": "2026-12-16T09:30:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "商业登记和就业调查 (BRES)：英国 2024 年修订结果"
     },
     {
       "id": "a29ab0c276947d79",
@@ -250,7 +284,8 @@ window.RELEASES_DATA = {
       "title": "EBA, EIOPA and ESMA designate 19 ICT third-party providers as critical based on their 2026 DORA designation process",
       "url": "https://www.esma.europa.eu/press-news/esma-news/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their",
       "published_at": "2026-12-16T09:23:55+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "EBA、EIOPA 和 ESMA 根据 2026 年 DORA 指定流程将 19 家 ICT 第三方提供商指定为关键第三方提供商"
     },
     {
       "id": "653070c541231d4c",
@@ -262,7 +297,8 @@ window.RELEASES_DATA = {
       "title": "Consumer prices – November 2026",
       "url": "https://www.istat.it/en/press-release/consumer-prices-november-2026/",
       "published_at": "2026-12-16T09:00:10+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "消费者价格 – 2026 年 11 月"
     },
     {
       "id": "1832e2f71d319fb9",
@@ -274,7 +310,8 @@ window.RELEASES_DATA = {
       "title": "ESMA strengthens risk-based supervision to support simplification across the EU",
       "url": "https://www.esma.europa.eu/press-news/esma-news/esma-strengthens-risk-based-supervision-support-simplification-across-eu",
       "published_at": "2026-12-16T08:46:04+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "ESMA加强基于风险的监管以支持整个欧盟的简化"
     },
     {
       "id": "638d96431e6b2024",
@@ -286,7 +323,8 @@ window.RELEASES_DATA = {
       "title": "Policy rate unchanged at 2 per cent",
       "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/policy-rate-unchanged-at-2-per-cent/",
       "published_at": "2026-12-16T08:30:15+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "政策利率维持2%不变"
     },
     {
       "id": "f883e819d5b6b679",
@@ -298,7 +336,8 @@ window.RELEASES_DATA = {
       "title": "The Riksbank plans to finance part of the foreign currency reserve with foreign currency loans via the Swedish National Debt Office",
       "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/the-riksbank-plans-to-finance-part-of-the-foreign-currency-reserve-with-foreign-currency-loans-via-the-swedish-national-debt-office2/",
       "published_at": "2026-12-16T08:29:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "瑞典央行计划通过瑞典国债办公室通过外币贷款为部分外币储备提供资金"
     },
     {
       "id": "3eb3a267577eac05",
@@ -310,7 +349,8 @@ window.RELEASES_DATA = {
       "title": "BOJ Current Account Balances by Sector (Nov.)",
       "url": "http://www.boj.or.jp/en/statistics/boj/other/cabs/cabs.xlsx",
       "published_at": "2026-12-16T08:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "按部门划分的日本央行经常账户余额（11 月）"
     },
     {
       "id": "bea7d93775f98659",
@@ -322,7 +362,8 @@ window.RELEASES_DATA = {
       "title": "HKMCA and Lok Sin Tong Collaborate on Public Education Activities to Promote Retirement Planning",
       "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261216-3/",
       "published_at": "2026-12-16T00:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "香港年金公司与乐善堂合作公众教育活动推广退休规划"
     },
     {
       "id": "49d9791fce7a25d8",
@@ -334,7 +375,8 @@ window.RELEASES_DATA = {
       "title": "Authorizing the General Services Administration To Construct, Maintain, and Operate the Douglas Commercial Land Port of Entry",
       "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25681/authorizing-the-general-services-administration-to-construct-maintain-and-operate-the-douglas",
       "published_at": "2026-12-16T00:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "授权总务管理局建造、维护和运营道格拉斯商业陆路入境口岸"
     },
     {
       "id": "79f88c014dcf9f13",
@@ -346,7 +388,8 @@ window.RELEASES_DATA = {
       "title": "Establishing the National Compact To Defeat Violent Crime",
       "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25680/establishing-the-national-compact-to-defeat-violent-crime",
       "published_at": "2026-12-16T00:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "制定打击暴力犯罪的国家契约"
     },
     {
       "id": "cd635ad4e9aff55c",
@@ -358,7 +401,8 @@ window.RELEASES_DATA = {
       "title": "Airworthiness Directives; Airbus Helicopters",
       "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25640/airworthiness-directives-airbus-helicopters",
       "published_at": "2026-12-16T00:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "适航指令；空客直升机"
     },
     {
       "id": "28cdb1bb7c84402d",
@@ -370,7 +414,8 @@ window.RELEASES_DATA = {
       "title": "Airworthiness Directives; Airbus Helicopters",
       "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25639/airworthiness-directives-airbus-helicopters",
       "published_at": "2026-12-16T00:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "适航指令；空客直升机"
     },
     {
       "id": "aba22fbb178ab9be",
@@ -382,7 +427,8 @@ window.RELEASES_DATA = {
       "title": "Trade Policy Review: United States of America",
       "url": "https://www.wto.org/english/tratop_e/tpr_e/tpr_usa_16dec26_e.htm",
       "published_at": "2026-12-16T00:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "贸易政策审查：美利坚合众国"
     },
     {
       "id": "b3db05fbe35b9191",
@@ -394,7 +440,8 @@ window.RELEASES_DATA = {
       "title": "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
       "url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
       "published_at": "2026-12-15T18:00:14+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "SEC 与 CFTC、FINRA 和 NFA 共同举办检查峰会"
     },
     {
       "id": "09237379d3987a72",
@@ -406,7 +453,8 @@ window.RELEASES_DATA = {
       "title": "Transparency data: HM Treasury: special advisers’ gifts, hospitality and meetings, July to September 2026",
       "url": "https://www.gov.uk/government/publications/hm-treasury-special-advisers-gifts-hospitality-and-meetings-july-to-september-2026",
       "published_at": "2026-12-15T17:01:17+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "透明度数据：英国财政部：特别顾问的礼品、招待和会议，2026 年 7 月至 9 月"
     },
     {
       "id": "9bc047ccac731b2f",
@@ -418,7 +466,8 @@ window.RELEASES_DATA = {
       "title": "Bank of Canada Media Interview – The Globe and Mail",
       "url": "https://www.bankofcanada.ca/2026/12/bank-of-canada-media-interview-the-globe-and-mail/",
       "published_at": "2026-12-15T17:00:42+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "加拿大银行媒体采访 - 环球邮报"
     },
     {
       "id": "273f324d845a153c",
@@ -430,7 +479,8 @@ window.RELEASES_DATA = {
       "title": "Media Availability: Greater Vancouver Board of Trade",
       "url": "https://www.bankofcanada.ca/multimedia/media-availability-greater-vancouver-board-trade-2026-12-15/",
       "published_at": "2026-12-15T16:00:09+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "媒体见面会：大温哥华贸易委员会"
     },
     {
       "id": "cc0514fa24634958",
@@ -442,7 +492,8 @@ window.RELEASES_DATA = {
       "title": "中越金融与货币合作工作组第七...",
       "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121614334152205/index.html",
       "published_at": "2026-12-15T16:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "中越金融与货币合作工作组第七..."
     },
     {
       "id": "5a3ecb6d3a070a19",
@@ -454,7 +505,8 @@ window.RELEASES_DATA = {
       "title": "Thematic Household Survey Report No. 88 published",
       "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=6933&r=rss",
       "published_at": "2026-12-15T16:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "第88号专题住户调查报告发表"
     },
     {
       "id": "aad02cf1a02ad355",
@@ -466,7 +518,8 @@ window.RELEASES_DATA = {
       "title": "Speech: Greater Vancouver Board of Trade",
       "url": "https://www.bankofcanada.ca/multimedia/speech-greater-vancouver-board-of-trade-2026-12-15/",
       "published_at": "2026-12-15T14:35:23+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "演讲：大温哥华贸易委员会"
     },
     {
       "id": "fa3dcce71875de4b",
@@ -478,7 +531,8 @@ window.RELEASES_DATA = {
       "title": "Speech by Tiff Macklem, Governor of the Bank of Canada",
       "url": "https://www.bankofcanada.ca/2026/12/2026-12-speech-tiff-macklem-governor-bank-canada-2026-12-15/",
       "published_at": "2026-12-15T14:35:15+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "加拿大央行行长蒂夫·麦克莱姆致辞"
     },
     {
       "id": "826705e26ff4fc15",
@@ -490,7 +544,8 @@ window.RELEASES_DATA = {
       "title": "ESMA authorises fairCT as the Consolidated Tape Provider for bonds",
       "url": "https://www.esma.europa.eu/press-news/esma-news/esma-authorises-fairct-consolidated-tape-provider-bonds",
       "published_at": "2026-12-15T12:57:59+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "ESMA 授权 fairCT 为债券统一行情数据提供商"
     },
     {
       "id": "2b910fbea1fa11c3",
@@ -502,7 +557,8 @@ window.RELEASES_DATA = {
       "title": "11月份经济运行总体平稳 向新向优态势明显",
       "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966084.html",
       "published_at": "2026-12-15T10:00:05+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "11月份经济运行总体平稳 向新向优态势明显"
     },
     {
       "id": "a612cc70ae53be20",
@@ -514,7 +570,8 @@ window.RELEASES_DATA = {
       "title": "2026年11月份规模以上工业增加值增长4.6%",
       "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html",
       "published_at": "2026-12-15T10:00:04+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "2026年11月份规模以上工业增加值增长4.6%"
     },
     {
       "id": "78e1ffff28babe0b",
@@ -526,7 +583,8 @@ window.RELEASES_DATA = {
       "title": "2026年1—11月份全国固定资产投资基本情况",
       "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966082.html",
       "published_at": "2026-12-15T10:00:03+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "2026年1—11月份全国固定资产投资基本情况"
     },
     {
       "id": "d337b32984a6b2a0",
@@ -538,7 +596,8 @@ window.RELEASES_DATA = {
       "title": "2026年1—11月份全国房地产市场基本情况",
       "url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966081.html",
       "published_at": "2026-12-15T10:00:02+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "2026年1—11月份全国房地产市场基本情况"
     },
     {
       "id": "49152c79712dd776",
@@ -550,7 +609,8 @@ window.RELEASES_DATA = {
       "title": "SFC bans Pun Ko Fung for life for serious misconduct",
       "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR213",
       "published_at": "2026-12-15T08:43:16+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "潘高峰因严重失当行为被证监会终身禁入"
     },
     {
       "id": "a33634bfc557600c",
@@ -562,7 +622,8 @@ window.RELEASES_DATA = {
       "title": "HKEX and HKMA launch digital payment solution for derivatives After-Hours Trading",
       "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261215-5/",
       "published_at": "2026-12-15T00:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "香港交易所与金管局推出衍生品盘后交易数码支付解决方案"
     },
     {
       "id": "c8f2084ee1fd7c68",
@@ -574,7 +635,8 @@ window.RELEASES_DATA = {
       "title": "Exchange Fund Bills Tender Results",
       "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261215-4/",
       "published_at": "2026-12-15T00:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "外汇基金票据招标结果"
     },
     {
       "id": "07000e76e69306f2",
@@ -586,7 +648,8 @@ window.RELEASES_DATA = {
       "title": "HKMA and ICC sign agreement to establish global trade finance hub in Hong Kong",
       "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261215-3/",
       "published_at": "2026-12-15T00:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "金管局与国际商会签署协议在香港建立全球贸易融资中心"
     },
     {
       "id": "9992004cf2c7474d",
@@ -598,7 +661,8 @@ window.RELEASES_DATA = {
       "title": "Tankan (Dec.): Comprehensive Data Set",
       "url": "http://www.boj.or.jp/en/statistics/tk/tankan12b.htm",
       "published_at": "2026-12-14T23:50:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "Tankan（12 月）：综合数据集"
     },
     {
       "id": "72a45f62b83cebf8",
@@ -610,7 +674,8 @@ window.RELEASES_DATA = {
       "title": "SEC Approves 2027 PCAOB Budget and Accounting Support Fee",
       "url": "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee",
       "published_at": "2026-12-14T16:45:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "SEC 批准 2027 年 PCAOB 预算和会计支持费"
     },
     {
       "id": "6cb6d967db6ccdd9",
@@ -622,7 +687,8 @@ window.RELEASES_DATA = {
       "title": "ECB selects design for new euro banknotes",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214~b573aaf2f2.en.html",
       "published_at": "2026-12-14T16:40:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "欧洲央行选择新欧元纸币的设计"
     },
     {
       "id": "0ae1a23d00e0e0a8",
@@ -634,7 +700,8 @@ window.RELEASES_DATA = {
       "title": "中国普惠金融指标分析报告（20...",
       "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121514500148849/index.html",
       "published_at": "2026-12-14T16:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "中国普惠金融指标分析报告（20..."
     },
     {
       "id": "012956fc62dda466",
@@ -646,7 +713,8 @@ window.RELEASES_DATA = {
       "title": "Results of 2026 Annual Survey of Companies in Hong Kong with Parent Companies Located outside Hong Kong",
       "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=6931&r=rss",
       "published_at": "2026-12-14T16:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "母公司位于香港境外的香港公司2026年度调查结果"
     },
     {
       "id": "293a8a84fe870031",
@@ -658,7 +726,8 @@ window.RELEASES_DATA = {
       "title": "New feature article “Hong Kong’s Air Cargo Statistics, 2016 to 2025” published",
       "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=6932&r=rss",
       "published_at": "2026-12-14T16:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "新专题文章《2016年至2025年香港航空货运统计》发表"
     },
     {
       "id": "a4c1e58e9f4b4bbf",
@@ -670,7 +739,8 @@ window.RELEASES_DATA = {
       "title": "Profit and loss account of credit institutions as at 30 September 2026 (only in French)",
       "url": "https://www.cssf.lu/en/2026/12/profit-and-loss-account-of-credit-institutions-as-at-30-september-2026/",
       "published_at": "2026-12-14T15:01:17+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "截至 2026 年 9 月 30 日的信贷机构损益表（仅法语）"
     },
     {
       "id": "ce7ec34e15878a41",
@@ -682,7 +752,8 @@ window.RELEASES_DATA = {
       "title": "ECB adopts opinions on appointment of its future President and two Executive Board members",
       "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261214_1~0cab69b29f.en.html",
       "published_at": "2026-12-14T15:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "欧洲央行通过关于任命未来行长和两名执行委员会成员的意见"
     },
     {
       "id": "16edd96784185c2c",
@@ -694,7 +765,8 @@ window.RELEASES_DATA = {
       "title": "Consumer Spatial Price Indices – Year 2024",
       "url": "https://www.istat.it/en/experimental-statistic/consumer-spatial-price-indices-year-2024/",
       "published_at": "2026-12-14T08:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "消费者空间价格指数 – 2024 年"
     },
     {
       "id": "f4fb4ab9f5747f49",
@@ -706,19 +778,8 @@ window.RELEASES_DATA = {
       "title": "Japanese Government Bonds Held by the Bank of Japan",
       "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261210.xlsx",
       "published_at": "2026-12-14T08:00:00+00:00",
-      "kind": "policy"
-    },
-    {
-      "id": "772bff7d9edaf1be",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "iso": "392",
-      "region": "asia",
-      "title": "Bank of Japan Accounts (December 10)",
-      "url": "http://www.boj.or.jp/en/statistics/boj/other/acmai/release/2026/ac261210.htm",
-      "published_at": "2026-12-14T01:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "日本央行持有的日本政府债券"
     },
     {
       "id": "3a9bfbaccab20003",
@@ -730,7 +791,8 @@ window.RELEASES_DATA = {
       "title": "Norway commits NOK 20 million to promote safe trade, food security in developing countries",
       "url": "https://www.wto.org/english/news_e/news26_e/pres_14dec26_585_e.htm",
       "published_at": "2026-12-14T00:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "挪威承诺投入 2000 万挪威克朗促进发展中国家的安全贸易和粮食安全"
     },
     {
       "id": "5fb5866bb4945ec1",
@@ -742,7 +804,8 @@ window.RELEASES_DATA = {
       "title": "2026年11月金融统计数据报告",
       "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121415432414320/index.html",
       "published_at": "2026-12-13T16:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "2026年11月金融统计数据报告"
     },
     {
       "id": "5870d33aefe670b6",
@@ -754,7 +817,8 @@ window.RELEASES_DATA = {
       "title": "Provisional statistics on index of industrial production and producer price index for manufacturing and waste management sectors for third quarter of 2026",
       "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5832&r=rss",
       "published_at": "2026-12-13T16:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "2026年第三季度工业生产指数和制造业和废物管理业生产者出厂价格指数临时统计"
     },
     {
       "id": "6f70a16a69123420",
@@ -766,7 +830,8 @@ window.RELEASES_DATA = {
       "title": "SEC Proposes Amendments to Reduce Burdens and Streamline Reporting of Securities Loans, Short Positions",
       "url": "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions",
       "published_at": "2026-12-11T19:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "美国证券交易委员会提出修正案，以减少负担并简化证券贷款、空头头寸的报告"
     },
     {
       "id": "ab7ce58b34f51296",
@@ -778,7 +843,8 @@ window.RELEASES_DATA = {
       "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
       "published_at": "2026-12-11T16:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "美联储对 BancFirst 前雇员、夏威夷银行前雇员和 Frost 银行前雇员采取执法行动"
     },
     {
       "id": "6931816e1c34e88c",
@@ -790,7 +856,8 @@ window.RELEASES_DATA = {
       "title": "Graduation Speech at Goethe University",
       "url": "https://www.bundesbank.de/en/press/speeches/graduation-speech-at-goethe-university-1018780",
       "published_at": "2026-12-11T15:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "歌德大学毕业典礼演讲"
     },
     {
       "id": "3d9968ebc02299b7",
@@ -802,7 +869,8 @@ window.RELEASES_DATA = {
       "title": "German balance of payments in October 2026",
       "url": "https://www.bundesbank.de/en/press/press-releases/german-balance-of-payments-in-october-2026-945124",
       "published_at": "2026-12-11T13:30:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "2026年10月德国国际收支平衡表"
     },
     {
       "id": "f9d9529c6741d3b7",
@@ -814,7 +882,8 @@ window.RELEASES_DATA = {
       "title": "Le ministre des Finances, Gilles Roth, a participé à la réunion de l'Eurogroupe à Bruxelles le 10 décembre 2026.",
       "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B10-roth-ue-conseil.html",
       "published_at": "2026-12-11T13:28:32+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "财政部长吉尔斯·罗斯 (Gilles Roth) 参加了 2026 年 12 月 10 日在布鲁塞尔举行的欧元集团会议。"
     },
     {
       "id": "9328849292453686",
@@ -826,7 +895,8 @@ window.RELEASES_DATA = {
       "title": "Export of Italian Regions – Q3 2026",
       "url": "https://www.istat.it/en/press-release/export-of-italian-regions-q3-2026/",
       "published_at": "2026-12-11T11:02:17+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "意大利地区出口 – 2026 年第三季度"
     },
     {
       "id": "48863850e5ef0ffc",
@@ -838,7 +908,8 @@ window.RELEASES_DATA = {
       "title": "New rules ensure safeguards for insurers’ use of funded reinsurance",
       "url": "https://www.bankofengland.co.uk/news/2026/december/new-rules-ensure-safeguards-for-insurers-use-of-funded-reinsurance",
       "published_at": "2026-12-11T10:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "新规则确保保险公司使用融资型再保险的保障"
     },
     {
       "id": "9b6608710c045923",
@@ -850,7 +921,8 @@ window.RELEASES_DATA = {
       "title": "Members address WTO reform, ongoing negotiations at year-end General Council",
       "url": "https://www.wto.org/english/news_e/news26_e/gc_11dec26_586_e.htm",
       "published_at": "2026-12-11T00:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "成员们在年底总理事会上讨论世贸组织改革和正在进行的谈判"
     },
     {
       "id": "f5d88ef2651ccc30",
@@ -862,7 +934,8 @@ window.RELEASES_DATA = {
       "title": "Barometer signals resilient goods trade through the end of 2026",
       "url": "https://www.wto.org/english/news_e/news26_e/wtoi_11dec26_584_e.htm",
       "published_at": "2026-12-11T00:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "晴雨表表明货物贸易到 2026 年底将保持弹性"
     },
     {
       "id": "81d7420262c07f85",
@@ -874,7 +947,8 @@ window.RELEASES_DATA = {
       "title": "Agencies issue final rules to modernize the regulatory capital framework and maintain the strength of the banking system",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
       "published_at": "2026-12-10T16:45:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "各机构发布最终规则以实现监管资本框架现代化并维持银行体系的实力"
     },
     {
       "id": "91f1f8a6057be571",
@@ -886,7 +960,8 @@ window.RELEASES_DATA = {
       "title": "中国人民银行党委召开会议 传达...",
       "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121119092744949/index.html",
       "published_at": "2026-12-10T16:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "中国人民银行党委召开会议 传达..."
     },
     {
       "id": "5e5966a14aec4ab5",
@@ -898,7 +973,8 @@ window.RELEASES_DATA = {
       "title": "Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
       "url": "http://www.bea.gov/news/2026/real-personal-consumption-expenditures-state-and-real-personal-income-state-2025",
       "published_at": "2026-12-10T13:30:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "2025 年各州实际个人消费支出和各州实际个人收入"
     },
     {
       "id": "9653763a60e1e626",
@@ -910,7 +986,8 @@ window.RELEASES_DATA = {
       "title": "RBNZ encourages New Zealanders to consider second banking relationship to strengthen resilience",
       "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/rbnz-encourages-new-zealanders-to-consider-second-banking-relationship-to-strengthen-resilience",
       "published_at": "2026-12-10T11:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "新西兰联储鼓励新西兰人考虑建立第二银行关系以增强抵御能力"
     },
     {
       "id": "6ccf9a1dd1d6b50a",
@@ -922,7 +999,8 @@ window.RELEASES_DATA = {
       "title": "New speech by Kelvin Wong: Speech at the ceremony of HKEJ’s Listed Company Awards of Excellence 2026",
       "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR212",
       "published_at": "2026-12-10T08:10:23+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "黄凯文新演讲：《香港经济日报卓越上市公司大奖2026》颁奖典礼致辞"
     },
     {
       "id": "5f22a464bbbc63d8",
@@ -934,7 +1012,8 @@ window.RELEASES_DATA = {
       "title": "Frank Elderson: Interview with Milano Finanza",
       "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261209~58445ec832.en.html",
       "published_at": "2026-12-10T07:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "弗兰克·埃尔德森：米兰财经专访"
     },
     {
       "id": "4bdc68cdacb1eed7",
@@ -946,7 +1025,8 @@ window.RELEASES_DATA = {
       "title": "2026년도 의안 제39호 - 외화예금 초과지급준비금에 대한 이자지급 제도 변경(안)",
       "url": "https://www.bok.or.kr/portal/bbs/P0000093/view.do?nttId=11067661&menuNo=200789",
       "published_at": "2026-12-10T04:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "2026年第39号法案——外币存款超额准备金付息制度变更（草案）"
     },
     {
       "id": "d9cabd196d6be0ac",
@@ -958,7 +1038,8 @@ window.RELEASES_DATA = {
       "title": "Federal Reserve issues FOMC statement",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
       "published_at": "2026-12-09T19:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "美联储发表联邦公开市场委员会声明"
     },
     {
       "id": "e0c93ce8bc7427a1",
@@ -970,7 +1051,8 @@ window.RELEASES_DATA = {
       "title": "Federal Reserve Board and Federal Open Market Committee release economic projections from the December 8-9 FOMC meeting",
       "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
       "published_at": "2026-12-09T19:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "美联储和联邦公开市场委员会发布 12 月 8 日至 9 日 FOMC 会议的经济预测"
     },
     {
       "id": "b31101ac7432ccc0",
@@ -982,7 +1064,8 @@ window.RELEASES_DATA = {
       "title": "Frank Elderson: Bank resilience in the age of AI and emerging risks to cryptography",
       "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261209~e64049f200.en.html",
       "published_at": "2026-12-09T17:30:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "Frank Elderson：人工智能时代银行的弹性和新兴的密码学风险"
     },
     {
       "id": "02ada43d1d2cd8fc",
@@ -994,7 +1077,8 @@ window.RELEASES_DATA = {
       "title": "First meeting of the Systemic Resilience Council",
       "url": "https://www.bankofengland.co.uk/news/2026/december/first-meeting-of-the-systemic-resilience-council",
       "published_at": "2026-12-09T15:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "系统复原力委员会第一次会议"
     },
     {
       "id": "418c55e48e018100",
@@ -1006,7 +1090,8 @@ window.RELEASES_DATA = {
       "title": "Joachim Nagel: “2% inflation target is getting across in markets” | Interview with WirtschaftsWoche",
       "url": "https://www.bundesbank.de/en/press/interviews/have-you-done-a-good-job-mr-nagel--1018234",
       "published_at": "2026-12-09T12:00:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "Joachim Nagel：“2% 的通胀目标正在市场中得到体现”| 《经济周刊》采访"
     },
     {
       "id": "2147d0f27db13a3a",
@@ -1018,7 +1103,8 @@ window.RELEASES_DATA = {
       "title": "Reserve Bank confirms acting Assistant Governor appointments",
       "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/reserve-bank-confirms-acting-assistant-governor-appointments",
       "published_at": "2026-12-09T11:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "储备银行确认代理助理行长任命"
     },
     {
       "id": "709b947ed1fb5132",
@@ -1030,7 +1116,8 @@ window.RELEASES_DATA = {
       "title": "SFC bans Xu Tao for 21 months",
       "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR210",
       "published_at": "2026-12-09T08:30:42+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "证监会禁止徐涛 21 个月"
     },
     {
       "id": "07456d2077e72e05",
@@ -1042,7 +1129,8 @@ window.RELEASES_DATA = {
       "title": "New speech by Kelvin Wong: Panel Moderator’s Remarks at 2026 Global Forum on Private Pensions",
       "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR211",
       "published_at": "2026-12-09T07:02:27+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "黄凯文新演讲：2026年全球私人养老金论坛主持人的发言"
     },
     {
       "id": "9224492b0aa1b9f5",
@@ -1054,7 +1142,8 @@ window.RELEASES_DATA = {
       "title": "9e réunion de la Commission intergouvernementale franco-luxembourgeoise pour le renforcement de la coopération transfrontalière",
       "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B09-commission-intergouvernementale.html",
       "published_at": "2026-12-08T23:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "法国-卢森堡加强跨境合作政府间委员会第九次会议"
     },
     {
       "id": "596d3499bf288cac",
@@ -1066,7 +1155,8 @@ window.RELEASES_DATA = {
       "title": "U.S. International Trade in Goods and Services, October 2026",
       "url": "http://www.bea.gov/news/2026/us-international-trade-goods-and-services-october-2026",
       "published_at": "2026-12-08T13:30:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "2026 年 10 月美国国际商品和服务贸易"
     },
     {
       "id": "32e3e97d3b3af33e",
@@ -1078,7 +1168,8 @@ window.RELEASES_DATA = {
       "title": "OCR increased by 25 basis points to 3%",
       "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/12/ocr-increased-by-25-basis-points-to-3-percent",
       "published_at": "2026-12-08T11:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "OCR 提高 25 个基点至 3%"
     },
     {
       "id": "1bf75022716ad427",
@@ -1090,7 +1181,8 @@ window.RELEASES_DATA = {
       "title": "Reopening of Federal Treasury notes – Auction result",
       "url": "https://www.bundesbank.de/en/press/press-releases/federal-securities/reopening-of-federal-treasury-notes-auction-result-945120",
       "published_at": "2026-12-08T10:30:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "重新开放联邦国库券——拍卖结果"
     },
     {
       "id": "649385e5d1f40eee",
@@ -1102,7 +1194,8 @@ window.RELEASES_DATA = {
       "title": "The Riksbank’s Business Survey: “We’re seeing an upturn, but it’s not quite that kind of momentum”",
       "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/the-riksbanks-business-survey--were-seeing-an-upturn-but-its-not-quite-that-kind-of-momentum/",
       "published_at": "2026-12-08T08:30:32+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "瑞典央行商业调查：“我们看到了经济好转，但还不是那种势头”"
     },
     {
       "id": "2edcf84abed1f2cf",
@@ -1114,7 +1207,8 @@ window.RELEASES_DATA = {
       "title": "Participation de Gilles Roth à l'Economic Dialogue sur le label Finance Europe à Berlin",
       "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B08-roth-berlin.html",
       "published_at": "2026-12-08T08:06:18+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "吉尔·罗斯 (Gilles Roth) 参加在柏林举行的欧洲金融标签经济对话"
     },
     {
       "id": "ceb3cddeb771786c",
@@ -1126,7 +1220,8 @@ window.RELEASES_DATA = {
       "title": "\"Grâce à la réforme fiscale, nous voulons faire en sorte que le travail soit davantage récompensé\"",
       "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Binterviews%2B2026%2B12-decembre%2B04-roth-impots.html",
       "published_at": "2026-12-04T08:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "“通过税收改革，我们希望确保工作得到更好的回报”"
     },
     {
       "id": "618fd658d5f13da0",
@@ -1138,7 +1233,8 @@ window.RELEASES_DATA = {
       "title": "GDP by County and Personal Income by County, 2025",
       "url": "http://www.bea.gov/news/2026/gdp-county-and-personal-income-county-2025",
       "published_at": "2026-12-02T13:30:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "2025 年各县 GDP 和各县个人收入"
     },
     {
       "id": "36c4111dd9815deb",
@@ -1150,7 +1246,8 @@ window.RELEASES_DATA = {
       "title": "Global situation of undertakings for collective investment at the end of October 2026",
       "url": "https://www.cssf.lu/en/2026/12/global-situation-of-undertakings-for-collective-investment-at-the-end-of-october-2026/",
       "published_at": "2026-12-02T09:53:01+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "2026年10月末全球集体投资经营状况"
     },
     {
       "id": "4dff5281f3a47c8d",
@@ -1162,7 +1259,8 @@ window.RELEASES_DATA = {
       "title": "Taux d'intérêt",
       "url": "http://www.bcl.lu/en/Media-and-News/Press-releases/2026/12/taux/index.html",
       "published_at": "2026-12-02T09:16:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "利率"
     },
     {
       "id": "7dcee43c37e84937",
@@ -1174,7 +1272,8 @@ window.RELEASES_DATA = {
       "title": "Consumer confidence survey",
       "url": "http://www.bcl.lu/en/Media-and-News/Press-releases/2026/12/enquete/index.html",
       "published_at": "2026-12-01T08:55:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "消费者信心调查"
     },
     {
       "id": "06a15d42e34f5477",
@@ -1186,7 +1285,8 @@ window.RELEASES_DATA = {
       "title": "Evolution of reserve requirement",
       "url": "http://www.bcl.lu/en/Media-and-News/Press-releases/2026/11/reserves/index.html",
       "published_at": "2026-11-30T09:44:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "准备金率的演变"
     },
     {
       "id": "2a373078acbb2ea7",
@@ -1198,7 +1298,8 @@ window.RELEASES_DATA = {
       "title": "Evolution of credit institutions’ balance sheet",
       "url": "http://www.bcl.lu/en/Media-and-News/Press-releases/2026/11/somme/index.html",
       "published_at": "2026-11-30T09:33:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "信贷机构资产负债表的演变"
     },
     {
       "id": "db8afd0681b4c90c",
@@ -1210,7 +1311,8 @@ window.RELEASES_DATA = {
       "title": "Elevated risks to financial stability – important to strengthen resilience and preparedness",
       "url": "https://www.riksbank.se/en-gb/press-and-published/notices-and-press-releases/press-releases/2026/elevated-risks-to-financial-stability--important-to-strengthen-resilience-and-preparedness/",
       "published_at": "2026-11-30T08:30:18+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "金融稳定风险加大——对于加强抵御能力和准备工作很重要"
     },
     {
       "id": "c9f6bb9e85b60fe3",
@@ -1222,7 +1324,8 @@ window.RELEASES_DATA = {
       "title": "BC - Nota econômico-financeira - Tabelas - Estatísticas do setor externo: 11/2026",
       "url": "https://www.bcb.gov.br//content/estatisticas/hist_estatisticassetorexterno/202611_Tabelas_de_estatisticas_do_setor_externo.xlsx",
       "published_at": "2026-11-26T11:32:02+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "BC - 经济财务说明 - 表格 - 对外部门统计：11/2026"
     },
     {
       "id": "52822570b4cf6caa",
@@ -1234,7 +1337,8 @@ window.RELEASES_DATA = {
       "title": "BC - Nota econômico-financeira - Texto - Estatísticas do setor externo: 11/2026",
       "url": "https://www.bcb.gov.br//content/estatisticas/hist_estatisticassetorexterno/202611_Texto_de_estatisticas_do_setor_externo.pdf",
       "published_at": "2026-11-26T11:32:01+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "BC - 经济财务说明 - 文本 - 对外部门统计：11/2026"
     },
     {
       "id": "f631c4bc179f0cba",
@@ -1246,7 +1350,8 @@ window.RELEASES_DATA = {
       "title": "2026년도 의안 제37호 -「한국은행의 금융기관에 대한 여수신이율」개정(안)",
       "url": "https://www.bok.or.kr/portal/bbs/P0000093/view.do?nttId=11067098&menuNo=200789",
       "published_at": "2026-11-26T04:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "2026年第37号法案 - 韩国银行存款和金融机构存款利率修正案（草案）"
     },
     {
       "id": "9ec913979481bbf6",
@@ -1258,7 +1363,8 @@ window.RELEASES_DATA = {
       "title": "2026년도 의안 제36호 - 통화정책방향",
       "url": "https://www.bok.or.kr/portal/bbs/P0000093/view.do?nttId=11067096&menuNo=200789",
       "published_at": "2026-11-26T04:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "2026 年第 36 号法案 - 货币政策方向"
     },
     {
       "id": "ec4320d3a1536a91",
@@ -1270,7 +1376,8 @@ window.RELEASES_DATA = {
       "title": "GDP (Second Estimate) and Corporate Profits, 3rd Quarter 2026",
       "url": "http://www.bea.gov/news/2026/gdp-second-estimate-and-corporate-profits-3rd-quarter-2026",
       "published_at": "2026-11-25T13:30:00+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "2026 年第三季度 GDP（第二次估算）和企业利润"
     },
     {
       "id": "975fab3f1b3b1496",
@@ -1282,7 +1389,8 @@ window.RELEASES_DATA = {
       "title": "Payments system modernisation crucial for global connection",
       "url": "https://www.rbnz.govt.nz/news-and-events/news/2026/11/payments-system-modernisation-crucial-for-global-connection",
       "published_at": "2026-11-24T11:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "支付系统现代化对于全球连接至关重要"
     },
     {
       "id": "3dad9bafb2f1c331",
@@ -1294,7 +1402,8 @@ window.RELEASES_DATA = {
       "title": "Global situation of undertakings for collective investment at the end of September 2026",
       "url": "https://www.cssf.lu/en/2026/11/global-situation-of-undertakings-for-collective-investment-at-the-end-of-september-2026/",
       "published_at": "2026-11-04T08:08:59+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "2026年9月末全球集体投资经营状况"
     },
     {
       "id": "41496abb32a9d662",
@@ -1306,7 +1415,8 @@ window.RELEASES_DATA = {
       "title": "BC - Nota econômico-financeira - Texto - Estatísticas do setor externo: 10/2026",
       "url": "https://www.bcb.gov.br//content/estatisticas/hist_estatisticassetorexterno/202610_Texto_de_estatisticas_do_setor_externo.pdf",
       "published_at": "2026-10-26T11:31:47+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "BC - 经济财务说明 - 文本 - 对外部门统计：10/2026"
     },
     {
       "id": "6b0f69ce1d7836f2",
@@ -1318,7 +1428,8 @@ window.RELEASES_DATA = {
       "title": "BC - Nota econômico-financeira - Tabelas - Estatísticas do setor externo: 10/2026",
       "url": "https://www.bcb.gov.br//content/estatisticas/hist_estatisticassetorexterno/202610_Tabelas_de_estatisticas_do_setor_externo.xlsx",
       "published_at": "2026-10-26T11:31:46+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "BC - 经济财务说明 - 表格 - 对外部门统计：10/2026"
     },
     {
       "id": "ec73eb5f43701cd3",
@@ -1330,7 +1441,8 @@ window.RELEASES_DATA = {
       "title": "2026년도 의안 제35호 - 통화정책방향",
       "url": "https://www.bok.or.kr/portal/bbs/P0000093/view.do?nttId=11065830&menuNo=200789",
       "published_at": "2026-10-22T04:00:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "2026 年第 35 号法案 - 货币政策方向"
     },
     {
       "id": "7e2ccaa66f33e67f",
@@ -1342,7 +1454,8 @@ window.RELEASES_DATA = {
       "title": "New WHO technical package to help countries improve health data for COVID-19 response and beyond",
       "url": "https://www.who.int/news/item/27-08-2020-new-who-technical-package-health-data-for-covid-19-response",
       "published_at": "2026-10-10T07:49:45+00:00",
-      "kind": "data"
+      "kind": "data",
+      "title_zh": "世卫组织新一揽子技术将帮助各国改善应对 COVID-19 及其他方面的健康数据"
     },
     {
       "id": "bf50d86ffaf215f0",
@@ -1354,7 +1467,8 @@ window.RELEASES_DATA = {
       "title": "Notice of Amendments to Legislation: October 2026",
       "url": "https://www.dfsa.ae/news/notice-amendments-legislation-october-2026",
       "published_at": "2026-10-01T14:23:47+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "立法修订通知：2026 年 10 月"
     },
     {
       "id": "776abdfa12700c4d",
@@ -1366,7 +1480,8 @@ window.RELEASES_DATA = {
       "title": "DFSA Chief Executive Mark Steward appointed Vice Chair of the International Organization of Securities Commissions’ Growth and Emerging Markets Committee",
       "url": "https://www.dfsa.ae/news/dfsa-chief-executive-mark-steward-appointed-vice-chair-international-organization-securities-commissions-growth-and-emerging-mar",
       "published_at": "2026-09-23T05:14:41+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "DFSA 首席执行官 Mark Steward 被任命为国际证券委员会组织增长和新兴市场委员会副主席"
     },
     {
       "id": "5491ca594256fab6",
@@ -1378,7 +1493,8 @@ window.RELEASES_DATA = {
       "title": "Ministry of Economy and Tourism, Capital Market Authority, and the DFSA launch first joint Quality Management audit inspections to strengthen capital markets financial oversight",
       "url": "https://www.dfsa.ae/news/ministry-economy-and-tourism-capital-market-authority-and-dfsa-launch-first-joint-quality-management-audit-inspections-strengthe",
       "published_at": "2026-05-06T08:16:50+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "经济和旅游部、资本市场管理局和 DFSA 启动首次联合质量管理审计检查，以加强资本市场金融监管"
     },
     {
       "id": "245e48bb236cc931",
@@ -1390,7 +1506,8 @@ window.RELEASES_DATA = {
       "title": "DFSA announces temporary regulatory relief measures to support the DIFC financial services community",
       "url": "https://www.dfsa.ae/news/dfsa-announces-temporary-regulatory-relief-measures-support-difc-financial-services-community",
       "published_at": "2026-04-09T10:30:00+00:00",
-      "kind": "policy"
+      "kind": "policy",
+      "title_zh": "DFSA 宣布临时监管救济措施以支持 DIFC 金融服务界"
     }
   ]
 };

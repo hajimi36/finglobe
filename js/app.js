@@ -455,10 +455,58 @@
     });
   }
 
+  function hideReleaseTranslation() {
+    const panel = $('#release-translation');
+    if (!panel) return;
+    panel.classList.remove('show');
+    panel.setAttribute('aria-hidden', 'true');
+  }
+
+  function showReleaseTranslation(card) {
+    const panel = $('#release-translation');
+    if (!panel) return;
+    const zh = (card.dataset.titleZh || '').trim();
+    const original = (card.dataset.titleOriginal || '').trim();
+    const source = (card.dataset.sourceName || '').trim();
+    $('#rt-zh').textContent = zh || '暂无中文翻译';
+    $('#rt-source').textContent = source;
+    $('#rt-original').textContent = original ? `原文：${original}` : '';
+    panel.classList.add('show');
+    panel.setAttribute('aria-hidden', 'false');
+    const rect = card.getBoundingClientRect();
+    const h = panel.offsetHeight;
+    const top = Math.max(88, Math.min(window.innerHeight - h - 18, rect.top));
+    panel.style.top = `${top}px`;
+  }
+
+  function bindReleaseTranslation() {
+    const panel = $('#release-translation');
+    if (!panel) return;
+    document.addEventListener('mouseover', e => {
+      const card = e.target.closest('#right-panel .release-card');
+      if (card) showReleaseTranslation(card);
+    });
+    document.addEventListener('mouseout', e => {
+      const card = e.target.closest('#right-panel .release-card');
+      if (card && !card.contains(e.relatedTarget)) hideReleaseTranslation();
+    });
+    document.addEventListener('focusin', e => {
+      const card = e.target.closest('#right-panel .release-card');
+      if (card) showReleaseTranslation(card);
+    });
+    document.addEventListener('focusout', e => {
+      if (e.target.closest('#right-panel .release-card')) hideReleaseTranslation();
+    });
+    const rightPanel = $('#right-panel');
+    if (rightPanel) rightPanel.addEventListener('scroll', hideReleaseTranslation, true);
+    window.addEventListener('resize', hideReleaseTranslation);
+  }
+
   /* ---------- 渲染（全部由 state 派生） ---------- */
 
   function update() {
     if (state.leftCollapsed && state.flyoutCountry) state.flyoutCountry = null;
+    hideReleaseTranslation();
     renderLeft();
     renderFlyout();
     renderRight();
@@ -591,6 +639,8 @@
       ? `<span class="heat-badge ${heatTier(rel)}" title="社区讨论热度（仅用于给官方发布排序）" aria-label="社区讨论热度 ${heat}">热度 ${heat}</span>`
       : '';
     return `<a class="release-card glass-sub gh" href="${esc(rel.url)}"
+      data-title-zh="${esc(rel.title_zh || '')}" data-title-original="${esc(rel.title || '')}"
+      data-source-name="${esc(rel.source_name || '')}"
       target="_blank" rel="noopener noreferrer">
       <span class="release-kicker">
         <span class="chip-tag rel-${esc(kind)}">${esc(RELEASE_KIND_LABEL[kind] || '发布')}</span>
@@ -1103,7 +1153,7 @@
   /* ---------- 启动 ---------- */
 
   if (setupMobileGate()) return; // 手机端：只显示玻璃弹窗，不初始化主应用
-  buildTop(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome();
+  buildTop(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome(); bindReleaseTranslation();
   setupMotion();
   window.MapView.init({ onSelect: selectEntity })
     .then(update)
