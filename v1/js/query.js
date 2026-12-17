@@ -44,8 +44,10 @@ window.FGQuery = (() => {
     { value: '30D', label: '30D' },
   ];
 
-  const state = { metric: 'releases', kind: 'all', sourceType: 'all', window: 'all' };
+  const state = { metric: 'releases', kind: 'all', sourceType: 'all', window: 'all', favoritesOnly: false };
   const listeners = new Set();
+  const favoritePlaces = new Set();
+  const favoriteSources = new Set();
 
   function sourceCountryKey(s) {
     if (s.country === '国际组织') return 'intl';
@@ -58,26 +60,39 @@ window.FGQuery = (() => {
     if (s) return sourceCountryKey(s);
     return r.iso ? 'c:' + String(r.iso).padStart(3, '0') : '';
   }
+  function isFavoriteSource(s) {
+    if (!s) return false;
+    return favoritePlaces.has(sourceCountryKey(s)) || favoriteSources.has(s.id);
+  }
   function sourcePass(s) {
     if (state.sourceType !== 'all' && s.type !== state.sourceType) return false;
+    if (state.favoritesOnly && !isFavoriteSource(s)) return false;
     if (state.kind !== 'all' || state.window !== 'all') {
       if (!RELEASES.some(r => r.source_id === s.id && releaseInScope(r))) return false;
     }
     return true;
   }
+  function coverageSourcePass(s) {
+    if (state.sourceType !== 'all' && s.type !== state.sourceType) return false;
+    if (state.favoritesOnly && !isFavoriteSource(s)) return false;
+    return true;
+  }
   function releasePass(r) {
     if (!releaseInScope(r)) return false;
-    if (state.sourceType === 'all') return true;
     const s = SOURCE_BY_ID.get(r.source_id);
-    return !!s && s.type === state.sourceType;
+    if (state.sourceType !== 'all' && (!s || s.type !== state.sourceType)) return false;
+    if (state.favoritesOnly && !isFavoriteSource(s)) return false;
+    return true;
   }
   function releaseScopePass(r) {
     if (state.kind !== 'all' && r.kind !== state.kind) return false;
-    if (state.sourceType === 'all') return true;
     const s = SOURCE_BY_ID.get(r.source_id);
-    return !!s && s.type === state.sourceType;
+    if (state.sourceType !== 'all' && (!s || s.type !== state.sourceType)) return false;
+    if (state.favoritesOnly && !isFavoriteSource(s)) return false;
+    return true;
   }
   function sources() { return SOURCES.filter(sourcePass); }
+  function coverageSources() { return SOURCES.filter(coverageSourcePass); }
   function releases() { return RELEASES.filter(releasePass); }
 
   const ANCHOR = (() => {
@@ -163,13 +178,17 @@ window.FGQuery = (() => {
     function ensure(key, s) {
       let m = map.get(key);
       if (!m) {
-        m = { key, name: s.country, iso: s.iso || '', region: s.region || 'global', sources: 0, releases: 0, latestTs: null, recent: [] };
+        m = { key, name: s.country, iso: s.iso || '', region: s.region || 'global', sources: 0, coverage: 0, releases: 0, latestTs: null, recent: [] };
         map.set(key, m);
       }
       return m;
     }
-    // 先为全部有官方来源的国家/地区建立节点；不因筛选而丢失地理底子
-    for (const s of SOURCES) ensure(sourceCountryKey(s), s);
+    // 先为全部有官方来源的国家/地区建立节点；不因筛选而丢失地理底子（“只看关注”除外）
+    for (const s of SOURCES) {
+      if (state.favoritesOnly && !isFavoriteSource(s)) continue;
+      const m = ensure(sourceCountryKey(s), s);
+      if (coverageSourcePass(s)) m.coverage += 1;
+    }
     const activeSources = sources();
     for (const s of activeSources) ensure(sourceCountryKey(s), s).sources += 1;
     const activeReleases = releases();
@@ -182,6 +201,11 @@ window.FGQuery = (() => {
       m.recent.push(r);
       const ts = Date.parse(r.published_at || '');
       if (Number.isFinite(ts) && (!m.latestTs || ts > m.latestTs)) m.latestTs = ts;
+    }
+    const favoriteCountryKeys = new Set();
+    for (const id of favoriteSources) {
+      const s = SOURCE_BY_ID.get(id);
+      if (s) favoriteCountryKeys.add(sourceCountryKey(s));
     }
     for (const m of map.values()) {
       m.recent.sort((a, b) => Date.parse(b.published_at || '') - Date.parse(a.published_at || ''));
@@ -204,6 +228,7 @@ window.FGQuery = (() => {
       } else {
         m.trend = null;
       }
+      m.favorite = favoritePlaces.has(m.key) || favoriteCountryKeys.has(m.key);
     }
     return map;
   }
@@ -235,6 +260,7 @@ window.FGQuery = (() => {
     }
     return {
       sourceCount: activeSources.length,
+      coverageSourceCount: coverageSources().length,
       releaseCount: activeReleases.length,
       countryCount: countrySet.size,
       intlCount: activeSources.filter(s => s.type === 'international').length,
@@ -283,12 +309,31 @@ window.FGQuery = (() => {
     if (patch.window && WINDOWS.some(o => o.value === patch.window) && patch.window !== state.window) {
       state.window = patch.window; changed = true;
     }
-    if (changed) {
-      const snap = get();
-      for (const fn of [...listeners]) {
-        try { fn(snap); } catch (err) { console.error(err); }
-      }
+    if (changed) notify();
+  }
+  function notify() {
+    const snap = get();
+    for (const fn of [...listeners]) {
+      try { fn(snap); } catch (err) { console.error(err); }
     }
+  }
+  function replaceFavoriteSet(target, values) {
+    const next = new Set((values || []).map(String));
+    if (next.size === target.size && [...next].every(v => target.has(v))) return false;
+    target.clear();
+    for (const v of next) target.add(v);
+    return true;
+  }
+  function setFavorites(patch) {
+    if (!patch) return;
+    let changed = false;
+    if (patch.places !== undefined) changed = replaceFavoriteSet(favoritePlaces, patch.places) || changed;
+    if (patch.sources !== undefined) changed = replaceFavoriteSet(favoriteSources, patch.sources) || changed;
+    if (typeof patch.only === 'boolean' && patch.only !== state.favoritesOnly) {
+      state.favoritesOnly = patch.only;
+      changed = true;
+    }
+    if (changed) notify();
   }
   function subscribe(fn) {
     if (typeof fn !== 'function') return () => {};
@@ -301,7 +346,7 @@ window.FGQuery = (() => {
   }
 
   return {
-    get, set, subscribe, sources, releases, countryMetrics, summary, batch: batchInfo,
+    get, set, setFavorites, subscribe, sources, coverageSources, releases, countryMetrics, summary, batch: batchInfo,
     sourcePass,
     sourceCountryKey, releaseCountryKey,
     METRICS, KINDS, SOURCE_TYPES, WINDOWS, labelOf,

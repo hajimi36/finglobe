@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F14" />
   <title>Finglobe · 全球官方来源与机构动态</title>
-  <link rel="stylesheet" href="css/dashboard.css?v=20261218q" />
-  <link rel="stylesheet" href="css/query.css?v=20261218q" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261218r" />
+  <link rel="stylesheet" href="css/query.css?v=20261218r" />
 </head>
 <body>
   <!-- 地图铺满整个视口，所有 UI 均为悬浮层 -->
@@ -55,7 +55,11 @@
         <div class="panel-title">国家 / 地区</div>
         <button id="left-collapse" class="icon-btn gh" aria-expanded="true" aria-label="收起国家栏" title="收起国家栏">‹</button>
       </div>
-      <div class="panel-hint">按金融中心重要性排序 · 点击国家查看机构</div>
+      <div class="panel-hint" id="left-hint">按金融中心重要性排序 · 点击国家查看机构</div>
+      <div class="left-tools" role="group" aria-label="关注与对比">
+        <button type="button" id="fav-only-toggle" class="left-tool gh" aria-pressed="false" title="只看已关注的国家与机构">★ 只看关注</button>
+        <button type="button" id="compare-toggle" class="left-tool gh" aria-pressed="false" title="选择 2–3 个国家或地区进行对比">对比</button>
+      </div>
       <ul id="entity-list"></ul>
     </div>
     <!-- 内侧边缘拖拽把手：向左拖收起 / 向右拖展开（复用底部栏拖拽手势） -->
@@ -105,6 +109,7 @@
               <h2 id="rp-sub-title"></h2>
             </div>
             <div class="rp-actions">
+              <button id="rp-sub-fav" class="icon-btn gh" type="button" aria-label="关注当前视图" title="关注当前视图">☆</button>
               <button id="rp-sub-back" class="rp-back-pill gh" type="button" aria-label="返回来源列表" title="返回来源列表">← 来源列表</button>
               <button id="rp-sub-collapse" class="icon-btn gh" type="button" aria-expanded="true" aria-label="收起来源栏" title="收起来源栏">›</button>
             </div>
@@ -124,6 +129,22 @@
     <div id="rp-footnote" class="rp-footnote" role="note">部分网址可能受到阻拦，或者不对您所在的国家/地区开放。</div>
     <!-- 内侧边缘拖拽把手：向右拖收起 / 向左拖展开（复用底部栏拖拽手势） -->
     <div id="right-drag" class="panel-drag" role="separator" aria-orientation="vertical" aria-label="拖动收起或展开来源栏：向右拖收起，向左拖展开" title="拖动收起 / 展开（向右收起）"></div>
+  </aside>
+
+  <!-- 对比模式：从右侧展开，覆盖普通来源栏 -->
+  <aside id="compare-panel" class="glass glass-strong compare-panel" aria-label="国家对比" hidden>
+    <i class="glass-refract" aria-hidden="true"></i>
+    <div class="glass-scroll compare-scroll">
+      <header class="rp-head">
+        <div>
+          <div class="rp-eyebrow">国家对比 · COMPARE</div>
+          <h2 id="compare-title">国家对比</h2>
+        </div>
+        <button id="compare-close" class="icon-btn gh" type="button" aria-label="退出对比模式" title="退出对比">✕</button>
+      </header>
+      <p class="compare-note" id="compare-note">选择 2–3 个国家或地区，查看当前筛选下的发布结构与最新发布。</p>
+      <div id="compare-body"></div>
+    </div>
   </aside>
 
   <!-- 左侧机构浮层：点击国家后从左侧栏旁弹出 -->
@@ -209,24 +230,25 @@
       <p class="agency-role" id="agency-role"></p>
       <p class="agency-feed-note" id="agency-feed-note"></p>
       <div class="agency-actions">
+        <button id="agency-fav" class="agency-fav gh" type="button" aria-pressed="false">☆ 关注</button>
         <a id="agency-jump" class="agency-jump gh" href="#" target="_blank" rel="noopener noreferrer">前往官网 <span>↗</span></a>
       </div>
     </section>
   </div>
 
-  <script src="lib/d3.min.js?v=20261218q"></script>
-  <script src="lib/topojson-client.min.js?v=20261218q"></script>
-  <script src="js/data.js?v=20261218q"></script>
-  <script src="data/sources.js?v=20261218q"></script>
-  <script src="data/releases.js?v=20261218q"></script>
-  <script src="data/social.js?v=20261218q"></script>
-  <script src="data/flows.js?v=20261218q"></script>
-  <script src="data/market.js?v=20261218q"></script>
-  <script src="js/query.js?v=20261218q"></script>
-  <script src="js/glass.js?v=20261218q"></script>
-  <script src="js/motion.js?v=20261218q"></script>
-  <script src="js/glassfx.js?v=20261218q"></script>
-  <script src="js/map.js?v=20261218q"></script>
-  <script src="js/app.js?v=20261218q"></script>
+  <script src="lib/d3.min.js?v=20261218r"></script>
+  <script src="lib/topojson-client.min.js?v=20261218r"></script>
+  <script src="js/data.js?v=20261218r"></script>
+  <script src="data/sources.js?v=20261218r"></script>
+  <script src="data/releases.js?v=20261218r"></script>
+  <script src="data/social.js?v=20261218r"></script>
+  <script src="data/flows.js?v=20261218r"></script>
+  <script src="data/market.js?v=20261218r"></script>
+  <script src="js/query.js?v=20261218r"></script>
+  <script src="js/glass.js?v=20261218r"></script>
+  <script src="js/motion.js?v=20261218r"></script>
+  <script src="js/glassfx.js?v=20261218r"></script>
+  <script src="js/map.js?v=20261218r"></script>
+  <script src="js/app.js?v=20261218r"></script>
 </body>
 </html>

@@ -197,7 +197,7 @@ window.MapView = (() => {
     const period = withPeriod && periodZh(trend.hours) ? `（${periodZh(trend.hours)}）` : '';
     if (!trend.available) return `较上期${period} · 覆盖不足`;
     if (metric === 'releases') return `较上期${period} ${signedDelta(trend.releaseDelta)} 条`;
-    if (metric === 'sources') return `较上期${period} ${signedDelta(trend.sourceDelta)} 家`;
+    if (metric === 'sources') return `较上期${period}活跃 ${signedDelta(trend.sourceDelta)} 家`;
     if (metric === 'updated') {
       return trend.latestDeltaDays == null
         ? `较上期${period} —`
@@ -225,22 +225,24 @@ window.MapView = (() => {
     function addNode(name, lon, lat, target, isCity) {
       const m = metrics.get(target) || { sources: 0, releases: 0, latestTs: null, ageDays: null, latestText: '' };
       const heat = socialHeatByKey.get(target) || 0;
+      const coverage = m.coverage || 0;
+      const gap = metric === 'sources' && coverage > 0 && (m.releases || 0) === 0;
       const hasData = metric === 'releases'
         ? m.releases > 0
         : metric === 'sources'
-          ? m.sources > 0
+          ? coverage > 0
           : m.latestTs != null;
       const value = metric === 'releases'
         ? m.releases
         : metric === 'sources'
-          ? m.sources
+          ? coverage
           : (m.ageDays || 0);
       const ageText = m.latestTs ? fmtAge(m.ageDays) : '';
       let tip;
       if (metric === 'releases') {
         tip = `${name} · 官方发布 ${m.releases} 条${m.latestTs ? ` · 最近 ${m.latestText}` : ''}`;
       } else if (metric === 'sources') {
-        tip = `${name} · 官方来源覆盖 ${m.sources} 家`;
+        tip = `${name} · 官方来源覆盖 ${coverage} 家${gap ? ' · 信息缺口：当前筛选下近期无发布' : ''}`;
       } else {
         tip = m.latestTs
           ? `${name} · 最近更新 ${m.latestText}（${ageText}）`
@@ -254,6 +256,7 @@ window.MapView = (() => {
         value, hasData,
         releaseCount: m.releases || 0,
         sourceCount: m.sources || 0,
+        coverageCount: coverage,
         latestTs: m.latestTs || null,
         ageDays: m.ageDays,
         latestText: m.latestText || '',
@@ -261,11 +264,14 @@ window.MapView = (() => {
         latestRel: m.latestRel || null,
         trend: m.trend || null,
         heat,
+        gap,
+        favorite: !!m.favorite,
         tip,
       });
     }
 
     for (const h of base) {
+      if (Q.get().favoritesOnly && !metrics.has(h.target)) continue;
       addNode(h.name, h.lon, h.lat, h.target, true);
       seenTargets.add(h.target);
     }
@@ -283,7 +289,7 @@ window.MapView = (() => {
       n.r = n.hasData ? 3.9 + 8.0 * Math.sqrt(n.value / Math.max(1, maxValue)) : 3.2;
       n.heatRingR = n.heat > 0 ? n.r + 3.8 + 3.0 * Math.sqrt(n.heat / socialMaxHeat) : 0;
       n.quiet = !n.hasData || (metric !== 'updated' && n.value === 0);
-      n.pulse = n.hasData && n.value > 0;
+      n.pulse = n.hasData && n.value > 0 && !n.gap;
     }
     nodes.sort((a, b) => (a.r - b.r) || String(a.name).localeCompare(String(b.name)));
     return nodes;
@@ -473,7 +479,7 @@ window.MapView = (() => {
   function renderNodes() {
     gNodes.selectAll('*').remove();
     const nodes = gNodes.selectAll('g.node').data(mapNodes).join('g')
-      .attr('class', d => `node${d.isCity ? ' city' : ' country'}${d.quiet ? ' quiet' : ''}${(d.pulse || d.heat > 0) ? ' pulse' : ''}`)
+      .attr('class', d => `node${d.isCity ? ' city' : ' country'}${d.quiet ? ' quiet' : ''}${d.gap ? ' gap' : ''}${d.favorite ? ' favorite' : ''}${(d.pulse || d.heat > 0) ? ' pulse' : ''}`)
       .attr('style', (d, i) => `--i:${i}`);
     nodes.each(function (d) {
       const g = d3.select(this);
@@ -483,6 +489,7 @@ window.MapView = (() => {
       if (d.heat > 0) g.append('circle').attr('class', 'node-heatring').attr('r', d.heatRingR);
       g.append('circle').attr('class', 'node-dot').attr('r', d.r);
       g.append('text').attr('class', 'node-label').attr('x', d.r + (d.heat > 0 ? 15 : 7)).attr('y', 4).text(d.name);
+      if (d.favorite) g.append('text').attr('class', 'node-favstar').attr('x', d.r + (d.heat > 0 ? 15 : 7)).attr('y', -4).text('★');
     });
   }
 
@@ -609,6 +616,8 @@ window.MapView = (() => {
     const recent = Array.isArray(d.recent) ? d.recent.slice(0, 3) : [];
     const latest = d.latestRel || recent[0] || null;
     const heat = Number(d.heat || 0);
+    const metric = window.FGQuery ? window.FGQuery.get().metric : 'releases';
+    const headerCount = metric === 'sources' ? (d.coverageCount || 0) : (d.sourceCount || 0);
     const items = recent.map(r => `<a class="nt-item" href="${escHtml(safeHref(r.url))}" target="_blank" rel="noopener noreferrer" title="${escHtml(r.title || '')}">
         <span class="nt-item-title">${escHtml(r.title_zh || r.title || '官方发布')}</span>
         <span class="nt-item-meta"><span class="nt-item-source">${escHtml(r.source_name || '')}</span><span class="nt-item-time">${escHtml(fmtTipTime(r.published_at))} <i aria-hidden="true">↗</i></span></span>
@@ -619,17 +628,20 @@ window.MapView = (() => {
     const originLink = latest
       ? `<a class="nt-origin-link" href="${escHtml(safeHref(latest.url))}" target="_blank" rel="noopener noreferrer">原文入口 <i aria-hidden="true">↗</i></a>`
       : '';
-    const metric = window.FGQuery ? window.FGQuery.get().metric : 'releases';
+    const gapLine = d.gap
+      ? '<div class="nt-gap">信息缺口 · 有官方机构覆盖，但当前筛选下近期无发布</div>'
+      : '';
     const trendText = trendShort(d.trend, metric, true);
     const trendLine = trendText
       ? `<div class="nt-trend${trendDirection(d.trend, metric)}${d.trend && d.trend.available ? '' : ' is-muted'}">${escHtml(trendText)}</div>`
       : '';
     return `<div class="nt-head">
         <span class="nt-name">${escHtml(d.name)}</span>
-        <span class="nt-counts"><b>${d.sourceCount || 0}</b> 家官方来源</span>
+        <span class="nt-counts"><b>${headerCount}</b> 家官方来源</span>
       </div>
       <div class="nt-split" title="社区热度来自公开社区聚合，独立于官方发布与当前筛选"><span class="nt-split-item"><em>官方发布</em> <b>${d.releaseCount || 0}</b> 条</span><span class="nt-sep">/</span><span class="nt-split-item${heat > 0 ? ' is-hot' : ''}"><em>社区热度</em> <b>${heat}</b></span></div>
       ${trendLine}
+      ${gapLine}
       ${latestLine}
       <div class="nt-section"><span>最近发布</span>${originLink}</div>
       ${items ? `<div class="nt-list">${items}</div>` : '<div class="nt-empty">当前筛选下暂无官方发布</div>'}`;
