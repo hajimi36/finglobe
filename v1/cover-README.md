@@ -44,7 +44,7 @@ finglobe-cover/
    - 访问 `https://hajimi36.github.io/finglobe/` → 跳到 `/finglobe/v1/cover.html`
    - 页面应显示“以官方为源，看见世界此刻。”与三张数据卡（会自动读取数据：当前为 112 / 38 / 9）
    - 封面上的“官方发布热度榜”会自动轮播真实官方发布标题（当前第一条为 美联储 FOMC 声明）
-- 只有点击“进入 FinGlobe”按钮 → 进入 `/finglobe/v1/index.html`
+- 只有点击“进入 FinGlobe”按钮 → 进入 `/finglobe/v1/official/index.html`（官方发布热度版）
    - 手机宽度（≥390px）不出现横向滚动，卡片完整可读
 
 ## 实现说明
@@ -57,7 +57,7 @@ finglobe-cover/
   - 国际组织 = `type === 'international'` 的数量
   - 官方发布条 = `RELEASES_DATA.items` 按 `SOCIAL_DATA.items[id].heat` 降序取前 5 条轮播；无热度数据时按发布时间降序
   - 更新时间 = `RELEASES_DATA.updated_at || SOURCES_DATA.updated_at` 的日期部分
-- **进入行为**：只有点击 `#enter-btn` 才进入；封面背景、文字和顶部栏均不触发跳转；带 520ms 离场动效（透明度、位移、轻微模糊）后跳转到 `index.html`；`prefers-reduced-motion` 下立即跳转。监听 `pageshow`，从网站返回命中 bfcache 时复位离场状态。
+- **进入行为**：只有点击 `#enter-btn` 才进入；封面背景、文字和顶部栏均不触发跳转；带 520ms 离场动效（透明度、位移、轻微模糊）后跳转到 `official/index.html`；`prefers-reduced-motion` 下立即跳转。监听 `pageshow`，从网站返回命中 bfcache 时复位离场状态。
 - **根入口**：`files/index.html` 是纯静态 `meta refresh`，`url=v1/cover.html`；无自动进入网站逻辑。
 
 ## 本地验证记录
@@ -67,7 +67,7 @@ finglobe-cover/
 - 1440×900、1366×768、1920×1080、390×844 渲染通过，无横向滚动；无控制台错误、无未处理 Promise 拒绝。
 - 页面加载后：`map-ready = true`，地图节点 14 个、国家路径 175 个、资金流节点 0 条（已移除）；统计数字 `112 / 38 / 9`；官方发布第一条成功读取。
 - 访问根 `/`：正确重定向到 `/v1/cover.html`。
-- 真实鼠标点击“进入 FinGlobe”按钮：正确进入 `/v1/index.html`，网站标题、地图节点与顶栏正常加载，封面已消失。
+- 真实鼠标点击“进入 FinGlobe”按钮：正确进入 `/v1/official/index.html`，官方发布热度地图、节点与顶栏正常加载，封面已消失；新页面右上角“经典版”可回到 `/v1/index.html`。
 - 封面中文字号、玻璃纹理、品牌蓝按钮、地图背景与官网 `dashboard.css` 一致；移动端卡片单列完整展示。
 
 ## 注意事项
