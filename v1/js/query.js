@@ -20,8 +20,8 @@ window.FGQuery = (() => {
 
   const METRICS = [
     { value: 'releases', label: '官方发布数' },
-    { value: 'sources', label: '官方来源覆盖' },
-    { value: 'updated', label: '最近更新' },
+    { value: 'sources', label: '官方来源覆盖数' },
+    { value: 'updated', label: '最近更新时间' },
   ];
   const KINDS = [
     { value: 'all', label: '全部' },

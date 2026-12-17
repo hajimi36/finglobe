@@ -35,12 +35,13 @@
   padding: 6px 3px;
   border-radius: 7px;
   color: #526174;
-  font-size: 10.5px;
+  font-size: clamp(9px, .78vw, 10.5px);
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
   transition: background .16s ease, color .16s ease, box-shadow .16s ease;
 }
+.cc-metric-tab:nth-child(2) { flex-grow: 1.3; }
 .cc-metric-tab:hover { color: #1D2A38; background: rgba(255, 255, 255, .66); }
 .cc-metric-tab.active {
   color: #fff;
