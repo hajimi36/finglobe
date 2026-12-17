@@ -481,3 +481,48 @@
 .ev-empty-rich span { color: var(--text-3); font-size: 10.5px; }
 .release-empty-note { margin: 5px 0 0 !important; color: var(--text-3); font-size: 10.5px; line-height: 1.55; }
 .release-empty strong { color: var(--text); font-size: 13px; }
+
+/* ============================================================
+ * 官方发布数据卡：只保留官方发布数，深色玻璃风格并避让左侧机构栏
+ * ============================================================ */
+#capital-card {
+  left: clamp(620px, calc(50vw - 52px), calc(100vw - 708px));
+  top: 104px;
+  width: clamp(220px, calc(100vw - 1004px), 336px);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .025) 44%, rgba(255, 255, 255, .06)),
+    rgba(11, 17, 26, .92);
+  border-color: rgba(255, 255, 255, .16);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .12);
+  color: var(--text);
+}
+#capital-card .cc-context { display: flex; justify-content: flex-end; min-height: 13px; margin-bottom: 3px; }
+#capital-card .cc-window { max-width: 100%; color: #A9C8FF; font-size: 9.5px; font-weight: 500; letter-spacing: .02em; }
+#capital-card .cc-batch { background: rgba(255, 255, 255, .055); border-color: rgba(255, 255, 255, .11); }
+#capital-card .cc-batch-label { color: #A9C8FF; }
+#capital-card .cc-batch-time { color: var(--text-2); }
+#capital-card .cc-batch-cadence { color: var(--text-3); }
+#capital-card .cc-batch-detail { color: var(--text-2); }
+#capital-card .cc-metric-label { margin-top: 10px; color: var(--text-3); font-size: 10px; letter-spacing: .05em; }
+#capital-card .cc-main { margin-top: 4px; }
+#capital-card .cc-main strong { color: var(--text); }
+#capital-card .cc-main span { color: var(--text-3); }
+#capital-card .cc-main .cc-delta { color: #B7CEFF; background: rgba(73, 125, 240, .18); }
+#capital-card .cc-main .cc-delta.is-up { color: #FFB4A8; background: rgba(255, 125, 108, .14); }
+#capital-card .cc-main .cc-delta.is-down { color: #8CE3B8; background: rgba(46, 211, 163, .12); }
+#capital-card .cc-main .cc-delta.is-muted { color: var(--text-3); background: rgba(255, 255, 255, .06); }
+#capital-card .cc-metric-note { color: var(--text-2); }
+#capital-card .cc-filter-label { color: var(--text-3); }
+#capital-card .cc-chip { border-color: rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .055); color: var(--text-2); }
+#capital-card .cc-chip:hover { color: var(--text); border-color: rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .10); }
+#capital-card .cc-chip.active {
+  color: #fff; border-color: #5A8DFF;
+  background: linear-gradient(135deg, #3E78F5, #2F6BFF);
+  box-shadow: 0 3px 9px rgba(47, 107, 255, .28);
+}
+#capital-card .cc-world-btn { border-color: rgba(255, 255, 255, .17); background: rgba(255, 255, 255, .06); color: #B7CEFF; }
+#capital-card .cc-world-btn:hover { color: #fff; border-color: rgba(136, 176, 255, .55); background: rgba(255, 255, 255, .11); }
+#capital-card .cc-action-note, #capital-card .cc-social-note { color: var(--text-3); }
+#capital-card .cc-export-btn { border-color: rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .055); color: #B7CEFF; }
+#capital-card .cc-export-btn:hover { color: #fff; border-color: rgba(136, 176, 255, .5); background: rgba(255, 255, 255, .11); }
+#capital-card .cc-note { border-top-color: rgba(255, 255, 255, .10); color: var(--text-3); }

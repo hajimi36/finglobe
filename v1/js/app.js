@@ -747,18 +747,16 @@
   function buildCapitalCard() {
     const card = $('#capital-card');
     if (!card) return;
-    card.title = '官方数据视图：切换节点大小指标，按发布时间窗口、发布类型与机构类型筛选';
+    card.title = '按发布时间窗口、发布类型与机构类型筛选官方发布数据';
     card.hidden = false;
-    card.setAttribute('aria-label', '官方数据视图与筛选');
+    card.setAttribute('aria-label', '官方发布数据筛选');
     card.innerHTML = `
-      <div class="cc-head"><span class="cc-eyebrow">官方数据视图</span><span class="cc-window" id="cc-window"></span></div>
+      <div class="cc-context"><span class="cc-window" id="cc-window"></span></div>
       <div class="cc-batch" id="cc-batch" title="数据每天 07:00 / 14:00 / 19:00 更新">
         <div class="cc-batch-head"><span class="cc-batch-label">本轮更新</span><span class="cc-batch-time" id="cc-batch-time"></span><span class="cc-batch-cadence" title="每天 3 次定时更新">每日 07:00 / 14:00 / 19:00</span></div>
         <div class="cc-batch-detail" id="cc-batch-detail"></div>
       </div>
-      <div class="cc-metric-tabs" role="tablist" aria-label="节点大小指标">
-        ${QUERY.METRICS.map(o => `<button type="button" class="cc-metric-tab" data-query="metric" data-value="${o.value}" role="tab" aria-selected="false">${o.label}</button>`).join('')}
-      </div>
+      <div class="cc-metric-label">官方发布数</div>
       <div class="cc-main"><strong id="cc-value">—</strong><span id="cc-unit"></span><span id="cc-delta" class="cc-delta"></span></div>
       <div class="cc-metric-note" id="cc-metric-note"></div>
       <div class="cc-filter">
