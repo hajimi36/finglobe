@@ -135,8 +135,17 @@ button { font: inherit; color: inherit; }
     radial-gradient(900px 520px at 88% 90%, rgba(47, 107, 255, .032), transparent 70%),
     var(--bg);
 }
-/* 地图分三层：base / atmo 为静态烘焙层（CSS transform 缩放），fx 为逐帧动效层 */
-.map-layers { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+/* 地图分三层：base / atmo 为静态烘焙层（CSS transform 缩放），fx 为逐帧动效层。
+   整个地图层用 mask-image 在视口边缘渐隐进背景，避免出现硬切的矩形边界。 */
+.map-layers {
+  position: absolute; inset: 0; z-index: 1; overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 88% 84% at 50% 47%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 88% 84% at 50% 47%, #000 62%, transparent 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
 #map-base, #map-atmo, #map {
   position: absolute; inset: 0; display: block;
   width: 100%; height: 100%;
