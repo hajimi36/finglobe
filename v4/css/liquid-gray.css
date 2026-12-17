@@ -1,0 +1,131 @@
+/* ============================================================
+ * 3 版：保留 1 版深色液态玻璃的底子，但把黑灰色提亮为灰蓝玻璃。
+ * 气泡边缘使用 2 版的多层 inset 高光/暗边，不叠加昂贵的 CSS backdrop-filter；
+ * 折射仍由 1 版自研 GlassFX 完成，保证地图拖动帧率。
+ * ============================================================ */
+
+:root {
+  --text: #F1F5FA;
+  --text-2: #C6D1DE;
+  --text-3: #9DACBC;
+  --brand: #6A9BFF;
+  --up: #FF8E8E;
+  --down: #2ED3A3;
+  --warn: #F5B048;
+  --flat: #A5B2C0;
+
+  --glass-fill: rgba(43, 52, 65, .78);
+  --glass-fill-strong: rgba(36, 45, 58, .86);
+  --glass-border: rgba(255, 255, 255, .20);
+  --glass-border-hover: rgba(255, 255, 255, .34);
+  --glass-highlight: rgba(255, 255, 255, .28);
+  --glass-edge-shadow:
+    inset 2px -2px 1px -1px rgba(255, 255, 255, .30),
+    inset -2px 2px 1px -1px rgba(255, 255, 255, .20),
+    inset 6px -6px 1px -6px rgba(255, 255, 255, .13),
+    inset -6px 6px 1px -6px rgba(255, 255, 255, .10),
+    inset 0 0 2px rgba(0, 0, 0, .32);
+  --glass-lift-shadow: 0 18px 48px rgba(2, 8, 18, .38), 0 2px 8px rgba(2, 8, 18, .24);
+  --glass-sub-edge-shadow:
+    inset 1.5px -1.5px 1px -1px rgba(255, 255, 255, .24),
+    inset -1.5px 1.5px 1px -1px rgba(255, 255, 255, .14),
+    inset 4px -4px 1px -4px rgba(255, 255, 255, .10),
+    inset -4px 4px 1px -4px rgba(255, 255, 255, .08),
+    inset 0 1px 0 rgba(255, 255, 255, .14),
+    inset 0 -1px 0 rgba(255, 255, 255, .02);
+}
+
+.glass {
+  background: transparent;
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-edge-shadow), var(--glass-lift-shadow);
+}
+.glass-refract {
+  background:
+    var(--liquid-tex) center / 100% 100% no-repeat,
+    linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 44%, rgba(255, 255, 255, .08)),
+    var(--glass-fill);
+  background-blend-mode: soft-light, normal, normal;
+}
+.glass-strong > .glass-refract {
+  background:
+    var(--liquid-tex) center / 100% 100% no-repeat,
+    linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03) 44%, rgba(255, 255, 255, .08)),
+    var(--glass-fill-strong);
+  background-blend-mode: soft-light, normal, normal;
+}
+.glass-plain {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, .025) 44%, rgba(255, 255, 255, .07)),
+    rgba(32, 41, 54, .94);
+  background-blend-mode: normal, normal;
+  color: var(--text);
+  box-shadow: var(--glass-edge-shadow), var(--glass-lift-shadow);
+}
+.glass-sub {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .035) 55%);
+  border-color: rgba(255, 255, 255, .17);
+  box-shadow: var(--glass-sub-edge-shadow), 0 4px 10px rgba(2, 8, 18, .18);
+}
+
+/* 右侧栏只有外层 #right-panel 一层玻璃；子栏换成内容层，不再嵌套第二层玻璃 */
+#right-panel.subpanel-open > .glass-scroll {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#right-panel > .glass-scroll {
+  transition: opacity 180ms var(--ease-standard), visibility 0s;
+}
+#right-panel.subpanel-open > .glass-scroll {
+  transition: opacity 180ms var(--ease-standard), visibility 0s 180ms;
+}
+#rp-subpanel {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+#rp-subpanel::before,
+#rp-subpanel::after,
+#rp-subpanel > .glass-refract { display: none; }
+
+/* 标题附属栏与右栏使用同一灰色玻璃 */
+.release-translation {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03) 44%, rgba(255, 255, 255, .08)),
+    rgba(37, 46, 59, .93);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-edge-shadow), var(--glass-lift-shadow);
+  color: var(--text);
+}
+.release-translation .rt-eyebrow { color: var(--text-3); }
+.release-translation .rt-source { color: var(--brand); }
+.release-translation .rt-zh { color: var(--text); }
+.release-translation .rt-original { border-top-color: rgba(255, 255, 255, .12); color: var(--text-2); }
+.release-translation .rt-note { color: var(--text-3); }
+
+#right-panel .rp-footnote {
+  background: rgba(33, 42, 54, .97);
+  border-top-color: rgba(255, 255, 255, .08);
+  color: var(--text-3);
+}
+.left-separator { background: rgba(255, 255, 255, .10); }
+
+/* 来源页：保留深色文本层级，只把玻璃底提亮为灰蓝 */
+.sources-page .topbar,
+.sources-page .src-tools,
+.sources-page .src-card {
+  background:
+    var(--liquid-tex) center / 100% 100% no-repeat,
+    linear-gradient(135deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .025) 60%),
+    rgba(38, 47, 60, .86);
+  background-blend-mode: soft-light, normal, normal;
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-edge-shadow), var(--glass-lift-shadow);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.sources-page .src-note {
+  background: rgba(40, 49, 62, .82);
+  border-color: var(--glass-border);
+}
