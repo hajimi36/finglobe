@@ -311,6 +311,15 @@
       <span class="er-name">全球</span>
       <span class="er-right"><b>${SOURCES.length}</b><i class="er-cnt">机构</i></span>
     </li>`;
+    const intl = COUNTRY_MAP.get('intl');
+    if (intl) {
+      html += `<li class="entity-row country-row intl-row glass-sub gh" data-place="intl"
+        tabindex="0" role="button" aria-label="查看国际组织政府机构，共 ${intl.sources.length} 家">
+        <span class="er-name">国际组织</span>
+        <span class="er-right"><b>${intl.sources.length}</b><i class="er-cnt">机构</i></span>
+      </li>`;
+      html += '<li class="left-separator" role="presentation"></li>';
+    }
     const rows = Array.from(COUNTRY_MAP.values()).filter(g => g.key !== 'intl');
     rows.sort((a, b) => {
       const ra = FINANCE_RANK.has(a.name) ? FINANCE_RANK.get(a.name) : 10000;
@@ -322,15 +331,6 @@
       <span class="er-name">${g.name}</span>
       <span class="er-right"><b>${g.sources.length}</b><i class="er-cnt">机构</i></span>
     </li>`).join('');
-    const intl = COUNTRY_MAP.get('intl');
-    if (intl) {
-      html += '<li class="left-separator" role="presentation"></li>';
-      html += `<li class="entity-row country-row intl-row glass-sub gh" data-place="intl"
-        tabindex="0" role="button" aria-label="查看国际组织政府机构，共 ${intl.sources.length} 家">
-        <span class="er-name">国际组织</span>
-        <span class="er-right"><b>${intl.sources.length}</b><i class="er-cnt">机构</i></span>
-      </li>`;
-    }
     $('#entity-list').innerHTML = html;
     $('#entity-list').addEventListener('click', e => {
       const li = e.target.closest('.entity-row');
