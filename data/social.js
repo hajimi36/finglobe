@@ -1,5 +1,5 @@
 window.SOCIAL_DATA = {
-  "updated_at": "2026-12-17T05:25:30.824505+00:00",
+  "updated_at": "2026-12-17T05:59:10.511975+00:00",
   "window_days": 30,
   "available": true,
   "platform_count": 2,

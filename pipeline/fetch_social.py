@@ -470,28 +470,15 @@ def lemmy_search(query: str, start_ts: int, match_tokens: list[str], alias_token
 
 def summarize(platform: str, accepted: list[dict]):
     breakdown = {"posts": 0, "score": 0, "comments": 0, "engagement": 0}
-    matches = []
     for entry in accepted:
         row = entry["row"]
-        score, comments, ident, title, url, date = result_engagement(row, platform)
+        score, comments, _ident, _title, _url, _date = result_engagement(row, platform)
         breakdown["posts"] += 1
         breakdown["score"] += score
         breakdown["comments"] += comments
         breakdown["engagement"] += engage(score, comments)
-        matches.append({
-            "id": ident,
-            "title": title,
-            "url": url,
-            "instance": entry.get("instance"),
-            "score": score,
-            "comments": comments,
-            "engagement": engage(score, comments),
-            "date": date,
-            "shared_tokens": entry["shared"],
-        })
-    matches.sort(key=lambda m: (m["engagement"], m["date"]), reverse=True)
     breakdown["engagement"] = max(0, breakdown["engagement"])
-    return breakdown, matches
+    return breakdown
 
 
 def search_with_fallback(search_fn, prep: dict, start_ts: int, platform: str):
@@ -508,8 +495,8 @@ def search_with_fallback(search_fn, prep: dict, start_ts: int, platform: str):
             break
     if not used and queries:
         used = queries[-1]
-    breakdown, matches = summarize(platform, accepted)
-    return breakdown, matches, {"queries": queries, "used_query": used}
+    breakdown = summarize(platform, accepted)
+    return breakdown, {"queries": queries, "used_query": used}
 
 
 def load_json(path: Path):
@@ -540,7 +527,6 @@ def write_outputs(releases, sources, item_results, country_rows, platform_status
         res = item_results.get(rid, {})
         heat = int(res.get("heat", 0))
         breakdowns = res.get("breakdown") or {}
-        matches = res.get("matches") or {}
         ui_items[rid] = {
             "heat": heat,
             "rank": rank_by_id.get(rid, 0),
@@ -559,7 +545,6 @@ def write_outputs(releases, sources, item_results, country_rows, platform_status
             "rank": rank_by_id.get(rid, 0),
             "queries": res.get("queries") or {},
             "breakdown": breakdowns,
-            "matches": matches,
         })
 
     countries = []
@@ -592,7 +577,7 @@ def write_outputs(releases, sources, item_results, country_rows, platform_status
         "updated_at": now_iso,
         "window_days": window_days,
         "available": bool(active_platforms),
-        "note": "后台审计文件：包含平台名称、搜索词与公开帖子明细；页面只加载 data/social.js 的聚合值。",
+        "note": "后台审计文件：只保存平台名称、搜索词与聚合计数；不保存社区帖子标题、链接或正文。页面只加载 data/social.js 的聚合值。",
         "platforms": platform_status,
         "items": detail_items,
         "countries": countries,
@@ -627,7 +612,6 @@ def result_from_detail(item: dict):
             "hn": breakdown.get("hn") or dict(empty),
             "lemmy": breakdown.get("lemmy") or dict(empty),
         },
-        "matches": item.get("matches") or {"hn": [], "lemmy": []},
     }
 
 
@@ -667,8 +651,9 @@ def main():
     )
     if not new_items:
         stale = [rid for rid in old_by_id if rid not in {rel["id"] for rel in items}]
-        if stale and old_available:
-            print(f"[social] 没有新发布，仅清理 {len(stale)} 条已下线条目")
+        legacy_matches = any("matches" in it for it in old_detail.get("items", []))
+        if (stale or legacy_matches) and old_available:
+            print(f"[social] 没有新发布，仅清理缓存：下线 {len(stale)} 条，旧版社区帖子明细 {legacy_matches}")
             item_results = {
                 rel["id"]: result_from_detail(old_by_id[rel["id"]])
                 for rel in items
@@ -734,39 +719,35 @@ def main():
                 "hn": {"posts": 0, "score": 0, "comments": 0, "engagement": 0},
                 "lemmy": {"posts": 0, "score": 0, "comments": 0, "engagement": 0},
             },
-            "matches": {"hn": [], "lemmy": []},
         }
         if not pub or pub < start:
             return rid, result
         if hn_ok:
             try:
-                breakdown, matches, qinfo = search_with_fallback(
+                breakdown, qinfo = search_with_fallback(
                     hn_search_algolia, prep, start_ts, "hn"
                 )
                 result["breakdown"]["hn"] = breakdown
-                result["matches"]["hn"] = matches[:10]
                 result["queries"]["hn"] = qinfo
             except Exception as exc:  # noqa: BLE001
                 result["queries"]["hn"] = {"error": f"{type(exc).__name__}: {exc}"}
         elif hn_corpus:
+            accepted = []
             for story in hn_corpus:
                 ok, shared = title_matches(
                     prep["match_tokens"], prep["alias_tokens"], story.get("title") or ""
                 )
                 if not ok:
                     continue
-                result["matches"]["hn"].append({"row": story, "shared": shared})
-            breakdown, matches = summarize("hn", result["matches"]["hn"])
-            result["breakdown"]["hn"] = breakdown
-            result["matches"]["hn"] = matches[:10]
+                accepted.append({"row": story, "shared": shared})
+            result["breakdown"]["hn"] = summarize("hn", accepted)
             result["queries"]["hn"] = {"queries": [], "used_query": "firebase top/new stories"}
         if lemmy_ok:
             try:
-                breakdown, matches, qinfo = search_with_fallback(
+                breakdown, qinfo = search_with_fallback(
                     lemmy_search, prep, start_ts, "lemmy"
                 )
                 result["breakdown"]["lemmy"] = breakdown
-                result["matches"]["lemmy"] = matches[:10]
                 result["queries"]["lemmy"] = qinfo
             except Exception as exc:  # noqa: BLE001
                 result["queries"]["lemmy"] = {"error": f"{type(exc).__name__}: {exc}"}
@@ -784,11 +765,11 @@ def main():
                 print(f"[social] 已处理 {done}/{len(futures)} 条发布")
 
     if hn_ok:
-        hn_status.update({"status": "ok", "matched_stories": sum(len(v.get("matches", {}).get("hn", [])) for v in item_results.values())})
+        hn_status.update({"status": "ok", "matched_stories": sum(int(((v.get("breakdown") or {}).get("hn") or {}).get("posts", 0)) for v in item_results.values())})
     elif hn_corpus:
-        hn_status.update({"status": "ok", "matched_stories": sum(len(v.get("matches", {}).get("hn", [])) for v in item_results.values())})
+        hn_status.update({"status": "ok", "matched_stories": sum(int(((v.get("breakdown") or {}).get("hn") or {}).get("posts", 0)) for v in item_results.values())})
     if lemmy_ok:
-        lemmy_status.update({"status": "ok", "matched_posts": sum(len(v.get("matches", {}).get("lemmy", [])) for v in item_results.values())})
+        lemmy_status.update({"status": "ok", "matched_posts": sum(int(((v.get("breakdown") or {}).get("lemmy") or {}).get("posts", 0)) for v in item_results.values())})
     platform_status = [hn_status, lemmy_status]
 
     ui = write_outputs(releases, sources, item_results, [], platform_status, now, WINDOW_DAYS)

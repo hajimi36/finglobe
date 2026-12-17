@@ -8,7 +8,7 @@
  * 数据来源：
  * - 官方来源目录（data/sources.js → window.SOURCES_DATA）：国家 / 机构 / 职能简介
  * - 官方近期发布（data/releases.js → window.RELEASES_DATA）：国家 / 机构副栏
- * - 公开社区讨论热度（data/social.js → window.SOCIAL_DATA）：发布排序与地图热点
+ * - 公开社区讨论热度（data/social.js → window.SOCIAL_DATA）：仅用于官方发布排序与地图节点半径
  * - 官方指数行情（data/market.js → window.MARKET_DATA）：纳斯达克等官方公开行情
  * - 市场明细表格为示例数据（js/data.js → window.FG，标注“示例数据”）
  * ============================================================ */
@@ -588,7 +588,7 @@
     const kind = rel.kind || 'news';
     const heat = heatOf(rel);
     const heatBadge = heat > 0
-      ? `<span class="heat-badge ${heatTier(rel)}" title="社区讨论热度（聚合公开社区）" aria-label="社区讨论热度 ${heat}">热度 ${heat}</span>`
+      ? `<span class="heat-badge ${heatTier(rel)}" title="社区讨论热度（仅用于给官方发布排序）" aria-label="社区讨论热度 ${heat}">热度 ${heat}</span>`
       : '';
     return `<a class="release-card glass-sub gh" href="${esc(rel.url)}"
       target="_blank" rel="noopener noreferrer">
@@ -654,7 +654,7 @@
       const socialStamp = fmtUpdate(SOCIAL.updated_at);
       if (hasHeat) {
         const days = Number(SOCIAL.window_days || 30);
-        heatNoteEl.textContent = `近 ${days} 天社区讨论热度排序 · 聚合公开社区${socialStamp ? ` · 更新 ${socialStamp}` : ''}`;
+        heatNoteEl.textContent = `官方发布按近 ${days} 天公开社区讨论度排序${socialStamp ? ` · 更新 ${socialStamp}` : ''}`;
         heatNoteEl.hidden = false;
       } else {
         heatNoteEl.textContent = '';
