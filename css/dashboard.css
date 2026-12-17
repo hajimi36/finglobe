@@ -91,6 +91,34 @@ a { color: inherit; text-decoration: none; }
 }
 .hotspot.active .hotspot-label { opacity: 1; }
 
+/* 地图动态热度点：公开社区讨论聚合，不展示平台或帖子明细 */
+.heat-spot { cursor: pointer; }
+.heat-spot .heat-hit { fill: transparent; }
+.heat-spot .heat-halo {
+  fill: rgba(245, 165, 36, .14);
+  stroke: rgba(245, 165, 36, .62);
+  stroke-width: 1;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heatPulse 2.8s ease-out infinite;
+}
+.heat-spot .heat-core {
+  fill: #F5A524;
+  stroke: #FFFFFF;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 5px rgba(245, 165, 36, .62));
+  transition: fill .16s;
+}
+.heat-spot:hover .heat-core { fill: #FF5D5D; }
+.heat-spot.active .heat-core { fill: #4C8DFF; }
+.heat-spot.active .heat-halo { fill: rgba(76, 141, 255, .16); stroke: rgba(76, 141, 255, .66); }
+@keyframes heatPulse {
+  0% { transform: scale(.58); opacity: .9; }
+  72% { opacity: .18; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
 /* ---------- 实时玻璃折射层（GlassFX WebGL 叠加画布） ----------
  * 位于地图之上、所有 .glass 面板之下；按各面板实时矩形绘制位移折射的地图内容。
  * WebGL 不可用时（html.glass-fx-off）隐藏，面板仅保留自绘色调+纹理静态降级（无 blur）。 */
@@ -376,7 +404,40 @@ html.glass-fx-off #glass-fx { display: none; }
 #legend .dot.src-intl { background: #2ED3A3; box-shadow: 0 0 8px rgba(46, 211, 163, .55); }
 #legend b { color: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; }
 
+/* 动态热度图例：只说明聚合口径，匿名化平台与帖子明细 */
+#heat-legend {
+  position: fixed; left: 12px; bottom: 58px; z-index: 22;
+  display: flex; align-items: center; gap: 7px;
+  padding: 6px 11px; border-radius: 999px;
+  background: rgba(8, 16, 28, .56);
+  border: 1px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 6px 18px rgba(2, 8, 18, .16);
+  color: var(--text-2); font-size: 10.5px; line-height: 1;
+  pointer-events: none;
+}
+#heat-legend[hidden] { display: none; }
+#heat-legend .heat-legend-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #F5A524;
+  box-shadow: 0 0 9px rgba(245, 165, 36, .75);
+}
+#heat-legend .heat-legend-sub { color: var(--text-3); }
+
+.heat-note { color: var(--text-3); }
+.heat-note::before {
+  content: "";
+  display: inline-block; width: 6px; height: 6px; margin-right: 6px;
+  border-radius: 50%; vertical-align: 1px;
+  background: #F5A524; box-shadow: 0 0 7px rgba(245, 165, 36, .7);
+}
+
 /* ---------- 右栏：官方来源列表 ---------- */
+#rp-global-heat {
+  margin: 0 0 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+}
+#rp-global-heat[hidden] { display: none; }
 #rp-sources { margin-top: 0; }
 .rp-src-note {
   margin: 0 2px 8px;
@@ -656,6 +717,7 @@ body.bottom-collapsed #drawer {
   .glass::after { transition-duration: 100ms; }
   .country { transition: none; }
   .hotspot-label { transition-duration: 100ms; }
+  .heat-spot .heat-halo { animation: none; }
 }
 
 /* ---------- 左栏：国家分组 / 机构入口 ---------- */
@@ -848,6 +910,7 @@ body.bottom-collapsed #drawer {
   font-size: 10.5px;
   line-height: 1.35;
 }
+.release-kicker .heat-badge { flex: 0 0 auto; font-size: 9.5px; padding: 1px 5px; }
 .release-source {
   min-width: 0;
   overflow: hidden;

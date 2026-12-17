@@ -8,6 +8,7 @@
  * 数据来源：
  * - 官方来源目录（data/sources.js → window.SOURCES_DATA）：国家 / 机构 / 职能简介
  * - 官方近期发布（data/releases.js → window.RELEASES_DATA）：国家 / 机构副栏
+ * - 公开社区讨论热度（data/social.js → window.SOCIAL_DATA）：发布排序与地图热点
  * - 官方指数行情（data/market.js → window.MARKET_DATA）：纳斯达克等官方公开行情
  * - 市场明细表格为示例数据（js/data.js → window.FG，标注“示例数据”）
  * ============================================================ */
@@ -17,12 +18,14 @@
 
   const SRC = window.SOURCES_DATA || { items: [], updated_at: '' };
   const REL = window.RELEASES_DATA || { items: [], configured_sources: [] };
+  const SOCIAL = window.SOCIAL_DATA || { items: {}, countries: [], available: false };
   const MKT = window.MARKET_DATA || { quotes: [] };
   const SOURCES = Array.isArray(SRC.items) ? SRC.items : [];
   const RELEASES = Array.isArray(REL.items) ? REL.items : [];
   const QUOTES = MKT.quotes || [];
   const SOURCE_BY_ID = new Map(SOURCES.map(s => [s.id, s]));
   const CONFIGURED_FEEDS = new Set(Array.isArray(REL.configured_sources) ? REL.configured_sources : []);
+  const SOCIAL_ITEMS = SOCIAL.items && typeof SOCIAL.items === 'object' ? SOCIAL.items : {};
 
   const state = {
     selected: 'global',
@@ -132,12 +135,34 @@
   }
 
   function fmtUpdate(s) {
-    return s ? String(s).replace('T', ' ').slice(5, 16) : '';
+    if (!s) return '';
+    const d = new Date(s);
+    if (Number.isNaN(d.getTime())) return String(s).replace('T', ' ').slice(5, 16);
+    const t = new Date(d.getTime() + (d.getTimezoneOffset() + 480) * 60000);
+    const p = n => String(n).padStart(2, '0');
+    return `${p(t.getMonth() + 1)}-${p(t.getDate())} ${p(t.getHours())}:${p(t.getMinutes())}`;
   }
 
   function releaseCountryKey(rel) {
     const s = SOURCE_BY_ID.get(rel.source_id);
     return s ? countryKeyOf(s) : (rel.iso ? 'c:' + rel.iso : '');
+  }
+  function heatOf(rel) {
+    return Number((SOCIAL_ITEMS[rel.id] || {}).heat || 0);
+  }
+  function heatTier(rel) {
+    const rank = Number((SOCIAL_ITEMS[rel.id] || {}).rank || 0);
+    if (rank && rank <= 3) return 'h4';
+    if (rank && rank <= 10) return 'h3';
+    if (rank && rank <= 25) return 'h2';
+    return 'h1';
+  }
+  function sortReleasesByHeat(items) {
+    return items.slice().sort((a, b) => {
+      const heatDiff = heatOf(b) - heatOf(a);
+      if (heatDiff) return heatDiff;
+      return String(b.published_at || '').localeCompare(String(a.published_at || ''));
+    });
   }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -333,6 +358,13 @@
     $('#lg-intl').textContent = counts.international;
   }
 
+  function buildHeatLegend() {
+    const el = $('#heat-legend');
+    if (!el) return;
+    const hasHeat = SOCIAL.available && (SOCIAL.countries || []).some(c => Number(c.heat || 0) > 0);
+    el.hidden = !hasHeat;
+  }
+
   function buildDock() {
     $('#market-entries').innerHTML = D.MARKET_TYPES.map(t =>
       `<button class="dock-entry gh" data-type="${t.id}">${t.name}</button>`).join('');
@@ -476,6 +508,19 @@
       (e.continent ? ` · ${D.CONTINENT_NAME[e.continent]}` : '');
     $('#rp-title').textContent = e.name;
     renderSources();
+    renderGlobalHeat();
+  }
+
+  function renderGlobalHeat() {
+    const sec = $('#rp-global-heat');
+    if (!sec) return;
+    const hot = state.selected === 'global'
+      ? sortReleasesByHeat(RELEASES.filter(rel => heatOf(rel) > 0)).slice(0, 5)
+      : [];
+    sec.hidden = !hot.length;
+    if (!hot.length) return;
+    $('#global-heat-count').textContent = `${hot.length} 条`;
+    $('#global-heat-list').innerHTML = hot.map(rel => releaseCard(rel, true)).join('');
   }
 
   function renderSources() {
@@ -532,11 +577,16 @@
 
   function releaseCard(rel, showSource) {
     const kind = rel.kind || 'news';
+    const heat = heatOf(rel);
+    const heatBadge = heat > 0
+      ? `<span class="heat-badge ${heatTier(rel)}" title="社区讨论热度（聚合公开社区）" aria-label="社区讨论热度 ${heat}">热度 ${heat}</span>`
+      : '';
     return `<a class="release-card glass-sub gh" href="${esc(rel.url)}"
       target="_blank" rel="noopener noreferrer">
       <span class="release-kicker">
         <span class="chip-tag rel-${esc(kind)}">${esc(RELEASE_KIND_LABEL[kind] || '发布')}</span>
         ${showSource ? `<span class="release-source">${esc(rel.source_name || '')}</span>` : ''}
+        ${heatBadge}
         <time>${esc(fmtDate(rel.published_at))}</time>
         <span class="release-go">↗</span>
       </span>
@@ -561,9 +611,10 @@
     const s = sp.kind === 'agency' ? SOURCE_BY_ID.get(sp.agencyId) : null;
     if (sp.kind === 'agency' && !s) return;
 
-    const items = sp.kind === 'agency'
+    const rawItems = sp.kind === 'agency'
       ? RELEASES.filter(r => r.source_id === sp.agencyId)
       : RELEASES.filter(r => releaseCountryKey(r) === sp.country);
+    const items = sortReleasesByHeat(rawItems);
     const stamp = fmtUpdate(REL.updated_at);
     const feedTotal = Number(REL.feed_count || 0);
     const stampText = stamp ? `更新 ${stamp}` : '';
@@ -588,6 +639,19 @@
     const noteEl = $('#release-note');
     noteEl.textContent = note;
     noteEl.hidden = !note;
+    const heatNoteEl = $('#heat-note');
+    if (heatNoteEl) {
+      const hasHeat = items.some(rel => heatOf(rel) > 0);
+      const socialStamp = fmtUpdate(SOCIAL.updated_at);
+      if (hasHeat) {
+        const days = Number(SOCIAL.window_days || 30);
+        heatNoteEl.textContent = `近 ${days} 天社区讨论热度排序 · 聚合公开社区${socialStamp ? ` · 更新 ${socialStamp}` : ''}`;
+        heatNoteEl.hidden = false;
+      } else {
+        heatNoteEl.textContent = '';
+        heatNoteEl.hidden = true;
+      }
+    }
 
     const key = `${sp.kind}|${sp.country}|${sp.agencyId || ''}`;
     if (key !== subViewKey) {
@@ -1030,7 +1094,7 @@
   /* ---------- 启动 ---------- */
 
   if (setupMobileGate()) return; // 手机端：只显示玻璃弹窗，不初始化主应用
-  buildTop(); buildLeft(); buildLegend(); buildDock(); buildDrawer(); bindChrome();
+  buildTop(); buildLeft(); buildLegend(); buildHeatLegend(); buildDock(); buildDrawer(); bindChrome();
   setupMotion();
   window.MapView.init({ onSelect: selectEntity })
     .then(update)

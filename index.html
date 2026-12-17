@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F14" />
   <title>Finglobe · 全球官方来源与机构动态</title>
-  <link rel="stylesheet" href="css/dashboard.css?v=20261217c" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261217d" />
 </head>
 <body>
   <!-- 地图铺满整个视口，所有 UI 均为悬浮层 -->
@@ -63,6 +63,14 @@
       </header>
 
       <div id="rp-entity">
+        <section id="rp-global-heat" aria-label="社区讨论热榜" hidden>
+          <div class="rp-events-head">
+            <span class="eyebrow">社区讨论热榜 · COMMUNITY HEAT</span>
+            <span class="ev-count" id="global-heat-count"></span>
+          </div>
+          <p class="rp-src-note">聚合公开社区讨论 · 按热度排序</p>
+          <div id="global-heat-list" class="release-list"></div>
+        </section>
         <section id="rp-sources" aria-label="官方来源">
           <div class="rp-events-head">
             <span class="eyebrow">官方来源 · OFFICIAL SOURCES</span>
@@ -94,6 +102,7 @@
               <span class="ev-count" id="release-count"></span>
             </div>
             <p class="rp-src-note" id="release-note"></p>
+            <p class="rp-src-note heat-note" id="heat-note" hidden></p>
             <div id="release-list" class="release-list"></div>
           </section>
         </div>
@@ -130,9 +139,14 @@
     <span class="lg"><i class="dot src-reg"></i>监管 <b id="lg-reg">0</b></span>
     <span class="lg"><i class="dot src-intl"></i>国际 <b id="lg-intl">0</b></span>
   </div>
+  <div id="heat-legend" aria-label="社区讨论热度图例" hidden>
+    <i class="heat-legend-dot" aria-hidden="true"></i>
+    <span>社区讨论热度</span>
+    <span class="heat-legend-sub">聚合公开社区</span>
+  </div>
 
   <!-- 免责声明 -->
-  <div id="disclaim">来源只索引官网入口 ｜ 近期动态来自各机构官方 RSS/API ｜ 官方指数行情 ｜ 仅供学习科研使用</div>
+  <div id="disclaim">来源只索引官网入口 ｜ 近期动态来自各机构官方 RSS/API ｜ 社区热度为公开社区聚合 ｜ 仅供学习科研使用</div>
 
   <!-- 缩放控件 -->
   <div id="zoom-controls">
@@ -193,16 +207,17 @@
     </section>
   </div>
 
-  <script src="lib/d3.min.js?v=20261217c"></script>
-  <script src="lib/topojson-client.min.js?v=20261217c"></script>
-  <script src="js/data.js?v=20261217c"></script>
-  <script src="data/sources.js?v=20261217c"></script>
-  <script src="data/releases.js?v=20261217c"></script>
-  <script src="data/market.js?v=20261217c"></script>
-  <script src="js/glass.js?v=20261217c"></script>
-  <script src="js/motion.js?v=20261217c"></script>
-  <script src="js/glassfx.js?v=20261217c"></script>
-  <script src="js/map.js?v=20261217c"></script>
-  <script src="js/app.js?v=20261217c"></script>
+  <script src="lib/d3.min.js?v=20261217d"></script>
+  <script src="lib/topojson-client.min.js?v=20261217d"></script>
+  <script src="js/data.js?v=20261217d"></script>
+  <script src="data/sources.js?v=20261217d"></script>
+  <script src="data/releases.js?v=20261217d"></script>
+  <script src="data/social.js?v=20261217d"></script>
+  <script src="data/market.js?v=20261217d"></script>
+  <script src="js/glass.js?v=20261217d"></script>
+  <script src="js/motion.js?v=20261217d"></script>
+  <script src="js/glassfx.js?v=20261217d"></script>
+  <script src="js/map.js?v=20261217d"></script>
+  <script src="js/app.js?v=20261217d"></script>
 </body>
 </html>

@@ -20,6 +20,12 @@ window.MapView = (() => {
     'oceania':        [[112, -48], [179, 2]],
   };
   const COUNTRY_ENTITY = { '156': 'CN', '840': 'US' }; // 中国 / 美国 选中国家本身
+  // 110m 地图没有独立面的地区，以及欧盟代表团驻地，给动态热度点一个可用坐标
+  const HEAT_COORDS = {
+    'c:344': [114.17, 22.32],   // 香港
+    'c:702': [103.85, 1.29],    // 新加坡
+    'c:eu': [4.35, 50.85],      // 布鲁塞尔
+  };
   const EXCLUDE_ISO = new Set(['010', '260']); // 南极洲、法属南部领地（非大洲经济体）
   // world-atlas 中无 ISO 数字码的地区，按英文名补映射，保证任何国家都有大洲归属
   const NAME_OVERRIDES = {
@@ -28,7 +34,8 @@ window.MapView = (() => {
     'Kosovo':     { n: '科索沃',     c: 'europe' },
   };
 
-  let W, H, svg, gMap, gHot, projection, path, zoom;
+  let W, H, svg, gMap, gHeat, gHot, projection, path, zoom;
+  let heatSpots = [];
   let features = [];
   let featureByIso = {};
   let sourceIsos = new Set();
@@ -64,6 +71,7 @@ window.MapView = (() => {
       featureByIso = Object.fromEntries(features.map(f => [f.iso, f]));
       const srcItems = (window.SOURCES_DATA && window.SOURCES_DATA.items) || [];
       sourceIsos = new Set(srcItems.map(s => s.iso).filter(Boolean));
+      heatSpots = buildHeatSpots();
       draw();
       window.addEventListener('resize', debounce(() => { draw(); reset(); }, 150));
     });
@@ -95,6 +103,16 @@ window.MapView = (() => {
       .selectAll('path').data(features).join('path')
       .attr('class', 'country')
       .attr('d', d => { d._d = path(d.f); d._p2d = null; return d._d; });
+
+    gHeat = svg.append('g').attr('class', 'heat-spots');
+    gHeat.selectAll('g.heat-spot').data(heatSpots).join('g')
+      .attr('class', 'heat-spot')
+      .each(function (d) {
+        const g = d3.select(this);
+        g.append('circle').attr('class', 'heat-hit').attr('r', d.r + 14);
+        g.append('circle').attr('class', 'heat-halo').attr('r', d.r + 7);
+        g.append('circle').attr('class', 'heat-core').attr('r', d.r);
+      });
 
     gHot = svg.append('g').attr('class', 'hotspots');
     gHot.selectAll('g.hotspot').data(window.FG.HOTSPOTS).join('g')
@@ -142,6 +160,14 @@ window.MapView = (() => {
       })
       .on('mousemove', function (e, d) { showTip(d.name, e.clientX, e.clientY); })
       .on('mouseleave', hideTip);
+    gHeat.selectAll('g.heat-spot')
+      .on('click', function (e, d) {
+        e.stopPropagation();
+        if (e.defaultPrevented) return;
+        onSelect(d.key);
+      })
+      .on('mousemove', function (e, d) { showTip(`${d.name} · 社区讨论热度 ${d.heat}`, e.clientX, e.clientY); })
+      .on('mouseleave', hideTip);
 
     positionHotspots(d3.zoomIdentity);
     curT = d3.zoomIdentity;
@@ -177,6 +203,22 @@ window.MapView = (() => {
       ctx.strokeStyle = sel ? '#4C8DFF' : (d.iso === hoverIso ? 'rgba(21,38,58,.48)' : 'rgba(21,38,58,.16)');
       ctx.stroke(p);
     }
+    for (const s of heatSpots) {
+      const p = projection([s.lon, s.lat]);
+      if (!p) continue;
+      const active = s.key === selected;
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], s.r + 7, 0, Math.PI * 2);
+      ctx.fillStyle = active ? 'rgba(76,141,255,.16)' : 'rgba(245,165,36,.14)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], s.r, 0, Math.PI * 2);
+      ctx.fillStyle = active ? '#4C8DFF' : '#F5A524';
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.stroke();
+    }
     for (const s of (window.FG && window.FG.HOTSPOTS) || []) {
       const p = projection([s.lon, s.lat]);
       if (!p) continue;
@@ -190,11 +232,50 @@ window.MapView = (() => {
     }
   }
 
+  function buildHeatSpots() {
+    const data = window.SOCIAL_DATA || {};
+    if (!data.available) return [];
+    const rows = Array.isArray(data.countries) ? data.countries : [];
+    const spots = [];
+    for (const row of rows) {
+      const heat = Number(row.heat || 0);
+      const key = String(row.key || '');
+      if (!(heat > 0) || !key || key === 'intl') continue;
+      let lonLat = HEAT_COORDS[key] || null;
+      if (!lonLat && key.startsWith('c:')) {
+        const iso = key.slice(2).padStart(3, '0');
+        const feature = featureByIso[iso];
+        if (feature) lonLat = d3.geoCentroid(feature.f);
+      }
+      if (!lonLat || !Number.isFinite(lonLat[0]) || !Number.isFinite(lonLat[1])) continue;
+      spots.push({
+        key,
+        name: row.name || '',
+        heat,
+        lon: lonLat[0],
+        lat: lonLat[1],
+      });
+    }
+    spots.sort((a, b) => (b.heat - a.heat) || String(a.name).localeCompare(String(b.name)));
+    const top = spots.slice(0, 12);
+    const max = top.length ? Math.max(...top.map(s => s.heat)) : 1;
+    for (const spot of top) {
+      spot.r = 6 + 10 * Math.sqrt(Math.max(0, spot.heat) / max);
+    }
+    return top;
+  }
+
   function positionHotspots(t) {
     gHot.selectAll('g.hotspot').attr('transform', d => {
       const p = t.apply(projection([d.lon, d.lat]));
       return `translate(${p[0]},${p[1]})`;
     });
+    if (gHeat) {
+      gHeat.selectAll('g.heat-spot').attr('transform', d => {
+        const p = t.apply(projection([d.lon, d.lat]));
+        return `translate(${p[0]},${p[1]})`;
+      });
+    }
   }
 
   /* 底图重绘期间（拖动 / 滚轮缩放 / 镜头飞行）：给 body 加 map-moving，
@@ -260,6 +341,7 @@ window.MapView = (() => {
     if (!svg) return;
     svg.selectAll('path.country').classed('sel', d => isSelectedCountry(d.iso, d.continent));
     svg.selectAll('g.hotspot').classed('active', d => d.target === id);
+    svg.selectAll('g.heat-spot').classed('active', d => d.key === id);
     if (window.GlassFX) window.GlassFX.rebuild(); // 选中态变化 → 重建折射快照
   }
 
