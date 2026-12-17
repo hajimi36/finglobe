@@ -1091,7 +1091,6 @@
           el.style.opacity = p.toFixed(3);
           el.style.visibility = p > 0.01 ? 'visible' : 'hidden';
           el.style.pointerEvents = p > 0.5 ? 'auto' : 'none';
-          $('#right-panel').classList.toggle('subpanel-open', p > 0.01);
           if (window.GlassFX) window.GlassFX.markDirty();
         },
       }),
@@ -1103,6 +1102,9 @@
           el.style.opacity = p.toFixed(3);
           el.style.visibility = p > 0.01 ? 'visible' : 'hidden';
           el.style.pointerEvents = p > 0.5 ? 'auto' : 'none';
+          // 右栏是否显示子内容只跟右侧副栏动画走，不能跟左侧机构浮层走：
+          // 关闭左侧浮层时若误删 subpanel-open，右栏的旧列表和副栏会同时露出重叠。
+          $('#right-panel').classList.toggle('subpanel-open', p > 0.01);
           if (window.GlassFX) window.GlassFX.markDirty();
         },
       }),
