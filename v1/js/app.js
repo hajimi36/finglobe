@@ -57,11 +57,122 @@
     regulator: '监管机构',
   };
   const RELEASE_KIND_LABEL = { data: '数据', policy: '政策', news: '新闻' };
+  // 分享链接里用易读的 ISO alpha-2（如 US / GB），解析时再还原成 c:840 / c:826
+  const ISO_ALPHA2 = {
+    '032': 'AR', '036': 'AU', '076': 'BR', '124': 'CA', '156': 'CN',
+    '250': 'FR', '276': 'DE', '344': 'HK', '356': 'IN', '360': 'ID',
+    '372': 'IE', '380': 'IT', '392': 'JP', '404': 'KE', '410': 'KR',
+    '442': 'LU', '458': 'MY', '484': 'MX', '528': 'NL', '554': 'NZ',
+    '566': 'NG', '608': 'PH', '616': 'PL', '643': 'RU', '682': 'SA',
+    '702': 'SG', '704': 'VN', '710': 'ZA', '724': 'ES', '752': 'SE',
+    '756': 'CH', '764': 'TH', '784': 'AE', '792': 'TR', '818': 'EG',
+    '826': 'GB', '840': 'US',
+  };
+  const ALPHA2_ISO = Object.fromEntries(Object.entries(ISO_ALPHA2).map(([iso, a2]) => [a2, iso]));
 
   function normalizePlace(id) {
     if (id === 'CN') return 'c:156';
     if (id === 'US') return 'c:840';
     return id;
+  }
+
+  function countryParam(id) {
+    id = normalizePlace(id);
+    if (!id || id === 'global') return '';
+    if (id === 'intl') return 'INTL';
+    if (id === 'c:eu') return 'EU';
+    const m = /^c:(\d{3})$/.exec(id);
+    if (m) return ISO_ALPHA2[m[1]] || m[1];
+    return id;
+  }
+
+  function paramToCountry(raw) {
+    if (!raw) return 'global';
+    const text = String(raw).trim();
+    const up = text.toUpperCase();
+    if (up === 'GLOBAL') return 'global';
+    if (up === 'INTL') return 'intl';
+    if (up === 'EU') return 'c:eu';
+    if (ALPHA2_ISO[up]) return 'c:' + ALPHA2_ISO[up];
+    if (/^\d{1,3}$/.test(up)) return 'c:' + up.padStart(3, '0');
+    if (text.startsWith('c:')) return text;
+    if (COUNTRY_MAP.has(text)) return text;
+    return null;
+  }
+
+  // 把地址栏的 #country=US&window=7D&kind=policy 还原为页面状态
+  function applyHashView() {
+    const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const patch = {};
+    if (QUERY) {
+      if (params.has('window')) {
+        const w = String(params.get('window') || '').toUpperCase();
+        if (QUERY.WINDOWS.some(o => o.value === w)) patch.window = w;
+      }
+      if (params.has('kind')) {
+        const k = String(params.get('kind') || '').toLowerCase();
+        if (QUERY.KINDS.some(o => o.value === k)) patch.kind = k;
+      }
+      const rawType = params.get('type') || params.get('sourceType');
+      if (rawType) {
+        const t = String(rawType).trim();
+        if (QUERY.SOURCE_TYPES.some(o => o.value === t)) patch.sourceType = t;
+      }
+      if (params.has('metric')) {
+        const m = String(params.get('metric') || '').toLowerCase();
+        if (QUERY.METRICS.some(o => o.value === m)) patch.metric = m;
+      }
+    }
+
+    let hasCountry = params.has('country');
+    let country = 'global';
+    if (hasCountry) {
+      country = paramToCountry(params.get('country'));
+      if (!country || (country !== 'global' && !COUNTRY_MAP.has(country))) {
+        country = 'global';
+        hasCountry = false;
+      }
+    }
+    state.selected = country;
+    state.modalAgency = null;
+    if (isCountryPlace(country)) {
+      state.leftCollapsed = false;
+      state.rightCollapsed = false;
+      state.flyoutCountry = country;
+      state.subpanel = { kind: 'country', country, agencyId: null };
+    } else {
+      state.flyoutCountry = null;
+      state.subpanel = null;
+    }
+
+    if (QUERY && Object.keys(patch).length) QUERY.set(patch);
+    return { hasCountry, country };
+  }
+
+  function syncViewHash() {
+    if (!QUERY) return;
+    const q = QUERY.get();
+    const params = new URLSearchParams();
+    const country = countryParam(state.selected);
+    if (country) params.set('country', country);
+    if (q.window !== 'all') params.set('window', q.window);
+    if (q.kind !== 'all') params.set('kind', q.kind);
+    if (q.sourceType !== 'all') params.set('type', q.sourceType);
+    if (q.metric !== 'releases') params.set('metric', q.metric);
+    const text = params.toString();
+    const next = text ? '#' + text : '';
+    if (location.hash !== next) {
+      try { history.replaceState(null, '', location.pathname + location.search + next); } catch (_) {}
+    }
+  }
+
+  function resetToGlobalView() {
+    state.selected = 'global';
+    state.flyoutCountry = null;
+    state.subpanel = null;
+    state.modalAgency = null;
+    if (window.MapView) window.MapView.flyTo('global');
+    update();
   }
 
   function countryKeyOf(s) {
@@ -383,7 +494,7 @@
   function buildCapitalCard() {
     const card = $('#capital-card');
     if (!card) return;
-    card.title = '官方数据视图：切换节点大小指标，按发布类型与机构类型筛选';
+    card.title = '官方数据视图：切换节点大小指标，按发布时间窗口、发布类型与机构类型筛选';
     card.hidden = false;
     card.setAttribute('aria-label', '官方数据视图与筛选');
     card.innerHTML = `
@@ -393,6 +504,12 @@
       </div>
       <div class="cc-main"><strong id="cc-value">—</strong><span id="cc-unit"></span></div>
       <div class="cc-metric-note" id="cc-metric-note"></div>
+      <div class="cc-filter">
+        <span class="cc-filter-label">时间窗口</span>
+        <div class="cc-chips" role="group" aria-label="按发布时间窗口筛选">
+          ${QUERY.WINDOWS.map(o => `<button type="button" class="cc-chip" data-query="window" data-value="${o.value}" aria-pressed="false">${o.label}</button>`).join('')}
+        </div>
+      </div>
       <div class="cc-filter">
         <span class="cc-filter-label">发布类型</span>
         <div class="cc-chips" role="group" aria-label="按发布类型筛选">
@@ -405,12 +522,18 @@
           ${QUERY.SOURCE_TYPES.map(o => `<button type="button" class="cc-chip" data-query="sourceType" data-value="${o.value}" aria-pressed="false">${o.label}</button>`).join('')}
         </div>
       </div>
+      <div class="cc-actions">
+        <button type="button" class="cc-world-btn" id="cc-world-view">全球视图 <span aria-hidden="true">↺</span></button>
+        <span class="cc-action-note">缩放后可一键复位</span>
+      </div>
       <div class="cc-note" id="cc-note"></div>`;
     card.addEventListener('click', e => {
       const b = e.target.closest('button[data-query]');
       if (!b || !QUERY) return;
       QUERY.set({ [b.dataset.query]: b.dataset.value });
     });
+    const worldBtn = $('#cc-world-view');
+    if (worldBtn) worldBtn.addEventListener('click', resetToGlobalView);
     renderQueryCard();
     if (QUERY) {
       QUERY.subscribe(() => {
@@ -453,7 +576,8 @@
       unitEl.textContent = '最近更新';
       noteEl.textContent = '节点越大 = 离上次更新越久';
     }
-    $('#cc-window').textContent = `${QUERY.labelOf(QUERY.KINDS, q.kind)} · ${QUERY.labelOf(QUERY.SOURCE_TYPES, q.sourceType)}`;
+    $('#cc-window').textContent =
+      `${QUERY.labelOf(QUERY.WINDOWS, q.window)} · ${QUERY.labelOf(QUERY.KINDS, q.kind)} · ${QUERY.labelOf(QUERY.SOURCE_TYPES, q.sourceType)}`;
     $('#cc-note').textContent = (q.kind !== 'all' || q.sourceType !== 'all')
       ? '筛选同时作用于节点、数字和右侧列表；节点只按当前指标定大小。'
       : '发布类型 × 机构类型联合筛选；每次只按一个指标定节点大小。';
@@ -500,7 +624,7 @@
   function bindChrome() {
     $('#zoom-in').addEventListener('click', () => window.MapView.zoomIn());
     $('#zoom-out').addEventListener('click', () => window.MapView.zoomOut());
-    $('#zoom-reset').addEventListener('click', () => window.MapView.reset());
+    $('#zoom-reset').addEventListener('click', resetToGlobalView);
     // 收起/展开：只切换可见性，不动数据状态
     $('#left-collapse').addEventListener('click', () => { state.leftCollapsed = true; state.flyoutCountry = null; update(); });
     $('#right-collapse').addEventListener('click', () => { state.rightCollapsed = true; update(); });
@@ -613,6 +737,7 @@
     syncMotion();
     window.MapView.setSelected(state.selected);
     moveInk($('#region-tabs'));
+    syncViewHash();
     if (window.GlassFX) window.GlassFX.markDirty(); // 状态/可见性变化后同步重绘玻璃折射
   }
 
@@ -1258,14 +1383,23 @@
   /* ---------- 启动 ---------- */
 
   if (setupMobileGate()) return; // 手机端只显示不适配提示，不初始化主应用
+  const initialHashView = applyHashView();
   buildTop(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome(); bindReleaseTranslation();
   setupMotion();
   window.MapView.init({ onSelect: selectEntity })
-    .then(update)
+    .then(() => {
+      update();
+      if (initialHashView.hasCountry) window.MapView.flyTo(state.selected);
+    })
     .catch(err => {
       console.error(err);
       const el = $('#fatal');
       el.hidden = false;
       el.innerHTML = '地图数据加载失败。<br>请通过本地服务器打开页面（运行 serve.ps1 后访问 http://localhost:8099/），不要直接双击 index.html。';
     });
+  window.addEventListener('hashchange', () => {
+    applyHashView();
+    update();
+    if (window.MapView) window.MapView.flyTo(state.selected);
+  });
 })();

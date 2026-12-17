@@ -98,6 +98,20 @@
   font-size: 9px;
   line-height: 1.5;
 }
+.cc-actions {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 10px;
+}
+.cc-world-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px; border: 1px solid #C8D6E8; border-radius: 8px;
+  background: rgba(241, 247, 255, .95); color: #2759C9;
+  font-size: 10.5px; font-weight: 600; line-height: 1.25; cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.cc-world-btn:hover { color: #123AD6; border-color: #9DB8EA; background: #fff; }
+.cc-world-btn span { font-size: 12px; line-height: 1; }
+.cc-action-note { color: #8A97A8; font-size: 9px; line-height: 1.4; }
 
 /* ============================================================
  * 地图节点详情卡：发布/来源数字 + 最近 3 条官方发布 + 原文入口

@@ -37,8 +37,14 @@ window.FGQuery = (() => {
     { value: 'policy', label: '政策法规' },
     { value: 'international', label: '国际组织' },
   ];
+  const WINDOWS = [
+    { value: 'all', label: '全部' },
+    { value: '24H', label: '24H' },
+    { value: '7D', label: '7D' },
+    { value: '30D', label: '30D' },
+  ];
 
-  const state = { metric: 'releases', kind: 'all', sourceType: 'all' };
+  const state = { metric: 'releases', kind: 'all', sourceType: 'all', window: 'all' };
   const listeners = new Set();
 
   function sourceCountryKey(s) {
@@ -54,14 +60,13 @@ window.FGQuery = (() => {
   }
   function sourcePass(s) {
     if (state.sourceType !== 'all' && s.type !== state.sourceType) return false;
-    if (state.kind !== 'all') {
-      const kinds = SOURCE_KINDS.get(s.id);
-      if (!kinds || !kinds.has(state.kind)) return false;
+    if (state.kind !== 'all' || state.window !== 'all') {
+      if (!RELEASES.some(r => r.source_id === s.id && releaseInScope(r))) return false;
     }
     return true;
   }
   function releasePass(r) {
-    if (state.kind !== 'all' && r.kind !== state.kind) return false;
+    if (!releaseInScope(r)) return false;
     if (state.sourceType === 'all') return true;
     const s = SOURCE_BY_ID.get(r.source_id);
     return !!s && s.type === state.sourceType;
@@ -76,6 +81,18 @@ window.FGQuery = (() => {
     const t = Date.parse(hasZone ? raw : raw + '+08:00');
     return Number.isFinite(t) ? t : Date.now();
   })();
+
+  const WINDOW_HOURS = { '24H': 24, '7D': 168, '30D': 720 };
+  function releaseInScope(r) {
+    if (state.kind !== 'all' && r.kind !== state.kind) return false;
+    if (state.window !== 'all') {
+      const hours = WINDOW_HOURS[state.window];
+      if (!hours) return false;
+      const ts = Date.parse(r.published_at || '');
+      if (!Number.isFinite(ts) || ts < ANCHOR - hours * 3600e3) return false;
+    }
+    return true;
+  }
 
   function fmtBeijing(ts) {
     if (!Number.isFinite(ts)) return '';
@@ -156,6 +173,9 @@ window.FGQuery = (() => {
     if (patch.sourceType && SOURCE_TYPES.some(o => o.value === patch.sourceType) && patch.sourceType !== state.sourceType) {
       state.sourceType = patch.sourceType; changed = true;
     }
+    if (patch.window && WINDOWS.some(o => o.value === patch.window) && patch.window !== state.window) {
+      state.window = patch.window; changed = true;
+    }
     if (changed) {
       const snap = get();
       for (const fn of [...listeners]) {
@@ -177,6 +197,6 @@ window.FGQuery = (() => {
     get, set, subscribe, sources, releases, countryMetrics, summary,
     sourcePass,
     sourceCountryKey, releaseCountryKey,
-    METRICS, KINDS, SOURCE_TYPES, labelOf,
+    METRICS, KINDS, SOURCE_TYPES, WINDOWS, labelOf,
   };
 })();
