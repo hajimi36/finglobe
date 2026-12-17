@@ -1,3 +1,0 @@
-# FinGlobe 数据管道依赖
-# Python 3.9+
-requests>=2.28
