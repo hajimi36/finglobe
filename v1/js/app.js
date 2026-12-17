@@ -345,35 +345,6 @@
     });
   }
 
-  /* 极简地图图例：来源总数、社区热度命中数、示意资金流通道数 */
-  function buildLegend() {
-    $('#lg-total').textContent = SOURCES.length;
-    const heat = $('#lg-heat');
-    if (heat) heat.textContent = Number(SOCIAL.matched_release_count || 0);
-    const flow = $('#lg-flow');
-    if (flow) {
-      const routes = window.FLOWS_DATA && Array.isArray(window.FLOWS_DATA.routes)
-        ? window.FLOWS_DATA.routes : [];
-      flow.textContent = String(routes.length).padStart(2, '0');
-    }
-  }
-
-  function buildCapitalCard() {
-    const card = $('#capital-card');
-    if (!card) return;
-    const data = window.FLOWS_DATA || {};
-    const routes = Array.isArray(data.routes) ? data.routes.slice() : [];
-    if (!routes.length) {
-      card.hidden = true;
-      return;
-    }
-    routes.sort((a, b) => Number(b.weight || 0) - Number(a.weight || 0));
-    $('#cc-count').textContent = String(routes.length).padStart(2, '0');
-    $('#cc-top').textContent = `${routes[0].from} → ${routes[0].to}`;
-    card.title = '全球资金流向示意 · 24小时（示意网络，非真实资金流数据）';
-    card.hidden = false;
-  }
-
   function buildDock() {
     $('#market-entries').innerHTML = D.MARKET_TYPES.map(t =>
       `<button class="dock-entry gh" data-type="${t.id}">${t.name}</button>`).join('');
@@ -1165,7 +1136,7 @@
   /* ---------- 启动 ---------- */
 
   if (setupMobileGate()) return; // 手机端只显示不适配提示，不初始化主应用
-  buildTop(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome(); bindReleaseTranslation();
+  buildTop(); buildLeft(); buildDock(); buildDrawer(); bindChrome(); bindReleaseTranslation();
   setupMotion();
   window.MapView.init({ onSelect: selectEntity })
     .then(update)

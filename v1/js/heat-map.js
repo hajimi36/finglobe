@@ -143,12 +143,15 @@ window.FGMap = (function () {
       atmoCanvas.height = Math.round(H * state.aB);
 
       // 宽屏时把地图整体向右让出左侧文案区，右侧允许少量裁切
-      const mapOnly = document.body.classList.contains('map-only');
-      const wide = W >= 1180 && !mapOnly;
-      const padL = mapOnly ? 22 : (wide ? 120 : 70);
-      const padR = mapOnly ? 22 : (wide ? -40 : 10);
+      const wide = W >= 1180;
+      // 主站有左右玻璃侧栏：把世界地图 fitted 到两侧栏之间的可见区域，
+      // 而不是让纽约、东京等节点落在侧栏下面。
+      const padL = wide ? 286 : 70;
+      const padR = wide ? 382 : 10;
+      const padT = wide ? 92 : 38;
+      const padB = wide ? Math.max(120, H - 104) : H - 30;
       state.projection = d3.geoEqualEarth()
-        .fitExtent([[padL, 38], [W - padR, H - 30]], land);
+        .fitExtent([[padL, padT], [W - padR, padB]], land);
 
       state.hubPos = new Map();
       for (const h of hubs) state.hubPos.set(h.id, state.projection([h.lon, h.lat]));
@@ -160,6 +163,7 @@ window.FGMap = (function () {
       drawAtmoLayer();
       applyTransform();
       layerRoot.classList.add('is-ready');
+      if (opts.onLayout) opts.onLayout();
     }
 
     // ---------- 点阵大陆（只在 resize 时生成） ----------
@@ -543,7 +547,7 @@ window.FGMap = (function () {
       let bx = x - w / 2;
       let by = y - 34 - h;
       if (by < 6) by = y + 20;
-      if (bx < 416) bx = 416;
+      if (bx < 672) bx = 672;
       if (bx + w > state.W - 8) bx = state.W - w - 8;
 
       ctx.save();
@@ -635,6 +639,7 @@ window.FGMap = (function () {
         }
         // 关键：这里只改 CSS transform，不再重绘经纬网 / 点阵
         applyTransform();
+        if (opts.onViewChange) opts.onViewChange(state.t);
       })
       .on('end', e => {
         fx.style.cursor = state.hover ? 'pointer' : 'grab';
@@ -714,6 +719,16 @@ window.FGMap = (function () {
     return {
       select(id) { state.selected = id; },
       setPeriod(p) { state.period = p; },
+      getTransform() { return state.t; },
+      flyTo(id) {
+        const bp = state.hubPos.get(id);
+        if (!bp) return;
+        const k = Math.max(1.3, Math.min(2.0, state.t.k));
+        const tx = state.W / 2 - bp[0] * k;
+        const ty = state.H / 2 - bp[1] * k;
+        d3.select(fx).transition().duration(state.reduced ? 0 : 480)
+          .call(zoomBehavior.transform, d3.zoomIdentity.translate(tx, ty).scale(k));
+      },
       setOpenSessions(ids) {
         const next = new Set(ids);
         if (sameSet(next, state.openSet)) return;
