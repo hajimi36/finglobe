@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F5F6F8" />
+  <title>FinGlobe · 以官方为源，读懂世界此刻</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="返回 FinGlobe 经典版" title="返回 FinGlobe 经典版">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Finglobe</span>
+      <span class="brand-tag">全球官方信息中枢</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#" class="nav-item is-active">官方地图</a>
+      <a href="#" class="nav-item">官方发布</a>
+      <a href="#" class="nav-item">机构覆盖</a>
+      <a href="#" class="nav-item">市场快照</a>
+    </nav>
+    <div class="top-meta">
+      <div class="clock" title="当前北京时间">
+        <i aria-hidden="true"></i>
+        <span id="bj-clock">--:--:--</span>
+        <span class="clock-label">北京时间</span>
+      </div>
+      <button class="ghost-btn" type="button" data-open-about>数据说明</button>
+      <a class="ghost-btn" href="../index.html" title="返回经典版地图">经典版</a>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="map-layers" id="map-layers">
+      <canvas id="map-base" aria-hidden="true"></canvas>
+      <canvas id="map-atmo" aria-hidden="true"></canvas>
+      <canvas id="map" role="img"
+        aria-label="点阵世界地图：展示全球 12 个金融中心的官方发布数量与实时昼夜晨昏线，不含国界"></canvas>
+    </div>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <section class="hero" aria-label="全球官方发布概览">
+      <p class="eyebrow"><span aria-hidden="true"></span>GLOBAL OFFICIAL PULSE</p>
+      <h1>以官方为源，<br />读懂<em>世界此刻</em>。</h1>
+      <p class="lede">追踪全球主要金融中心的官方发布、机构覆盖与交易时段。一屏看懂，此刻官方正在说什么。</p>
+
+      <article class="focus-card" id="focus-card" aria-live="polite">
+        <div class="fc-head">
+          <span class="fc-label">焦点市场 <em>FOCUS</em></span>
+          <span class="status-pill" id="fc-status" data-state="交易中"><i aria-hidden="true"></i><span>交易中</span></span>
+        </div>
+
+        <div class="fc-city">
+          <div class="fc-city-name">
+            <h2 id="fc-name">伦敦</h2>
+            <span id="fc-en">London</span>
+          </div>
+          <div class="fc-clock">
+            <b id="fc-time">--:--</b>
+            <small>LOCAL</small>
+          </div>
+        </div>
+
+        <div class="fc-rule" aria-hidden="true"></div>
+
+        <div class="fc-metrics">
+          <div class="fc-metric">
+            <span class="m-label" id="fc-release-label">24H 官方发布</span>
+            <div class="m-line">
+              <b class="accent" id="fc-releases">0</b>
+              <span class="m-unit">条</span>
+            </div>
+          </div>
+          <div class="fc-metric">
+            <span class="m-label">覆盖官方来源</span>
+            <div class="m-line">
+              <b id="fc-sources">0</b>
+              <span class="m-unit">家</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-foot">
+          <div class="fc-spark">
+            <svg viewBox="0 0 104 34" width="104" height="34" aria-hidden="true">
+              <defs>
+                <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2F6BFF" stop-opacity=".22" />
+                  <stop offset="1" stop-color="#2F6BFF" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path id="spark-area" d="" fill="url(#spark-fill)" />
+              <path id="spark-line" d="" fill="none" stroke="#2F6BFF" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span id="spark-cap">累计发布 · 24H</span>
+          </div>
+          <div class="fc-counter">
+            <span>最新发布</span>
+            <b id="fc-counter">—</b>
+          </div>
+        </div>
+      </article>
+
+      <div class="sessions" id="sessions" role="group" aria-label="交易时段"></div>
+
+      <div class="legend" aria-label="图例">
+        <span class="lg"><i class="lg-hub" aria-hidden="true"></i>官方发布节点</span>
+        <span class="lg"><i class="lg-pulse" aria-hidden="true"></i>发布脉冲</span>
+        <span class="lg"><i class="lg-band" aria-hidden="true"></i>交易时段</span>
+        <span class="lg-note">等积投影 · 官方公开数据</span>
+      </div>
+    </section>
+
+    <div class="map-meta">
+      <div class="mm-head">
+        <span class="mm-title">
+          <i aria-hidden="true"></i>全球官方发布
+          <span class="mm-sub">· <b id="hub-count">12</b> 个金融中心</span>
+        </span>
+        <span class="mm-total"><b id="period-total">--</b><span class="mm-unit">条发布</span></span>
+      </div>
+      <div class="period-tabs" role="tablist" aria-label="统计窗口">
+        <button type="button" class="period-tab is-active" data-period="24H" role="tab" aria-selected="true">24H</button>
+        <button type="button" class="period-tab" data-period="7D" role="tab" aria-selected="false">7D</button>
+        <button type="button" class="period-tab" data-period="30D" role="tab" aria-selected="false">30D</button>
+      </div>
+    </div>
+
+    <div class="zoom" aria-label="地图缩放">
+      <button type="button" id="zoom-in" aria-label="放大" title="放大">+</button>
+      <button type="button" id="zoom-out" aria-label="缩小" title="缩小">−</button>
+      <button type="button" id="zoom-reset" aria-label="复位" title="复位">
+        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.5 6.2A5.8 5.8 0 1 1 3 11" />
+          <path d="M2.3 2.8v3.7h3.7" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="map-hint">拖动平移 · 滚轮缩放 · 点击节点切换市场</div>
+    <div class="map-tip" id="map-tip" role="tooltip" aria-hidden="true"></div>
+  </main>
+
+  <footer class="ticker">
+    <span class="tk-label"><i aria-hidden="true"></i>市场快照</span>
+    <div class="tk-list" id="ticker-list"></div>
+    <span class="tk-note">官方公开数据 · 不构成投资建议</span>
+  </footer>
+
+</div>
+
+<dialog class="about" id="about-dialog" aria-labelledby="about-title">
+  <div class="about-inner">
+    <h3 id="about-title">关于这张地图</h3>
+    <p class="about-sub">FinGlobe · 官方发布热度版</p>
+    <ul>
+      <li><b>官方数据。</b>官方来源、官方发布与社区热度读取站点现有数据文件；底部行情来自公开市场数据文件。本页仅作界面与交互演示，不构成投资建议。</li>
+      <li><b>地图节点：</b>节点大小与脉冲对应各金融中心所在国家/地区在 24H / 7D / 30D 窗口内的官方发布数量；<b>不包含、也不使用任何资金流向数据。</b></li>
+      <li><b>昼夜光照：</b>晨昏线、夜半球与太阳直射点按当前 UTC 时间实时计算（近似公式）；夜侧城市灯光来自 Natural Earth 1:110m 城市点，仅作氛围表达。</li>
+      <li><b>底图：</b>Natural Earth 1:110m 陆地轮廓，Equal Earth 等积投影；只显示海岸线，不绘制国界与争议边界。</li>
+      <li><b>合规提示：</b>面向中国大陆用户正式上线时，请使用具有审图号的标准地图底图，或保持本稿这种不含国界的纯数据示意表达。</li>
+      <li><b>交互：</b>点击节点或时段切换焦点市场；右上角切换统计窗口；画布支持拖动、滚轮缩放。</li>
+    </ul>
+    <div class="about-foot">
+      <span>FinGlobe · 全球官方情报</span>
+      <button class="about-close" id="about-close" type="button">关闭</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="data/world.js"></script>
+<script src="data/places.js"></script>
+<script src="data/official/sources.js"></script>
+<script src="data/official/releases.js"></script>
+<script src="data/official/social.js"></script>
+<script src="data/official/market.js"></script>
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
