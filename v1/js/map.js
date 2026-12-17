@@ -337,28 +337,6 @@ window.MapView = (() => {
       ctx.strokeStyle = '#E4E8ED';
       ctx.stroke(coast);
     }
-    /* 4版：给玻璃的折射快照加入彩色光场。它只存在于玻璃快照里，
-       底图本身不改变；当玻璃透明时，会看到被边缘透镜扭曲的蓝紫粉光。 */
-    const lg = ctx.createLinearGradient(0, 0, w, h);
-    lg.addColorStop(0, 'rgba(72, 155, 255, .22)');
-    lg.addColorStop(.34, 'rgba(140, 110, 255, .10)');
-    lg.addColorStop(.68, 'rgba(255, 110, 190, .09)');
-    lg.addColorStop(1, 'rgba(86, 220, 255, .17)');
-    ctx.fillStyle = lg;
-    ctx.fillRect(0, 0, w, h);
-    const lights = [
-      [w * .08, h * .17, w * .42, 'rgba(80, 175, 255, .36)'],
-      [w * .93, h * .30, w * .34, 'rgba(176, 118, 255, .30)'],
-      [w * .78, h * .92, w * .40, 'rgba(255, 105, 170, .26)'],
-    ];
-    for (const [x, y, r, color] of lights) {
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, color);
-      g.addColorStop(.45, color.replace(/[\d.]+\)$/, '.05)'));
-      g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(x - r, y - r, r * 2, r * 2);
-    }
     for (const n of mapNodes) {
       const p = projection([n.lon, n.lat]);
       if (!p) continue;

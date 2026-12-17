@@ -1504,3 +1504,24 @@ body.map-moving .node-pulse { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .release-translation { transition-duration: 100ms; }
 }
+
+/* 右侧栏只有外层 #right-panel 一层玻璃；子栏是同一块玻璃上的内容切换 */
+#right-panel.subpanel-open > .glass-scroll {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#right-panel > .glass-scroll {
+  transition: opacity 180ms var(--ease-standard), visibility 0s;
+}
+#right-panel.subpanel-open > .glass-scroll {
+  transition: opacity 180ms var(--ease-standard), visibility 0s 180ms;
+}
+#rp-subpanel {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+#rp-subpanel::before,
+#rp-subpanel::after,
+#rp-subpanel > .glass-refract { display: none; }

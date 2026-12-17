@@ -20,7 +20,7 @@
 window.GlassFX = (() => {
   // 参与实时折射的玻璃表面（与 index.html 中 .glass 面板一一对应；.glass-plain 弹层与 .glass-sub 子层除外）
   const SURFACES = ['#topbar', '#left-panel', '#right-panel', '#dock', '#drawer', '#legend',
-    '#left-handle', '#right-handle', '#bottom-handle', '#agency-flyout', '#liquid-lens'];
+    '#left-handle', '#right-handle', '#bottom-handle', '#agency-flyout'];
   const DPR_CAP = 1.5;   // 叠加层像素比上限（性能）
   const SNAP_S = 1.5;    // 地图快照分辨率倍数（清晰度 vs 显存）
 
@@ -35,7 +35,6 @@ uniform vec4 uRadii;    // 面板四角圆角（CSS px，顺序：左上、右�
 uniform vec3 uView;     // d3 zoom 变换：translate x, translate y, scale k
 uniform float uDpr;
 uniform float uAlpha;   // 面板当前透明度
-uniform float uLens;    // 1 = 地图上的液态透镜（中心轻放大）
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -79,18 +78,14 @@ void main() {
   /* 边缘透镜：靠近面板边缘采样略向内折，形成玻璃厚度/放大感 */
   vec2 center = uRect.xy + uRect.zw * 0.5;
   vec2 e = (screen - center) / (uRect.zw * 0.5);
-  /* 圆角 SDF 边缘折射：参考 xiaofangstudio/liquid-glass-web（shuding/liquid-glass）的 roundedRectSDF 边缘镜头 */
-  float edgeF = 1.0 - smoothstep(0.0, max(8.0, min(halfSize.x, halfSize.y) * 0.55), -sd);
-  disp += -e * (16.0 + 6.0 * uLens) * edgeF;
-  /* 透镜中心轻微放大：采样点向中心收，地图在镜内约放大 14% */
-  disp += (screen - center) * (1.0 - 1.0 / (1.0 + 0.14 * uLens));
+  float edgeF = smoothstep(0.55, 1.0, max(abs(e.x), abs(e.y)));
+  disp += -e * 7.0 * edgeF;
 
-  /* 边缘色散：越靠近玻璃边缘，R/B 折射率差越大，产生可见的冷暖彩边 */
-  float chroma = 0.025 + (0.11 + 0.06 * uLens) * edgeF;
+  /* 轻微色散：R/B 通道位移幅度略不同 */
   vec3 col;
-  col.r = sampleMap(screen + disp * (1.0 - chroma)).r;
+  col.r = sampleMap(screen + disp * 0.955).r;
   col.g = sampleMap(screen + disp).g;
-  col.b = sampleMap(screen + disp * (1.0 + chroma)).b;
+  col.b = sampleMap(screen + disp * 1.045).b;
 
   float a = edgeA * uAlpha;
   gl_FragColor = vec4(col * a, a); // 预乘 alpha
@@ -128,7 +123,7 @@ void main() {
       return false;
     }
     gl.useProgram(prog);
-  ['uMap', 'uCanvas', 'uSnap', 'uRect', 'uRadii', 'uView', 'uDpr', 'uAlpha', 'uLens'].forEach(n => {
+    ['uMap', 'uCanvas', 'uSnap', 'uRect', 'uRadii', 'uView', 'uDpr', 'uAlpha'].forEach(n => {
       uni[n] = gl.getUniformLocation(prog, n);
     });
     buf = gl.createBuffer();
@@ -236,7 +231,6 @@ void main() {
       gl.uniform4f(uni.uRect, r.left, r.top, r.width, r.height);
       gl.uniform4f(uni.uRadii, radii[0], radii[1], radii[2], radii[3]);
       gl.uniform1f(uni.uAlpha, op);
-      gl.uniform1f(uni.uLens, sel === '#liquid-lens' ? 1.0 : 0.0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     gl.disable(gl.SCISSOR_TEST);
