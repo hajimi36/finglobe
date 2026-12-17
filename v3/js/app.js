@@ -1102,6 +1102,7 @@
           el.style.opacity = p.toFixed(3);
           el.style.visibility = p > 0.01 ? 'visible' : 'hidden';
           el.style.pointerEvents = p > 0.5 ? 'auto' : 'none';
+          $('#right-panel').classList.toggle('subpanel-open', p > 0.01);
           if (window.GlassFX) window.GlassFX.markDirty();
         },
       }),

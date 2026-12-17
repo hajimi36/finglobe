@@ -20,7 +20,7 @@
 window.GlassFX = (() => {
   // 参与实时折射的玻璃表面（与 index.html 中 .glass 面板一一对应；.glass-plain 弹层与 .glass-sub 子层除外）
   const SURFACES = ['#topbar', '#left-panel', '#right-panel', '#dock', '#drawer', '#legend',
-    '#left-handle', '#right-handle', '#bottom-handle', '#agency-flyout', '#rp-subpanel'];
+    '#left-handle', '#right-handle', '#bottom-handle', '#agency-flyout'];
   const DPR_CAP = 1.5;   // 叠加层像素比上限（性能）
   const SNAP_S = 1.5;    // 地图快照分辨率倍数（清晰度 vs 显存）
 
@@ -78,7 +78,8 @@ void main() {
   /* 边缘透镜：靠近面板边缘采样略向内折，形成玻璃厚度/放大感 */
   vec2 center = uRect.xy + uRect.zw * 0.5;
   vec2 e = (screen - center) / (uRect.zw * 0.5);
-  float edgeF = smoothstep(0.55, 1.0, max(abs(e.x), abs(e.y)));
+  /* 圆角 SDF 边缘折射：参考 xiaofangstudio/liquid-glass-web（shuding/liquid-glass）的 roundedRectSDF 边缘镜头 */
+  float edgeF = 1.0 - smoothstep(0.0, max(8.0, min(halfSize.x, halfSize.y) * 0.55), -sd);
   disp += -e * 7.0 * edgeF;
 
   /* 轻微色散：R/B 通道位移幅度略不同 */

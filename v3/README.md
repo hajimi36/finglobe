@@ -1,6 +1,6 @@
 # 财讯地球 FinGlobe · 全球官方来源与机构动态
 
-> 3 版预览：在 1 版 FinGlobe 的数据、地图和交互之上，套用 2 版「纯CSS液态玻璃」的透光、backdrop blur 与多层边缘高光，整体 UI 改为浅色主题；2 版原样页面仍保留在 `/v2/`，1 版备份在本地 `v1-finglobe` 分支。
+> 3 版预览：保留 1 版 FinGlobe 的深色底子，但把原来的黑灰玻璃提亮为灰蓝玻璃；叠加 2 版「纯CSS液态玻璃」的多层边缘高光，GlassFX 的圆角 SDF 边缘折射参考 `xiaofangstudio/liquid-glass-web`（Shu Ding 的 roundedRectSDF 思路）。为避免整块面板 `backdrop-filter` 造成拖动卡顿，没有采用逐像素 SVG 滤镜。右侧栏只保留外层一层玻璃，子栏作为同一块玻璃上的内容切换；2 版原样页面仍保留在 `/v2/`，1 版备份在本地 `v1-finglobe` 分支。
 
 面向经济、金融、会计专业学生的**世界地图官方来源与机构发布导航工具**。
 
