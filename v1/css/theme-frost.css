@@ -83,6 +83,21 @@ body { font-size: 14px; line-height: 1.55; color: var(--text); }
 .release-kicker time { font-size: 11px; color: #6B7F96; }
 .release-source { font-size: 11.5px; color: #3E526A; }
 .report-link { border-color: rgba(14, 26, 43, .14); color: #33475F; }
+/* 顶栏右侧「官方来源」恢复可见按钮边框：提示这是可点击入口 */
+#topbar .report-link {
+  border: 1px solid rgba(47, 107, 255, .30) !important;
+  background: rgba(47, 107, 255, .08) !important;
+  color: #1D4ED8 !important;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .50) !important;
+  transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+#topbar .report-link:hover {
+  border-color: #2F6BFF !important;
+  background: #2F6BFF !important;
+  color: #fff !important;
+}
+#topbar .report-link:focus-visible { outline: 2px solid #2F6BFF; outline-offset: 2px; }
 .glass-scroll::-webkit-scrollbar-thumb { background: rgba(14, 26, 43, .18); }
 
 /* 浅色玻璃上的分类标签 / 底注 / 返回按钮 */
