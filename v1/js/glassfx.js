@@ -131,6 +131,9 @@ void main() {
     for (const sel of SURFACES) {
       const el = document.querySelector(sel);
       if (!el || hotLayers.has(el)) continue;
+      // 只给 .glass 面板插入热点反射层：非 .glass 的自定义面板（如 #legend）没有定位上下文，
+      // 插入带 width/height 属性的 canvas 会把容器撑大，并在重绘反馈循环中无限增长成巨大白色遮挡。
+      if (!el.classList.contains('glass')) continue;
       const c = document.createElement('canvas');
       c.className = 'glass-hot-canvas';
       c.setAttribute('aria-hidden', 'true');
