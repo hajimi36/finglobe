@@ -165,8 +165,9 @@ void main() {
       ctx.lineWidth = 1.35;
       ctx.stroke();
     }
-    // 实心点 + 白色描边
-    ctx.globalAlpha = alpha;
+    // 实心点 + 白色描边：canvas 自身 opacity 为 .6，这里按 0.4/0.6 折算，使热点中心实际不透明度为 0.4；
+    // 光晕/热度环保持原透明度（仅受 canvas .6 影响）不变。
+    ctx.globalAlpha = alpha * (0.4 / 0.6);
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.lineWidth = 1.15;
