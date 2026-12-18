@@ -2445,10 +2445,31 @@
   buildTop(); buildSearch(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome(); bindReleaseTranslation();
   refreshFavoritesUI(); renderCompare();
   setupMotion();
+  /* 第二段加载动画：等所有热点节点完成入场动画、玻璃折射/热点反射层至少绘制一帧后再淡出遮罩 */
+  function revealAfterHotspots() {
+    const finish = () => document.documentElement.classList.add('boot-done');
+    const dots = [...document.querySelectorAll('g.node .node-dot, g.node .node-halo')];
+    if (!dots.length) { requestAnimationFrame(() => requestAnimationFrame(finish)); return; }
+    const playAnim = new Promise(resolve => {
+      if (typeof dots[0].getAnimations !== 'function') { setTimeout(resolve, 1700); return; }
+      const anims = [];
+      dots.forEach(el => { el.getAnimations().forEach(a => anims.push(a)); });
+      if (!anims.length) { resolve(); return; }
+      Promise.all(anims.map(a => a.finished.catch(() => {}))).then(resolve);
+    });
+    // 兜底超时，避免异常动画让加载遮罩长期停留
+    const failSafe = new Promise(resolve => setTimeout(resolve, 2600));
+    Promise.race([playAnim, failSafe]).then(() => {
+      if (window.GlassFX) { try { window.GlassFX.markDirty(); } catch (_) {} }
+      // 等玻璃折射 + 热点光晕反射层完成下一帧绘制后再显露页面
+      requestAnimationFrame(() => requestAnimationFrame(finish));
+    });
+  }
+
   window.MapView.init({ onSelect: selectEntity })
     .then(() => {
       update();
-      document.documentElement.classList.add('boot-done'); // 主页面就绪，淡出加载遮罩
+      revealAfterHotspots();
       if (initialHashView.hasCountry) window.MapView.flyTo(state.selected);
     })
     .catch(err => {
