@@ -1,0 +1,23 @@
+﻿/* ============================================================
+ * FinGlobe · GlassFX visibility
+ * 让面板的实时折射真正透出来，同时把文字对比度保持在可读范围。
+ * - normal 面板：玻璃有效不透明度约 .9 → .7 左右
+ * - strong 面板：约 .95 → .88 左右
+ * - 静态 sheen 略加强；鼠标跟随高光仍由 glass.js 控制
+ * ============================================================ */
+:root {
+  --glass-fill: rgba(249, 252, 255, .62);
+  --glass-fill-strong: rgba(252, 254, 255, .78);
+}
+.glass-refract {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .46), rgba(255, 255, 255, .10) 42%, rgba(255, 255, 255, .28)),
+    var(--glass-fill) !important;
+}
+.glass-strong > .glass-refract {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .38), rgba(255, 255, 255, .08) 42%, rgba(255, 255, 255, .22)),
+    var(--glass-fill-strong) !important;
+}
+.glass::after { opacity: .68; }
+

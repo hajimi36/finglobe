@@ -59,6 +59,7 @@ window.MapView = (() => {
   let sourceIsos = new Set();
   let coastline = null;
   let coastlineD = '';
+  let graticuleD = '';
   let selected = 'global';
   let curT = d3.zoomIdentity;
   let onSelect = () => {};
@@ -329,7 +330,8 @@ window.MapView = (() => {
 
     gMap = svg.append('g').attr('class', 'gmap');
     const graticule = d3.geoGraticule().step([5, 5])();
-    gMap.append('path').attr('class', 'graticule').attr('d', path(graticule));
+    graticuleD = path(graticule);
+    gMap.append('path').attr('class', 'graticule').attr('d', graticuleD);
 
     gLand = gMap.append('g').attr('class', 'land');
     gLand.selectAll('path').data(features).join('path')
@@ -463,32 +465,45 @@ window.MapView = (() => {
   }
 
   function drawBaseSnapshot(ctx, w, h) {
-    ctx.fillStyle = '#F4F6F8';
+    // Read the same theme tokens the live map uses. The old snapshot hard-coded
+    // #F4F6F8 for the ocean, so after the ocean was deepened the map under glass
+    // showed a different colour than the uncovered map.
+    const rootCS = getComputedStyle(document.documentElement);
+    const token = (name, fallback) => rootCS.getPropertyValue(name).trim() || fallback;
+    const ocean = token('--map-ocean', '#F4F6F8');
+    const land = token('--map-land', '#FFFFFF');
+    const coastColor = token('--map-coast', '#E4E8ED');
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = ocean;
     ctx.fillRect(0, 0, w, h);
+
+    // Graticule is part of the real map (below land) but was missing from the
+    // snapshot, which made the glass look like a flat colour field.
+    if (graticuleD) {
+      ctx.strokeStyle = 'rgba(34, 60, 86, .10)';
+      ctx.lineWidth = 0.28;
+      ctx.stroke(new Path2D(graticuleD));
+    }
+
     for (const d of features) {
       if (!d._d) continue;
       const p = d._p2d || (d._p2d = new Path2D(d._d));
-      ctx.fillStyle = '#FFFFFF';
+      ctx.fillStyle = land;
       ctx.fill(p);
     }
     if (coastlineD) {
       const coast = new Path2D(coastlineD);
       ctx.lineWidth = 1;
-      ctx.strokeStyle = '#E4E8ED';
+      ctx.strokeStyle = coastColor;
       ctx.stroke(coast);
     }
-    for (const n of mapNodes) {
-      const p = projectedNodePoint(n);
-      if (!p) continue;
-      ctx.beginPath();
-      ctx.arc(p[0], p[1], n.r * 2.35, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(47,107,255,.12)';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(p[0], p[1], n.r, 0, Math.PI * 2);
-      ctx.fillStyle = '#2F6BFF';
-      ctx.fill();
-    }
+
+    // NOTE: mapNodes (city hotspots + country markers) are deliberately NOT
+    // drawn into this base-map snapshot. They are screen-space, fixed-size,
+    // animated UI markers; baking them into the zoom-scaled background texture
+    // made quiet nodes look like blue hotspots and made marker sizes change
+    // with map zoom under the glass. They stay fully visible outside glass.
   }
 
   function positionNodes(t) {

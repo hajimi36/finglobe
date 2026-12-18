@@ -51,7 +51,7 @@ vec2 wave(vec2 s) {
   float w2 = fbm(s / 120.0 + vec2(41.3, 12.9));
   float w3 = fbm(s / 34.0 + vec2(1.7, 5.2));
   float w4 = fbm(s / 34.0 + vec2(23.9, 8.4));
-  return (vec2(w1, w2) - 0.5) * 26.0 + (vec2(w3, w4) - 0.5) * 9.0;
+  return (vec2(w1, w2) - 0.5) * 46.0 + (vec2(w3, w4) - 0.5) * 14.0;
 }
 
 /* 屏幕坐标（已含位移）→ 反算 d3 zoom → 采样基础地图快照；越界 clamp 到边缘（海洋色） */
@@ -79,13 +79,13 @@ void main() {
   vec2 center = uRect.xy + uRect.zw * 0.5;
   vec2 e = (screen - center) / (uRect.zw * 0.5);
   float edgeF = smoothstep(0.55, 1.0, max(abs(e.x), abs(e.y)));
-  disp += -e * 7.0 * edgeF;
+  disp += -e * 13.0 * edgeF;
 
   /* 轻微色散：R/B 通道位移幅度略不同 */
   vec3 col;
-  col.r = sampleMap(screen + disp * 0.955).r;
+  col.r = sampleMap(screen + disp * 0.94).r;
   col.g = sampleMap(screen + disp).g;
-  col.b = sampleMap(screen + disp * 1.045).b;
+  col.b = sampleMap(screen + disp * 1.06).b;
 
   float a = edgeA * uAlpha;
   gl_FragColor = vec4(col * a, a); // 预乘 alpha
