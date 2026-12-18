@@ -2459,7 +2459,10 @@
 
   /* ---------- 启动 ---------- */
 
-  if (setupMobileGate()) return; // 手机端只显示不适配提示，不初始化主应用
+  if (setupMobileGate()) {
+    document.documentElement.classList.add('boot-done'); // 手机端直接显示提示页，收起加载遮罩
+    return;
+  }
   const initialHashView = applyHashView();
   applyFavoritesToQuery();
   buildTop(); buildSearch(); buildLeft(); buildLegend(); buildCapitalCard(); buildDock(); buildDrawer(); bindChrome(); bindReleaseTranslation();
@@ -2468,10 +2471,12 @@
   window.MapView.init({ onSelect: selectEntity })
     .then(() => {
       update();
+      document.documentElement.classList.add('boot-done'); // 主页面就绪，淡出加载遮罩
       if (initialHashView.hasCountry) window.MapView.flyTo(state.selected);
     })
     .catch(err => {
       console.error(err);
+      document.documentElement.classList.add('boot-done');
       const el = $('#fatal');
       el.hidden = false;
       el.innerHTML = '地图数据加载失败。<br>请通过本地服务器打开页面（运行 serve.ps1 后访问 http://localhost:8099/），不要直接双击 index.html。';

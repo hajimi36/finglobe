@@ -22,4 +22,8 @@
       }, 5000);
     }
   } catch (_) {}
+  // 加载遮罩兜底：任何异常/超时都不让遮罩永久挡住页面
+  setTimeout(function () {
+    try { document.documentElement.classList.add('boot-done'); } catch (_) {}
+  }, 9000);
 })();
