@@ -1,0 +1,61 @@
+/* ============================================================
+ * FinGlobe · Liquid Tab Indicator（可复用的小引擎样式）
+ *  - 独立背景层：位置 / 宽高 / 拉伸由 liquid-tabs.js 的左右双边缘弹簧驱动
+ *  - 不缩放文字、不移动按钮、不改变点击区域
+ *  - 兼容现有 .tab-shell 上的旧 .tab-ink（隐藏旧指示层）
+ * ============================================================ */
+
+.fg-liquid-tabs { position: relative; isolation: isolate; }
+.fg-liquid-tabs > button,
+.fg-liquid-tabs > a,
+.fg-liquid-tabs > [role="tab"] { position: relative; z-index: 1; }
+
+/* 旧版的固定宽度指示层由新引擎接管 */
+.fg-liquid-tabs > .tab-ink { display: none !important; }
+
+.fg-liquid-ink {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 0;
+  display: block;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(135deg, #5C99FF, #3F7EF2);
+  box-shadow: 0 2px 10px rgba(76, 141, 255, .40), inset 0 1px 0 rgba(255, 255, 255, .38);
+  transform: translate3d(0, 0, 0);
+  will-change: transform, width;
+  transition: opacity 140ms ease-out;
+}
+
+/* 可选：给需要更多玻璃感的分组加上 data-fg-liquid-style="glass" */
+.fg-liquid-tabs[data-fg-liquid-style="glass"] > .fg-liquid-ink {
+  background: linear-gradient(135deg, rgba(92, 163, 255, .96), rgba(47, 107, 255, .92));
+  box-shadow: 0 3px 14px rgba(47, 107, 255, .36), inset 0 1px 0 rgba(255, 255, 255, .48);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg-liquid-ink { transition: opacity 80ms linear; }
+}
+
+/* ---------- 发布卡筛选胶囊：选中底色交给液态指示层 ---------- */
+#capital-card .cc-chips.fg-liquid-tabs > .cc-chip.active {
+  color: #fff !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#capital-card .cc-chips.fg-liquid-tabs > .fg-liquid-ink {
+  border-radius: 7px;
+  box-shadow: 0 3px 9px rgba(47, 107, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .34);
+}
+
+/* ---------- 底部栏市场入口：选中底色交给液态指示层 ---------- */
+#market-entries.fg-liquid-tabs > .dock-entry.active {
+  color: #fff !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}

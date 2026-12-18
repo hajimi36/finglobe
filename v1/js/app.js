@@ -780,19 +780,19 @@
       <div class="cc-metric-note" id="cc-metric-note"></div>
       <div class="cc-filter">
         <span class="cc-filter-label">时间窗口</span>
-        <div class="cc-chips" role="group" aria-label="按发布时间窗口筛选">
+        <div class="cc-chips" role="group" aria-label="按发布时间窗口筛选" data-liquid-tabs>
           ${QUERY.WINDOWS.map(o => `<button type="button" class="cc-chip" data-query="window" data-value="${o.value}" aria-pressed="false">${o.label}</button>`).join('')}
         </div>
       </div>
       <div class="cc-filter">
         <span class="cc-filter-label">发布类型</span>
-        <div class="cc-chips" role="group" aria-label="按发布类型筛选">
+        <div class="cc-chips" role="group" aria-label="按发布类型筛选" data-liquid-tabs>
           ${QUERY.KINDS.map(o => `<button type="button" class="cc-chip" data-query="kind" data-value="${o.value}" aria-pressed="false">${o.label}</button>`).join('')}
         </div>
       </div>
       <div class="cc-filter">
         <span class="cc-filter-label">机构类型</span>
-        <div class="cc-chips" role="group" aria-label="按机构类型筛选">
+        <div class="cc-chips" role="group" aria-label="按机构类型筛选" data-liquid-tabs>
           ${QUERY.SOURCE_TYPES.map(o => `<button type="button" class="cc-chip" data-query="sourceType" data-value="${o.value}" aria-pressed="false">${o.label}</button>`).join('')}
         </div>
       </div>
