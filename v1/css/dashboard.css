@@ -228,8 +228,8 @@ html.glass-fx-off #glass-fx { display: none; }
 .glass > canvas.glass-hot-canvas {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   width: 100%; height: 100%; border-radius: inherit;
-  /* 热点反射在玻璃内适度变淡：保留可见的折射光斑，同时不压过面板文字 */
-  opacity: .6;
+  /* 进入 UI 玻璃下方后，热点与光晕整体不透明度为 0.2（光晕峰值按热点的 0.8 在绘制层体现） */
+  opacity: .2;
 }
 /* 1px 斜向 rim light：左上亮、右下弱，带轻微冷暖色散 */
 .glass::before {

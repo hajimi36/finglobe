@@ -156,15 +156,20 @@ void main() {
   function drawReflectedHotspot(ctx, x, y, n) {
     const r = n.r;
     const alpha = n.active ? 1 : n.dim ? 0.42 : n.quiet ? 0.66 : 0.94;
-    // 光晕
-    ctx.globalAlpha = alpha * 0.9;
+    // 光晕：中心最亮为热点（圆点）颜色的 0.8，沿半径向外平滑变浅至透明，光晕半径不变（r*2.35）
+    const haloRgb = n.favorite ? '245, 190, 80'
+      : n.gap ? '105, 134, 181'
+      : n.quiet ? '143, 160, 180'
+      : '47, 107, 255';
+    const haloR = r * 2.35;
+    const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, haloR);
+    halo.addColorStop(0, `rgba(${haloRgb}, 0.8)`);
+    halo.addColorStop(0.45, `rgba(${haloRgb}, 0.38)`);
+    halo.addColorStop(1, `rgba(${haloRgb}, 0)`);
+    ctx.globalAlpha = alpha;
     ctx.beginPath();
-    ctx.arc(x, y, r * 2.35, 0, Math.PI * 2);
-    ctx.fillStyle = n.favorite ? 'rgba(245, 190, 80, .26)'
-      : n.gap ? 'rgba(127, 145, 170, .16)'
-      : n.quiet ? 'rgba(144, 156, 172, .16)'
-      : n.active ? 'rgba(47, 107, 255, .22)'
-      : 'rgba(47, 107, 255, .16)';
+    ctx.arc(0, 0, haloR, 0, Math.PI * 2);
+    ctx.fillStyle = halo;
     ctx.fill();
     // 社区热度细环
     if (n.heat > 0 && n.heatRingR > 0) {
@@ -175,9 +180,8 @@ void main() {
       ctx.lineWidth = 1.35;
       ctx.stroke();
     }
-    // 实心点 + 白色描边：canvas 自身 opacity 为 .6，这里按 0.3/0.6 折算，使热点中心实际不透明度为 0.3；
-    // 光晕/热度环保持原透明度（仅受 canvas .6 影响）不变。
-    ctx.globalAlpha = alpha * (0.3 / 0.6);
+    // 实心点 + 白色描边：canvas 整体 opacity 为 .2（见 dashboard.css），此处保持状态透明度即可
+    ctx.globalAlpha = alpha;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.lineWidth = 1.15;
@@ -228,7 +232,8 @@ void main() {
         const px = p0[0] - rect.left;
         const py = p0[1] - rect.top;
         if (px < -36 || py < -36 || px > rect.width + 36 || py > rect.height + 36) continue;
-        // 局部雅可比：位移场在热点范围内不均匀 → 圆点被玻璃波纹/透镜拉伸、倾斜、轻微扭曲（与旧版着色器折射观感一致）
+        // 局部形变：只取位移场雅可比的对称部分（纯拉伸/压缩，去掉旋转与剪切扭动），
+        // 再向单位矩阵收 45%，让圆点像旧版着色器那样平滑变形而不是随意扭动。
         const eps = 2;
         const jx = displacedPos(sx + eps, sy, cx, cy, hx, hy);
         const jy = displacedPos(sx, sy + eps, cx, cy, hx, hy);
@@ -236,9 +241,14 @@ void main() {
         const jb = (jx[1] - p0[1]) / eps;
         const jc = (jy[0] - p0[0]) / eps;
         const jd = (jy[1] - p0[1]) / eps;
+        const sym = (jb + jc) / 2;
+        const blend = 0.55;
+        const ta = 1 + (ja - 1) * blend;
+        const td = 1 + (jd - 1) * blend;
+        const tb = sym * blend;
         ctx.save();
         ctx.translate(px, py);
-        ctx.transform(ja, jb, jc, jd, 0, 0);
+        ctx.transform(ta, tb, tb, td, 0, 0);
         drawReflectedHotspot(ctx, 0, 0, n);
         ctx.restore();
       }
