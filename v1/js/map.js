@@ -68,6 +68,8 @@ window.MapView = (() => {
   let tipTimer = 0;
   let mapNodes = [];
   let chartDrawn = false;
+  let baseSnapCache = null;   // 静态底图离屏缓存：缩放时只需重绘热点层，避免整幅底图重画
+  let baseSnapKey = '';
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function init(callbacks) {
@@ -359,10 +361,15 @@ window.MapView = (() => {
       })
       .on('start', () => setMapMoving(true))
       .on('zoom', e => {
+        const prevK = curT.k;
         curT = e.transform;
         gMap.attr('transform', e.transform);
         positionNodes(e.transform);
-        if (window.GlassFX) window.GlassFX.markDirty();
+        if (window.GlassFX) {
+          // 缩放会改变屏幕等大节点的基准半径：合并到下一帧重建快照；纯平移只需重绘着色器
+          if (Math.abs(curT.k - prevK) > 1e-4) window.GlassFX.invalidate();
+          else window.GlassFX.markDirty();
+        }
         if (e.sourceEvent && e.sourceEvent.buttons === 1) {
           updateDragTip(e.sourceEvent.clientX, e.sourceEvent.clientY);
         }
@@ -471,45 +478,151 @@ window.MapView = (() => {
   }
 
   function drawBaseSnapshot(ctx, w, h) {
-    // Read the same theme tokens the live map uses. The old snapshot hard-coded
-    // #F4F6F8 for the ocean, so after the ocean was deepened the map under glass
-    // showed a different colour than the uncovered map.
+    // Read the same theme tokens the live map uses.
     const rootCS = getComputedStyle(document.documentElement);
     const token = (name, fallback) => rootCS.getPropertyValue(name).trim() || fallback;
     const ocean = token('--map-ocean', '#F4F6F8');
     const land = token('--map-land', '#FFFFFF');
     const coastColor = token('--map-coast', '#E4E8ED');
 
+    // 底图（海洋/经纬网/陆地/海岸线）与热点分开：底图缓存到离屏 canvas，
+    // 缩放时仅需重绘热点层，玻璃反射热点的开销很小。
+    const tr = ctx.getTransform ? ctx.getTransform() : null;
+    const px = (tr && tr.a) ? tr.a : 1;
+    const cw = Math.max(1, Math.round(w * px));
+    const ch = Math.max(1, Math.round(h * px));
+    const key = `${cw}x${ch}|${ocean}|${land}|${coastColor}`;
+    if (!baseSnapCache) baseSnapCache = document.createElement('canvas');
+    const cache = baseSnapCache;
+    if (baseSnapKey !== key) {
+      cache.width = cw;
+      cache.height = ch;
+      const bctx = cache.getContext('2d');
+      bctx.setTransform(1, 0, 0, 1, 0, 0);
+      bctx.clearRect(0, 0, cw, ch);
+      bctx.setTransform(px, 0, 0, px, 0, 0);
+      bctx.globalAlpha = 1;
+      bctx.fillStyle = ocean;
+      bctx.fillRect(0, 0, w, h);
+      if (graticuleD) {
+        bctx.strokeStyle = 'rgba(34, 60, 86, .10)';
+        bctx.lineWidth = 0.28;
+        bctx.stroke(new Path2D(graticuleD));
+      }
+      for (const d of features) {
+        if (!d._d) continue;
+        const p = d._p2d || (d._p2d = new Path2D(d._d));
+        bctx.fillStyle = land;
+        bctx.fill(p);
+      }
+      if (coastlineD) {
+        const coast = new Path2D(coastlineD);
+        bctx.lineWidth = 1;
+        bctx.strokeStyle = coastColor;
+        bctx.stroke(coast);
+      }
+      baseSnapKey = key;
+    }
+    // 缓存像素与快照目标像素一一对应，按单位矩阵直接拷贝
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
-    ctx.fillStyle = ocean;
-    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(cache, 0, 0);
+    ctx.restore();
 
-    // Graticule is part of the real map (below land) but was missing from the
-    // snapshot, which made the glass look like a flat colour field.
-    if (graticuleD) {
-      ctx.strokeStyle = 'rgba(34, 60, 86, .10)';
-      ctx.lineWidth = 0.28;
-      ctx.stroke(new Path2D(graticuleD));
-    }
+    drawHotspotsSnapshot(ctx, w, h);
+  }
 
-    for (const d of features) {
-      if (!d._d) continue;
-      const p = d._p2d || (d._p2d = new Path2D(d._d));
-      ctx.fillStyle = land;
-      ctx.fill(p);
-    }
-    if (coastlineD) {
-      const coast = new Path2D(coastlineD);
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = coastColor;
-      ctx.stroke(coast);
-    }
+  /* 把地图热点节点（城市/国家圆点、光晕、热度环、标签）以 base 地图坐标画进快照，
+     使玻璃面板能折射/反射热点而不是让热点在玻璃下消失。
+     节点在玻璃上应保持屏幕等大：快照坐标按 k=1 存储、着色器按当前 zoom 放大 k 倍，
+     所以 base 半径/线宽/字号需除以当前 k。 */
+  function drawHotspotsSnapshot(ctx, w, h) {
+    if (!mapNodes.length) return;
+    const k = Math.max(0.001, (curT && curT.k) || 1);
+    const inv = 1 / k;
+    const rootCS = getComputedStyle(document.documentElement);
+    const token = (name, fallback) => rootCS.getPropertyValue(name).trim() || fallback;
+    // canvas 只接受真实颜色值：--map-accent 是 var(--brand) 引用，需直接取 --brand
+    const accent = token('--brand', '#2F6BFF') || '#2F6BFF';
+    const ink = token('--map-ink', '#1B2A3A');
+    const hasSel = selected !== 'global' && selected !== 'intl';
+    ctx.save();
+    ctx.globalAlpha = 1;
+    ctx.lineJoin = 'round';
+    ctx.textBaseline = 'alphabetic';
+    for (const d of mapNodes) {
+      const base = projectedNodePoint(d);
+      if (!base) continue;
+      const sx = base[0] * k + curT.x;
+      const sy = base[1] * k + curT.y;
+      if (sx < -90 || sy < -90 || sx > w + 90 || sy > h + 90) continue;
+      const x = base[0], y = base[1];
+      const active = hasSel && d.target === selected;
+      const dim = hasSel && d.target !== selected;
+      const alpha = active ? 1 : dim ? 0.34 : d.quiet ? 0.55 : 1;
+      const r = Math.max(0.3, (d.r || 3.2) * inv);
 
-    // NOTE: mapNodes (city hotspots + country markers) are deliberately NOT
-    // drawn into this base-map snapshot. They are screen-space, fixed-size,
-    // animated UI markers; baking them into the zoom-scaled background texture
-    // made quiet nodes look like blue hotspots and made marker sizes change
-    // with map zoom under the glass. They stay fully visible outside glass.
+      // 光晕
+      ctx.globalAlpha = alpha;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 2.35, 0, Math.PI * 2);
+      ctx.fillStyle = d.favorite ? 'rgba(245, 190, 80, .18)'
+        : d.gap ? 'rgba(127, 145, 170, .10)'
+        : d.quiet ? 'rgba(144, 156, 172, .10)'
+        : active ? 'rgba(47, 107, 255, .18)'
+        : 'rgba(47, 107, 255, .12)';
+      ctx.fill();
+
+      // 社区热度细环
+      if (d.heat > 0 && d.heatRingR > 0) {
+        ctx.globalAlpha = alpha * (d.quiet ? 0.5 : 0.9);
+        ctx.beginPath();
+        ctx.arc(x, y, d.heatRingR * inv, 0, Math.PI * 2);
+        ctx.strokeStyle = '#EEA233';
+        ctx.lineWidth = 1.25 * inv;
+        ctx.stroke();
+        ctx.globalAlpha = alpha;
+      }
+
+      // 实心点 + 描边
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.lineWidth = (d.gap ? 1.1 : 1) * inv;
+      if (d.gap) {
+        ctx.fillStyle = '#F5F8FD';
+        ctx.fill();
+        ctx.strokeStyle = '#6986B5';
+        ctx.setLineDash([2 * inv, 2 * inv]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      } else if (d.quiet) {
+        ctx.fillStyle = '#B5BECB';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, .85)';
+        ctx.stroke();
+      } else {
+        ctx.fillStyle = accent;
+        ctx.fill();
+        ctx.strokeStyle = d.favorite ? '#FFD27A' : '#FFFFFF';
+        ctx.stroke();
+      }
+
+      // 城市标签（选中时全部显示；未选中且非 dim 时仅城市节点显示）
+      const labelAlpha = active ? 1 : (d.isCity && !dim ? 0.64 : 0);
+      if (labelAlpha > 0.01) {
+        ctx.globalAlpha = alpha * labelAlpha;
+        const lx = x + (r + (d.heat > 0 ? 15 : 7) * inv);
+        const ly = y + 4 * inv;
+        ctx.font = `600 ${(10.5 * inv).toFixed(2)}px Inter, "Microsoft YaHei UI", "Noto Sans SC", sans-serif`;
+        ctx.lineWidth = 3 * inv;
+        ctx.strokeStyle = 'rgba(255, 255, 255, .94)';
+        ctx.strokeText(d.name, lx, ly);
+        ctx.fillStyle = ink;
+        ctx.fillText(d.name, lx, ly);
+      }
+    }
+    ctx.restore();
   }
 
   function positionNodes(t) {

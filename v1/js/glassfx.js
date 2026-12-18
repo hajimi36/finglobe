@@ -162,9 +162,9 @@ void main() {
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
 
-  /* 重建基础地图快照（仅在地图样式/选中/悬停/尺寸变化时调用，不随平移缩放重建）并上传纹理 */
-  function rebuild() {
-    if (!enabled || !state) return;
+  /* 重建基础地图快照并上传纹理（不触发重绘；由 rebuild / 下一帧 draw 调用） */
+  let snapDirty = false;
+  function doRebuild() {
     W = window.innerWidth; H = window.innerHeight;
     snapW = Math.max(1, Math.round(W * SNAP_S));
     snapH = Math.max(1, Math.round(H * SNAP_S));
@@ -179,12 +179,26 @@ void main() {
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, snap);
+  }
+
+  /* 立即重建快照（地图样式/选中/数据源变化时调用） */
+  function rebuild() {
+    if (!enabled || !state) return;
+    doRebuild();
+    markDirty();
+  }
+
+  /* 合并到下一帧 rAF 内重建快照（缩放等高频变化时用，避免一帧内多次重绘/上传） */
+  function invalidate() {
+    if (!enabled || !state) return;
+    snapDirty = true;
     markDirty();
   }
 
   function draw() {
     raf = 0;
     if (!enabled || !state || !gl || gl.isContextLost()) return;
+    if (snapDirty) { snapDirty = false; doRebuild(); }
     const t0 = performance.now();
     if (!W) resize();
     const dpr = canvas.width / Math.max(1, W);
@@ -264,5 +278,5 @@ void main() {
 
   function isOn() { return enabled; }
 
-  return { attach, rebuild, markDirty, resize, stats, isOn };
+  return { attach, rebuild, invalidate, markDirty, resize, stats, isOn };
 })();
