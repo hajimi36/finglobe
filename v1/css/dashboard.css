@@ -216,7 +216,8 @@ html.glass-fx-off #glass-fx { display: none; }
 /* 环境光 + 鼠标跟随的镜面高光（位置由 --mx/--my 驱动，glass.js 更新） */
 .glass::after {
   content: "";
-  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
+  /* 光晕只留在内容下方，不覆盖按钮与文字 */
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
   background:
     linear-gradient(45deg, rgba(255, 255, 255, .13) 0%, transparent 22%, transparent 78%, rgba(255, 255, 255, .11) 100%),
     radial-gradient(260px circle at var(--mx, 26%) var(--my, -8%),
