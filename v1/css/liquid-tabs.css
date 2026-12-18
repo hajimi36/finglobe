@@ -59,3 +59,25 @@
   background: transparent !important;
   box-shadow: none !important;
 }
+
+/* ---------- 左栏国家/地区切换：行本身作为液态指示层的直接子项 ---------- */
+.fg-liquid-tabs > [data-liquid-item] { position: relative; z-index: 1; }
+#entity-list.fg-liquid-tabs > .entity-row.active {
+  color: #fff !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#entity-list.fg-liquid-tabs > .entity-row.active .er-name,
+#entity-list.fg-liquid-tabs > .entity-row.active .er-cnt,
+#entity-list.fg-liquid-tabs > .entity-row.active .er-right b {
+  color: #fff !important;
+}
+
+/* ---------- 官方来源页筛选胶囊：aria-pressed 选中态交给液态指示层 ---------- */
+.sources-page .src-chips.fg-liquid-tabs > .src-chip[aria-pressed="true"] {
+  color: #fff !important;
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}

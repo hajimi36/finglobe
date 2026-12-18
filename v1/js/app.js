@@ -687,7 +687,7 @@
   function buildLeft() {
     const collator = new Intl.Collator('zh-Hans-CN');
     const globalCount = displaySourcesFor('global').length;
-    let html = `<li class="entity-row global-row glass-sub gh${state.selected === 'global' ? ' active' : ''}"
+    let html = `<li data-liquid-item class="entity-row global-row glass-sub gh${state.selected === 'global' ? ' active' : ''}"
       data-place="global" tabindex="0" role="button" aria-label="查看全球官方来源，共 ${globalCount} 个">
       <span class="fav-spacer" aria-hidden="true"></span>
       <span class="er-name">全球</span>
@@ -696,7 +696,7 @@
     const intl = COUNTRY_MAP.get('intl');
     if (intl) {
       const intlCount = displaySourcesFor('intl').length;
-      html += `<li class="entity-row country-row intl-row glass-sub gh" data-place="intl"
+      html += `<li data-liquid-item class="entity-row country-row intl-row glass-sub gh" data-place="intl"
         tabindex="0" role="button" aria-label="查看国际组织政府机构，共 ${intlCount} 家">
         <button type="button" class="fav-btn gh" data-fav-place="intl" aria-pressed="false" aria-label="关注国际组织">☆</button>
         <span class="er-name">国际组织</span>
@@ -712,7 +712,7 @@
     });
     html += rows.map(g => {
       const n = displaySourcesFor(g.key).length;
-      return `<li class="entity-row country-row glass-sub gh" data-place="${g.key}"
+      return `<li data-liquid-item class="entity-row country-row glass-sub gh" data-place="${g.key}"
       tabindex="0" role="button" aria-label="查看${g.name}的政府机构，共 ${n} 家">
       <button type="button" class="fav-btn gh" data-fav-place="${esc(g.key)}" aria-pressed="false" aria-label="关注${esc(g.name)}">☆</button>
       <span class="er-name">${g.name}</span>

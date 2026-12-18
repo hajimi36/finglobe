@@ -45,6 +45,7 @@
   function isActive(el) {
     return !!(el && (el.classList.contains(ACTIVE_CLASS) ||
       el.getAttribute('aria-selected') === 'true' ||
+      el.getAttribute('aria-pressed') === 'true' ||
       el.getAttribute('aria-current') === 'page'));
   }
   function activeItem(items) {
@@ -79,6 +80,23 @@
       if (ir.x + ir.w > maxX) maxX = ir.x + ir.w;
     }
     if (!Number.isFinite(minX) || !Number.isFinite(maxX) || maxX - minX < 2) return null;
+    if (group.axis === 'y') {
+      var minY = Infinity, maxY = -Infinity;
+      for (var j = 0; j < items.length; j++) {
+        var yr = rectFor(container, items[j]);
+        if (!yr.h) continue;
+        if (yr.y < minY) minY = yr.y;
+        if (yr.y + yr.h > maxY) maxY = yr.y + yr.h;
+      }
+      if (!Number.isFinite(minY) || !Number.isFinite(maxY) || maxY - minY < 2) return null;
+      return {
+        active: active,
+        x: r.x, y: r.y, w: r.w, h: r.h,
+        targetL: r.y, targetR: r.y + r.h,
+        minX: minY, maxX: maxY,
+        crossX: r.x, crossW: r.w,
+      };
+    }
     return {
       active: active,
       x: r.x, y: r.y, w: r.w, h: r.h,
@@ -94,8 +112,14 @@
     var l = Math.min(maxX, Math.max(minX, group.L.x));
     var r = Math.min(maxX, Math.max(minX, group.R.x));
     if (r < l) { var t = l; l = r; r = t; }
-    i.style.transform = 'translate3d(' + l.toFixed(2) + 'px,0,0)';
-    i.style.width = Math.max(0, r - l).toFixed(2) + 'px';
+    if (group.axis === 'y') {
+      i.style.transform = 'translate3d(' + (group.crossX || 0).toFixed(2) + 'px,' + l.toFixed(2) + 'px,0)';
+      i.style.width = Math.max(0, group.crossW || 0).toFixed(2) + 'px';
+      i.style.height = Math.max(0, r - l).toFixed(2) + 'px';
+    } else {
+      i.style.transform = 'translate3d(' + l.toFixed(2) + 'px,0,0)';
+      i.style.width = Math.max(0, r - l).toFixed(2) + 'px';
+    }
   }
   function snap(group) {
     group.L.x = group.targetL; group.L.v = 0;
@@ -176,9 +200,22 @@
     if (!geom) { hide(group); return; }
 
     group.indicator.style.opacity = '1';
-    group.indicator.style.top = geom.y.toFixed(2) + 'px';
-    group.indicator.style.height = geom.h.toFixed(2) + 'px';
+    var prevCrossX = group.crossX;
+    var prevCrossW = group.crossW;
+    if (group.axis === 'y') {
+      group.crossX = geom.crossX;
+      group.crossW = geom.crossW;
+      group.indicator.style.top = '0px';
+      group.indicator.style.left = '0px';
+    } else {
+      group.indicator.style.top = geom.y.toFixed(2) + 'px';
+      group.indicator.style.height = geom.h.toFixed(2) + 'px';
+    }
     group.bounds = { minX: geom.minX, maxX: geom.maxX };
+    var crossChanged = group.axis === 'y' && (
+      Math.abs(prevCrossX - group.crossX) > 0.25 ||
+      Math.abs(prevCrossW - group.crossW) > 0.25
+    );
 
     var activeChanged = group.active !== geom.active;
     var targetChanged = Math.abs(group.targetL - geom.targetL) > 0.45 ||
@@ -203,6 +240,7 @@
       if (reduced() || !group.animating) snap(group);
       // 若动画正在跑（例如刚点到另一个标签时发生 resize），继续用新目标收拢。
     }
+    if (crossChanged && !group.animating) snap(group);
   }
 
   function init(container, options) {
@@ -221,9 +259,11 @@
 
     var group = {
       container: container, indicator: indicator, options: options || {},
+      axis: container.getAttribute('data-liquid-axis') === 'y' ? 'y' : 'x',
       items: [], active: null, initialized: false, destroyed: false,
       L: { x: 0, v: 0 }, R: { x: 0, v: 0 },
       targetL: 0, targetR: 0, bounds: null,
+      crossX: 0, crossW: 0,
       cfgL: MID, cfgR: MID, animating: false, lastT: 0, raf: 0,
       ro: null, mo: null, rescan: null,
     };
@@ -248,12 +288,16 @@
       });
       group.mo.observe(container, {
         subtree: true, childList: true, attributes: true,
-        attributeFilter: ['class', 'aria-selected', 'aria-current'],
+        attributeFilter: ['class', 'aria-selected', 'aria-current', 'aria-pressed'],
       });
     } catch (_) {}
 
     // 初始同步一次（若字体稍后加载/容器由隐藏变可见，ResizeObserver 会再触发）。
     sync(group);
+    requestAnimationFrame(function () {
+      group.initialized = false;
+      sync(group);
+    });
     // 字体加载完后再校准一次，避免 fallback 字体宽度残留。
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(function () { schedule(group); });
