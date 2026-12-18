@@ -21,8 +21,15 @@ window.GlassFX = (() => {
   // 参与实时折射的玻璃表面（与 index.html 中 .glass 面板一一对应；.glass-plain 弹层与 .glass-sub 子层除外）
   const SURFACES = ['#topbar', '#left-panel', '#right-panel', '#capital-card', '#dock', '#drawer', '#legend',
     '#left-handle', '#right-handle', '#bottom-handle', '#agency-flyout'];
-  const DPR_CAP = 1.5;   // 叠加层像素比上限（性能）
-  const SNAP_S = 1.5;    // 地图快照分辨率倍数（清晰度 vs 显存）
+  // 按设备性能自适应：低配降低 DPR 与快照分辨率，并化简波纹噪声
+  const PERF = (() => {
+    const cores = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) || 4;
+    const mem = (typeof navigator !== 'undefined' && navigator.deviceMemory) || 4;
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduced || cores <= 2 || mem <= 2) return { tier: 'low', dprCap: 1.0, snapScale: 1.0, simplify: true };
+    if (cores <= 4 || mem <= 4) return { tier: 'mid', dprCap: 1.2, snapScale: 1.2, simplify: true };
+    return { tier: 'high', dprCap: 1.5, snapScale: 1.5, simplify: false };
+  })();
 
   const VERT = 'attribute vec2 aPos; void main(){ gl_Position = vec4(aPos, 0.0, 1.0); }';
   const FRAG = `
@@ -35,6 +42,7 @@ uniform vec4 uRadii;    // 面板四角圆角（CSS px，顺序：左上、右�
 uniform vec3 uView;     // d3 zoom 变换：translate x, translate y, scale k
 uniform float uDpr;
 uniform float uAlpha;   // 面板当前透明度
+uniform float uSimplify; // 1 = 低性能设备：化简波纹噪声
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p) {
@@ -47,6 +55,14 @@ float fbm(vec2 p) { return 0.58 * noise(p) + 0.28 * noise(p * 2.03 + 17.0) + 0.1
 
 /* 玻璃表面位移场（固定于面板/屏幕，单位 CSS px）：大波 + 细波，非动画、无 blur */
 vec2 wave(vec2 s) {
+  if (uSimplify > 0.5) {
+    // 低性能：单层噪声替代 3 层 fbm，噪声采样次数降到约 1/6，保留大波 + 一层细波
+    float w1 = noise(s / 120.0 + vec2(3.1, 7.7));
+    float w2 = noise(s / 120.0 + vec2(41.3, 12.9));
+    float w3 = noise(s / 42.0 + vec2(1.7, 5.2));
+    float w4 = noise(s / 42.0 + vec2(23.9, 8.4));
+    return (vec2(w1, w2) - 0.5) * 40.0 + (vec2(w3, w4) - 0.5) * 10.0;
+  }
   float w1 = fbm(s / 120.0 + vec2(3.1, 7.7));
   float w2 = fbm(s / 120.0 + vec2(41.3, 12.9));
   float w3 = fbm(s / 34.0 + vec2(1.7, 5.2));
@@ -118,6 +134,13 @@ void main() {
   }
   /* 与片元着色器 wave() 完全一致的位移场（CSS px） */
   function waveDisp(sx, sy) {
+    if (PERF.simplify) {
+      const w1 = noise2(sx / 120 + 3.1, sy / 120 + 7.7);
+      const w2 = noise2(sx / 120 + 41.3, sy / 120 + 12.9);
+      const w3 = noise2(sx / 42 + 1.7, sy / 42 + 5.2);
+      const w4 = noise2(sx / 42 + 23.9, sy / 42 + 8.4);
+      return [(w1 - 0.5) * 40 + (w3 - 0.5) * 10, (w2 - 0.5) * 40 + (w4 - 0.5) * 10];
+    }
     const w1 = fbm2(sx / 120 + 3.1, sy / 120 + 7.7);
     const w2 = fbm2(sx / 120 + 41.3, sy / 120 + 12.9);
     const w3 = fbm2(sx / 34 + 1.7, sy / 34 + 5.2);
@@ -172,38 +195,12 @@ void main() {
     ctx.arc(0, 0, haloR, 0, Math.PI * 2);
     ctx.fillStyle = halo;
     ctx.fill();
-    // 社区热度细环
-    if (n.heat > 0 && n.heatRingR > 0) {
-      ctx.globalAlpha = alpha * (n.quiet ? 0.65 : 1);
-      ctx.beginPath();
-      ctx.arc(x, y, n.heatRingR, 0, Math.PI * 2);
-      ctx.strokeStyle = '#EEA233';
-      ctx.lineWidth = 1.35;
-      ctx.stroke();
-    }
-    // 实心点 + 白色描边：canvas 整体 opacity 为 .2（见 dashboard.css），此处保持状态透明度即可
-    ctx.globalAlpha = alpha;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.lineWidth = 1.15;
-    if (n.gap) {
-      ctx.fillStyle = '#F5F8FD'; ctx.fill();
-      ctx.strokeStyle = '#6986B5';
-      ctx.setLineDash([2.2, 2.2]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    } else if (n.quiet) {
-      ctx.fillStyle = '#8FA0B4'; ctx.fill();
-      ctx.strokeStyle = 'rgba(255, 255, 255, .95)'; ctx.stroke();
-    } else {
-      ctx.fillStyle = '#2F6BFF'; ctx.fill();
-      ctx.strokeStyle = n.favorite ? '#FFD27A' : 'rgba(255, 255, 255, .95)'; ctx.stroke();
-    }
+    // 热点圆点与热度环不在 UI 下方绘制：只保留光晕的折射扭曲，避免与底层快照形成重影
   }
   function drawHotReflections(view) {
     if (!state || !state.getHotspots) return;
     const nodes = state.getHotspots();
-    const hotDpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
+    const hotDpr = Math.min(window.devicePixelRatio || 1, PERF.dprCap);
     for (const [el, cnv] of hotLayers) {
       const cs = getComputedStyle(el);
       if (cs.visibility === 'hidden' || cs.display === 'none') continue;
@@ -243,7 +240,7 @@ void main() {
         const jc = (jy[0] - p0[0]) / eps;
         const jd = (jy[1] - p0[1]) / eps;
         const sym = (jb + jc) / 2;
-        const blend = 0.55;
+        const blend = 0.42; // 比之前更柔和：略微减少光晕的晃动/扭曲幅度
         const ta = 1 + (ja - 1) * blend;
         const td = 1 + (jd - 1) * blend;
         const tb = sym * blend;
@@ -281,7 +278,7 @@ void main() {
       return false;
     }
     gl.useProgram(prog);
-    ['uMap', 'uCanvas', 'uBase', 'uRect', 'uRadii', 'uView', 'uDpr', 'uAlpha'].forEach(n => {
+    ['uMap', 'uCanvas', 'uBase', 'uRect', 'uRadii', 'uView', 'uDpr', 'uAlpha', 'uSimplify'].forEach(n => {
       uni[n] = gl.getUniformLocation(prog, n);
     });
     buf = gl.createBuffer();
@@ -314,7 +311,7 @@ void main() {
   function resize() {
     W = window.innerWidth;
     H = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
+    const dpr = Math.min(window.devicePixelRatio || 1, PERF.dprCap);
     canvas.width = Math.max(1, Math.round(W * dpr));
     canvas.height = Math.max(1, Math.round(H * dpr));
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -327,8 +324,8 @@ void main() {
     const rect = state.getBaseRect ? state.getBaseRect() : null;
     snapRect = rect || { x0: 0, y0: 0, w: W, h: H };
     if (!(snapRect.w > 1) || !(snapRect.h > 1)) snapRect = { x0: 0, y0: 0, w: W, h: H };
-    snapW = Math.max(1, Math.round(snapRect.w * SNAP_S));
-    snapH = Math.max(1, Math.round(snapRect.h * SNAP_S));
+    snapW = Math.max(1, Math.round(snapRect.w * PERF.snapScale));
+    snapH = Math.max(1, Math.round(snapRect.h * PERF.snapScale));
     if (!snap) { snap = document.createElement('canvas'); snapCtx = snap.getContext('2d'); }
     if (snap.width !== snapW || snap.height !== snapH) { snap.width = snapW; snap.height = snapH; }
     snapCtx.setTransform(1, 0, 0, 1, 0, 0);
@@ -380,6 +377,7 @@ void main() {
     gl.uniform4f(uni.uBase, snapRect.x0, snapRect.y0, snapRect.w, snapRect.h);
     gl.uniform3f(uni.uView, view.x, view.y, view.k);
     gl.uniform1f(uni.uDpr, dpr);
+    gl.uniform1f(uni.uSimplify, PERF.simplify ? 1 : 0);
     gl.enable(gl.SCISSOR_TEST);
     for (const sel of SURFACES) {
       const el = document.querySelector(sel);

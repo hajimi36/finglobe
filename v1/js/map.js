@@ -598,7 +598,8 @@ window.MapView = (() => {
     ctx.drawImage(cache, 0, 0);
     ctx.restore();
 
-    drawHotspotsSnapshot(ctx, w, h);
+    // 热点圆点/光晕不再写入底层折射快照：统一由 GlassFX 面板内的反射层绘制，
+    // 避免同一热点被底层快照与上层反射层各画一次产生重影。
   }
 
   /* 把地图热点节点（城市/国家圆点、光晕、热度环、标签）以 base 地图坐标画进快照，
