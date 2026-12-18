@@ -88,6 +88,86 @@ window.CITY_FINANCE = {
       },
     ],
   },
+  '香港': {
+    label: '香港金融中心',
+    institutions: [
+      {
+        name: '香港金融管理局',
+        abbr: 'HKMA',
+        kind: '中央银行 / 金融监管机构',
+        url: 'https://www.hkma.gov.hk/',
+        links: [
+          { label: '新闻与公告', url: 'https://www.hkma.gov.hk/eng/news-and-media/press-releases/' },
+          { label: '数据与统计', url: 'https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/' },
+        ],
+      },
+      {
+        name: '香港证券及期货事务监察委员会',
+        abbr: 'SFC',
+        kind: '金融监管机构',
+        url: 'https://www.sfc.hk/',
+        links: [
+          { label: '新闻及公告', url: 'https://www.sfc.hk/en/News-and-announcements' },
+        ],
+      },
+      {
+        name: '香港交易及结算所有限公司',
+        abbr: 'HKEX',
+        kind: '证券交易所',
+        url: 'https://www.hkex.com.hk/',
+        links: [
+          { label: '市场数据', url: 'https://www.hkex.com.hk/Market-Data?sc_lang=en' },
+        ],
+      },
+      {
+        name: '香港特别行政区政府财经事务及库务局',
+        abbr: 'FSTB',
+        kind: '财政与金融政策部门',
+        url: 'https://www.fstb.gov.hk/',
+        links: [],
+      },
+    ],
+  },
+  '新加坡': {
+    label: '新加坡金融中心',
+    institutions: [
+      {
+        name: '新加坡金融管理局',
+        abbr: 'MAS',
+        kind: '中央银行 / 金融监管机构',
+        url: 'https://www.mas.gov.sg/',
+        links: [
+          { label: '货币政策', url: 'https://www.mas.gov.sg/monetary-policy' },
+          { label: '统计数据', url: 'https://www.mas.gov.sg/statistics' },
+        ],
+      },
+      {
+        name: '新加坡交易所',
+        abbr: 'SGX',
+        kind: '证券交易所',
+        url: 'https://www.sgx.com/',
+        links: [
+          { label: '市场数据', url: 'https://www.sgx.com/securities/market-data' },
+        ],
+      },
+      {
+        name: '新加坡财政部',
+        abbr: 'MOF',
+        kind: '财政主管部门',
+        url: 'https://www.mof.gov.sg/',
+        links: [],
+      },
+      {
+        name: '新加坡统计局',
+        abbr: 'SingStat',
+        kind: '统计机构',
+        url: 'https://www.singstat.gov.sg/',
+        links: [
+          { label: '统计数据', url: 'https://www.singstat.gov.sg/find-data' },
+        ],
+      },
+    ],
+  },
   '纽约': {
     label: '纽约金融中心',
     institutions: [

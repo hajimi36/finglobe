@@ -409,23 +409,32 @@ window.MapView = (() => {
     initGlassFX();
   }
 
-  function nearestNodeAtClient(x, y) {
-    if (!gNodes) return null;
+  function nearestNodeAtClient(x, y, fallback) {
+    if (!gNodes) return fallback || null;
     let best = null;
     let bestDistance = Infinity;
+    let bestCity = null;
+    let bestCityDistance = Infinity;
     gNodes.selectAll('g.node').each(function (n) {
+      const dot = this.querySelector('.node-dot');
+      if (!dot) return;
+      const r = dot.getBoundingClientRect();
+      const dx = x - (r.left + r.width / 2);
+      const dy = y - (r.top + r.height / 2);
+      const distance = Math.sqrt(dx * dx + dy * dy);
       const hit = this.querySelector('.node-hit');
-      if (!hit) return;
-      const rect = hit.getBoundingClientRect();
-      const dx = x - (rect.left + rect.width / 2);
-      const dy = y - (rect.top + rect.height / 2);
-      const distance = dx * dx + dy * dy;
-      if (distance < bestDistance) {
+      const hitR = hit ? hit.getBoundingClientRect().width / 2 : 24;
+      if (distance <= hitR && distance < bestDistance) {
         bestDistance = distance;
         best = n;
       }
+      // 城市节点在自身光晕/圆点范围内优先命中，避免邻近的国家节点抢走城市点击
+      if (n.isCity && distance <= Math.max((r.width / 2) * 2.4, 16) && distance < bestCityDistance) {
+        bestCityDistance = distance;
+        bestCity = n;
+      }
     });
-    return best;
+    return bestCity || best || fallback || null;
   }
 
   function bindNodeEvents() {
@@ -434,7 +443,7 @@ window.MapView = (() => {
       .on('click', function (e, d) {
         e.stopPropagation();
         if (e.defaultPrevented) return;
-        const picked = nearestNodeAtClient(e.clientX, e.clientY) || d;
+        const picked = nearestNodeAtClient(e.clientX, e.clientY, d) || d;
         const city = picked.isCity && window.CITY_FINANCE && window.CITY_FINANCE[picked.name] ? picked.name : null;
         hideTip();
         onSelect(picked.target, city);
