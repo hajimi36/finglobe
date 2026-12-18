@@ -569,7 +569,32 @@ window.MapView = (() => {
     const p = n => String(n).padStart(2, '0');
     return `${p(t.getUTCMonth() + 1)}-${p(t.getUTCDate())} ${p(t.getUTCHours())}:${p(t.getUTCMinutes())}`;
   }
+  function renderCityFinance(d, city) {
+    return `<div class="nt-city">
+        <div class="nt-city-head"><span>${escHtml(city.label || `${d.name}金融中心`)}</span><span>政府金融机构 · 数据 / 政策</span></div>
+        <div class="nt-city-list">${city.institutions.map(inst => {
+          const name = escHtml(inst.name);
+          const abbr = inst.abbr ? `（${escHtml(inst.abbr)}）` : '';
+          const site = inst.url
+            ? `<a class="nt-city-name" href="${escHtml(safeHref(inst.url))}" target="_blank" rel="noopener noreferrer">${name}${abbr} ↗</a>`
+            : `<span class="nt-city-name">${name}${abbr}</span>`;
+          const links = (inst.links || []).map(l =>
+            `<a class="nt-city-link" href="${escHtml(safeHref(l.url))}" target="_blank" rel="noopener noreferrer">${escHtml(l.label)} ↗</a>`
+          ).join('');
+          return `<div class="nt-city-inst"><div class="nt-city-top">${site}<span class="nt-city-kind">${escHtml(inst.kind || '')}</span></div>${links ? `<div class="nt-city-links">${links}</div>` : ''}</div>`;
+        }).join('')}</div>
+      </div>`;
+  }
   function renderNodeTip(d) {
+    const city = d.isCity && window.CITY_FINANCE && window.CITY_FINANCE[d.name];
+    if (city && Array.isArray(city.institutions)) {
+      return `<div class="nt-head">
+          <span class="nt-name">${escHtml(d.name)}</span>
+          <span class="nt-counts"><b>${city.institutions.length}</b> 家本地官方机构</span>
+        </div>
+        <div class="nt-city-only">金融中心城市 · 仅展示本地政府金融机构与数据 / 政策入口</div>
+        ${renderCityFinance(d, city)}`;
+    }
     const recent = Array.isArray(d.recent) ? d.recent.slice(0, 3) : [];
     const latest = d.latestRel || recent[0] || null;
     const heat = Number(d.heat || 0);
@@ -588,22 +613,6 @@ window.MapView = (() => {
     const gapLine = d.gap
       ? '<div class="nt-gap">信息缺口 · 有官方机构覆盖，但当前筛选下近期无发布</div>'
       : '';
-    const city = d.isCity && window.CITY_FINANCE && window.CITY_FINANCE[d.name];
-    const cityHtml = city && Array.isArray(city.institutions) ? `
-      <div class="nt-city">
-        <div class="nt-city-head"><span>${escHtml(city.label || `${d.name}金融中心`)}</span><span>政府金融机构 · 数据 / 政策</span></div>
-        <div class="nt-city-list">${city.institutions.map(inst => {
-          const name = escHtml(inst.name);
-          const abbr = inst.abbr ? `（${escHtml(inst.abbr)}）` : '';
-          const site = inst.url
-            ? `<a class="nt-city-name" href="${escHtml(safeHref(inst.url))}" target="_blank" rel="noopener noreferrer">${name}${abbr} ↗</a>`
-            : `<span class="nt-city-name">${name}${abbr}</span>`;
-          const links = (inst.links || []).map(l =>
-            `<a class="nt-city-link" href="${escHtml(safeHref(l.url))}" target="_blank" rel="noopener noreferrer">${escHtml(l.label)} ↗</a>`
-          ).join('');
-          return `<div class="nt-city-inst"><div class="nt-city-top">${site}<span class="nt-city-kind">${escHtml(inst.kind || '')}</span></div>${links ? `<div class="nt-city-links">${links}</div>` : ''}</div>`;
-        }).join('')}</div>
-      </div>` : '';
     const trendText = trendShort(d.trend, metric, true);
     const trendLine = trendText
       ? `<div class="nt-trend${trendDirection(d.trend, metric)}${d.trend && d.trend.available ? '' : ' is-muted'}">${escHtml(trendText)}</div>`
@@ -615,7 +624,6 @@ window.MapView = (() => {
       <div class="nt-split" title="社区热度来自公开社区聚合，独立于官方发布与当前筛选"><span class="nt-split-item"><em>官方发布</em> <b>${d.releaseCount || 0}</b> 条</span><span class="nt-sep">/</span><span class="nt-split-item${heat > 0 ? ' is-hot' : ''}"><em>社区热度</em> <b>${heat}</b></span></div>
       ${trendLine}
       ${gapLine}
-      ${cityHtml}
       ${latestLine}
       <div class="nt-section"><span>最近发布</span>${originLink}</div>
       ${items ? `<div class="nt-list">${items}</div>` : '<div class="nt-empty">当前筛选下暂无官方发布</div>'}`;
