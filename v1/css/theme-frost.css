@@ -465,3 +465,23 @@ body { font-size: 14px; line-height: 1.55; color: var(--text); }
 }
 .cover-credit .cover-repo:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cover-credit .cover-repo:focus-visible { outline: 2px solid #2F6BFF; outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- 鼠标点击界面文字不再误进入选区；可输入/可复制区域例外 ---------- */
+:root {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+input,
+textarea,
+select,
+[contenteditable=""],
+[contenteditable="true"],
+.allow-select,
+[data-selectable] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
