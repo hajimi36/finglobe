@@ -53,6 +53,7 @@ jobs:
   publish:
     needs: refresh
     runs-on: ubuntu-latest
+    environment: production
     permissions:
       contents: write
     defaults:
