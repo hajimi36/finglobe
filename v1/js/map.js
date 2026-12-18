@@ -7,6 +7,10 @@
 window.MapView = (() => {
   const HOME_EXTENT = [[72, 0], [179, 72]]; // 初始视野：北半球亚太（裁掉南侧海洋，更多留给北极/北半球）
   const MAP_TOP = 66; // 地图内容在屏幕顶部预留：顶栏下方，优先把纵向空间给北半球/北极
+  // 平移余量（屏幕 px）：左右各留出一段海洋余量，方便把中国/美国拖到舒适位置；
+  // 顶部也留出余量，拖到北极/高纬时不会被边界硬拉回。
+  const PAN_MARGIN_X = () => Math.max(180, Math.round(W * 0.18));
+  const PAN_MARGIN_TOP = () => Math.max(80, Math.round(H * 0.12));
   // 飞入目标的手动经纬度包围盒 [[西, 南], [东, 北]]，避免海外领地干扰
   const FLY_EXTENT = {
     'CN':             [[73, 17],   [135, 54]],
@@ -519,13 +523,16 @@ window.MapView = (() => {
 
   function glassBaseRect() {
     if (!mapBounds) return { x0: 0, y0: 0, w: W, h: H };
-    const pad = 24;
-    const x0 = mapBounds[0][0] - pad;
-    const y0 = mapBounds[0][1] - pad;
+    // 覆盖范围需包含平移余量（左右 + 顶部），否则拖到余量区时玻璃折射会采样到边缘
+    const padX = PAN_MARGIN_X() + 24;
+    const padTop = PAN_MARGIN_TOP() + 24;
+    const padBottom = 24;
+    const x0 = mapBounds[0][0] - padX;
+    const y0 = mapBounds[0][1] - padTop;
     return {
       x0, y0,
-      w: (mapBounds[1][0] - mapBounds[0][0]) + pad * 2,
-      h: (mapBounds[1][1] - mapBounds[0][1]) + pad * 2,
+      w: (mapBounds[1][0] - mapBounds[0][0]) + padX * 2,
+      h: (mapBounds[1][1] - mapBounds[0][1]) + padTop + padBottom,
     };
   }
 
@@ -918,45 +925,32 @@ window.MapView = (() => {
     return true;
   }
 
-  // 按地图内容包围盒夹紧平移量；缩放后地图小于视口时：
-  // 横向居中锁定；纵向顶部锚定（北半球优先，南侧空白海洋裁掉/让位）。
+  // 按地图内容包围盒 + 平移余量夹紧平移量；
+  // 水平左右各留出余量（便于把中国/美国拖到中间），顶部也留出余量（便于看北极/北半球），底部不额外留白。
   function clampBBox(tx, ty, k) {
     const b = mapBounds || [[0, 0], [W, H]];
-    const dx0 = (-tx) / k - b[0][0];
-    const dx1 = (W - tx) / k - b[1][0];
-    const dy0 = (-ty) / k - b[0][1];
-    const dy1 = (H - ty) / k - b[1][1];
+    const padX = PAN_MARGIN_X() / k;
+    const padTop = PAN_MARGIN_TOP() / k;
+    const x0 = b[0][0] - padX;
+    const x1 = b[1][0] + padX;
+    const y0 = b[0][1] - padTop;
+    const y1 = b[1][1];
+    const dx0 = (-tx) / k - x0;
+    const dx1 = (W - tx) / k - x1;
+    const dy0 = (-ty) / k - y0;
+    const dy1 = (H - ty) / k - y1;
     return [
-      dx1 > dx0 ? W / 2 - k * (b[0][0] + b[1][0]) / 2
-        : Math.min(-k * b[0][0], Math.max(W - k * b[1][0], tx)),
+      dx1 > dx0 ? W / 2 - k * (x0 + x1) / 2
+        : Math.min(-k * x0, Math.max(W - k * x1, tx)),
       dy1 > dy0 ? MAP_TOP - k * b[0][1]
-        : Math.min(-k * b[0][1], Math.max(H - k * b[1][1], ty)),
+        : Math.min(-k * y0, Math.max(H - k * y1, ty)),
     ];
   }
 
-  /* 平移约束：视口必须落在地图轮廓内，拖拽不能把地图拉出边界露出空白。
-     先用包围盒夹紧；若视口四角越出投影球面轮廓（伪圆柱投影的弧形边缘），
-     再沿指向地图中心的方向二分回拉，保证四角都落在地图内。 */
+  /* 平移约束：以带余量的包围盒为界，允许在地图左右/上方多停留一段海洋余量，
+     不再做四角硬回拉（伪圆柱弧形边缘会让拖向中国/美国时被提前吸回中心）。 */
   function constrainView(tx, ty, k) {
-    const b = mapBounds || [[0, 0], [W, H]];
-    [tx, ty] = clampBBox(tx, ty, k);
-    // 纵向地图整体可放入视口时（默认全球视野）：顶部锚定、北半球优先，
-    // 不再做四角回拉，否则伪圆柱投影上边缘会把视图拉回垂直居中、重新露出南大洋。
-    if (k * (b[1][1] - b[0][1]) <= H - 0.5) return [tx, ty];
-    if (!projection || cornersOnMap(tx, ty, k)) return [tx, ty];
-    const cx = (b[0][0] + b[1][0]) / 2;
-    const cy = (b[0][1] + b[1][1]) / 2;
-    const txC = W / 2 - k * cx;
-    const tyC = H / 2 - k * cy;
-    // 当前缩放级别下地图不足以铺满视口：锁定居中，不允许平移
-    if (!cornersOnMap(txC, tyC, k)) return [txC, tyC];
-    let lo = 0, hi = 1;
-    for (let i = 0; i < 14; i++) {
-      const mid = (lo + hi) / 2;
-      if (cornersOnMap(txC + (tx - txC) * mid, tyC + (ty - tyC) * mid, k)) lo = mid;
-      else hi = mid;
-    }
-    return [txC + (tx - txC) * lo, tyC + (ty - tyC) * lo];
+    return clampBBox(tx, ty, k);
   }
 
   function flyTo(id) {
