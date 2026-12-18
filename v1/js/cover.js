@@ -4,6 +4,9 @@
  *  - 只负责：统计数字、北京时间、最新官方发布滚动、进入网站与离场动效
  * ============================================================ */
 (() => {
+  // 封面首屏加载遮罩：地图就绪后淡出，并有超时兜底
+  const bootDone = () => { try { document.documentElement.classList.add('boot-done'); } catch (_) {} };
+  setTimeout(bootDone, 9000);
   const $ = s => document.querySelector(s);
   const SRC = window.SOURCES_DATA || { items: [] };
   const REL = window.RELEASES_DATA || { items: [] };
@@ -91,7 +94,7 @@
     leaving = true;
     document.body.classList.add('cover-leaving');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    setTimeout(() => { window.location.href = 'index.html?v=20261220z'; }, reduce ? 0 : 520);
+    setTimeout(() => { window.location.href = 'index.html?v=20261221a'; }, reduce ? 0 : 520);
   }
 
   // 只有“进入 FinGlobe”按钮才能进入；封面背景、文字、时间条都不触发跳转
@@ -113,12 +116,13 @@
   function initMap() {
     if (!window.MapView || !window.FG) {
       document.body.classList.add('map-ready');
+      bootDone();
       return;
     }
     try {
       Promise.resolve(window.MapView.init({ onSelect() {} }))
         .then(() => {
-          requestAnimationFrame(() => document.body.classList.add('map-ready'));
+          requestAnimationFrame(() => { document.body.classList.add('map-ready'); bootDone(); });
           // 官网默认镜头在亚太；封面淡入后拉远到全球，再点击进入网站
           setTimeout(() => {
             try { window.MapView.reset(); } catch (e) { /* 忽略 */ }
@@ -127,10 +131,12 @@
         .catch(err => {
           console.warn('[cover] 地图初始化失败，保留浅色底图背景', err);
           document.body.classList.add('map-ready');
+          bootDone();
         });
     } catch (err) {
       console.warn('[cover] 地图初始化失败，保留浅色底图背景', err);
       document.body.classList.add('map-ready');
+      bootDone();
     }
   }
   initMap();
