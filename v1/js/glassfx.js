@@ -143,6 +143,16 @@ void main() {
       hotLayers.set(el, c);
     }
   }
+  /* 面板内的总位移场（波纹 + 边缘透镜），与片元着色器一致 */
+  function displacedPos(sx, sy, cx, cy, hx, hy) {
+    const disp = waveDisp(sx, sy);
+    const ex = (sx - cx) / hx;
+    const ey = (sy - cy) / hy;
+    const edgeF = smoothstep(0.55, 1.0, Math.max(Math.abs(ex), Math.abs(ey)));
+    disp[0] -= ex * 13 * edgeF;
+    disp[1] -= ey * 13 * edgeF;
+    return [sx - disp[0], sy - disp[1]];
+  }
   function drawReflectedHotspot(ctx, x, y, n) {
     const r = n.r;
     const alpha = n.active ? 1 : n.dim ? 0.42 : n.quiet ? 0.66 : 0.94;
@@ -165,9 +175,9 @@ void main() {
       ctx.lineWidth = 1.35;
       ctx.stroke();
     }
-    // 实心点 + 白色描边：canvas 自身 opacity 为 .6，这里按 0.4/0.6 折算，使热点中心实际不透明度为 0.4；
+    // 实心点 + 白色描边：canvas 自身 opacity 为 .6，这里按 0.3/0.6 折算，使热点中心实际不透明度为 0.3；
     // 光晕/热度环保持原透明度（仅受 canvas .6 影响）不变。
-    ctx.globalAlpha = alpha * (0.4 / 0.6);
+    ctx.globalAlpha = alpha * (0.3 / 0.6);
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.lineWidth = 1.15;
@@ -213,18 +223,24 @@ void main() {
         const sx = n.x * view.k + view.x;
         const sy = n.y * view.k + view.y;
         if (sx < rect.left - 90 || sx > rect.right + 90 || sy < rect.top - 90 || sy > rect.bottom + 90) continue;
-        const disp = waveDisp(sx, sy);
-        // 与着色器一致的边缘透镜项
-        const ex = (sx - cx) / hx;
-        const ey = (sy - cy) / hy;
-        const edgeF = smoothstep(0.55, 1.0, Math.max(Math.abs(ex), Math.abs(ey)));
-        disp[0] -= ex * 13 * edgeF;
-        disp[1] -= ey * 13 * edgeF;
         // sampleMap(screen + disp) = base 点 → 热点显示在 screen - disp
-        const px = sx - disp[0] - rect.left;
-        const py = sy - disp[1] - rect.top;
+        const p0 = displacedPos(sx, sy, cx, cy, hx, hy);
+        const px = p0[0] - rect.left;
+        const py = p0[1] - rect.top;
         if (px < -36 || py < -36 || px > rect.width + 36 || py > rect.height + 36) continue;
-        drawReflectedHotspot(ctx, px, py, n);
+        // 局部雅可比：位移场在热点范围内不均匀 → 圆点被玻璃波纹/透镜拉伸、倾斜、轻微扭曲（与旧版着色器折射观感一致）
+        const eps = 2;
+        const jx = displacedPos(sx + eps, sy, cx, cy, hx, hy);
+        const jy = displacedPos(sx, sy + eps, cx, cy, hx, hy);
+        const ja = (jx[0] - p0[0]) / eps;
+        const jb = (jx[1] - p0[1]) / eps;
+        const jc = (jy[0] - p0[0]) / eps;
+        const jd = (jy[1] - p0[1]) / eps;
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.transform(ja, jb, jc, jd, 0, 0);
+        drawReflectedHotspot(ctx, 0, 0, n);
+        ctx.restore();
       }
     }
   }
