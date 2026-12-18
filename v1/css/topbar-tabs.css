@@ -1,0 +1,101 @@
+/* ============================================================
+ * FinGlobe · 顶栏与右栏最小补丁（累计版）
+ * 1) 搜索栏放大
+ * 2) 时间窗口移到顶栏
+ * 3) 右栏：官方发布 / 官方来源 胶囊切换
+ * 4) 顶栏三枚统计改为发布卡内的小字
+ * 5) 发布卡略左移，贴近左栏
+ * 其他结构、左栏、图例、底部市场栏等保持不变。
+ * ============================================================ */
+
+/* ---------- 1. 顶栏搜索放大 ---------- */
+body.fg-top-window #topbar .map-search {
+  flex: 1 1 360px; max-width: 560px; min-width: 260px;
+  height: 38px; margin-left: 2px;
+}
+body.fg-top-window #map-search-input { font-size: 13px; }
+
+/* ---------- 2. 时间窗口移入顶栏 ---------- */
+body.fg-top-window .fg-window-tabs { flex: 0 0 auto; }
+body.fg-top-window .fg-window-tabs > button { padding: 5px 13px; }
+body.fg-top-window #capital-card .cc-filter.fg-window-moved { display: none !important; }
+
+/* ---------- 4. 原顶栏三枚统计改为发布卡内的小字 ---------- */
+body.fg-top-window #capital-card { left: 286px; }
+#capital-card #top-stats.fg-card-stats {
+  display: flex; flex-direction: column; gap: 1px;
+  align-self: center; margin-left: auto; padding: 0;
+  color: #6E8197; font-size: 9px; line-height: 1.45; letter-spacing: 0;
+  white-space: nowrap;
+}
+#capital-card #top-stats.fg-card-stats > .chip {
+  all: unset;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 7px;
+  color: #6E8197; font: 500 9px/1.45 "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  letter-spacing: 0; white-space: nowrap;
+}
+#capital-card #top-stats.fg-card-stats > .chip b {
+  color: #2B405A; font-size: 9.5px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+
+/* 没有液态引擎时也有可用的选中态（现有仓库已带 liquid-tabs.js） */
+.fg-window-tabs:not(.fg-liquid-tabs) > button.active,
+.fg-rp-tabs:not(.fg-liquid-tabs) > button.active {
+  background: linear-gradient(135deg, #5C99FF, #3F7EF2); color: #fff;
+}
+
+/* ---------- 3. 右栏：官方发布 / 官方来源 ---------- */
+#right-panel.fg-rp-ready #rp-global-heat { display: none !important; }
+#right-panel.fg-rp-ready[data-fg-rp-tab="release"] #rp-sources { display: none !important; }
+#right-panel.fg-rp-ready[data-fg-rp-tab="sources"] #fg-rp-release { display: none !important; }
+
+/* 非全球视图仍是原来的“机构来源列表”，不显示这套全局发布切换 */
+#right-panel.fg-rp-ready:not(.fg-rp-global) .fg-rp-tabs,
+#right-panel.fg-rp-ready:not(.fg-rp-global) #fg-rp-release { display: none !important; }
+#right-panel.fg-rp-ready:not(.fg-rp-global) #rp-sources { display: block !important; }
+
+.fg-rp-tabs { display: flex; width: max-content; margin: 0 0 12px; }
+.fg-rp-tabs > button { padding: 5px 14px; font-size: 11.5px; }
+
+#fg-rp-release { margin: 0 0 4px; }
+.fg-rp-summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px;
+  margin: 0 2px 11px; color: var(--text-3, #5D7189); font-size: 11px; line-height: 1.5;
+}
+.fg-rp-summary b { color: var(--text, #0E1A2B); font-size: 12px; font-weight: 700; }
+.fg-rp-sort { color: var(--text-3, #8295AA); font-size: 10px; }
+.fg-rp-list { display: flex; flex-direction: column; gap: 8px; }
+
+.fg-rp-card {
+  position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr);
+  gap: 7px; padding: 11px 12px 12px;
+  border-radius: 14px; border: 1px solid rgba(14, 26, 43, .08);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .30));
+  color: inherit; text-decoration: none;
+  transition: background .16s ease, border-color .16s ease, transform .16s ease;
+}
+.fg-rp-card:hover { background: rgba(255, 255, 255, .92); border-color: rgba(47, 107, 255, .25); transform: translateY(-1px); }
+.fg-rp-card:focus-visible { outline: 2px solid var(--brand, #2F6BFF); outline-offset: 2px; }
+.fg-rp-rank { padding-top: 3px; font: 700 11.5px/1.2 Inter, "Segoe UI", Arial, sans-serif; color: #8295AA; letter-spacing: .02em; }
+.fg-rp-card:nth-child(-n+3) .fg-rp-rank { color: #1D4ED8; }
+.fg-rp-title {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  color: var(--text, #0E1A2B); font-size: 13.5px; font-weight: 600; line-height: 1.5;
+}
+.fg-rp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; margin-top: 6px; color: #5D7189; font-size: 10.5px; line-height: 1.4; }
+.fg-rp-kind { color: #6E8197; }
+.fg-rp-badge { padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.fg-rp-badge.heat { color: #945600; background: rgba(245, 165, 36, .14); }
+.fg-rp-badge.fav { color: #8A5A00; background: rgba(255, 193, 92, .22); }
+.fg-rp-empty { padding: 18px 4px; color: #6E8197; font-size: 12px; line-height: 1.6; }
+
+@media (max-width: 1240px) {
+  body.fg-top-window #topbar .map-search { flex-basis: 260px; min-width: 200px; }
+  body.fg-top-window .fg-window-tabs > button { padding-left: 10px; padding-right: 10px; }
+}
+
+/* 窄屏：让出空间给顶栏时间窗口，避免顶栏溢出（不改变桌面 1366+ 布局） */
+@media (max-width: 1180px) {
+  body.fg-top-window #topbar > .top-stats { display: none !important; }
+  body.fg-top-window #topbar .map-search { flex: 1 1 260px; min-width: 200px; max-width: none; }
+}
