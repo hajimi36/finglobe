@@ -19,7 +19,7 @@
  * ============================================================ */
 window.GlassFX = (() => {
   // 参与实时折射的玻璃表面（与 index.html 中 .glass 面板一一对应；.glass-plain 弹层与 .glass-sub 子层除外）
-  const SURFACES = ['#topbar', '#left-panel', '#right-panel', '#capital-card', '#dock', '#drawer', '#legend',
+  const SURFACES = ['#topbar', '#left-panel', '#right-panel', '#compare-panel', '#capital-card', '#dock', '#drawer', '#legend',
     '#left-handle', '#right-handle', '#bottom-handle', '#agency-flyout'];
   // 按设备性能自适应：低配降低 DPR 与快照分辨率，并化简波纹噪声
   const PERF = (() => {
