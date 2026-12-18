@@ -539,11 +539,10 @@ body.right-visible #drawer {
 #drawer-grip {
   position: absolute; top: 0; left: 50%; transform: translateX(-50%);
   width: 96px; height: 44px; display: flex; align-items: flex-start; justify-content: center;
-  padding-top: 9px; cursor: grab; touch-action: none; z-index: 2;
+  padding-top: 9px; cursor: pointer; z-index: 2;
 }
 #drawer-grip i { width: 40px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .30); transition: background var(--motion-short) var(--ease-standard); }
-#drawer-grip:hover i, #drawer-grip.is-dragging i { background: rgba(255, 255, 255, .55); }
-#drawer-grip.is-dragging { cursor: grabbing; }
+#drawer-grip:hover i { background: rgba(255, 255, 255, .55); }
 
 /* ---------- 附属栏内容面板：同一宿主内交叉切换 ----------
  * 旧内容：accelerate 200ms 淡出 + 轻微位移；新内容：decelerate 300ms 淡入 + 轻微位移。

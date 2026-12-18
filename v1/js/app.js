@@ -367,6 +367,10 @@
       else hint.textContent = '按金融中心重要性排序 · 点击国家查看机构';
     }
     panel.hidden = !state.compareMode;
+    // 对比面板与右侧来源栏占据同一位置：对比开启时让来源栏完全隐藏（含把手），退出后恢复原状态
+    document.body.classList.toggle('compare-mode', state.compareMode);
+    document.body.classList.toggle('right-visible', !state.rightCollapsed && !state.compareMode);
+    syncMotion();
     if (!state.compareMode) {
       $('#compare-body').innerHTML = '';
       return;
@@ -1399,6 +1403,7 @@
     if (window.ResizeObserver) new ResizeObserver(syncRegionTabOverflow).observe(rt);
     requestAnimationFrame(syncRegionTabOverflow);
     $('#drawer-close').addEventListener('click', () => { state.marketDrawerOpen = false; update(); });
+    $('#drawer-grip').addEventListener('click', () => { state.marketDrawerOpen = false; update(); });
     // 同一宿主 #drawer 内为每个市场类型保留一个内容面板（常驻 DOM，切换不销毁，保留各自状态）
     $('#drawer-body').innerHTML = D.MARKET_TYPES.map(t => `
       <div class="market-pane" data-type="${t.id}" aria-hidden="true">
@@ -1571,7 +1576,7 @@
     $('#right-panel').classList.toggle('collapsed', state.rightCollapsed);
     document.body.classList.toggle('bottom-collapsed', state.bottomCollapsed);
     // 右栏展开时，市场抽屉收进中带，避免两块折射玻璃互相覆盖
-    document.body.classList.toggle('right-visible', !state.rightCollapsed);
+    document.body.classList.toggle('right-visible', !state.rightCollapsed && !state.compareMode);
     const pairs = [
       ['#left-collapse', state.leftCollapsed], ['#left-handle', state.leftCollapsed],
       ['#right-collapse', state.rightCollapsed], ['#right-handle', state.rightCollapsed],
@@ -2285,8 +2290,8 @@
     const M = window.Motion;
     if (!M) return;
     // 把手与所属面板弹簧同步：透明度/位移直接由面板进度 p 派生（p=1 展开→把手隐藏；p=0 收起→把手显示）
-    const bindHandle = (handle, kind, icon) => p => {
-      const h = Math.max(0, Math.min(1, 1 - p));
+    const bindHandle = (handle, kind, icon, suppressed) => p => {
+      const h = (suppressed && suppressed()) ? 0 : Math.max(0, Math.min(1, 1 - p));
       handle.style.opacity = h.toFixed(3);
       handle.style.visibility = h > 0.01 ? 'visible' : 'hidden';
       handle.style.pointerEvents = h > 0.5 ? 'auto' : 'none';
@@ -2322,7 +2327,7 @@
         el: $('#right-panel'), axis: 'x', dir: 1,
         distance: () => $('#right-panel').offsetWidth + 16,
         initial: state.rightCollapsed ? 0 : 1,
-        onProgress: bindHandle($('#right-handle'), 'right', $('#right-collapse')),
+        onProgress: bindHandle($('#right-handle'), 'right', $('#right-collapse'), () => state.compareMode),
       }),
       dock: new M.Panel({
         el: $('#dock'), axis: 'y', dir: 1,
@@ -2361,20 +2366,8 @@
         },
       }),
     };
-    // 拖拽手柄（底部抽屉 + 左右侧栏共用同一 Motion.attachDrag：同一套阈值/橡皮筋/速度吸附/弹簧/取消逻辑）
-    // 抽屉拖拽手柄：仅手柄响应指针；1:1 跟手 + 越界橡皮筋 0.55 + 松手按位置/速度吸附 + 纯点击收起
-    dragDetaches = [
-      M.attachDrag({
-        handle: $('#drawer-grip'),
-        panel: panels.drawer,
-        onState: open => {
-          if (state.marketDrawerOpen !== open) { state.marketDrawerOpen = open; update(); }
-        },
-        onTap: () => {
-          if (state.marketDrawerOpen) { state.marketDrawerOpen = false; update(); }
-        },
-      }),
-    ];
+    // 底部抽屉不再支持拖拽/滑动收回（会与抽屉内按钮冲突），只保留点击手柄或关闭按钮收起
+    dragDetaches = [];
     // 左右侧栏：展开时从内侧边缘拖拽把手拖出收起；收起后可从边缘把手（地区/数据）拖出展开。
     // 方向由 panel.axis='x' 与 panel.dir 自动映射：左栏向左收/向右展，右栏向右收/向左展。
     const bindSideDrag = (handle, panel, key) => {
@@ -2404,13 +2397,13 @@
     const capitalVisible = !state.leftCollapsed && !state.flyoutCountry && !state.dataCardCollapsed;
     panels.capital.setTarget(capitalVisible);
     panels.left.setTarget(!state.leftCollapsed);
-    panels.right.setTarget(!state.rightCollapsed);
+    panels.right.setTarget(!state.rightCollapsed && !state.compareMode);
     panels.dock.setTarget(!state.bottomCollapsed);
     panels.drawer.setTarget(drawerVisible);
     panels.flyout.setTarget(!!state.flyoutCountry && !state.leftCollapsed);
     panels.subpanel.setTarget(!!state.subpanel && !state.rightCollapsed);
     $('#left-panel').inert = state.leftCollapsed;
-    $('#right-panel').inert = state.rightCollapsed;
+    $('#right-panel').inert = state.rightCollapsed || state.compareMode;
     $('#dock').inert = state.bottomCollapsed;
     $('#drawer').inert = !drawerVisible;
     $('#agency-flyout').inert = !state.flyoutCountry || state.leftCollapsed;
