@@ -7,10 +7,10 @@
 window.MapView = (() => {
   const HOME_EXTENT = [[72, 0], [179, 72]]; // 初始视野：北半球亚太（裁掉南侧海洋，更多留给北极/北半球）
   const MAP_TOP = 66; // 地图内容在屏幕顶部预留：顶栏下方，优先把纵向空间给北半球/北极
-  // 平移余量（屏幕 px）：左右各留出一段海洋余量，方便把中国/美国拖到舒适位置；
+  // 平移余量（屏幕 px）：左右各留出更大的海洋余量，方便把中国/美国拖到舒适位置；
   // 顶部也留出余量，拖到北极/高纬时不会被边界硬拉回。
-  const PAN_MARGIN_X = () => Math.max(180, Math.round(W * 0.18));
-  const PAN_MARGIN_TOP = () => Math.max(80, Math.round(H * 0.12));
+  const PAN_MARGIN_X = () => Math.max(260, Math.round(W * 0.28));
+  const PAN_MARGIN_TOP = () => Math.max(130, Math.round(H * 0.20));
   // 飞入目标的手动经纬度包围盒 [[西, 南], [东, 北]]，避免海外领地干扰
   const FLY_EXTENT = {
     'CN':             [[73, 17],   [135, 54]],
@@ -354,9 +354,16 @@ window.MapView = (() => {
 
     gMap = svg.append('g').attr('class', 'gmap');
     const graticule = d3.geoGraticule().step([5, 5])();
-    graticuleD = path(graticule);
-    // 地图内容（经纬网/球面轮廓）在 zoom=1 坐标下的包围盒：用作平移边界，避免拖到地图内容之外露出空白
+    // 地图内容（经纬网/球面轮廓）在 zoom=1 坐标下的包围盒：用作平移边界基础
     mapBounds = path.bounds(graticule);
+    // 经纬网延伸覆盖平移余量区（左右 + 顶部）：超出投影球面的海洋区也补全经纬线
+    graticuleD = buildExtendedGraticule(
+      projection,
+      mapBounds[0][0] - PAN_MARGIN_X() - 80,
+      mapBounds[1][0] + PAN_MARGIN_X() + 80,
+      mapBounds[0][1] - PAN_MARGIN_TOP() - 80,
+      mapBounds[1][1] + 80
+    );
     gMap.append('path').attr('class', 'graticule').attr('d', graticuleD);
 
     gLand = gMap.append('g').attr('class', 'land');
@@ -428,6 +435,73 @@ window.MapView = (() => {
       animateCoastline();
     }
     initGlassFX();
+  }
+
+  /* 生成覆盖扩展海洋区（左右 + 顶部平移余量）的经纬网路径：
+     - 纬线：EqualEarth 的纬线是水平直线，直接贯穿整个扩展宽度；
+     - 经线：x 与经度成线性关系，按各地纬的 x/度斜率延伸到 ±180° 之外；
+     - 顶部：极点线上方按高纬间距补横向格线，并按极点经线间距向上延伸纵向格线。 */
+  function buildExtendedGraticule(proj, gx0, gx1, gy0, gy1) {
+    const center = proj([0, 0]);
+    if (!center) return '';
+    const rows = [];
+    for (let lat = -90; lat <= 90; lat += 5) {
+      const c = proj([0, lat]);
+      if (!c || !isFinite(c[0]) || !isFinite(c[1])) continue;
+      const pa = proj([10, lat]);
+      const pb = proj([-10, lat]);
+      const slope = (pa && pb && isFinite(pa[0]) && isFinite(pb[0])) ? (pa[0] - pb[0]) / 20 : 0;
+      rows.push({ lat, x0: c[0], y: c[1], slope });
+    }
+    if (!rows.length) return '';
+    const byLat = new Map(rows.map(r => [r.lat, r]));
+    let d = '';
+    const seg = (x1, y1, x2, y2) => { d += `M${x1.toFixed(1)},${y1.toFixed(1)}L${x2.toFixed(1)},${y2.toFixed(1)}`; };
+    // 纬线（水平扩展贯穿到左右余量）
+    for (const r of rows) {
+      if (Math.abs(r.lat) > 85 || !(r.slope > 0)) continue;
+      seg(gx0, r.y, gx1, r.y);
+    }
+    // 经线（向 ±180° 之外延伸，覆盖整个扩展宽度；极点处按比例收窄）
+    const eq = byLat.get(0);
+    const eqSlope = Math.max(0.001, Math.abs(eq ? eq.slope : 1));
+    const halfSpan = Math.max(center[0] - gx0, gx1 - center[0]);
+    let maxLon = Math.ceil((halfSpan / eqSlope + 15) / 5) * 5;
+    maxLon = Math.min(maxLon, 480);
+    for (let lon = -maxLon; lon <= maxLon; lon += 5) {
+      let started = false;
+      for (const r of rows) {
+        const x = r.x0 + lon * r.slope;
+        if (!isFinite(x)) continue;
+        d += (started ? 'L' : 'M') + x.toFixed(1) + ',' + r.y.toFixed(1);
+        started = true;
+      }
+    }
+    // 顶部余量：极点线（±90°）以上继续补经纬格
+    const topRow = rows[rows.length - 1];
+    if (topRow && gy0 < topRow.y - 1) {
+      const prev = byLat.get(85);
+      const stepY = Math.max(14, prev ? Math.abs(topRow.y - prev.y) : 24);
+      for (let y = topRow.y - stepY; y >= gy0 - 1; y -= stepY) seg(gx0, y, gx1, y);
+      const stepX = Math.max(10, Math.abs(topRow.slope * 5));
+      if (stepX > 1) {
+        let xFirst = gx0 + (((topRow.x0 - gx0) % stepX) + stepX) % stepX;
+        for (let x = xFirst; x <= gx1; x += stepX) seg(x, topRow.y, x, gy0);
+      }
+    }
+    // 底部余量（保险覆盖玻璃快照底边）
+    const bottomRow = rows[0];
+    if (bottomRow && gy1 > bottomRow.y + 1) {
+      const prevB = byLat.get(-85);
+      const stepYB = Math.max(14, prevB ? Math.abs(bottomRow.y - prevB.y) : 24);
+      for (let y = bottomRow.y + stepYB; y <= gy1 + 1; y += stepYB) seg(gx0, y, gx1, y);
+      const stepXB = Math.max(10, Math.abs(bottomRow.slope * 5));
+      if (stepXB > 1) {
+        let xFirstB = gx0 + (((bottomRow.x0 - gx0) % stepXB) + stepXB) % stepXB;
+        for (let x = xFirstB; x <= gx1; x += stepXB) seg(x, bottomRow.y, x, gy1);
+      }
+    }
+    return d;
   }
 
   function nearestNodeAtClient(x, y, fallback) {
@@ -524,9 +598,9 @@ window.MapView = (() => {
   function glassBaseRect() {
     if (!mapBounds) return { x0: 0, y0: 0, w: W, h: H };
     // 覆盖范围需包含平移余量（左右 + 顶部），否则拖到余量区时玻璃折射会采样到边缘
-    const padX = PAN_MARGIN_X() + 24;
-    const padTop = PAN_MARGIN_TOP() + 24;
-    const padBottom = 24;
+    const padX = PAN_MARGIN_X() + 56;
+    const padTop = PAN_MARGIN_TOP() + 56;
+    const padBottom = 56;
     const x0 = mapBounds[0][0] - padX;
     const y0 = mapBounds[0][1] - padTop;
     return {
