@@ -2023,10 +2023,15 @@
     updateDockBreadth();
   }
 
-  /* 底部涨跌家数跟随当前市场地区；没有真实指数的地区不显示这条统计。 */
+  /* 底部涨跌家数跟随当前市场地区；仅「股指」分类有真实指数，其余分类不显示这条统计。 */
   function updateDockBreadth() {
     const el = $('#dock-breadth');
     if (!el) return;
+    if (state.marketType !== 'stock') {
+      el.hidden = true;
+      el.textContent = '';
+      return;
+    }
     const list = QUOTES.filter(q => quoteInMarketRegion(q, state.marketRegion));
     if (!list.length) {
       el.hidden = true;
@@ -2057,6 +2062,12 @@
   function renderDrawer() {
     const wasOpen = $('#drawer').classList.contains('open');
     $('#drawer').classList.toggle('open', state.marketDrawerOpen);
+    const meta = D.MARKET_TYPES.find(x => x.id === state.marketType);
+    const noteEl = $('#drawer-note');
+    if (noteEl) {
+      noteEl.textContent = meta && meta.note ? meta.note : '';
+      noteEl.dataset.kind = state.marketType;
+    }
     syncDrawerCollapse();
     if (!state.marketDrawerOpen) return;
     document.querySelectorAll('.region-tab').forEach(b =>
@@ -2073,26 +2084,39 @@
   }
 
   /* 各市场类型的内容面板按 (type, region) 渲染；key 未变不重写 DOM（保留滚动位置等状态） */
+  function fmtQuoteChange(q) {
+    const kind = q.changeKind || 'pct';
+    const sign = q.change >= 0 ? '+' : '';
+    if (kind === 'bp') return `${sign}${q.change.toFixed(1)}bp`;
+    if (kind === 'pp') return `${sign}${q.change.toFixed(2)}pp`;
+    return `${sign}${q.change.toFixed(2)}%`;
+  }
   function renderPaneContents() {
     document.querySelectorAll('.market-pane').forEach(pane => {
       const type = pane.dataset.type;
       const key = type + '|' + state.marketRegion;
       if (pane._key === key) return;
       pane._key = key;
-      const m = D.MARKETS[type].regions[state.marketRegion];
-      pane.querySelector('table').innerHTML =
-        `<tr><th>名称</th><th>最新值</th><th>涨跌幅</th><th>单位</th></tr>` +
-        m.rows.map(q => `<tr>
-          <td>${q.name}</td>
+      const meta = D.MARKET_TYPES.find(x => x.id === type) || {};
+      const table = pane.querySelector('table');
+      const typeMarkets = D.MARKETS[type];
+      const m = typeMarkets && typeMarkets.regions ? typeMarkets.regions[state.marketRegion] : null;
+      const head = `<tr><th>名称</th><th>最新值</th><th>${esc(meta.changeLabel || '涨跌幅')}</th><th>单位</th></tr>`;
+      if (!m || !m.rows || !m.rows.length) {
+        table.innerHTML = head + '<tr><td colspan="4" class="muted">该地区暂无数据</td></tr>';
+        return;
+      }
+      table.innerHTML = head + m.rows.map(q => `<tr>
+          <td>${esc(q.name)}</td>
           <td>${q.value.toLocaleString('en-US', { minimumFractionDigits: q.dp, maximumFractionDigits: q.dp })}</td>
-          <td class="${cls(q.change)}">${arrow(q.change)}${q.change >= 0 ? '+' : ''}${q.change.toFixed(2)}%</td>
-          <td class="muted">${q.unit || '—'}</td>
+          <td class="${cls(q.change)}">${arrow(q.change)}${fmtQuoteChange(q)}</td>
+          <td class="muted">${esc(q.unit || '—')}</td>
         </tr>`).join('');
     });
     renderRealQuotes();
   }
 
-  /* 实时指数（真实行情 data/market.js）：常驻在股票内容面板内，点击卡片定位地区 */
+  /* 实时指数（真实行情 data/market.js）：常驻在股指内容面板内，点击卡片定位地区 */
   function renderRealQuotes() {
     const box = $('#real-quotes');
     const region = state.marketRegion;
