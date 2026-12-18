@@ -1,9 +1,8 @@
 /* ============================================================
- * FinGlobe · 可转发数据快照 / 转发摘要（v2）
- * 覆盖层：不修改 app.js、query.js 或数据；只接管现有两个导出按钮。
+ * FinGlobe · 可转发数据快照（分享卡）
+ * 覆盖层：不修改 app.js、query.js 或数据；只接管分享卡导出按钮。
  *  - 原「导出地图 PNG」→ 生成「官方发布」分享卡：只列当前筛选下的官方发布，
  *    按用户收藏优先 → 社区热度降序 → 发布时间降序排序。
- *  - 原「复制数据引用」→ 复制同一排序的官方发布摘要 + 当前视图链接 + 标准引用。
  * ============================================================ */
 (function () {
   'use strict';
@@ -13,7 +12,6 @@
   const FAVORITES_KEY = 'finglobe.favorites.v1';
 
   const LABEL_EXPORT = '生成分享卡片';
-  const LABEL_COPY = '复制转发摘要';
   const MAX_ITEMS = 8;
   const FONT = '"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",Arial,sans-serif';
   const NUMFONT = '"Inter","Segoe UI","Microsoft YaHei UI",Arial,sans-serif';
@@ -135,41 +133,6 @@
       socialUpdated: SOCIAL.updated_at ? fmtFull(toTs(SOCIAL.updated_at)) : '',
       socialDays: Number(SOCIAL.window_days || 30),
     };
-  }
-
-  // ------------------------------------------------------------
-  // 转发摘要：同一排序的官方发布 + 当前视图链接 + 引用
-  // ------------------------------------------------------------
-  function buildForwardText(ctx) {
-    ctx = ctx || getContext();
-    const { sum, items, focus, windowText, kindText, sourceTypeText, favOnly } = ctx;
-    const lines = [];
-    lines.push('【FinGlobe 官方发布快照】');
-    lines.push('官方发布' + (focus && focus !== '全球' ? ' · 地图焦点：' + focus : ''));
-    lines.push(`${windowText} · ${kindText} · ${sourceTypeText}${favOnly ? ' · 只看关注' : ''}`);
-    lines.push(`截至 ${fmtFull(sum.anchor)}（北京时间）｜官方发布 ${sum.releaseCount} 条 · 官方来源 ${sum.sourceCount} 家 · 覆盖 ${sum.countryCount} 个国家/地区`);
-    lines.push('筛选后官方发布（已关注优先 · 社区热度降序 · 时间降序）：');
-    if (!items.length) {
-      lines.push('当前筛选下暂无官方发布');
-    } else {
-      items.slice(0, 6).forEach((r, i) => {
-        const bits = [r._source, fmtShort(r._ts), r._kind];
-        if (r._heat > 0) bits.push('热度 ' + r._heat);
-        if (r._fav) bits.push('已关注');
-        lines.push(`${i + 1}. ${r._title} — ${bits.join(' · ')}`);
-      });
-      if (ctx.total > Math.min(6, items.length)) {
-        lines.push(`…… 当前筛选共 ${ctx.total} 条，查看完整列表：${ctx.url}`);
-      }
-    }
-    lines.push(`查看当前视图：${ctx.url}`);
-    lines.push(`来源目录：${ctx.catalog}`);
-    if (ctx.socialUpdated) {
-      lines.push(`注：社区热度为公开社区近 ${ctx.socialDays} 天讨论聚合（更新 ${ctx.socialUpdated}），仅用于排序。`);
-    }
-    lines.push('');
-    lines.push(`引用：FinGlobe. 官方发布：${focus || '全球'}，${windowText}，${kindText}，${sourceTypeText}（数据快照 ${fmtFull(sum.anchor)} 北京时间）[EB/OL]. ${ctx.url} [${ctx.accessDate}].`);
-    return lines.join('\n');
   }
 
   // ------------------------------------------------------------
@@ -396,28 +359,6 @@
       btn.textContent = label;
     }, ms || 1800));
   }
-  async function doCopy(btn) {
-    if (btn.dataset.shareBusy) return;
-    btn.dataset.shareBusy = '1';
-    const text = buildForwardText();
-    let ok = false;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      }
-    } catch (_) {}
-    if (!ok) {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { ok = document.execCommand('copy'); } catch (_) {}
-      ta.remove();
-    }
-    delete btn.dataset.shareBusy;
-    flashButton(btn, ok ? '已复制摘要 ✓' : '复制失败', LABEL_COPY, ok ? 1900 : 1500);
-  }
   async function doExport(btn) {
     if (btn.dataset.shareBusy) return;
     btn.dataset.shareBusy = '1';
@@ -442,27 +383,19 @@
     if (!e.target || !e.target.closest) return;
     if (!window.FGQuery) return;
     const exportBtn = e.target.closest('#export-map-png');
-    const copyBtn = e.target.closest('#copy-citation');
-    if (!exportBtn && !copyBtn) return;
+    if (!exportBtn) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    if (exportBtn) doExport(exportBtn);
-    else doCopy(copyBtn);
+    doExport(exportBtn);
   }, true);
 
   // 页面每次按筛选重绘数据卡时，都会重建按钮；通过 observer 恢复新标签。
   function relabel() {
     const e = document.getElementById('export-map-png');
-    const cp = document.getElementById('copy-citation');
     if (e && !e.dataset.shareBusy && !e.dataset.shareFlash) {
       if (e.textContent !== LABEL_EXPORT) e.textContent = LABEL_EXPORT;
       e.title = '生成包含当前筛选官方发布的分享卡 PNG（已关注优先 · 热度降序 · 时间降序）';
       e.setAttribute('aria-label', '生成可转发的官方发布分享卡');
-    }
-    if (cp && !cp.dataset.shareBusy && !cp.dataset.shareFlash) {
-      if (cp.textContent !== LABEL_COPY) cp.textContent = LABEL_COPY;
-      cp.title = '复制：当前筛选官方发布摘要（已关注优先 · 热度降序）+ 当前视图链接 + 引用';
-      cp.setAttribute('aria-label', '复制可转发的官方发布摘要和引用');
     }
   }
   try {
@@ -472,8 +405,7 @@
   // 暴露给测试/集成；不改变任何数据或原始按钮
   window.FGShare = {
     getContext,
-    buildForwardText,
     renderShareCard,
-    labels: { export: LABEL_EXPORT, copy: LABEL_COPY },
+    labels: { export: LABEL_EXPORT },
   };
 })();

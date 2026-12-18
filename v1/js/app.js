@@ -885,7 +885,6 @@
       <div class="cc-social-note"><i class="cc-heat-swatch" aria-hidden="true"></i>外圈细环 = 社区热度，独立于节点大小</div>
       <div class="cc-export-actions">
         <button type="button" id="export-map-png" class="cc-export-btn gh">导出地图 PNG</button>
-        <button type="button" id="copy-citation" class="cc-export-btn gh">复制数据引用</button>
       </div>
       <div class="cc-note" id="cc-note"></div>
       </div>`;
@@ -898,8 +897,6 @@
     if (worldBtn) worldBtn.addEventListener('click', resetToGlobalView);
     const exportBtn = $('#export-map-png');
     if (exportBtn) exportBtn.addEventListener('click', exportMapPNG);
-    const copyBtn = $('#copy-citation');
-    if (copyBtn) copyBtn.addEventListener('click', copyCitation);
     renderQueryCard();
     if (QUERY) {
       QUERY.subscribe(() => {
@@ -954,41 +951,6 @@
     const start = anchor - hours * 3600e3;
     return `${QUERY.labelOf(QUERY.WINDOWS, q.window)}（${fmtBeijingDateTime(start)} 至 ${fmtBeijingDateTime(anchor)}，北京时间）`;
   }
-  function citationText() {
-    const q = QUERY.get();
-    const sum = QUERY.summary();
-    const batch = QUERY.batch();
-    const view = state.selected === 'global'
-      ? '全球'
-      : (COUNTRY_MAP.get(normalizePlace(state.selected))?.name || state.selected);
-    const catalog = new URL('sources.html', location.href).href;
-    return [
-      'FinGlobe 数据引用',
-      `视图：${view}${state.favoritesOnly ? '（只看关注）' : ''}`,
-      `时间窗口：${citationWindowText(q)}`,
-      `筛选条件：发布类型 ${QUERY.labelOf(QUERY.KINDS, q.kind)}；机构类型 ${QUERY.labelOf(QUERY.SOURCE_TYPES, q.sourceType)}`,
-      `节点指标：${QUERY.labelOf(QUERY.METRICS, q.metric)}`,
-      `统计时间：${fmtBeijingDateTime(sum.anchor)}（北京时间）`,
-      `来源目录：${catalog}（${SOURCES.length} 家官方来源；当前筛选活跃 ${sum.sourceCount} 家；来源覆盖 ${sum.coverageSourceCount} 家）`,
-      `条数：官方发布 ${sum.releaseCount} 条`,
-      `本轮更新：${batch.updatedText || '—'} · 新增 ${batch.available ? batch.newCount : '—'} 条${batch.available && batch.countries.length ? ` · ${batch.countries.join(' / ')}` : ''}`,
-      `页面：${location.href}`,
-    ].join('\n');
-  }
-  function fallbackCopyText(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.position = 'fixed';
-    ta.style.left = '-9999px';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch (_) {}
-    ta.remove();
-    return ok;
-  }
   function flashButton(btn, text) {
     if (!btn) return;
     const old = btn.dataset.originalText || btn.textContent;
@@ -999,18 +961,6 @@
       btn.textContent = old;
       delete btn.dataset.flashTimer;
     }, 1600));
-  }
-  async function copyCitation() {
-    const text = citationText();
-    let ok = false;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        ok = true;
-      }
-    } catch (_) {}
-    if (!ok) ok = fallbackCopyText(text);
-    flashButton($('#copy-citation'), ok ? '已复制 ✓' : '复制失败');
   }
   function loadImage(url) {
     return new Promise((resolve, reject) => {
