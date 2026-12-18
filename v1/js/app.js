@@ -1370,7 +1370,6 @@
       if (b) toggleMarket(b.dataset.type);
     });
     $('#dock-time').textContent = `更新 ${fmtNewsTime(MKT.updated_at) || D.UPDATE_TIME}`;
-    updateDockBreadth();
   }
 
   function buildDrawer() {
@@ -2020,28 +2019,6 @@
     const t = D.MARKETS[state.marketType];
     const r = t.regions[state.marketRegion];
     $('#dock-current').textContent = `${t.name} · ${r.name}`;
-    updateDockBreadth();
-  }
-
-  /* 底部涨跌家数跟随当前市场地区；仅「股指」分类有真实指数，其余分类不显示这条统计。 */
-  function updateDockBreadth() {
-    const el = $('#dock-breadth');
-    if (!el) return;
-    if (state.marketType !== 'stock') {
-      el.hidden = true;
-      el.textContent = '';
-      return;
-    }
-    const list = QUOTES.filter(q => quoteInMarketRegion(q, state.marketRegion));
-    if (!list.length) {
-      el.hidden = true;
-      el.textContent = '';
-      return;
-    }
-    el.hidden = false;
-    const up = list.filter(q => (q.change_pct || 0) > 0).length;
-    const down = list.filter(q => (q.change_pct || 0) < 0).length;
-    el.innerHTML = `指数 <b class="up">${up}</b>涨 <b class="down">${down}</b>跌`;
   }
 
   function syncDrawerCollapse() {
