@@ -73,6 +73,24 @@
     main.appendChild(stats);
   }
 
+  // The agency flyout opens in the same spot as the release card. The app already
+  // targets flyout=1 / card=0, but the two springs cross-fade over each other.
+  // While the flyout is actually visible, hide the card immediately; release it
+  // only after the flyout has finished leaving.
+  function setupFlyoutHandoff() {
+    const flyout = doc.getElementById('agency-flyout');
+    if (!flyout) return;
+    const sync = () => {
+      const visible = flyout.style.visibility === 'visible' &&
+        Number(flyout.style.opacity || 0) > 0.01;
+      if (doc.body.classList.contains('fg-flyout-handoff') !== visible) {
+        doc.body.classList.toggle('fg-flyout-handoff', visible);
+      }
+    };
+    new MutationObserver(sync).observe(flyout, { attributes: true, attributeFilter: ['style'] });
+    sync();
+  }
+
   // ---------------- 3) 右栏官方发布 / 官方来源 ----------------
   function releaseItems() {
     try {
@@ -168,6 +186,7 @@
   hideLegacyWindowFilter();
   moveTopStatsIntoCard();
   ensureRightTabs();
+  setupFlyoutHandoff();
 
   // In case the data card is rebuilt in a future version, re-hide the old window group.
   const card = doc.querySelector('#capital-card');

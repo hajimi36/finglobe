@@ -20,6 +20,11 @@ body.fg-top-window .fg-window-tabs { flex: 0 0 auto; }
 body.fg-top-window .fg-window-tabs > button { padding: 5px 13px; }
 body.fg-top-window #capital-card .cc-filter.fg-window-moved { display: none !important; }
 
+/* 机构副栏打开期间，发布卡立即让位：两张面板不能在同一位置交叉可见 */
+body.fg-top-window.fg-flyout-handoff #capital-card {
+  opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
+}
+
 /* ---------- 4. 原顶栏三枚统计改为发布卡内的小字 ---------- */
 body.fg-top-window #capital-card { left: 286px; }
 #capital-card #top-stats.fg-card-stats {
