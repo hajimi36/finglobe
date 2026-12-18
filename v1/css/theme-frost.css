@@ -239,6 +239,22 @@ body { font-size: 14px; line-height: 1.55; color: var(--text); }
 .cover-latest .cl-meta { color: #6E8197; font-size: 10.5px; }
 .cover-foot { color: #5D7189; font-size: 11px; }
 .cover-foot kbd { color: #33475F; border-color: rgba(14, 26, 43, .16); background: rgba(14, 26, 43, .05); }
+.cover-foot a {
+  display: inline-flex;
+  align-items: center;
+  margin: 2px 2px;
+  padding: 2px 9px;
+  border: 1px solid rgba(47, 107, 255, .30);
+  border-radius: 999px;
+  background: rgba(47, 107, 255, .10);
+  color: #1D4ED8;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color .16s ease, background .16s ease, border-color .16s ease;
+}
+.cover-foot a:hover { color: #fff; background: #2F6BFF; border-color: #2F6BFF; }
+.cover-foot a:focus-visible { outline: 2px solid #2F6BFF; outline-offset: 2px; }
 .cover-map-tag .cmt-top { color: #1D4ED8; font-size: 10px; }
 .cover-map-tag .cmt-main { color: #0E1A2B; font-size: 13px; }
 .cover-map-tag .cmt-sub { color: #6E8197; font-size: 11px; }
