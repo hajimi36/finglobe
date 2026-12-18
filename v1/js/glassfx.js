@@ -97,6 +97,133 @@ void main() {
   let enabled = false, raf = 0;
   let W = 0, H = 0, snapW = 0, snapH = 0;
   const stats = { draws: 0, lastMs: 0, maxMs: 0 };
+  const hotLayers = new Map(); // 面板元素 → 面板内热点反射 canvas
+
+  /* ---------- 热点反射层（位于玻璃蒙层之上、正文之下） ----------
+     #glass-fx 在面板下方，折射快照会被约 85% 白色玻璃蒙层洗掉。
+     这里在每个玻璃面板内部再叠一张 2D canvas，用与着色器一致的位移场把热点
+     重绘到蒙层上方，使热点在玻璃里清晰可见且不遮挡面板文字。 */
+  function fract(x) { return x - Math.floor(x); }
+  function hash2(x, y) { return fract(Math.sin(x * 127.1 + y * 311.7) * 43758.5453); }
+  function noise2(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y);
+    const fx = x - ix, fy = y - iy;
+    const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+    const a = hash2(ix, iy), b = hash2(ix + 1, iy), c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
+    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+  }
+  function fbm2(x, y) {
+    return 0.58 * noise2(x, y) + 0.28 * noise2(x * 2.03 + 17, y * 2.03 + 17) + 0.14 * noise2(x * 4.01 + 31, y * 4.01 + 31);
+  }
+  /* 与片元着色器 wave() 完全一致的位移场（CSS px） */
+  function waveDisp(sx, sy) {
+    const w1 = fbm2(sx / 120 + 3.1, sy / 120 + 7.7);
+    const w2 = fbm2(sx / 120 + 41.3, sy / 120 + 12.9);
+    const w3 = fbm2(sx / 34 + 1.7, sy / 34 + 5.2);
+    const w4 = fbm2(sx / 34 + 23.9, sy / 34 + 8.4);
+    return [(w1 - 0.5) * 46 + (w3 - 0.5) * 14, (w2 - 0.5) * 46 + (w4 - 0.5) * 14];
+  }
+  function smoothstep(a, b, x) {
+    const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  }
+  function ensureHotLayers() {
+    for (const sel of SURFACES) {
+      const el = document.querySelector(sel);
+      if (!el || hotLayers.has(el)) continue;
+      const c = document.createElement('canvas');
+      c.className = 'glass-hot-canvas';
+      c.setAttribute('aria-hidden', 'true');
+      const refract = el.querySelector(':scope > .glass-refract');
+      if (refract && refract.parentElement === el) refract.insertAdjacentElement('afterend', c);
+      else el.prepend(c);
+      hotLayers.set(el, c);
+    }
+  }
+  function drawReflectedHotspot(ctx, x, y, n) {
+    const r = n.r;
+    const alpha = n.active ? 1 : n.dim ? 0.42 : n.quiet ? 0.66 : 0.94;
+    // 光晕
+    ctx.globalAlpha = alpha * 0.9;
+    ctx.beginPath();
+    ctx.arc(x, y, r * 2.35, 0, Math.PI * 2);
+    ctx.fillStyle = n.favorite ? 'rgba(245, 190, 80, .26)'
+      : n.gap ? 'rgba(127, 145, 170, .16)'
+      : n.quiet ? 'rgba(144, 156, 172, .16)'
+      : n.active ? 'rgba(47, 107, 255, .22)'
+      : 'rgba(47, 107, 255, .16)';
+    ctx.fill();
+    // 社区热度细环
+    if (n.heat > 0 && n.heatRingR > 0) {
+      ctx.globalAlpha = alpha * (n.quiet ? 0.65 : 1);
+      ctx.beginPath();
+      ctx.arc(x, y, n.heatRingR, 0, Math.PI * 2);
+      ctx.strokeStyle = '#EEA233';
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+    }
+    // 实心点 + 白色描边
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.lineWidth = 1.15;
+    if (n.gap) {
+      ctx.fillStyle = '#F5F8FD'; ctx.fill();
+      ctx.strokeStyle = '#6986B5';
+      ctx.setLineDash([2.2, 2.2]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (n.quiet) {
+      ctx.fillStyle = '#8FA0B4'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, .95)'; ctx.stroke();
+    } else {
+      ctx.fillStyle = '#2F6BFF'; ctx.fill();
+      ctx.strokeStyle = n.favorite ? '#FFD27A' : 'rgba(255, 255, 255, .95)'; ctx.stroke();
+    }
+  }
+  function drawHotReflections(view) {
+    if (!state || !state.getHotspots) return;
+    const nodes = state.getHotspots();
+    const hotDpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
+    for (const [el, cnv] of hotLayers) {
+      const cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+      if (!(parseFloat(cs.opacity) > 0.01)) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width < 4 || rect.height < 4) continue;
+      if (rect.right <= 0 || rect.bottom <= 0 || rect.left >= W || rect.top >= H) continue;
+      const cw = Math.max(1, Math.round(rect.width * hotDpr));
+      const ch = Math.max(1, Math.round(rect.height * hotDpr));
+      if (cnv.width !== cw || cnv.height !== ch) { cnv.width = cw; cnv.height = ch; }
+      const ctx = cnv.getContext('2d');
+      if (!ctx) continue;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.setTransform(hotDpr, 0, 0, hotDpr, 0, 0);
+      ctx.lineJoin = 'round';
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const hx = rect.width / 2;
+      const hy = rect.height / 2;
+      for (const n of nodes) {
+        const sx = n.x * view.k + view.x;
+        const sy = n.y * view.k + view.y;
+        if (sx < rect.left - 90 || sx > rect.right + 90 || sy < rect.top - 90 || sy > rect.bottom + 90) continue;
+        const disp = waveDisp(sx, sy);
+        // 与着色器一致的边缘透镜项
+        const ex = (sx - cx) / hx;
+        const ey = (sy - cy) / hy;
+        const edgeF = smoothstep(0.55, 1.0, Math.max(Math.abs(ex), Math.abs(ey)));
+        disp[0] -= ex * 13 * edgeF;
+        disp[1] -= ey * 13 * edgeF;
+        // sampleMap(screen + disp) = base 点 → 热点显示在 screen - disp
+        const px = sx - disp[0] - rect.left;
+        const py = sy - disp[1] - rect.top;
+        if (px < -36 || py < -36 || px > rect.width + 36 || py > rect.height + 36) continue;
+        drawReflectedHotspot(ctx, px, py, n);
+      }
+    }
+  }
 
   function compile(type, src) {
     const sh = gl.createShader(type);
@@ -201,6 +328,7 @@ void main() {
     if (snapDirty) { snapDirty = false; doRebuild(); }
     const t0 = performance.now();
     if (!W) resize();
+    ensureHotLayers();
     const dpr = canvas.width / Math.max(1, W);
     const view = state.getView();
     gl.disable(gl.DEPTH_TEST);
@@ -248,6 +376,7 @@ void main() {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     gl.disable(gl.SCISSOR_TEST);
+    drawHotReflections(view);
     const ms = performance.now() - t0;
     stats.draws++;
     stats.lastMs = +ms.toFixed(2);
@@ -273,6 +402,7 @@ void main() {
       });
     }
     resize();
+    ensureHotLayers();
     return true;
   }
 

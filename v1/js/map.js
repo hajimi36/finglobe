@@ -477,11 +477,35 @@ window.MapView = (() => {
   }
 
   /* ---------- GlassFX：背景折射快照 ---------- */
+  function hotspotSnapshotData() {
+    if (!mapNodes.length) return [];
+    const hasSel = selected !== 'global' && selected !== 'intl';
+    const out = [];
+    for (const d of mapNodes) {
+      const p = projectedNodePoint(d);
+      if (!p) continue;
+      const active = hasSel && d.target === selected;
+      const dim = hasSel && d.target !== selected;
+      out.push({
+        x: p[0], y: p[1],
+        r: d.r || 3.2,
+        heat: d.heat || 0,
+        heatRingR: d.heatRingR || 0,
+        quiet: !!d.quiet,
+        gap: !!d.gap,
+        favorite: !!d.favorite,
+        active, dim,
+      });
+    }
+    return out;
+  }
+
   function initGlassFX() {
     if (!window.GlassFX) return;
     const ok = window.GlassFX.attach({
       getView: () => curT,
       drawSnapshot: drawBaseSnapshot,
+      getHotspots: hotspotSnapshotData,
     });
     if (ok) window.GlassFX.rebuild();
   }
