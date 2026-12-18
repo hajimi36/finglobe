@@ -591,6 +591,22 @@ a.nt-city-name:hover { color: #1D4ED8; }
 }
 .city-policy-name:hover { color: #1D4ED8; }
 .city-policy-name span { font-size: 11px; }
+.city-policy-name .city-policy-name-abbr {
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.city-inst-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.city-releases-head {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(14, 26, 43, .11);
+}
+.city-release-list { margin-top: 8px; }
 .city-policy-links {
   display: flex;
   flex-wrap: wrap;

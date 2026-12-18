@@ -24,7 +24,7 @@ window.CITY_FINANCE = {
       },
       {
         name: '北京市地方金融管理局',
-        abbr: '',
+        abbr: 'BMBLFR',
         kind: '地方金融管理机构',
         url: 'https://jrj.beijing.gov.cn/',
         links: [

@@ -1682,13 +1682,13 @@
     const linkHtml = links.map(l =>
       `<a class="city-policy-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} <span aria-hidden="true">↗</span></a>`
     ).join('');
+    const abbr = inst.abbr ? `<span class="city-policy-name-abbr">（${esc(inst.abbr)}）</span>` : '';
     return `<div class="city-policy-card glass-sub">
       <div class="city-policy-top">
         <span class="chip-tag">${esc(inst.kind || '官方机构')}</span>
-        ${inst.abbr ? `<span class="city-policy-abbr">${esc(inst.abbr)}</span>` : ''}
         <span class="city-policy-domain">${esc(hostOf(inst.url || ''))}</span>
       </div>
-      <a class="city-policy-name" href="${esc(inst.url || '#')}" target="_blank" rel="noopener noreferrer">${esc(inst.name)} <span aria-hidden="true">↗</span></a>
+      <a class="city-policy-name" href="${esc(inst.url || '#')}" target="_blank" rel="noopener noreferrer">${esc(inst.name)}${abbr} <span aria-hidden="true">↗</span></a>
       ${linkHtml ? `<div class="city-policy-links">${linkHtml}</div>` : ''}
     </div>`;
   }
@@ -1708,23 +1708,33 @@
       delete subFav.dataset.favSource;
     }
     const institutions = Array.isArray(city.institutions) ? city.institutions : [];
-    $('#rp-sub-kicker').textContent = '机构政策与数据 · DATA / POLICY';
+    const pool = QUERY ? QUERY.releases() : RELEASES;
+    const recent = sortReleasesByHeat(pool.filter(r => releaseCountryKey(r) === sp.country));
+    const q = QUERY ? QUERY.get() : { kind: 'all', sourceType: 'all', window: 'all' };
+    $('#rp-sub-kicker').textContent = '金融中心机构 · LOCAL INSTITUTIONS';
     $('#release-count').textContent = `${institutions.length} 家机构`;
     const noteEl = $('#release-note');
-    noteEl.textContent = `仅展示${city.label || sp.city}本地政府金融机构、交易所与监管部门的官方数据与政策入口。`;
+    noteEl.textContent = '本地政府金融机构、交易所与监管部门；以下为当前筛选下的近期官方发布。';
     noteEl.hidden = false;
     const heatNoteEl = $('#heat-note');
     if (heatNoteEl) {
       heatNoteEl.textContent = '';
       heatNoteEl.hidden = true;
     }
-    const key = `city|${sp.country}|${sp.city}`;
+    const key = `city|${sp.country}|${sp.city}|${recent.length}|${q.kind}|${q.sourceType}|${q.window}|${q.favoritesOnly}|${favoritesRev}`;
     if (key !== subViewKey) {
       const first = subViewKey === '';
       subViewKey = key;
-      $('#release-list').innerHTML = institutions.length
+      const instHtml = institutions.length
         ? institutions.map(cityPolicyCard).join('')
         : '<div class="release-empty glass-sub"><p>暂无可展示的本地机构信息。</p></div>';
+      const recentHtml = recent.length
+        ? recent.map(rel => releaseCard(rel, true)).join('')
+        : '<div class="release-empty glass-sub"><p>当前筛选下暂无近期官方发布。</p></div>';
+      $('#release-list').innerHTML = `<div class="city-inst-list">${instHtml}</div>
+        <div class="rp-events-head city-releases-head"><span class="eyebrow">近期发布 · RELEASES</span><span class="ev-count">${recent.length} 条</span></div>
+        <p class="rp-src-note city-releases-note">当前筛选下该地区的近期官方发布，按社区热度与时间排序。</p>
+        <div class="release-list city-release-list">${recentHtml}</div>`;
       const box = $('#rp-sub-inner');
       if (!first && !state.rightCollapsed) {
         box.classList.remove('content-enter');
