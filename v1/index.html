@@ -6,18 +6,18 @@
   <meta name="theme-color" content="#EAF3FB" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <script src="js/frame-guard.js?v=20261220p"></script>
+  <script src="js/frame-guard.js?v=20261220q"></script>
   <title>Finglobe · 全球官方来源与机构动态</title>
-  <link rel="stylesheet" href="css/dashboard.css?v=20261220p" />
-  <link rel="stylesheet" href="css/query.css?v=20261220p" />
-  <link rel="stylesheet" href="css/theme-frost.css?v=20261220p" />
-  <link rel="stylesheet" href="css/entry-transition.css?v=20261220p" />
-  <link rel="stylesheet" href="css/liquid-tabs.css?v=20261220p" />
-  <link rel="stylesheet" href="css/topbar-tabs.css?v=20261220p" />
-  <link rel="stylesheet" href="css/liquid-left.css?v=20261220p" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261220q" />
+  <link rel="stylesheet" href="css/query.css?v=20261220q" />
+  <link rel="stylesheet" href="css/theme-frost.css?v=20261220q" />
+  <link rel="stylesheet" href="css/entry-transition.css?v=20261220q" />
+  <link rel="stylesheet" href="css/liquid-tabs.css?v=20261220q" />
+  <link rel="stylesheet" href="css/topbar-tabs.css?v=20261220q" />
+  <link rel="stylesheet" href="css/liquid-left.css?v=20261220q" />
   <link rel="stylesheet" href="css/glass-policy.css?v=20261219u" />
-  <link rel="stylesheet" href="css/glass-fx-boost.css?v=20261220p" />
-  <script src="js/entry-boot.js?v=20261220p"></script>
+  <link rel="stylesheet" href="css/glass-fx-boost.css?v=20261220q" />
+  <script src="js/entry-boot.js?v=20261220q"></script>
 </head>
 <body>
   <!-- 地图铺满整个视口，所有 UI 均为悬浮层 -->
@@ -193,8 +193,6 @@
   <!-- 市场抽屉 -->
   <section id="drawer" class="glass glass-strong" aria-label="市场行情">
     <i class="glass-refract" aria-hidden="true"></i>
-    <!-- 收起手柄：仅支持点击收起（不响应滑动/拖拽，避免与按钮冲突） -->
-    <button type="button" id="drawer-grip" class="drawer-grip" aria-label="点击收起行情抽屉" title="点击收起"><i></i></button>
     <div class="drawer-inner">
       <div class="drawer-head">
         <nav id="region-tabs" class="tab-shell glass-sub" aria-label="市场地区"></nav>
@@ -204,6 +202,9 @@
       <div id="drawer-body" class="drawer-body"></div>
     </div>
   </section>
+
+  <!-- 行情抽屉收起按钮：位于底部栏右侧独立按钮，避免与抽屉/底部栏内部按钮误触 -->
+  <button type="button" id="drawer-collapse" class="drawer-collapse-btn" aria-label="收起行情详情" title="收起行情详情" hidden><span>收起</span><b aria-hidden="true">▾</b></button>
 
   <!-- 底部 Dock -->
   <footer id="dock" class="glass">
@@ -243,24 +244,24 @@
     </section>
   </div>
 
-  <script src="lib/d3.min.js?v=20261220p"></script>
-  <script src="lib/topojson-client.min.js?v=20261220p"></script>
-  <script src="js/data.js?v=20261220p"></script>
-  <script src="data/sources.js?v=20261220p"></script>
-  <script src="data/releases.js?v=20261220p"></script>
-  <script src="data/social.js?v=20261220p"></script>
-  <script src="data/market.js?v=20261220p"></script>
-  <script src="js/city-finance.js?v=20261220p"></script>
-  <script src="js/query.js?v=20261220p"></script>
-  <script src="js/glass.js?v=20261220p"></script>
-  <script src="js/motion.js?v=20261220p"></script>
-  <script src="js/glassfx.js?v=20261220p"></script>
-  <script src="js/map.js?v=20261220p"></script>
-  <script src="js/app.js?v=20261220p"></script>
-  <script src="js/share-card.js?v=20261220p"></script>
-  <script src="js/liquid-tabs.js?v=20261220p"></script>
-  <script src="js/topbar-tabs.js?v=20261220p"></script>
-  <script src="js/entry-transition.js?v=20261220p"></script>
-  <script src="js/liquid-left.js?v=20261220p"></script>
+  <script src="lib/d3.min.js?v=20261220q"></script>
+  <script src="lib/topojson-client.min.js?v=20261220q"></script>
+  <script src="js/data.js?v=20261220q"></script>
+  <script src="data/sources.js?v=20261220q"></script>
+  <script src="data/releases.js?v=20261220q"></script>
+  <script src="data/social.js?v=20261220q"></script>
+  <script src="data/market.js?v=20261220q"></script>
+  <script src="js/city-finance.js?v=20261220q"></script>
+  <script src="js/query.js?v=20261220q"></script>
+  <script src="js/glass.js?v=20261220q"></script>
+  <script src="js/motion.js?v=20261220q"></script>
+  <script src="js/glassfx.js?v=20261220q"></script>
+  <script src="js/map.js?v=20261220q"></script>
+  <script src="js/app.js?v=20261220q"></script>
+  <script src="js/share-card.js?v=20261220q"></script>
+  <script src="js/liquid-tabs.js?v=20261220q"></script>
+  <script src="js/topbar-tabs.js?v=20261220q"></script>
+  <script src="js/entry-transition.js?v=20261220q"></script>
+  <script src="js/liquid-left.js?v=20261220q"></script>
 </body>
 </html>

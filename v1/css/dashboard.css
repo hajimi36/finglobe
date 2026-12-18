@@ -535,14 +535,21 @@ body.right-visible #drawer {
   left: 272px; right: 372px; margin: 0 auto;
   width: min(760px, calc(100vw - 668px));
 }
-/* 抽屉拖拽手柄：仅此元素响应拖拽（命中区高 44px，满足触控目标 ≥44px） */
-#drawer-grip {
-  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  width: 96px; height: 44px; display: flex; align-items: flex-start; justify-content: center;
-  padding-top: 9px; cursor: pointer; z-index: 2;
+/* 行情抽屉收起按钮：独立于抽屉与底部栏，放在底部栏右侧，避免遮挡/误触内部按钮 */
+.drawer-collapse-btn {
+  position: fixed; bottom: 12px; left: 0; z-index: 26;
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 34px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(250, 252, 255, .86);
+  color: var(--text-2); font: inherit; font-size: 11px; line-height: 1;
+  cursor: pointer; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 6px 18px rgba(2, 8, 18, .14);
+  transition: color var(--motion-short) var(--ease-standard), background var(--motion-short) var(--ease-standard);
 }
-#drawer-grip i { width: 40px; height: 4px; border-radius: 999px; background: rgba(255, 255, 255, .30); transition: background var(--motion-short) var(--ease-standard); }
-#drawer-grip:hover i { background: rgba(255, 255, 255, .55); }
+.drawer-collapse-btn[hidden] { display: none; }
+.drawer-collapse-btn b { font-size: 11px; font-weight: 600; }
+.drawer-collapse-btn:hover { color: var(--text); background: rgba(255, 255, 255, .96); }
 
 /* ---------- 附属栏内容面板：同一宿主内交叉切换 ----------
  * 旧内容：accelerate 200ms 淡出 + 轻微位移；新内容：decelerate 300ms 淡入 + 轻微位移。

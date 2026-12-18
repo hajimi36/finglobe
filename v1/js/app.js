@@ -1403,7 +1403,7 @@
     if (window.ResizeObserver) new ResizeObserver(syncRegionTabOverflow).observe(rt);
     requestAnimationFrame(syncRegionTabOverflow);
     $('#drawer-close').addEventListener('click', () => { state.marketDrawerOpen = false; update(); });
-    $('#drawer-grip').addEventListener('click', () => { state.marketDrawerOpen = false; update(); });
+    $('#drawer-collapse').addEventListener('click', () => { state.marketDrawerOpen = false; update(); });
     // 同一宿主 #drawer 内为每个市场类型保留一个内容面板（常驻 DOM，切换不销毁，保留各自状态）
     $('#drawer-body').innerHTML = D.MARKET_TYPES.map(t => `
       <div class="market-pane" data-type="${t.id}" aria-hidden="true">
@@ -2039,9 +2039,25 @@
     el.innerHTML = `指数 <b class="up">${up}</b>涨 <b class="down">${down}</b>跌`;
   }
 
+  function syncDrawerCollapse() {
+    const btn = $('#drawer-collapse');
+    if (!btn) return;
+    const show = state.marketDrawerOpen && !state.bottomCollapsed;
+    btn.hidden = !show;
+    if (!show) return;
+    const dock = $('#dock');
+    // 独立按钮贴在底部栏右侧（用布局尺寸定位，不受 Dock 弹簧 transform 影响）
+    const w = dock ? dock.offsetWidth : 0;
+    const h = 34;
+    const dockH = dock ? dock.offsetHeight : h;
+    btn.style.left = Math.round((window.innerWidth + w) / 2 + 8) + 'px';
+    btn.style.bottom = Math.round(12 + (dockH - h) / 2) + 'px';
+  }
+
   function renderDrawer() {
     const wasOpen = $('#drawer').classList.contains('open');
     $('#drawer').classList.toggle('open', state.marketDrawerOpen);
+    syncDrawerCollapse();
     if (!state.marketDrawerOpen) return;
     document.querySelectorAll('.region-tab').forEach(b =>
       b.classList.toggle('active', b.dataset.region === state.marketRegion));
@@ -2268,6 +2284,7 @@
     clearTimeout(inkResizeTimer);
     inkResizeTimer = setTimeout(() => {
       moveInk($('#region-tabs'));
+      syncDrawerCollapse();
       if (panels) {
         panels.capital.render(); panels.left.render(); panels.right.render(); panels.dock.render(); panels.drawer.render();
         panels.flyout.render(); panels.subpanel.render();
