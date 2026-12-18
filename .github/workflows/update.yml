@@ -1,12 +1,10 @@
 # FinGlobe 官方数据自动更新（无需本地开机）
-# cron 为 UTC 时间：北京 07:00 = UTC 23:00(前一日)，13:00 = 05:00，17:00 = 09:00
+# cron 为 UTC 时间：北京时间每天 07:00 = UTC 前一日 23:00
 name: FinGlobe Official Data Update
 
 on:
   schedule:
-    - cron: "0 23 * * *"   # 北京时间 07:00
-    - cron: "0 5 * * *"    # 北京时间 13:00
-    - cron: "0 9 * * *"    # 北京时间 17:00
+    - cron: "0 23 * * *"   # 北京时间每天 07:00
   workflow_dispatch:
 
 permissions:
@@ -15,6 +13,9 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: v1
     steps:
       - uses: actions/checkout@v4
 

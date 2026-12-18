@@ -172,7 +172,7 @@ python pipeline/quotes.py
 
 ## 七、每日自动更新
 
-`.github/workflows/update.yml` 每天北京时间 07:00 / 13:00 / 17:00 自动：
+仓库根目录 `.github/workflows/update.yml` 每天北京时间 07:00 自动：
 
 1. 构建官方来源目录；
 2. 刷新官方指数行情；

@@ -755,8 +755,8 @@
       <i class="glass-refract" aria-hidden="true"></i>
       <div class="cc-content">
       <div class="cc-context"><span class="cc-window" id="cc-window"></span></div>
-      <div class="cc-batch" id="cc-batch" title="数据每天 07:00 / 14:00 / 19:00 更新">
-        <div class="cc-batch-head"><span class="cc-batch-label">本轮更新</span><span class="cc-batch-time" id="cc-batch-time"></span><span class="cc-batch-cadence" title="每天 3 次定时更新">每日 07:00 / 14:00 / 19:00</span></div>
+      <div class="cc-batch" id="cc-batch" title="数据每天 07:00 更新">
+        <div class="cc-batch-head"><span class="cc-batch-label">本轮更新</span><span class="cc-batch-time" id="cc-batch-time"></span><span class="cc-batch-cadence" title="每天早晨 07:00 定时更新">每日 07:00 更新</span></div>
         <div class="cc-batch-detail" id="cc-batch-detail"></div>
       </div>
       <div class="cc-metric-label">官方发布数</div>
@@ -1079,7 +1079,7 @@
       if (detailEl) detailEl.textContent = b.available
         ? `新增 ${b.newCount} 条 · 涉及 ${batchCountriesText(b.countries)}`
         : '本轮新增明细暂不可用';
-      batchEl.title = `数据每天 07:00 / 14:00 / 19:00 更新${b.previousUpdatedText ? `；上次更新 ${b.previousUpdatedText}` : ''}`;
+      batchEl.title = `数据每天 07:00 更新${b.previousUpdatedText ? `；上次更新 ${b.previousUpdatedText}` : ''}`;
     }
   }
 
