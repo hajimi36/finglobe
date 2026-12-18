@@ -5,7 +5,8 @@
  * 数据：官方发布节点（半径映射指标）
  * ============================================================ */
 window.MapView = (() => {
-  const HOME_EXTENT = [[80, -16], [178, 58]]; // 初始视野：亚太
+  const HOME_EXTENT = [[72, 0], [179, 72]]; // 初始视野：北半球亚太（裁掉南侧海洋，更多留给北极/北半球）
+  const MAP_TOP = 66; // 地图内容在屏幕顶部预留：顶栏下方，优先把纵向空间给北半球/北极
   // 飞入目标的手动经纬度包围盒 [[西, 南], [东, 北]]，避免海外领地干扰
   const FLY_EXTENT = {
     'CN':             [[73, 17],   [135, 54]],
@@ -324,7 +325,23 @@ window.MapView = (() => {
     H = window.innerHeight;
     svg.attr('width', W).attr('height', H);
     const landFeatures = { type: 'FeatureCollection', features: features.map(f => f.f) };
-    projection = d3.geoEqualEarth().fitExtent([[30, 48], [W - 30, H - 44]], landFeatures);
+    // 先按原方式适配陆地，再向北放大取景：裁掉最南端无用的南大洋空间，把纵向空间让给北极/北半球；
+    // 顶部锚定在顶栏下方，地球底部贴住视口底边。两侧超出视口的部分会被左右玻璃面板自然遮住。
+    const baseProj = d3.geoEqualEarth().fitExtent([[30, 48], [W - 30, H - 44]], landFeatures);
+    const probePath = d3.geoPath(baseProj);
+    const probeGrat = d3.geoGraticule().step([5, 5])();
+    const landB = probePath.bounds(landFeatures);
+    const globeB = probePath.bounds(probeGrat);
+    const globeH = Math.max(1, globeB[1][1] - globeB[0][1]);
+    const fitZ = Math.max(1.02, Math.min(1.5, (H - MAP_TOP) / globeH));
+    const landCx = (landB[0][0] + landB[1][0]) / 2;
+    const bt = baseProj.translate();
+    projection = d3.geoEqualEarth()
+      .scale(baseProj.scale() * fitZ)
+      .translate([
+        fitZ * bt[0] + W / 2 - fitZ * landCx,
+        fitZ * bt[1] + MAP_TOP - fitZ * globeB[0][1],
+      ]);
     path = d3.geoPath(projection);
 
     svg.selectAll('*').remove();
@@ -500,31 +517,48 @@ window.MapView = (() => {
     return out;
   }
 
+  function glassBaseRect() {
+    if (!mapBounds) return { x0: 0, y0: 0, w: W, h: H };
+    const pad = 24;
+    const x0 = mapBounds[0][0] - pad;
+    const y0 = mapBounds[0][1] - pad;
+    return {
+      x0, y0,
+      w: (mapBounds[1][0] - mapBounds[0][0]) + pad * 2,
+      h: (mapBounds[1][1] - mapBounds[0][1]) + pad * 2,
+    };
+  }
+
   function initGlassFX() {
     if (!window.GlassFX) return;
     const ok = window.GlassFX.attach({
       getView: () => curT,
       drawSnapshot: drawBaseSnapshot,
       getHotspots: hotspotSnapshotData,
+      getBaseRect: glassBaseRect,
     });
     if (ok) window.GlassFX.rebuild();
   }
 
-  function drawBaseSnapshot(ctx, w, h) {
+  function drawBaseSnapshot(ctx, w, h, rect) {
     // Read the same theme tokens the live map uses.
     const rootCS = getComputedStyle(document.documentElement);
     const token = (name, fallback) => rootCS.getPropertyValue(name).trim() || fallback;
     const ocean = token('--map-ocean', '#F4F6F8');
     const land = token('--map-land', '#FFFFFF');
     const coastColor = token('--map-coast', '#E4E8ED');
+    const rx = rect && rect.x0 != null ? rect.x0 : 0;
+    const ry = rect && rect.y0 != null ? rect.y0 : 0;
+    const rw = rect && rect.w > 1 ? rect.w : w;
+    const rh = rect && rect.h > 1 ? rect.h : h;
 
     // 底图（海洋/经纬网/陆地/海岸线）与热点分开：底图缓存到离屏 canvas，
     // 缩放时仅需重绘热点层，玻璃反射热点的开销很小。
     const tr = ctx.getTransform ? ctx.getTransform() : null;
     const px = (tr && tr.a) ? tr.a : 1;
-    const cw = Math.max(1, Math.round(w * px));
-    const ch = Math.max(1, Math.round(h * px));
-    const key = `${cw}x${ch}|${ocean}|${land}|${coastColor}`;
+    const cw = Math.max(1, Math.round(rw * px));
+    const ch = Math.max(1, Math.round(rh * px));
+    const key = `${cw}x${ch}|${rx.toFixed(1)},${ry.toFixed(1)}|${ocean}|${land}|${coastColor}`;
     if (!baseSnapCache) baseSnapCache = document.createElement('canvas');
     const cache = baseSnapCache;
     if (baseSnapKey !== key) {
@@ -533,10 +567,11 @@ window.MapView = (() => {
       const bctx = cache.getContext('2d');
       bctx.setTransform(1, 0, 0, 1, 0, 0);
       bctx.clearRect(0, 0, cw, ch);
-      bctx.setTransform(px, 0, 0, px, 0, 0);
+      // 按快照覆盖的 base 矩形原点平移绘制（当地图向北放大、横向超出视口时仍完整采样）
+      bctx.setTransform(px, 0, 0, px, -rx * px, -ry * px);
       bctx.globalAlpha = 1;
       bctx.fillStyle = ocean;
-      bctx.fillRect(0, 0, w, h);
+      bctx.fillRect(rx, ry, rw, rh);
       if (graticuleD) {
         bctx.strokeStyle = 'rgba(34, 60, 86, .10)';
         bctx.lineWidth = 0.28;
@@ -882,7 +917,8 @@ window.MapView = (() => {
     return true;
   }
 
-  // 按地图内容包围盒夹紧平移量；缩放后地图小于视口时该方向居中锁定
+  // 按地图内容包围盒夹紧平移量；缩放后地图小于视口时：
+  // 横向居中锁定；纵向顶部锚定（北半球优先，南侧空白海洋裁掉/让位）。
   function clampBBox(tx, ty, k) {
     const b = mapBounds || [[0, 0], [W, H]];
     const dx0 = (-tx) / k - b[0][0];
@@ -892,7 +928,7 @@ window.MapView = (() => {
     return [
       dx1 > dx0 ? W / 2 - k * (b[0][0] + b[1][0]) / 2
         : Math.min(-k * b[0][0], Math.max(W - k * b[1][0], tx)),
-      dy1 > dy0 ? H / 2 - k * (b[0][1] + b[1][1]) / 2
+      dy1 > dy0 ? MAP_TOP - k * b[0][1]
         : Math.min(-k * b[0][1], Math.max(H - k * b[1][1], ty)),
     ];
   }
@@ -903,6 +939,9 @@ window.MapView = (() => {
   function constrainView(tx, ty, k) {
     const b = mapBounds || [[0, 0], [W, H]];
     [tx, ty] = clampBBox(tx, ty, k);
+    // 纵向地图整体可放入视口时（默认全球视野）：顶部锚定、北半球优先，
+    // 不再做四角回拉，否则伪圆柱投影上边缘会把视图拉回垂直居中、重新露出南大洋。
+    if (k * (b[1][1] - b[0][1]) <= H - 0.5) return [tx, ty];
     if (!projection || cornersOnMap(tx, ty, k)) return [tx, ty];
     const cx = (b[0][0] + b[1][0]) / 2;
     const cy = (b[0][1] + b[1][1]) / 2;

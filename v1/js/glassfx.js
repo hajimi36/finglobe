@@ -29,7 +29,7 @@ window.GlassFX = (() => {
 precision mediump float;
 uniform sampler2D uMap;
 uniform vec2 uCanvas;   // 视口尺寸（CSS px）
-uniform vec2 uSnap;     // 基础地图快照对应尺寸（CSS px，zoom=1）
+uniform vec4 uBase;     // 基础地图快照覆盖的 base 坐标矩形 x0,y0,w,h（CSS px，zoom=1）
 uniform vec4 uRect;     // 面板矩形 x,y,w,h（CSS px）
 uniform vec4 uRadii;    // 面板四角圆角（CSS px，顺序：左上、右上、右下、左下）
 uniform vec3 uView;     // d3 zoom 变换：translate x, translate y, scale k
@@ -57,7 +57,7 @@ vec2 wave(vec2 s) {
 /* 屏幕坐标（已含位移）→ 反算 d3 zoom → 采样基础地图快照；越界 clamp 到边缘（海洋色） */
 vec3 sampleMap(vec2 screenPos) {
   vec2 base = (screenPos - uView.xy) / uView.z;
-  vec2 uv = clamp(base / uSnap, 0.0, 1.0);
+  vec2 uv = clamp((base - uBase.xy) / uBase.zw, 0.0, 1.0);
   return texture2D(uMap, uv).rgb;
 }
 
@@ -96,6 +96,7 @@ void main() {
   let state = null;          // { getView(): {x,y,k}, drawSnapshot(ctx, W, H) }
   let enabled = false, raf = 0;
   let W = 0, H = 0, snapW = 0, snapH = 0;
+  let snapRect = { x0: 0, y0: 0, w: 0, h: 0 }; // 快照覆盖的 base 坐标矩形（可超出视口，支持地图北移/横向裁切）
   const stats = { draws: 0, lastMs: 0, maxMs: 0 };
   const hotLayers = new Map(); // 面板元素 → 面板内热点反射 canvas
 
@@ -280,7 +281,7 @@ void main() {
       return false;
     }
     gl.useProgram(prog);
-    ['uMap', 'uCanvas', 'uSnap', 'uRect', 'uRadii', 'uView', 'uDpr', 'uAlpha'].forEach(n => {
+    ['uMap', 'uCanvas', 'uBase', 'uRect', 'uRadii', 'uView', 'uDpr', 'uAlpha'].forEach(n => {
       uni[n] = gl.getUniformLocation(prog, n);
     });
     buf = gl.createBuffer();
@@ -323,14 +324,18 @@ void main() {
   let snapDirty = false;
   function doRebuild() {
     W = window.innerWidth; H = window.innerHeight;
-    snapW = Math.max(1, Math.round(W * SNAP_S));
-    snapH = Math.max(1, Math.round(H * SNAP_S));
+    const rect = state.getBaseRect ? state.getBaseRect() : null;
+    snapRect = rect || { x0: 0, y0: 0, w: W, h: H };
+    if (!(snapRect.w > 1) || !(snapRect.h > 1)) snapRect = { x0: 0, y0: 0, w: W, h: H };
+    snapW = Math.max(1, Math.round(snapRect.w * SNAP_S));
+    snapH = Math.max(1, Math.round(snapRect.h * SNAP_S));
     if (!snap) { snap = document.createElement('canvas'); snapCtx = snap.getContext('2d'); }
     if (snap.width !== snapW || snap.height !== snapH) { snap.width = snapW; snap.height = snapH; }
     snapCtx.setTransform(1, 0, 0, 1, 0, 0);
     snapCtx.clearRect(0, 0, snapW, snapH);
-    snapCtx.setTransform(snapW / W, 0, 0, snapH / H, 0, 0);
-    state.drawSnapshot(snapCtx, W, H);
+    const sx = snapW / snapRect.w, sy = snapH / snapRect.h;
+    snapCtx.setTransform(sx, 0, 0, sy, -snapRect.x0 * sx, -snapRect.y0 * sy);
+    state.drawSnapshot(snapCtx, W, H, snapRect);
     snapCtx.setTransform(1, 0, 0, 1, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -372,7 +377,7 @@ void main() {
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.uniform1i(uni.uMap, 0);
     gl.uniform2f(uni.uCanvas, W, H);
-    gl.uniform2f(uni.uSnap, W, H);
+    gl.uniform4f(uni.uBase, snapRect.x0, snapRect.y0, snapRect.w, snapRect.h);
     gl.uniform3f(uni.uView, view.x, view.y, view.k);
     gl.uniform1f(uni.uDpr, dpr);
     gl.enable(gl.SCISSOR_TEST);
