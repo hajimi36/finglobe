@@ -371,6 +371,7 @@
     document.body.classList.toggle('compare-mode', state.compareMode);
     document.body.classList.toggle('right-visible', !state.rightCollapsed && !state.compareMode);
     syncMotion();
+    if (window.GlassFX) window.GlassFX.markDirty(); // 对比面板显隐后立即重绘折射/反射层
     if (!state.compareMode) {
       $('#compare-body').innerHTML = '';
       return;

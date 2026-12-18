@@ -24,7 +24,8 @@ window.GlassFX = (() => {
   // 按设备性能自适应：低配降低 DPR 与快照分辨率，并化简波纹噪声
   const PERF = (() => {
     const cores = (typeof navigator !== 'undefined' && navigator.hardwareConcurrency) || 4;
-    const mem = (typeof navigator !== 'undefined' && navigator.deviceMemory) || 4;
+    // 不支持 deviceMemory 的浏览器（Firefox/Safari）按 8GB 处理，避免被误判为中低配
+    const mem = (typeof navigator !== 'undefined' && typeof navigator.deviceMemory === 'number') ? navigator.deviceMemory : 8;
     const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (reduced || cores <= 2 || mem <= 2) return { tier: 'low', dprCap: 1.0, snapScale: 1.0, simplify: true };
     if (cores <= 4 || mem <= 4) return { tier: 'mid', dprCap: 1.2, snapScale: 1.2, simplify: true };
@@ -197,15 +198,16 @@ void main() {
     ctx.fill();
     // 热点圆点与热度环不在 UI 下方绘制：只保留光晕的折射扭曲，避免与底层快照形成重影
   }
-  function drawHotReflections(view) {
+  function drawHotReflections(view, measured) {
     if (!state || !state.getHotspots) return;
     const nodes = state.getHotspots();
     const hotDpr = Math.min(window.devicePixelRatio || 1, PERF.dprCap);
+    const rectByEl = measured || new Map();
     for (const [el, cnv] of hotLayers) {
-      const cs = getComputedStyle(el);
-      if (cs.visibility === 'hidden' || cs.display === 'none') continue;
-      if (!(parseFloat(cs.opacity) > 0.01)) continue;
-      const rect = el.getBoundingClientRect();
+      // 复用主折射循环刚测好的面板矩形/可见性，避免同一帧重复触发布局与样式计算
+      const hit = rectByEl.get ? rectByEl.get(el) : null;
+      if (!hit) continue;
+      const rect = hit.rect;
       if (rect.width < 4 || rect.height < 4) continue;
       if (rect.right <= 0 || rect.bottom <= 0 || rect.left >= W || rect.top >= H) continue;
       const cw = Math.max(1, Math.round(rect.width * hotDpr));
@@ -317,8 +319,7 @@ void main() {
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
 
-  /* 重建基础地图快照并上传纹理（不触发重绘；由 rebuild / 下一帧 draw 调用） */
-  let snapDirty = false;
+  /* 重建基础地图快照并上传纹理（不触发重绘；由 rebuild 调用） */
   function doRebuild() {
     W = window.innerWidth; H = window.innerHeight;
     const rect = state.getBaseRect ? state.getBaseRect() : null;
@@ -347,17 +348,9 @@ void main() {
     markDirty();
   }
 
-  /* 合并到下一帧 rAF 内重建快照（缩放等高频变化时用，避免一帧内多次重绘/上传） */
-  function invalidate() {
-    if (!enabled || !state) return;
-    snapDirty = true;
-    markDirty();
-  }
-
   function draw() {
     raf = 0;
     if (!enabled || !state || !gl || gl.isContextLost()) return;
-    if (snapDirty) { snapDirty = false; doRebuild(); }
     const t0 = performance.now();
     if (!W) resize();
     ensureHotLayers();
@@ -379,6 +372,7 @@ void main() {
     gl.uniform1f(uni.uDpr, dpr);
     gl.uniform1f(uni.uSimplify, PERF.simplify ? 1 : 0);
     gl.enable(gl.SCISSOR_TEST);
+    const measured = new Map();
     for (const sel of SURFACES) {
       const el = document.querySelector(sel);
       if (!el) continue;
@@ -389,6 +383,7 @@ void main() {
       const r = el.getBoundingClientRect();
       if (r.width < 2 || r.height < 2) continue;
       if (r.right <= 0 || r.bottom <= 0 || r.left >= W || r.top >= H) continue;
+      measured.set(el, { rect: r, op });
       /* 以面板实际不透明度衰减，面板淡入淡出/收起时不出现矩形残影 */
       const sx = Math.max(0, Math.floor(r.left * dpr));
       const sy = Math.max(0, Math.floor((H - r.bottom) * dpr));
@@ -409,7 +404,7 @@ void main() {
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     gl.disable(gl.SCISSOR_TEST);
-    drawHotReflections(view);
+    drawHotReflections(view, measured);
     const ms = performance.now() - t0;
     stats.draws++;
     stats.lastMs = +ms.toFixed(2);
@@ -441,5 +436,5 @@ void main() {
 
   function isOn() { return enabled; }
 
-  return { attach, rebuild, invalidate, markDirty, resize, stats, isOn };
+  return { attach, rebuild, markDirty, resize, stats, isOn };
 })();

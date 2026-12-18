@@ -361,7 +361,7 @@ window.MapView = (() => {
     const gx1 = mapBounds[1][0] + PAN_MARGIN_X() + 80;
     const gy0 = mapBounds[0][1] - PAN_MARGIN_TOP() - 80;
     const gy1 = mapBounds[1][1] + 80;
-    graticuleD = buildExtendedGraticule(projection, gx0, gx1, gy0, gy1);
+    graticuleD = buildExtendedGraticule(projection, gx0, gx1);
     const gcx = (mapBounds[0][0] + mapBounds[1][0]) / 2;
     const gcy = (mapBounds[0][1] + mapBounds[1][1]) / 2;
     const grx = Math.max(1, (mapBounds[1][0] - mapBounds[0][0]) / 2);
@@ -407,15 +407,11 @@ window.MapView = (() => {
       })
       .on('start', () => setMapMoving(true))
       .on('zoom', e => {
-        const prevK = curT.k;
         curT = e.transform;
         gMap.attr('transform', e.transform);
         positionNodes(e.transform);
-        if (window.GlassFX) {
-          // 缩放会改变屏幕等大节点的基准半径：合并到下一帧重建快照；纯平移只需重绘着色器
-          if (Math.abs(curT.k - prevK) > 1e-4) window.GlassFX.invalidate();
-          else window.GlassFX.markDirty();
-        }
+        // 底图快照已不包含热点，缩放/平移只需重绘着色器，无需重建并上传大纹理
+        if (window.GlassFX) window.GlassFX.markDirty();
         if (e.sourceEvent && e.sourceEvent.buttons === 1) {
           updateDragTip(e.sourceEvent.clientX, e.sourceEvent.clientY);
         }
@@ -458,8 +454,8 @@ window.MapView = (() => {
   /* 生成覆盖扩展海洋区（左右 + 顶部平移余量）的经纬网路径：
      - 纬线：EqualEarth 的纬线是水平直线，直接贯穿整个扩展宽度；
      - 经线：x 与经度成线性关系，按各地纬的 x/度斜率延伸到 ±180° 之外；
-     - 顶部：极点线上方按高纬间距补横向格线，并按极点经线间距向上延伸纵向格线。 */
-  function buildExtendedGraticule(proj, gx0, gx1, gy0, gy1) {
+     - 超出球面的格线不做硬边收口，由 SVG/Canvas 的径向渐隐遮罩淡出到海洋蓝。 */
+  function buildExtendedGraticule(proj, gx0, gx1) {
     const center = proj([0, 0]);
     if (!center) return '';
     const rows = [];
@@ -701,98 +697,6 @@ window.MapView = (() => {
     // 避免同一热点被底层快照与上层反射层各画一次产生重影。
   }
 
-  /* 把地图热点节点（城市/国家圆点、光晕、热度环、标签）以 base 地图坐标画进快照，
-     使玻璃面板能折射/反射热点而不是让热点在玻璃下消失。
-     节点在玻璃上应保持屏幕等大：快照坐标按 k=1 存储、着色器按当前 zoom 放大 k 倍，
-     所以 base 半径/线宽/字号需除以当前 k。 */
-  function drawHotspotsSnapshot(ctx, w, h) {
-    if (!mapNodes.length) return;
-    const k = Math.max(0.001, (curT && curT.k) || 1);
-    const inv = 1 / k;
-    const rootCS = getComputedStyle(document.documentElement);
-    const token = (name, fallback) => rootCS.getPropertyValue(name).trim() || fallback;
-    // canvas 只接受真实颜色值：--map-accent 是 var(--brand) 引用，需直接取 --brand
-    const accent = token('--brand', '#2F6BFF') || '#2F6BFF';
-    const ink = token('--map-ink', '#1B2A3A');
-    const hasSel = selected !== 'global' && selected !== 'intl';
-    ctx.save();
-    ctx.globalAlpha = 1;
-    ctx.lineJoin = 'round';
-    ctx.textBaseline = 'alphabetic';
-    for (const d of mapNodes) {
-      const base = projectedNodePoint(d);
-      if (!base) continue;
-      const sx = base[0] * k + curT.x;
-      const sy = base[1] * k + curT.y;
-      if (sx < -90 || sy < -90 || sx > w + 90 || sy > h + 90) continue;
-      const x = base[0], y = base[1];
-      const active = hasSel && d.target === selected;
-      const dim = hasSel && d.target !== selected;
-      const alpha = active ? 1 : dim ? 0.34 : d.quiet ? 0.55 : 1;
-      const r = Math.max(0.3, (d.r || 3.2) * inv);
-
-      // 光晕
-      ctx.globalAlpha = alpha;
-      ctx.beginPath();
-      ctx.arc(x, y, r * 2.35, 0, Math.PI * 2);
-      ctx.fillStyle = d.favorite ? 'rgba(245, 190, 80, .18)'
-        : d.gap ? 'rgba(127, 145, 170, .10)'
-        : d.quiet ? 'rgba(144, 156, 172, .10)'
-        : active ? 'rgba(47, 107, 255, .18)'
-        : 'rgba(47, 107, 255, .12)';
-      ctx.fill();
-
-      // 社区热度细环
-      if (d.heat > 0 && d.heatRingR > 0) {
-        ctx.globalAlpha = alpha * (d.quiet ? 0.5 : 0.9);
-        ctx.beginPath();
-        ctx.arc(x, y, d.heatRingR * inv, 0, Math.PI * 2);
-        ctx.strokeStyle = '#EEA233';
-        ctx.lineWidth = 1.25 * inv;
-        ctx.stroke();
-        ctx.globalAlpha = alpha;
-      }
-
-      // 实心点 + 描边
-      ctx.beginPath();
-      ctx.arc(x, y, r, 0, Math.PI * 2);
-      ctx.lineWidth = (d.gap ? 1.1 : 1) * inv;
-      if (d.gap) {
-        ctx.fillStyle = '#F5F8FD';
-        ctx.fill();
-        ctx.strokeStyle = '#6986B5';
-        ctx.setLineDash([2 * inv, 2 * inv]);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      } else if (d.quiet) {
-        ctx.fillStyle = '#B5BECB';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 255, 255, .85)';
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = accent;
-        ctx.fill();
-        ctx.strokeStyle = d.favorite ? '#FFD27A' : '#FFFFFF';
-        ctx.stroke();
-      }
-
-      // 城市标签（选中时全部显示；未选中且非 dim 时仅城市节点显示）
-      const labelAlpha = active ? 1 : (d.isCity && !dim ? 0.64 : 0);
-      if (labelAlpha > 0.01) {
-        ctx.globalAlpha = alpha * labelAlpha;
-        const lx = x + (r + (d.heat > 0 ? 15 : 7) * inv);
-        const ly = y + 4 * inv;
-        ctx.font = `600 ${(10.5 * inv).toFixed(2)}px Inter, "Microsoft YaHei UI", "Noto Sans SC", sans-serif`;
-        ctx.lineWidth = 3 * inv;
-        ctx.strokeStyle = 'rgba(255, 255, 255, .94)';
-        ctx.strokeText(d.name, lx, ly);
-        ctx.fillStyle = ink;
-        ctx.fillText(d.name, lx, ly);
-      }
-    }
-    ctx.restore();
-  }
-
   function positionNodes(t) {
     if (!gNodes) return;
     gNodes.selectAll('g.node').attr('transform', d => {
@@ -997,24 +901,6 @@ window.MapView = (() => {
     let ty = H / 2 - k * (y0 + y1) / 2;
     [tx, ty] = constrainView(tx, ty, k);
     return d3.zoomIdentity.translate(tx, ty).scale(k);
-  }
-
-  // 屏幕坐标（基准地图坐标）是否位于投影出的地图轮廓内（投影逆变换往返校验）
-  function pointOnMap(x, y) {
-    if (!projection) return false;
-    const p = projection.invert([x, y]);
-    if (!p || !isFinite(p[0]) || !isFinite(p[1])) return false;
-    if (Math.abs(p[0]) > 180.0001 || Math.abs(p[1]) > 90.0001) return false;
-    const q = projection(p);
-    return !!q && Math.abs(q[0] - x) < 0.75 && Math.abs(q[1] - y) < 0.75;
-  }
-
-  function cornersOnMap(tx, ty, k) {
-    const pts = [[0, 0], [W, 0], [W, H], [0, H]];
-    for (const [sx, sy] of pts) {
-      if (!pointOnMap((sx - tx) / k, (sy - ty) / k)) return false;
-    }
-    return true;
   }
 
   // 按地图内容包围盒 + 平移余量夹紧平移量；
