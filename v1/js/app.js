@@ -1477,10 +1477,6 @@
 
   function update() {
     if (state.leftCollapsed && state.flyoutCountry) state.flyoutCountry = null;
-    const capitalCard = $('#capital-card');
-    if (capitalCard) {
-      capitalCard.hidden = !!state.leftCollapsed || !!state.flyoutCountry || !!state.dataCardCollapsed;
-    }
     const capitalCardToggle = $('#capital-card-toggle');
     if (capitalCardToggle) {
       capitalCardToggle.setAttribute('aria-expanded', String(!state.dataCardCollapsed));
@@ -2062,7 +2058,7 @@
     inkResizeTimer = setTimeout(() => {
       moveInk($('#region-tabs'));
       if (panels) {
-        panels.left.render(); panels.right.render(); panels.dock.render(); panels.drawer.render();
+        panels.capital.render(); panels.left.render(); panels.right.render(); panels.dock.render(); panels.drawer.render();
         panels.flyout.render(); panels.subpanel.render();
       }
     }, 150);
@@ -2096,7 +2092,20 @@
       // 面板位移/尺寸变化时，实时重绘玻璃折射叠加层（玻璃内折射与面板同帧移动）
       if (window.GlassFX) window.GlassFX.markDirty();
     };
+    const capitalOpen = !state.leftCollapsed && !state.flyoutCountry && !state.dataCardCollapsed;
     panels = {
+      capital: new M.Panel({
+        el: $('#capital-card'), axis: 'x', dir: -1,
+        distance: () => $('#capital-card').offsetWidth + 18,
+        initial: capitalOpen ? 1 : 0,
+        onProgress: p => {
+          const el = $('#capital-card');
+          el.style.opacity = p.toFixed(3);
+          el.style.visibility = p > 0.01 ? 'visible' : 'hidden';
+          el.style.pointerEvents = p > 0.5 ? 'auto' : 'none';
+          if (window.GlassFX) window.GlassFX.markDirty();
+        },
+      }),
       left: new M.Panel({
         el: $('#left-panel'), axis: 'x', dir: -1,
         distance: () => $('#left-panel').offsetWidth + 16,
@@ -2186,6 +2195,8 @@
   function syncMotion() {
     if (!panels) return;
     const drawerVisible = state.marketDrawerOpen && !state.bottomCollapsed;
+    const capitalVisible = !state.leftCollapsed && !state.flyoutCountry && !state.dataCardCollapsed;
+    panels.capital.setTarget(capitalVisible);
     panels.left.setTarget(!state.leftCollapsed);
     panels.right.setTarget(!state.rightCollapsed);
     panels.dock.setTarget(!state.bottomCollapsed);
@@ -2199,6 +2210,11 @@
     $('#agency-flyout').inert = !state.flyoutCountry || state.leftCollapsed;
     $('#rp-subpanel').inert = !state.subpanel || state.rightCollapsed;
     $('#rp-scroll').inert = !!state.subpanel || state.rightCollapsed;
+    const capitalEl = $('#capital-card');
+    if (capitalEl) {
+      capitalEl.inert = !capitalVisible;
+      capitalEl.setAttribute('aria-hidden', String(!capitalVisible));
+    }
   }
 
   /* ---------- 启动 ---------- */

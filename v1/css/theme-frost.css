@@ -370,19 +370,10 @@ body { font-size: 14px; line-height: 1.55; color: var(--text); }
 .sources-page .src-empty { border-color: rgba(14, 26, 43, .16); background: rgba(255, 255, 255, .66); color: #3E526A; }
 
 /* ============================================================
- * 当前 HEAD（2f1d2a7 起）的深色官方发布数据卡 → B 浅色磨砂
- * 只覆盖颜色；位置、尺寸、数据与筛选逻辑由站点本身控制
+ * 官方发布数据卡：颜色适配 B 浅色主题；容器玻璃质感统一交给
+ * .glass / .glass-strong / .glass-refract 与 GlassFX，不在外层覆盖
  * ============================================================ */
 #capital-card {
-  background:
-    linear-gradient(135deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .16) 42%, rgba(255, 255, 255, .40)),
-    rgba(249, 252, 255, .93) !important;
-  border-color: rgba(255, 255, 255, .86) !important;
-  box-shadow:
-    inset 2px -2px 1px -1px rgba(255, 255, 255, .95),
-    inset -2px 2px 1px -1px rgba(255, 255, 255, .65),
-    0 18px 42px rgba(30, 64, 120, .16),
-    inset 0 1px 0 rgba(255, 255, 255, .85) !important;
   color: #0E1A2B !important;
 }
 #capital-card .cc-window { color: #1D4ED8; }
