@@ -20,13 +20,13 @@ import re
 import sys
 import threading
 import time
-import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 import requests
+from defusedxml import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import config
@@ -44,6 +44,7 @@ UA = {
 }
 REQUEST_INTERVAL_SECONDS = 1.0
 REQUEST_MAX_ATTEMPTS = 3
+MAX_FEED_BYTES = 4 * 1024 * 1024
 _REQUEST_LOCK = threading.Lock()
 _HOST_LAST_REQUEST = {}
 
@@ -71,8 +72,30 @@ def polite_get(url: str, **kwargs):
             delay = float(retry_after)
         except (TypeError, ValueError):
             delay = 1.5 * (attempt + 1)
+        response.close()
         time.sleep(min(30.0, max(1.0, delay)))
     return response
+
+
+def read_limited_bytes(response, limit=MAX_FEED_BYTES):
+    """Read a streaming response with a hard byte cap before XML parsing."""
+    declared = response.headers.get("Content-Length")
+    if declared:
+        try:
+            if int(declared) > limit:
+                raise ValueError("feed too large: declared %s bytes" % declared)
+        except ValueError:
+            raise
+    chunks = []
+    total = 0
+    for chunk in response.iter_content(64 * 1024):
+        if not chunk:
+            continue
+        total += len(chunk)
+        if total > limit:
+            raise ValueError("feed too large: exceeded %d bytes" % limit)
+        chunks.append(chunk)
+    return b"".join(chunks)
 MAX_AGE_DAYS = 365
 FUTURE_TOLERANCE = timedelta(days=1)
 TRANSLATE_URL = "https://clients5.google.com/translate_a/t"
@@ -231,12 +254,16 @@ def parse_feed(content: bytes, base_url: str):
 
 
 def fetch_feed(url: str, timeout: int = 25):
-    r = polite_get(url, headers=UA, timeout=timeout, allow_redirects=True)
-    r.raise_for_status()
-    ctype = (r.headers.get("content-type") or "").lower()
-    if "json" in ctype:
-        return [], True
-    return parse_feed(r.content, r.url), True
+    r = polite_get(url, headers=UA, timeout=timeout, allow_redirects=True, stream=True)
+    try:
+        r.raise_for_status()
+        ctype = (r.headers.get("content-type") or "").lower()
+        if "json" in ctype:
+            return [], True
+        content = read_limited_bytes(r)
+        return parse_feed(content, r.url), True
+    finally:
+        r.close()
 
 
 def fetch_api(source_id: str, spec: dict, now_utc: datetime):

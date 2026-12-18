@@ -8,26 +8,30 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  update:
+  refresh:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: v1
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.11"
 
+      - name: 安装锁定依赖
+        run: pip install --require-hashes -r pipeline/requirements.txt
+
       - name: 构建官方来源目录
         run: python pipeline/build_sources.py
-
-      - name: 安装依赖
-        run: pip install -r pipeline/requirements.txt
 
       - name: 刷新官方指数行情
         run: python pipeline/quotes.py
@@ -37,6 +41,31 @@ jobs:
 
       - name: 刷新公开社区讨论热度
         run: python pipeline/fetch_social.py
+
+      - name: 上传刷新后的数据
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: finglobe-data
+          path: v1/data
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: v1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: 下载刷新后的数据
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: finglobe-data
+          path: v1/data
 
       - name: 提交数据更新
         run: |

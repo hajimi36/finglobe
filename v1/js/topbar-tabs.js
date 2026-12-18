@@ -18,6 +18,14 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
   ));
+  const safeHref = url => {
+    try {
+      const u = new URL(String(url || ''), window.location.href);
+      return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '#';
+    } catch (_) {
+      return '#';
+    }
+  };
   const pad = n => String(n).padStart(2, '0');
   function shortTime(v) {
     const t = typeof v === 'number' ? v : Date.parse(String(v || ''));
@@ -127,7 +135,7 @@
       const heat = Number(r._heat || 0), fav = !!r._fav;
       const badges = (heat > 0 ? `<span class="fg-rp-badge heat">热度 ${heat}</span>` : '') +
         (fav ? '<span class="fg-rp-badge fav">★ 已关注</span>' : '');
-      return `<a class="fg-rp-card" href="${esc(r.url || '#')}" target="_blank" rel="noopener noreferrer">` +
+      return `<a class="fg-rp-card" href="${esc(safeHref(r.url || '#'))}" target="_blank" rel="noopener noreferrer">` +
         `<span class="fg-rp-rank">${pad(i + 1)}</span>` +
         `<span><span class="fg-rp-title">${esc(r._title || r.title_zh || r.title || '（无标题）')}</span>` +
         `<span class="fg-rp-meta"><span>${esc(r._source || r.source_name || '官方来源')}</span>` +

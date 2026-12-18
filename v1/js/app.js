@@ -534,7 +534,15 @@
     });
   }
   function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function safeHref(url) {
+    try {
+      const u = new URL(String(url || ''), window.location.href);
+      return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '#';
+    } catch (_) {
+      return '#';
+    }
   }
   // 真实指数 → 当前 5 个地区（用于点击卡片定位）
   const QUOTE_REGION = {
@@ -1742,7 +1750,7 @@
     const heatBadge = heat > 0
       ? `<span class="heat-badge ${heatTier(rel)}" title="社区讨论热度（仅用于给官方发布排序）" aria-label="社区讨论热度 ${heat}">热度 ${heat}</span>`
       : '';
-    return `<a class="release-card glass-sub gh" href="${esc(rel.url)}"
+    return `<a class="release-card glass-sub gh" href="${esc(safeHref(rel.url))}"
       data-release-id="${esc(rel.id || '')}"
       data-title-zh="${esc(rel.title_zh || '')}" data-title-original="${esc(rel.title || '')}"
       data-source-name="${esc(rel.source_name || '')}"
@@ -1759,7 +1767,7 @@
   }
 
   function fallbackLink(s) {
-    return `<a class="fallback-link glass-sub gh" href="${esc(s.url)}"
+    return `<a class="fallback-link glass-sub gh" href="${esc(safeHref(s.url))}"
       target="_blank" rel="noopener noreferrer">
         <span class="fallback-name">${esc(agencyLabel(s))}</span>
       <span class="fallback-domain">${esc(hostOf(s.url))}</span>
@@ -1770,7 +1778,7 @@
   function cityPolicyCard(inst) {
     const links = Array.isArray(inst.links) ? inst.links : [];
     const linkHtml = links.map(l =>
-      `<a class="city-policy-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} <span aria-hidden="true">↗</span></a>`
+      `<a class="city-policy-link" href="${esc(safeHref(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.label)} <span aria-hidden="true">↗</span></a>`
     ).join('');
     const abbr = inst.abbr ? `<span class="city-policy-name-abbr">（${esc(inst.abbr)}）</span>` : '';
     return `<div class="city-policy-card glass-sub">
@@ -1778,7 +1786,7 @@
         <span class="chip-tag">${esc(inst.kind || '官方机构')}</span>
         <span class="city-policy-domain">${esc(hostOf(inst.url || ''))}</span>
       </div>
-      <a class="city-policy-name" href="${esc(inst.url || '#')}" target="_blank" rel="noopener noreferrer">${esc(inst.name)}${abbr} <span aria-hidden="true">↗</span></a>
+      <a class="city-policy-name" href="${esc(safeHref(inst.url || '#'))}" target="_blank" rel="noopener noreferrer">${esc(inst.name)}${abbr} <span aria-hidden="true">↗</span></a>
       ${linkHtml ? `<div class="city-policy-links">${linkHtml}</div>` : ''}
     </div>`;
   }
@@ -1921,7 +1929,7 @@
           <p class="sub-profile-label">职能简介 · ROLE</p>
           <p class="sub-profile-role">${esc(s.role || '暂无职能简介')}</p>
           <p class="sub-profile-feed">${esc(feedText)}</p>
-          <a class="sub-profile-link gh" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">前往官网 <span aria-hidden="true">↗</span></a>`;
+    <a class="sub-profile-link gh" href="${esc(safeHref(s.url))}" target="_blank" rel="noopener noreferrer">前往官网 <span aria-hidden="true">↗</span></a>`;
         profile.hidden = false;
       } else {
         profile.hidden = true;
@@ -2042,7 +2050,7 @@
     $('#agency-feed-note').textContent = CONFIGURED_FEEDS.has(id)
       ? (n ? `已接入官方 RSS/API · 当前显示 ${n} 条近期发布` : '已接入官方 RSS/API · 暂时没有近期条目')
       : '暂未接入可用的官方 RSS/API，点击下方按钮前往官网查看最新发布。';
-    $('#agency-jump').href = s.url;
+    $('#agency-jump').href = safeHref(s.url);
     const favBtn = $('#agency-fav');
     if (favBtn) favBtn.dataset.favSource = id;
   }

@@ -43,9 +43,17 @@
   const state = { q: '', type: 'all', region: 'all' };
 
   function esc(value) {
-    return String(value == null ? '' : value).replace(/[&<>"]/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;',
+    return String(value == null ? '' : value).replace(/[&<>"']/g, c => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     }[c]));
+  }
+  function safeHref(url) {
+    try {
+      const u = new URL(String(url || ''), window.location.href);
+      return (u.protocol === 'http:' || u.protocol === 'https:') ? u.href : '#';
+    } catch (_) {
+      return '#';
+    }
   }
 
   function matches(item) {
@@ -109,7 +117,7 @@
       const typeLabel = TYPE_LABEL[item.type] || '官方来源';
       const regionLabel = REGION_LABEL[item.region] || '';
       const placeLabel = [item.city, item.country].filter(Boolean).join(' · ');
-      return `<a class="src-card" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
+      return `<a class="src-card" href="${esc(safeHref(item.url))}" target="_blank" rel="noopener noreferrer">
         <div class="src-card-top">
           <span class="src-type src-type-${esc(item.type)}">${esc(typeLabel)}</span>
           <span class="src-region">${esc(placeLabel)}${regionLabel ? ' · ' + esc(regionLabel) : ''}</span>
