@@ -154,8 +154,10 @@
     group.lastT = 0;
     if (group.raf) { cancelAnimationFrame(group.raf); group.raf = 0; }
     applyFrame(group);
+    if (group.active && group.active.classList) group.active.classList.add('fg-liquid-arrived');
   }
   function hide(group) {
+    if (group.active && group.active.classList) group.active.classList.remove('fg-liquid-arrived');
     group.indicator.style.opacity = '0';
     group.active = null;
     group.initialized = false;
@@ -247,6 +249,10 @@
     var activeChanged = group.active !== geom.active;
     var targetChanged = Math.abs(group.targetL - geom.targetL) > 0.45 ||
       Math.abs(group.targetR - geom.targetR) > 0.45;
+    if (activeChanged) {
+      if (group.active && group.active.classList) group.active.classList.remove('fg-liquid-arrived');
+      if (geom.active && geom.active.classList) geom.active.classList.remove('fg-liquid-arrived');
+    }
     group.active = geom.active;
     group.targetL = geom.targetL;
     group.targetR = geom.targetR;

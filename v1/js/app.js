@@ -92,6 +92,14 @@
     ['日本央行', ['日本银行', 'bank of japan', 'boj']],
     ['英国央行', ['英格兰银行', 'bank of england', 'boe']],
     ['中国人民银行', ['人民银行', "people's bank of china", 'pboc']],
+    ['上交所', ['上海证券交易所', 'shanghai stock exchange']],
+    ['深交所', ['深圳证券交易所', 'shenzhen stock exchange']],
+    ['北交所', ['北京证券交易所', 'beijing stock exchange']],
+    ['纽交所', ['纽约证券交易所', 'new york stock exchange']],
+    ['伦交所', ['伦敦证券交易所', 'london stock exchange']],
+    ['东交所', ['东京证券交易所', 'tokyo stock exchange']],
+    ['澳交所', ['澳大利亚证券交易所', 'australian securities exchange']],
+    ['德交所', ['法兰克福证券交易所', 'frankfurt stock exchange', 'börse frankfurt']],
   ];
   function agencyLabel(s) {
     if (!s) return '';
@@ -1144,10 +1152,10 @@
       : SOURCES;
     for (const s of sourcePool) {
       const label = agencyLabel(s);
-      const score = match(label, `${label} ${s.name} ${s.name_en || ''} ${s.abbr || ''} ${s.id} ${s.country || ''}`);
+      const score = match(label, `${label} ${s.name} ${s.name_en || ''} ${s.abbr || ''} ${s.id} ${s.country || ''} ${s.city || ''}`);
       if (score) items.push({
         type: 'agency', id: s.id, label,
-        sub: `${SOURCE_TYPE_LABEL[s.type] || '官方来源'} · ${s.country || ''}`,
+        sub: `${SOURCE_TYPE_LABEL[s.type] || '官方来源'} · ${s.city || s.country || ''}`,
         score: score + 2,
       });
     }
@@ -1661,7 +1669,7 @@
         <span class="chip-tag rel-${esc(kind)}">${esc(RELEASE_KIND_LABEL[kind] || '发布')}</span>
         ${showSource ? `<span class="release-source">${esc(releaseSourceLabel(rel))}</span>` : ''}
         ${heatBadge}
-        <time>${esc(fmtDate(rel.published_at))}</time>
+        <time>${esc(rel.cityEntry ? '官方入口' : fmtDate(rel.published_at))}</time>
         <span class="release-go">↗</span>
       </span>
       <span class="release-title">${esc(rel.title)}</span>
@@ -1693,6 +1701,37 @@
     </div>`;
   }
 
+  function cityInstitutionSource(inst) {
+    return SOURCES.find(s => s.name === inst.name) ||
+      SOURCES.find(s => inst.abbr && s.abbr === inst.abbr) || null;
+  }
+
+  function cityOfficialEntries(cityName, institutions, releasedSourceIds) {
+    const entries = [];
+    institutions.forEach(inst => {
+      const s = cityInstitutionSource(inst);
+      if (!s || releasedSourceIds.has(s.id)) return;
+      const links = Array.isArray(inst.links) && inst.links.length
+        ? inst.links
+        : [{ label: '官方网站', url: inst.url }];
+      links.forEach((link, index) => {
+        if (!link || !link.url) return;
+        const label = link.label || '官方入口';
+        entries.push({
+          id: `city-entry:${cityName}:${s.id}:${index}`,
+          source_id: s.id,
+          source_name: inst.name,
+          title: `${inst.name} · ${label}`,
+          url: link.url,
+          published_at: '',
+          kind: /数据|统计/.test(label) ? 'data' : 'policy',
+          cityEntry: true,
+        });
+      });
+    });
+    return entries;
+  }
+
   function renderCitySubpanel(sp, g, city) {
     $('#rp-sub-eyebrow').textContent = '金融中心城市 · FINANCE CENTER';
     $('#rp-sub-title').textContent = `${city.label || sp.city} · 机构政策与数据`;
@@ -1709,12 +1748,18 @@
     }
     const institutions = Array.isArray(city.institutions) ? city.institutions : [];
     const pool = QUERY ? QUERY.releases() : RELEASES;
-    const recent = sortReleasesByHeat(pool.filter(r => releaseCountryKey(r) === sp.country));
+    const citySourceIds = new Set(institutions.map(inst => {
+      const s = cityInstitutionSource(inst);
+      return s ? s.id : '';
+    }).filter(Boolean));
+    const localReleases = sortReleasesByHeat(pool.filter(r => citySourceIds.has(r.source_id)));
+    const releasedSourceIds = new Set(localReleases.map(r => r.source_id));
+    const recent = localReleases.concat(cityOfficialEntries(sp.city, institutions, releasedSourceIds));
     const q = QUERY ? QUERY.get() : { kind: 'all', sourceType: 'all', window: 'all' };
     $('#rp-sub-kicker').textContent = '金融中心机构 · LOCAL INSTITUTIONS';
     $('#release-count').textContent = `${institutions.length} 家机构`;
     const noteEl = $('#release-note');
-    noteEl.textContent = '本地政府金融机构、交易所与监管部门；以下为当前筛选下的近期官方发布。';
+    noteEl.textContent = '本地政府金融机构、交易所与监管部门；下方优先展示机构最新官方发布，无 RSS 的机构展示其政策与数据入口。';
     noteEl.hidden = false;
     const heatNoteEl = $('#heat-note');
     if (heatNoteEl) {
@@ -1733,7 +1778,7 @@
         : '<div class="release-empty glass-sub"><p>当前筛选下暂无近期官方发布。</p></div>';
       $('#release-list').innerHTML = `<div class="city-inst-list">${instHtml}</div>
         <div class="rp-events-head city-releases-head"><span class="eyebrow">近期发布 · RELEASES</span><span class="ev-count">${recent.length} 条</span></div>
-        <p class="rp-src-note city-releases-note">当前筛选下该地区的近期官方发布，按社区热度与时间排序。</p>
+        <p class="rp-src-note city-releases-note">仅展示该城市本地机构的近期官方发布与政策/数据入口；有 RSS 的机构按社区热度与时间排序。</p>
         <div class="release-list city-release-list">${recentHtml}</div>`;
       const box = $('#rp-sub-inner');
       if (!first && !state.rightCollapsed) {

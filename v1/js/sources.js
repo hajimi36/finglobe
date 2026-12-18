@@ -29,6 +29,16 @@
   };
   const TYPE_ORDER = ['international', 'statistics', 'central-bank', 'policy', 'regulator'];
   const REGION_ORDER = ['global', 'asia', 'europe', 'africa', 'north-america', 'south-america', 'oceania'];
+  const SEARCH_ALIASES = {
+    '上交所': ['上海证券交易所', 'shanghai stock exchange'],
+    '深交所': ['深圳证券交易所', 'shenzhen stock exchange'],
+    '北交所': ['北京证券交易所', 'beijing stock exchange'],
+    '纽交所': ['纽约证券交易所', 'new york stock exchange'],
+    '伦交所': ['伦敦证券交易所', 'london stock exchange'],
+    '东交所': ['东京证券交易所', 'tokyo stock exchange'],
+    '澳交所': ['澳大利亚证券交易所', 'australian securities exchange'],
+    '德交所': ['法兰克福证券交易所', 'frankfurt stock exchange', 'börse frankfurt'],
+  };
 
   const state = { q: '', type: 'all', region: 'all' };
 
@@ -44,9 +54,15 @@
     if (!state.q) return true;
     const haystack = [
       item.name, item.name_en, item.country, item.language,
+      item.abbr || '', item.city || '',
       TYPE_LABEL[item.type] || '', REGION_LABEL[item.region] || '',
     ].join(' ').toLowerCase();
-    return haystack.includes(state.q);
+    if (haystack.includes(state.q)) return true;
+    for (const [alias, terms] of Object.entries(SEARCH_ALIASES)) {
+      if (!state.q.includes(alias) && !alias.includes(state.q)) continue;
+      if (terms.some(term => haystack.includes(term.toLowerCase()))) return true;
+    }
+    return false;
   }
 
   function chip(label, value, current, kind) {
@@ -92,10 +108,11 @@
     $('#src-grid').innerHTML = list.map(item => {
       const typeLabel = TYPE_LABEL[item.type] || '官方来源';
       const regionLabel = REGION_LABEL[item.region] || '';
+      const placeLabel = [item.city, item.country].filter(Boolean).join(' · ');
       return `<a class="src-card" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
         <div class="src-card-top">
           <span class="src-type src-type-${esc(item.type)}">${esc(typeLabel)}</span>
-          <span class="src-region">${esc(item.country)}${regionLabel ? ' · ' + esc(regionLabel) : ''}</span>
+          <span class="src-region">${esc(placeLabel)}${regionLabel ? ' · ' + esc(regionLabel) : ''}</span>
         </div>
         <h2 class="src-name">${esc(item.name)}${item.abbr ? `（${esc(item.abbr)}）` : ''}</h2>
         <p class="src-en">${esc(item.name_en || '')}</p>
