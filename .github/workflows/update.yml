@@ -74,4 +74,4 @@ jobs:
           git config user.email "bot@finglobe.local"
           git add data/
           git commit -m "data: update official data $(TZ=Asia/Shanghai date '+%F %T')" || echo "无变更"
-          git push || echo "推送失败（检查仓库写权限）"
+          git push

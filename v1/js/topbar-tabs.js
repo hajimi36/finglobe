@@ -135,7 +135,7 @@
       const heat = Number(r._heat || 0), fav = !!r._fav;
       const badges = (heat > 0 ? `<span class="fg-rp-badge heat">热度 ${heat}</span>` : '') +
         (fav ? '<span class="fg-rp-badge fav">★ 已关注</span>' : '');
-      return `<a class="fg-rp-card" href="${esc(safeHref(r.url || '#'))}" target="_blank" rel="noopener noreferrer">` +
+      return `<a class="fg-rp-card" data-selectable draggable="false" href="${esc(safeHref(r.url || '#'))}" target="_blank" rel="noopener noreferrer">` +
         `<span class="fg-rp-rank">${pad(i + 1)}</span>` +
         `<span><span class="fg-rp-title">${esc(r._title || r.title_zh || r.title || '（无标题）')}</span>` +
         `<span class="fg-rp-meta"><span>${esc(r._source || r.source_name || '官方来源')}</span>` +

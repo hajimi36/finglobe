@@ -1700,7 +1700,7 @@
     const heatBadge = heat > 0
       ? `<span class="heat-badge ${heatTier(rel)}" title="社区讨论热度（仅用于给官方发布排序）" aria-label="社区讨论热度 ${heat}">热度 ${heat}</span>`
       : '';
-    return `<a class="release-card glass-sub gh" href="${esc(safeHref(rel.url))}"
+    return `<a class="release-card glass-sub gh" data-selectable draggable="false" href="${esc(safeHref(rel.url))}"
       data-release-id="${esc(rel.id || '')}"
       data-title-zh="${esc(rel.title_zh || '')}" data-title-original="${esc(rel.title || '')}"
       data-source-name="${esc(rel.source_name || '')}"
