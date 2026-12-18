@@ -74,7 +74,7 @@ window.MapView = (() => {
     tooltip = document.getElementById('tooltip');
     if (tooltip) {
       tooltip.addEventListener('mouseenter', () => clearTipTimer());
-      tooltip.addEventListener('mouseleave', () => scheduleHideTip());
+      tooltip.addEventListener('mouseleave', () => scheduleHideTip(70));
     }
     svg = d3.select('#map');
     return Promise.all([
@@ -535,11 +535,11 @@ window.MapView = (() => {
   function clearTipTimer() {
     if (tipTimer) { clearTimeout(tipTimer); tipTimer = 0; }
   }
-  function scheduleHideTip() {
+  function scheduleHideTip(delay = 260) {
     clearTipTimer();
     tipTimer = setTimeout(() => {
       if (!tooltip.matches(':hover')) hideTip();
-    }, 1400);
+    }, delay);
   }
   function placeTip(x, y) {
     const r = tooltip.getBoundingClientRect();
