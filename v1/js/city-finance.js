@@ -1,5 +1,45 @@
 /* FinGlobe · 金融中心城市本地官方机构与数据/政策入口 */
 window.CITY_FINANCE = {
+  '北京': {
+    label: '北京金融中心',
+    institutions: [
+      {
+        name: '北京证券交易所',
+        abbr: 'BSE',
+        kind: '证券交易所',
+        url: 'https://www.bse.cn/',
+        links: [
+          { label: '规则政策', url: 'https://www.bse.cn/business/jygl_list.html' },
+          { label: '市场数据', url: 'https://www.bse.cn/static/statisticdata.html' },
+        ],
+      },
+      {
+        name: '中国人民银行北京市分行',
+        abbr: 'PBOC 北京市分行',
+        kind: '中央银行分支机构',
+        url: 'https://beijing.pbc.gov.cn/',
+        links: [
+          { label: '政务公开', url: 'https://beijing.pbc.gov.cn/' },
+        ],
+      },
+      {
+        name: '北京市地方金融管理局',
+        abbr: '',
+        kind: '地方金融管理机构',
+        url: 'https://jrj.beijing.gov.cn/',
+        links: [
+          { label: '政务公开', url: 'https://jrj.beijing.gov.cn/zfxxgk/' },
+        ],
+      },
+      {
+        name: '国家金融监督管理总局北京监管局',
+        abbr: 'NFRA 北京监管局',
+        kind: '金融监管机构',
+        url: 'https://www.nfra.gov.cn/branch/beijing/view/pages/index/index.html',
+        links: [],
+      },
+    ],
+  },
   '上海': {
     label: '上海金融中心',
     institutions: [
