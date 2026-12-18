@@ -81,3 +81,7 @@
   background: transparent !important;
   box-shadow: none !important;
 }
+
+/* 底部市场抽屉：新增金融中心 Tab 后允许窄屏横向滚动，不挤压其他内容 */
+#region-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+#region-tabs::-webkit-scrollbar { display: none; }

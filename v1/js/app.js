@@ -539,8 +539,20 @@
   // 真实指数 → 当前 5 个地区（用于点击卡片定位）
   const QUOTE_REGION = {
     '000001': 'CN', '399001': 'CN', '399006': 'CN', '000300': 'CN', '000688': 'CN',
-    'NDX': 'US', 'COMP': 'US', 'GDAXI': 'europe', 'N225': 'asia',
+    'NDX': 'US', 'COMP': 'US', 'GDAXI': 'DE', 'N225': 'JP',
   };
+  const QUOTE_REGION_MEMBERS = {
+    US: ['US'], CN: ['CN'], HK: ['HK'], JP: ['JP'], UK: ['UK'],
+    DE: ['DE'], FR: ['FR'], SG: ['SG'], AU: ['AU'], CH: ['CH'],
+    europe: ['UK', 'DE', 'FR', 'CH'],
+    asia: ['CN', 'HK', 'JP', 'SG', 'AU'],
+  };
+  function quoteInMarketRegion(q, region) {
+    if (region === 'global') return true;
+    const primary = QUOTE_REGION[q.code] || '';
+    const members = QUOTE_REGION_MEMBERS[region];
+    return members ? members.includes(primary) : primary === region;
+  }
 
   /* ---------- 手机端拦截：手机/平板不适配完整地图交互 ---------- */
 
@@ -2012,18 +2024,22 @@
   /* 实时指数（真实行情 data/market.js）：常驻在股票内容面板内，点击卡片定位地区 */
   function renderRealQuotes() {
     const box = $('#real-quotes');
-    const key = 'real|' + (MKT.updated_at || '') + '|' + QUOTES.length;
+    const region = state.marketRegion;
+    const list = QUOTES.filter(q => quoteInMarketRegion(q, region));
+    const key = 'real|' + region + '|' + (MKT.updated_at || '') + '|' + list.length;
     if (box._key === key) return;
     box._key = key;
-    if (!QUOTES.length) {
+    if (!list.length) {
       box.hidden = true;
       box.innerHTML = '';
       return;
     }
     box.hidden = false;
+    const regionName = (D.MARKET_REGIONS.find(r => r.id === region) || {}).name || '';
+    const heading = region === 'global' ? '官方指数 · 全球最新行情' : `${regionName}官方指数 · 最新行情`;
     box.innerHTML = `
-      <div class="rq-head"><span>官方指数 · 最新行情</span><span class="rq-time">更新 ${esc(fmtNewsTime(MKT.updated_at))}</span></div>
-      <div class="rq-grid">` + QUOTES.map(q => {
+      <div class="rq-head"><span>${esc(heading)}</span><span class="rq-time">更新 ${esc(fmtNewsTime(MKT.updated_at))}</span></div>
+      <div class="rq-grid">` + list.map(q => {
         const p = fmtSigned(q.change_pct);
         const reg = QUOTE_REGION[q.code] || '';
         const price = Number(q.price).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
