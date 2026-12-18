@@ -1,0 +1,48 @@
+/* ============================================================
+ * FinGlobe · 左栏液态胶囊：去框 + 轻拉伸 + 机构副栏
+ * 依赖：liquid-tabs.js 1.1.0+（纵向默认 subtle 弹簧）
+ * ============================================================ */
+
+/* ---------- 左栏国家列表：胶囊变成唯一底色，行不再有独立玻璃底和边界 ---------- */
+#entity-list.fg-liquid-tabs > .entity-row {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#entity-list.fg-liquid-tabs > .entity-row:not(.active):hover .er-name {
+  color: var(--brand, #2F6BFF);
+}
+#entity-list.fg-liquid-tabs > .entity-row.active .fav-btn {
+  color: rgba(255, 255, 255, .90) !important;
+}
+#entity-list.fg-liquid-tabs > .entity-row.active .fav-btn.on {
+  color: #FFE3A3 !important;
+}
+
+/* ---------- 左栏附属机构列表：同样接入液态胶囊 ---------- */
+#flyout-list.fg-liquid-tabs { isolation: isolate; }
+#flyout-list.fg-liquid-tabs > .flyout-row { position: static; }
+
+#flyout-list.fg-liquid-tabs .agency-row {
+  position: relative; z-index: 1;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#flyout-list.fg-liquid-tabs .agency-row.active .agency-name,
+#flyout-list.fg-liquid-tabs .agency-row.active .agency-domain,
+#flyout-list.fg-liquid-tabs .agency-row.active .agency-arrow {
+  color: #fff !important;
+}
+#flyout-list.fg-liquid-tabs .agency-row.active .chip-tag {
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, .28) !important;
+  background: rgba(255, 255, 255, .16) !important;
+}
+#flyout-list.fg-liquid-tabs .agency-row:not(.active):hover .agency-name {
+  color: var(--brand, #2F6BFF);
+}

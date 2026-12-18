@@ -1,0 +1,51 @@
+/* ============================================================
+ * FinGlobe · 栏目保留玻璃，按钮/条目不再各自带玻璃
+ * - 主界面：button / ghost interactive / 液态组容器都去自己的玻璃底
+ * - 栏目/面板（topbar、左栏、机构副栏、发布卡、右栏、底部 dock、抽屉）继续保留玻璃
+ * - 海洋底色略微加深，让玻璃面板的边缘高光与层次更明显
+ * ============================================================ */
+
+/* 略微加深海洋（原 #F4F6F8 → #E7F1FA） */
+:root { --map-ocean: #E7F1FA; }
+
+/* 按钮本身不再带玻璃 / ghost 渐变 */
+button.gh,
+a.gh,
+.gh[role="button"],
+button.glass-sub,
+a.glass-sub,
+.cc-chip,
+.cc-world-btn,
+.cc-export-btn {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+button.gh::after,
+a.gh::after,
+.gh[role="button"]::after { display: none !important; }
+
+/* hover 只用很轻的底色提示，不重新做一块玻璃 */
+button.gh:hover,
+a.gh:hover,
+.cc-chip:hover { background: rgba(14, 26, 43, .035) !important; }
+
+/* Tab 胶囊组：外层的玻璃小托盘也去掉；保留液态指示层 */
+.tab-shell.glass-sub {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* 右栏「官方发布」条目（来自顶栏/右栏补丁） */
+.fg-rp-card,
+.fg-rp-card:hover {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+.fg-rp-card:hover { background: rgba(14, 26, 43, .035) !important; }

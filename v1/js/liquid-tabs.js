@@ -6,7 +6,9 @@
  * 连续点击只更新两个目标，保留当前边缘位置与速度 —— 最后一次选择生效。
  *
  * 用法：
- *   - 给按钮组容器加 .tab-shell 或 [data-liquid-tabs]（一行按钮，直接子元素）。
+ *   - 给按钮组容器加 .tab-shell 或 [data-liquid-tabs]（默认：一行按钮，直接子元素）。
+ *   - 纵向列表加 data-liquid-axis="y"；列表内任选子项可加 data-liquid-item-selector=".agency-row"。
+ *   - 伸缩幅度：默认横向 normal、纵向 subtle；可显式设置 data-liquid-stretch="subtle|normal"。
  *   - 选中按钮带 .active 或 aria-selected="true"（或 aria-current="page"）。
  *   - 脚本在载入时会自动扫描并初始化；后来插入的组也会被 MutationObserver 发现。
  *   - 手动：FGLiquidTabs.init(container) / refresh(container) / destroy(container)
@@ -17,7 +19,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '1.1.0';
   var AUTO_SELECTOR = '.tab-shell, [data-liquid-tabs]';
   var ITEM_SELECTOR = 'button, a, [role="tab"], [data-liquid-item]';
   var ACTIVE_CLASS = 'active';
@@ -27,6 +29,17 @@
   var SLOW = { k: 280, c: 30 };
   var MID  = { k: 380, c: 34 };
 
+  // subtle: 长距离纵向列表不再被拉成 "大片"；仍有领先/滞后边，只是幅度收住。
+  // normal: 原横向胶囊的明显液态拉伸。
+  var SPRINGS = {
+    normal: { fast: FAST, slow: SLOW, mid: MID },
+    subtle: {
+      fast: { k: 420, c: 42 },
+      slow: { k: 380, c: 40 },
+      mid:  { k: 400, c: 41 },
+    },
+  };
+
   var groups = new WeakMap();
   var allGroups = new Set();
   var rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -34,6 +47,19 @@
 
   function isElement(node) { return !!(node && node.nodeType === 1); }
   function getItems(container) {
+    var selector = container.getAttribute && container.getAttribute('data-liquid-item-selector');
+    if (selector) {
+      var matched = container.querySelectorAll(selector);
+      var picked = [];
+      for (var j = 0; j < matched.length; j++) {
+        var item = matched[j];
+        if (item.classList && item.classList.contains('fg-liquid-ink')) continue;
+        // Do not pull in items of a nested liquid group.
+        if (item.closest && item.closest('.fg-liquid-tabs') !== container) continue;
+        picked.push(item);
+      }
+      return picked;
+    }
     var items = [];
     for (var i = 0; i < container.children.length; i++) {
       var el = container.children[i];
@@ -173,11 +199,12 @@
     }
   }
   function chooseConfig(group) {
+    var sp = group.springs || SPRINGS.normal;
     var current = (group.L.x + group.R.x) * 0.5;
     var target = (group.targetL + group.targetR) * 0.5;
-    if (target > current + 0.05) { group.cfgL = SLOW; group.cfgR = FAST; }
-    else if (target < current - 0.05) { group.cfgL = FAST; group.cfgR = SLOW; }
-    else { group.cfgL = MID; group.cfgR = MID; }
+    if (target > current + 0.05) { group.cfgL = sp.slow; group.cfgR = sp.fast; }
+    else if (target < current - 0.05) { group.cfgL = sp.fast; group.cfgR = sp.slow; }
+    else { group.cfgL = sp.mid; group.cfgR = sp.mid; }
   }
 
   var scheduled = new WeakSet();
@@ -257,14 +284,19 @@
     indicator.setAttribute('aria-hidden', 'true');
     container.insertBefore(indicator, container.firstChild);
 
+    var axis = container.getAttribute('data-liquid-axis') === 'y' ? 'y' : 'x';
+    var stretch = container.getAttribute('data-liquid-stretch');
+    if (stretch !== 'normal' && stretch !== 'subtle') stretch = axis === 'y' ? 'subtle' : 'normal';
+    var springSet = SPRINGS[stretch];
+
     var group = {
       container: container, indicator: indicator, options: options || {},
-      axis: container.getAttribute('data-liquid-axis') === 'y' ? 'y' : 'x',
+      axis: axis, springs: springSet, stretch: stretch,
       items: [], active: null, initialized: false, destroyed: false,
       L: { x: 0, v: 0 }, R: { x: 0, v: 0 },
       targetL: 0, targetR: 0, bounds: null,
       crossX: 0, crossW: 0,
-      cfgL: MID, cfgR: MID, animating: false, lastT: 0, raf: 0,
+      cfgL: springSet.mid, cfgR: springSet.mid, animating: false, lastT: 0, raf: 0,
       ro: null, mo: null, rescan: null,
     };
     groups.set(container, group);
