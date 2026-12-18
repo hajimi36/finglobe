@@ -420,7 +420,9 @@ window.MapView = (() => {
         e.stopPropagation();
         if (e.defaultPrevented) return;
         const picked = nearestNodeAtClient(e.clientX, e.clientY) || d;
-        onSelect(picked.target);
+        const city = picked.isCity && window.CITY_FINANCE && window.CITY_FINANCE[picked.name] ? picked.name : null;
+        hideTip();
+        onSelect(picked.target, city);
       })
       .on('mousemove', function (e, d) {
         if (document.body.classList.contains('map-moving')) return;

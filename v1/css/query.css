@@ -554,3 +554,64 @@ a.nt-city-name:hover { color: #1D4ED8; }
 #capital-card .cc-export-btn { border-color: rgba(255, 255, 255, .14); background: rgba(255, 255, 255, .055); color: #B7CEFF; }
 #capital-card .cc-export-btn:hover { color: #fff; border-color: rgba(136, 176, 255, .5); background: rgba(255, 255, 255, .11); }
 #capital-card .cc-note { border-top-color: rgba(255, 255, 255, .10); color: var(--text-3); }
+
+/* 右侧栏：金融中心城市机构政策数据卡 */
+.city-policy-card {
+  display: block;
+  margin: 0 0 8px;
+  padding: 12px 13px 11px;
+  border-radius: 13px;
+}
+.city-policy-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+.city-policy-abbr {
+  color: var(--text-3);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.city-policy-domain {
+  margin-left: auto;
+  color: var(--text-3);
+  font-size: 10px;
+  white-space: nowrap;
+}
+.city-policy-name {
+  display: block;
+  color: var(--text);
+  font-size: 14.5px;
+  font-weight: 650;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.city-policy-name:hover { color: #1D4ED8; }
+.city-policy-name span { font-size: 11px; }
+.city-policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.city-policy-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border: 1px solid rgba(14, 26, 43, .10);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, .58);
+  color: #1D4ED8;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+}
+.city-policy-link:hover {
+  background: #fff;
+  border-color: rgba(47, 107, 255, .38);
+}

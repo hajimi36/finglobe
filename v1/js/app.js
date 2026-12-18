@@ -30,8 +30,9 @@
 
   const state = {
     selected: 'global',
+    selectedCity: null,
     flyoutCountry: null,
-    subpanel: null,            // { kind:'country'|'agency', country:'c:156', agencyId:null|'cn-nbs' }
+    subpanel: null,            // { kind:'country'|'agency'|'city', country:'c:156', city:null|'上海', agencyId:null|'cn-nbs' }
     modalAgency: null,          // 当前弹出的机构简介
     marketDrawerOpen: false,
     marketType: 'stock',
@@ -166,6 +167,7 @@
       }
     }
     state.selected = country;
+    state.selectedCity = null;
     state.modalAgency = null;
     if (isCountryPlace(country)) {
       state.leftCollapsed = false;
@@ -200,6 +202,7 @@
 
   function resetToGlobalView() {
     state.selected = 'global';
+    state.selectedCity = null;
     state.flyoutCountry = null;
     state.subpanel = null;
     state.modalAgency = null;
@@ -281,6 +284,7 @@
       state.compareKeys = state.compareKeys.filter(k => isCountryFavoriteEffective(k));
       if (isCountryPlace(state.selected) && !isCountryFavoriteEffective(state.selected)) {
         state.selected = 'global';
+        state.selectedCity = null;
         state.flyoutCountry = null;
         state.subpanel = null;
         state.modalAgency = null;
@@ -310,6 +314,7 @@
     }
     if (state.favoritesOnly && isCountryPlace(state.selected) && !isCountryFavoriteEffective(state.selected)) {
       state.selected = 'global';
+      state.selectedCity = null;
       state.flyoutCountry = null;
       state.subpanel = null;
       state.modalAgency = null;
@@ -550,15 +555,23 @@
 
   /* ---------- 状态变更入口 ---------- */
 
-  function selectEntity(id) {
+  function selectEntity(id, cityName) {
     id = normalizePlace(id);
+    const selectedCity = cityName && window.CITY_FINANCE && window.CITY_FINANCE[cityName] ? cityName : null;
     state.selected = id;
+    state.selectedCity = selectedCity;
     state.rightCollapsed = false; // 右栏收起时，点击国家/热点/左栏自动展开
     state.modalAgency = null;
     if (isCountryPlace(id)) {
-      state.leftCollapsed = false; // 从地图点国家时，左栏和机构浮层一起展开
-      state.flyoutCountry = id;
-      state.subpanel = { kind: 'country', country: id, agencyId: null };
+      state.leftCollapsed = false; // 从地图点国家时，左栏展开
+      if (selectedCity) {
+        // 金融中心城市：右侧展示本地机构政策数据，不混入国家级机构列表
+        state.flyoutCountry = null;
+        state.subpanel = { kind: 'city', city: selectedCity, country: id, agencyId: null };
+      } else {
+        state.flyoutCountry = id;
+        state.subpanel = { kind: 'country', country: id, agencyId: null };
+      }
     } else {
       state.flyoutCountry = null;
       state.subpanel = null;
@@ -577,6 +590,7 @@
     const country = countryKeyOf(s);
     const changed = normalizePlace(state.selected) !== country;
     state.selected = country;
+    state.selectedCity = null;
     if (from === 'flyout' || state.flyoutCountry) state.flyoutCountry = country;
     state.subpanel = { kind: 'agency', country, agencyId: id };
     // 机构简介在右侧副栏展示，不再打开居中弹窗
@@ -603,6 +617,7 @@
   function closeSubpanel() {
     if (!state.subpanel) return;
     state.subpanel = null;
+    state.selectedCity = null;
     update();
   }
 
@@ -630,6 +645,7 @@
   function selectMarketRegion(region) {
     state.marketRegion = region;
     state.selected = normalizePlace(D.REGION_TO_ENTITY[region]); // 地图镜头 / 左栏 / 右栏同步
+    state.selectedCity = null;
     state.flyoutCountry = null;
     state.subpanel = null;
     state.modalAgency = null;
@@ -1228,6 +1244,7 @@
       if (!s) return;
       const country = countryKeyOf(s);
       state.selected = country;
+      state.selectedCity = null;
       state.flyoutCountry = null;
       state.subpanel = { kind: 'agency', country, agencyId: s.id };
       state.modalAgency = null;
@@ -1660,11 +1677,76 @@
     </a>`;
   }
 
+  function cityPolicyCard(inst) {
+    const links = Array.isArray(inst.links) ? inst.links : [];
+    const linkHtml = links.map(l =>
+      `<a class="city-policy-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)} <span aria-hidden="true">↗</span></a>`
+    ).join('');
+    return `<div class="city-policy-card glass-sub">
+      <div class="city-policy-top">
+        <span class="chip-tag">${esc(inst.kind || '官方机构')}</span>
+        ${inst.abbr ? `<span class="city-policy-abbr">${esc(inst.abbr)}</span>` : ''}
+        <span class="city-policy-domain">${esc(hostOf(inst.url || ''))}</span>
+      </div>
+      <a class="city-policy-name" href="${esc(inst.url || '#')}" target="_blank" rel="noopener noreferrer">${esc(inst.name)} <span aria-hidden="true">↗</span></a>
+      ${linkHtml ? `<div class="city-policy-links">${linkHtml}</div>` : ''}
+    </div>`;
+  }
+
+  function renderCitySubpanel(sp, g, city) {
+    $('#rp-sub-eyebrow').textContent = '金融中心城市 · FINANCE CENTER';
+    $('#rp-sub-title').textContent = `${city.label || sp.city} · 机构政策与数据`;
+    const profile = $('#rp-sub-profile');
+    if (profile) {
+      profile.hidden = true;
+      profile.innerHTML = '';
+    }
+    const subFav = $('#rp-sub-fav');
+    if (subFav) {
+      subFav.hidden = true;
+      delete subFav.dataset.favPlace;
+      delete subFav.dataset.favSource;
+    }
+    const institutions = Array.isArray(city.institutions) ? city.institutions : [];
+    $('#rp-sub-kicker').textContent = '机构政策与数据 · DATA / POLICY';
+    $('#release-count').textContent = `${institutions.length} 家机构`;
+    const noteEl = $('#release-note');
+    noteEl.textContent = `仅展示${city.label || sp.city}本地政府金融机构、交易所与监管部门的官方数据与政策入口。`;
+    noteEl.hidden = false;
+    const heatNoteEl = $('#heat-note');
+    if (heatNoteEl) {
+      heatNoteEl.textContent = '';
+      heatNoteEl.hidden = true;
+    }
+    const key = `city|${sp.country}|${sp.city}`;
+    if (key !== subViewKey) {
+      const first = subViewKey === '';
+      subViewKey = key;
+      $('#release-list').innerHTML = institutions.length
+        ? institutions.map(cityPolicyCard).join('')
+        : '<div class="release-empty glass-sub"><p>暂无可展示的本地机构信息。</p></div>';
+      const box = $('#rp-sub-inner');
+      if (!first && !state.rightCollapsed) {
+        box.classList.remove('content-enter');
+        void box.offsetWidth;
+        box.classList.add('content-enter');
+      }
+      const sc = $('#rp-sub-scroll');
+      if (sc) sc.scrollTop = 0;
+    }
+  }
+
   function renderSubpanel() {
     const sp = state.subpanel;
     if (!sp) return;
     const g = COUNTRY_MAP.get(sp.country);
     if (!g) return;
+    if (sp.kind === 'city') {
+      const city = window.CITY_FINANCE && window.CITY_FINANCE[sp.city];
+      if (!city) return;
+      renderCitySubpanel(sp, g, city);
+      return;
+    }
     const s = sp.kind === 'agency' ? SOURCE_BY_ID.get(sp.agencyId) : null;
     if (sp.kind === 'agency' && !s) return;
 
@@ -1711,6 +1793,7 @@
     }
     const subFav = $('#rp-sub-fav');
     if (subFav) {
+      subFav.hidden = false;
       if (sp.kind === 'agency') {
         subFav.dataset.favSource = sp.agencyId;
         delete subFav.dataset.favPlace;
