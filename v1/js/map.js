@@ -356,15 +356,33 @@ window.MapView = (() => {
     const graticule = d3.geoGraticule().step([5, 5])();
     // 地图内容（经纬网/球面轮廓）在 zoom=1 坐标下的包围盒：用作平移边界基础
     mapBounds = path.bounds(graticule);
-    // 经纬网延伸覆盖平移余量区（左右 + 顶部）：超出投影球面的海洋区也补全经纬线
-    graticuleD = buildExtendedGraticule(
-      projection,
-      mapBounds[0][0] - PAN_MARGIN_X() - 80,
-      mapBounds[1][0] + PAN_MARGIN_X() + 80,
-      mapBounds[0][1] - PAN_MARGIN_TOP() - 80,
-      mapBounds[1][1] + 80
-    );
-    gMap.append('path').attr('class', 'graticule').attr('d', graticuleD);
+    // 经纬网延伸覆盖平移余量区，但向外逐渐淡出，远处只保留纯海洋蓝（不再造出硬边界/“墙”）
+    const gx0 = mapBounds[0][0] - PAN_MARGIN_X() - 80;
+    const gx1 = mapBounds[1][0] + PAN_MARGIN_X() + 80;
+    const gy0 = mapBounds[0][1] - PAN_MARGIN_TOP() - 80;
+    const gy1 = mapBounds[1][1] + 80;
+    graticuleD = buildExtendedGraticule(projection, gx0, gx1, gy0, gy1);
+    const gcx = (mapBounds[0][0] + mapBounds[1][0]) / 2;
+    const gcy = (mapBounds[0][1] + mapBounds[1][1]) / 2;
+    const grx = Math.max(1, (mapBounds[1][0] - mapBounds[0][0]) / 2);
+    const gry = Math.max(1, (mapBounds[1][1] - mapBounds[0][1]) / 2);
+    const defs = gMap.append('defs');
+    const fadeGrad = defs.append('radialGradient')
+      .attr('id', 'fg-grat-fade')
+      .attr('gradientUnits', 'userSpaceOnUse')
+      .attr('cx', 0).attr('cy', 0).attr('r', 1)
+      .attr('gradientTransform', `translate(${gcx.toFixed(2)},${gcy.toFixed(2)}) scale(${grx.toFixed(2)},${gry.toFixed(2)})`);
+    [['0', '1'], ['0.63', '1'], ['0.81', '0.55'], ['1', '0']].forEach(([off, op]) => {
+      fadeGrad.append('stop').attr('offset', off).attr('stop-color', '#fff').attr('stop-opacity', op);
+    });
+    const fadeMask = defs.append('mask')
+      .attr('id', 'fg-grat-mask')
+      .attr('maskUnits', 'userSpaceOnUse').attr('maskContentUnits', 'userSpaceOnUse')
+      .attr('x', gx0 - 60).attr('y', gy0 - 60).attr('width', (gx1 - gx0) + 120).attr('height', (gy1 - gy0) + 120);
+    fadeMask.append('rect')
+      .attr('x', gx0 - 60).attr('y', gy0 - 60).attr('width', (gx1 - gx0) + 120).attr('height', (gy1 - gy0) + 120)
+      .attr('fill', 'url(#fg-grat-fade)');
+    gMap.append('path').attr('class', 'graticule').attr('d', graticuleD).attr('mask', 'url(#fg-grat-mask)');
 
     gLand = gMap.append('g').attr('class', 'land');
     gLand.selectAll('path').data(features).join('path')
@@ -477,30 +495,7 @@ window.MapView = (() => {
         started = true;
       }
     }
-    // 顶部余量：极点线（±90°）以上继续补经纬格
-    const topRow = rows[rows.length - 1];
-    if (topRow && gy0 < topRow.y - 1) {
-      const prev = byLat.get(85);
-      const stepY = Math.max(14, prev ? Math.abs(topRow.y - prev.y) : 24);
-      for (let y = topRow.y - stepY; y >= gy0 - 1; y -= stepY) seg(gx0, y, gx1, y);
-      const stepX = Math.max(10, Math.abs(topRow.slope * 5));
-      if (stepX > 1) {
-        let xFirst = gx0 + (((topRow.x0 - gx0) % stepX) + stepX) % stepX;
-        for (let x = xFirst; x <= gx1; x += stepX) seg(x, topRow.y, x, gy0);
-      }
-    }
-    // 底部余量（保险覆盖玻璃快照底边）
-    const bottomRow = rows[0];
-    if (bottomRow && gy1 > bottomRow.y + 1) {
-      const prevB = byLat.get(-85);
-      const stepYB = Math.max(14, prevB ? Math.abs(bottomRow.y - prevB.y) : 24);
-      for (let y = bottomRow.y + stepYB; y <= gy1 + 1; y += stepYB) seg(gx0, y, gx1, y);
-      const stepXB = Math.max(10, Math.abs(bottomRow.slope * 5));
-      if (stepXB > 1) {
-        let xFirstB = gx0 + (((bottomRow.x0 - gx0) % stepXB) + stepXB) % stepXB;
-        for (let x = xFirstB; x <= gx1; x += stepXB) seg(x, bottomRow.y, x, gy1);
-      }
-    }
+    // 不在极点外硬接矩形网格（会像一堵墙）；超出球面的部分统一交给渐隐遮罩淡出到纯海洋蓝
     return d;
   }
 
@@ -651,13 +646,36 @@ window.MapView = (() => {
       // 按快照覆盖的 base 矩形原点平移绘制（当地图向北放大、横向超出视口时仍完整采样）
       bctx.setTransform(px, 0, 0, px, -rx * px, -ry * px);
       bctx.globalAlpha = 1;
-      bctx.fillStyle = ocean;
-      bctx.fillRect(rx, ry, rw, rh);
+      // 先画经纬网并按椭圆径向渐隐（destination-in），再把海洋垫在下面：
+      // 远处经纬线自然消失，只剩与主地图一致的海洋蓝。
       if (graticuleD) {
         bctx.strokeStyle = 'rgba(34, 60, 86, .10)';
         bctx.lineWidth = 0.28;
         bctx.stroke(new Path2D(graticuleD));
+        if (mapBounds) {
+          const gcx = (mapBounds[0][0] + mapBounds[1][0]) / 2;
+          const gcy = (mapBounds[0][1] + mapBounds[1][1]) / 2;
+          const grx = Math.max(1, (mapBounds[1][0] - mapBounds[0][0]) / 2);
+          const gry = Math.max(1, (mapBounds[1][1] - mapBounds[0][1]) / 2);
+          bctx.save();
+          bctx.globalCompositeOperation = 'destination-in';
+          bctx.translate(gcx, gcy);
+          bctx.scale(grx, gry);
+          // 半径 1.3 倍地球范围：0.82 之前完全保留，之后渐隐，1.3 处完全透明
+          const grad = bctx.createRadialGradient(0, 0, 0, 0, 0, 1.3);
+          grad.addColorStop(0, 'rgba(255,255,255,1)');
+          grad.addColorStop(0.63, 'rgba(255,255,255,1)');
+          grad.addColorStop(0.81, 'rgba(255,255,255,0.55)');
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          bctx.fillStyle = grad;
+          bctx.fillRect(-5, -5, 10, 10);
+          bctx.restore();
+        }
       }
+      bctx.globalCompositeOperation = 'destination-over';
+      bctx.fillStyle = ocean;
+      bctx.fillRect(rx, ry, rw, rh);
+      bctx.globalCompositeOperation = 'source-over';
       for (const d of features) {
         if (!d._d) continue;
         const p = d._p2d || (d._p2d = new Path2D(d._d));
