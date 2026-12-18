@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#EAF3FB" />
   <title>Finglobe · 全球官方来源与机构动态</title>
-  <link rel="stylesheet" href="css/dashboard.css?v=20261219z" />
-  <link rel="stylesheet" href="css/query.css?v=20261219z" />
-  <link rel="stylesheet" href="css/theme-frost.css?v=20261219z" />
-  <link rel="stylesheet" href="css/entry-transition.css?v=20261219z" />
-  <link rel="stylesheet" href="css/liquid-tabs.css?v=20261219z" />
-  <link rel="stylesheet" href="css/topbar-tabs.css?v=20261219z" />
-  <link rel="stylesheet" href="css/liquid-left.css?v=20261219z" />
+  <link rel="stylesheet" href="css/dashboard.css?v=20261220a" />
+  <link rel="stylesheet" href="css/query.css?v=20261220a" />
+  <link rel="stylesheet" href="css/theme-frost.css?v=20261220a" />
+  <link rel="stylesheet" href="css/entry-transition.css?v=20261220a" />
+  <link rel="stylesheet" href="css/liquid-tabs.css?v=20261220a" />
+  <link rel="stylesheet" href="css/topbar-tabs.css?v=20261220a" />
+  <link rel="stylesheet" href="css/liquid-left.css?v=20261220a" />
   <link rel="stylesheet" href="css/glass-policy.css?v=20261219u" />
-  <link rel="stylesheet" href="css/glass-fx-boost.css?v=20261219z" />
-  <script src="js/entry-boot.js?v=20261219z"></script>
+  <link rel="stylesheet" href="css/glass-fx-boost.css?v=20261220a" />
+  <script src="js/entry-boot.js?v=20261220a"></script>
 </head>
 <body>
   <!-- 地图铺满整个视口，所有 UI 均为悬浮层 -->
@@ -64,7 +64,7 @@
         <button type="button" id="compare-toggle" class="left-tool gh" aria-pressed="false" title="选择 2–3 个国家或地区进行对比">对比</button>
         <button type="button" id="capital-card-toggle" class="left-tool gh" aria-controls="capital-card" aria-expanded="true" title="展开或收起官方发布数据卡">发布卡 ▾</button>
       </div>
-      <ul id="entity-list" data-liquid-tabs data-liquid-axis="y"></ul>
+      <ul id="entity-list" data-liquid-tabs data-liquid-axis="y" data-liquid-stretch="controlled"></ul>
     </div>
     <!-- 内侧边缘拖拽把手：向左拖收起 / 向右拖展开（复用底部栏拖拽手势） -->
     <div id="left-drag" class="panel-drag" role="separator" aria-orientation="vertical" aria-label="拖动收起或展开国家栏：向左拖收起，向右拖展开" title="拖动收起 / 展开（向左收起）"></div>
@@ -164,7 +164,7 @@
         <button id="flyout-close" class="icon-btn gh" type="button" aria-label="关闭机构列表" title="关闭">✕</button>
       </header>
       <div class="flyout-body" id="flyout-body">
-        <div id="flyout-list" class="agency-list"></div>
+      <div id="flyout-list" class="agency-list" data-liquid-axis="y" data-liquid-item-selector=".agency-row" data-liquid-stretch="controlled" data-liquid-tabs=""></div>
         <p class="flyout-note">点击机构查看职能简介与官网入口</p>
       </div>
     </div>
@@ -240,24 +240,24 @@
     </section>
   </div>
 
-  <script src="lib/d3.min.js?v=20261219z"></script>
-  <script src="lib/topojson-client.min.js?v=20261219z"></script>
-  <script src="js/data.js?v=20261219z"></script>
-  <script src="data/sources.js?v=20261219z"></script>
-  <script src="data/releases.js?v=20261219z"></script>
-  <script src="data/social.js?v=20261219z"></script>
-  <script src="data/market.js?v=20261219z"></script>
-  <script src="js/city-finance.js?v=20261219z"></script>
-  <script src="js/query.js?v=20261219z"></script>
-  <script src="js/glass.js?v=20261219z"></script>
-  <script src="js/motion.js?v=20261219z"></script>
-  <script src="js/glassfx.js?v=20261219z"></script>
-  <script src="js/map.js?v=20261219z"></script>
-  <script src="js/app.js?v=20261219z"></script>
-  <script src="js/share-card.js?v=20261219z"></script>
-  <script src="js/liquid-tabs.js?v=20261219z"></script>
-  <script src="js/topbar-tabs.js?v=20261219z"></script>
-  <script src="js/entry-transition.js?v=20261219z"></script>
-  <script src="js/liquid-left.js?v=20261219z"></script>
+  <script src="lib/d3.min.js?v=20261220a"></script>
+  <script src="lib/topojson-client.min.js?v=20261220a"></script>
+  <script src="js/data.js?v=20261220a"></script>
+  <script src="data/sources.js?v=20261220a"></script>
+  <script src="data/releases.js?v=20261220a"></script>
+  <script src="data/social.js?v=20261220a"></script>
+  <script src="data/market.js?v=20261220a"></script>
+  <script src="js/city-finance.js?v=20261220a"></script>
+  <script src="js/query.js?v=20261220a"></script>
+  <script src="js/glass.js?v=20261220a"></script>
+  <script src="js/motion.js?v=20261220a"></script>
+  <script src="js/glassfx.js?v=20261220a"></script>
+  <script src="js/map.js?v=20261220a"></script>
+  <script src="js/app.js?v=20261220a"></script>
+  <script src="js/share-card.js?v=20261220a"></script>
+  <script src="js/liquid-tabs.js?v=20261220a"></script>
+  <script src="js/topbar-tabs.js?v=20261220a"></script>
+  <script src="js/entry-transition.js?v=20261220a"></script>
+  <script src="js/liquid-left.js?v=20261220a"></script>
 </body>
 </html>
