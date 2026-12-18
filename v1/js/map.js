@@ -60,6 +60,7 @@ window.MapView = (() => {
   let coastline = null;
   let coastlineD = '';
   let graticuleD = '';
+  let mapBounds = null;   // 地图内容包围盒 [[x0,y0],[x1,y1]]（zoom=1 坐标），平移边界
   let selected = 'global';
   let curT = d3.zoomIdentity;
   let onSelect = () => {};
@@ -331,6 +332,8 @@ window.MapView = (() => {
     gMap = svg.append('g').attr('class', 'gmap');
     const graticule = d3.geoGraticule().step([5, 5])();
     graticuleD = path(graticule);
+    // 地图内容（经纬网/球面轮廓）在 zoom=1 坐标下的包围盒：用作平移边界，避免拖到地图内容之外露出空白
+    mapBounds = path.bounds(graticule);
     gMap.append('path').attr('class', 'graticule').attr('d', graticuleD);
 
     gLand = gMap.append('g').attr('class', 'land');
@@ -350,7 +353,10 @@ window.MapView = (() => {
 
     zoom = d3.zoom()
       .scaleExtent([1, 6])
-      .translateExtent([[0, 0], [W, H]])
+      .constrain(t => {
+        const [nx, ny] = constrainView(t.x, t.y, t.k);
+        return (Math.abs(nx - t.x) < 1e-6 && Math.abs(ny - t.y) < 1e-6) ? t : d3.zoomIdentity.translate(nx, ny).scale(t.k);
+      })
       .on('start', () => setMapMoving(true))
       .on('zoom', e => {
         curT = e.transform;
@@ -708,9 +714,63 @@ window.MapView = (() => {
     const k = Math.max(1, Math.min(6, fill / Math.max((x1 - x0) / W, (y1 - y0) / H)));
     let tx = W / 2 - k * (x0 + x1) / 2;
     let ty = H / 2 - k * (y0 + y1) / 2;
-    tx = Math.min(0, Math.max(W - k * W, tx));
-    ty = Math.min(0, Math.max(H - k * H, ty));
+    [tx, ty] = constrainView(tx, ty, k);
     return d3.zoomIdentity.translate(tx, ty).scale(k);
+  }
+
+  // 屏幕坐标（基准地图坐标）是否位于投影出的地图轮廓内（投影逆变换往返校验）
+  function pointOnMap(x, y) {
+    if (!projection) return false;
+    const p = projection.invert([x, y]);
+    if (!p || !isFinite(p[0]) || !isFinite(p[1])) return false;
+    if (Math.abs(p[0]) > 180.0001 || Math.abs(p[1]) > 90.0001) return false;
+    const q = projection(p);
+    return !!q && Math.abs(q[0] - x) < 0.75 && Math.abs(q[1] - y) < 0.75;
+  }
+
+  function cornersOnMap(tx, ty, k) {
+    const pts = [[0, 0], [W, 0], [W, H], [0, H]];
+    for (const [sx, sy] of pts) {
+      if (!pointOnMap((sx - tx) / k, (sy - ty) / k)) return false;
+    }
+    return true;
+  }
+
+  // 按地图内容包围盒夹紧平移量；缩放后地图小于视口时该方向居中锁定
+  function clampBBox(tx, ty, k) {
+    const b = mapBounds || [[0, 0], [W, H]];
+    const dx0 = (-tx) / k - b[0][0];
+    const dx1 = (W - tx) / k - b[1][0];
+    const dy0 = (-ty) / k - b[0][1];
+    const dy1 = (H - ty) / k - b[1][1];
+    return [
+      dx1 > dx0 ? W / 2 - k * (b[0][0] + b[1][0]) / 2
+        : Math.min(-k * b[0][0], Math.max(W - k * b[1][0], tx)),
+      dy1 > dy0 ? H / 2 - k * (b[0][1] + b[1][1]) / 2
+        : Math.min(-k * b[0][1], Math.max(H - k * b[1][1], ty)),
+    ];
+  }
+
+  /* 平移约束：视口必须落在地图轮廓内，拖拽不能把地图拉出边界露出空白。
+     先用包围盒夹紧；若视口四角越出投影球面轮廓（伪圆柱投影的弧形边缘），
+     再沿指向地图中心的方向二分回拉，保证四角都落在地图内。 */
+  function constrainView(tx, ty, k) {
+    const b = mapBounds || [[0, 0], [W, H]];
+    [tx, ty] = clampBBox(tx, ty, k);
+    if (!projection || cornersOnMap(tx, ty, k)) return [tx, ty];
+    const cx = (b[0][0] + b[1][0]) / 2;
+    const cy = (b[0][1] + b[1][1]) / 2;
+    const txC = W / 2 - k * cx;
+    const tyC = H / 2 - k * cy;
+    // 当前缩放级别下地图不足以铺满视口：锁定居中，不允许平移
+    if (!cornersOnMap(txC, tyC, k)) return [txC, tyC];
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 14; i++) {
+      const mid = (lo + hi) / 2;
+      if (cornersOnMap(txC + (tx - txC) * mid, tyC + (ty - tyC) * mid, k)) lo = mid;
+      else hi = mid;
+    }
+    return [txC + (tx - txC) * lo, tyC + (ty - tyC) * lo];
   }
 
   function flyTo(id) {
@@ -723,8 +783,11 @@ window.MapView = (() => {
   }
 
   function reset() {
+    // 复位到 k=1；若地图内容比视口小则居中
+    const [tx, ty] = constrainView(0, 0, 1);
+    const t0 = d3.zoomIdentity.translate(tx, ty).scale(1);
     svg.transition().duration(reducedMotion ? 0 : 520).ease(d3.easeBackOut.overshoot(1.04))
-      .call(zoom.transform, d3.zoomIdentity);
+      .call(zoom.transform, t0);
   }
 
   function setSelected(id) {
