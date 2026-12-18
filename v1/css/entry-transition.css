@@ -1,0 +1,129 @@
+/* ============================================================
+ * FinGlobe · 开始界面 → 主页面 入场转场（两页接力）
+ *  - 封面：封面 UI 收场，地图从全球视野推到主站 HOME_EXTENT（亚太）；
+ *  - 主站：地图已经就位，UI 从左右 / 上下滑入；
+ *  - 只通过 html.fg-entering / .fg-reveal 与 body.fg-leaving 类驱动，
+ *    不改面板 Motion.Panel 的 inline transform（使用独立 translate 属性）。
+ * ============================================================ */
+
+/* ---------- 封面退场：只隐去开始界面 UI，地图保留 ---------- */
+.cover-body.fg-leaving .cover { pointer-events: none !important; }
+.cover-body.fg-leaving .cover-card {
+  animation: none !important;
+  opacity: 0 !important;
+  transform: translateY(-14px) scale(.965) !important;
+  filter: blur(5px) !important;
+  transition:
+    opacity .22s ease,
+    transform .30s cubic-bezier(.32,.72,0,1),
+    filter .22s ease !important;
+  will-change: opacity, transform, filter;
+}
+.cover-body.fg-leaving #topbar {
+  opacity: 0 !important;
+  transform: translateY(-12px) !important;
+  transition: opacity .20s ease, transform .26s ease !important;
+}
+.cover-body.fg-leaving .cover-map-tag,
+.cover-body.fg-leaving .cover-veil {
+  opacity: 0 !important;
+  transition: opacity .24s ease !important;
+}
+
+/* ---------- 主站入场：首帧隐藏 UI，地图先出现 ---------- */
+html.fg-entering #topbar,
+html.fg-entering #left-panel,
+html.fg-entering #right-panel,
+html.fg-entering #capital-card,
+html.fg-entering #dock,
+html.fg-entering #legend,
+html.fg-entering #heat-legend,
+html.fg-entering #disclaim,
+html.fg-entering #zoom-controls,
+html.fg-entering #glass-fx {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: none !important;
+}
+html.fg-entering #topbar {
+  --fg-enter-delay: 0ms;
+  translate: 0 -14px !important;
+}
+html.fg-entering #left-panel {
+  --fg-enter-delay: 0ms;
+  translate: -30px 0 !important;
+}
+html.fg-entering #right-panel {
+  --fg-enter-delay: 60ms;
+  translate: 30px 0 !important;
+}
+html.fg-entering #capital-card {
+  --fg-enter-delay: 40ms;
+  translate: 0 12px !important;
+}
+html.fg-entering #dock {
+  --fg-enter-delay: 140ms;
+  translate: 0 16px !important;
+}
+html.fg-entering #legend,
+html.fg-entering #heat-legend,
+html.fg-entering #disclaim,
+html.fg-entering #zoom-controls {
+  --fg-enter-delay: 200ms;
+  translate: 0 10px !important;
+}
+html.fg-entering #glass-fx { --fg-enter-delay: 60ms; }
+
+/* 交给 requestAnimationFrame 后添加 fg-reveal：开始滑入 */
+html.fg-entering.fg-reveal #topbar,
+html.fg-entering.fg-reveal #left-panel,
+html.fg-entering.fg-reveal #right-panel,
+html.fg-entering.fg-reveal #capital-card,
+html.fg-entering.fg-reveal #dock,
+html.fg-entering.fg-reveal #legend,
+html.fg-entering.fg-reveal #heat-legend,
+html.fg-entering.fg-reveal #disclaim,
+html.fg-entering.fg-reveal #zoom-controls {
+  opacity: 1 !important;
+  translate: 0 0 !important;
+  transition:
+    opacity .48s ease var(--fg-enter-delay, 0ms),
+    translate .56s cubic-bezier(.16,1,.3,1) var(--fg-enter-delay, 0ms) !important;
+}
+html.fg-entering.fg-reveal #topbar,
+html.fg-entering.fg-reveal #left-panel,
+html.fg-entering.fg-reveal #right-panel,
+html.fg-entering.fg-reveal #capital-card,
+html.fg-entering.fg-reveal #dock,
+html.fg-entering.fg-reveal #zoom-controls {
+  pointer-events: auto !important;
+}
+html.fg-entering.fg-reveal #glass-fx {
+  opacity: 1 !important;
+  transition: opacity .45s ease .08s !important;
+}
+
+/* 可访问性：如果用户要求减少动态，入场脚本会直接跳过状态，不依赖这些规则 */
+@media (prefers-reduced-motion: reduce) {
+  .cover-body.fg-leaving .cover-card,
+  .cover-body.fg-leaving #topbar,
+  .cover-body.fg-leaving .cover-map-tag,
+  .cover-body.fg-leaving .cover-veil {
+    transition: none !important;
+  }
+  html.fg-entering #topbar,
+  html.fg-entering #left-panel,
+  html.fg-entering #right-panel,
+  html.fg-entering #capital-card,
+  html.fg-entering #dock,
+  html.fg-entering #legend,
+  html.fg-entering #heat-legend,
+  html.fg-entering #disclaim,
+  html.fg-entering #zoom-controls,
+  html.fg-entering #glass-fx {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+    pointer-events: auto !important;
+    transition: none !important;
+  }
+}

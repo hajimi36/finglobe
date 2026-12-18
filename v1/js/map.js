@@ -739,5 +739,18 @@ window.MapView = (() => {
     return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
   }
 
-  return { init, flyTo, reset, setSelected, zoomIn, zoomOut };
+  function flyHome(duration, onEnd) {
+    const t = viewForExtent(HOME_EXTENT, 0.95);
+    if (!t) {
+      if (typeof onEnd === 'function') onEnd();
+      return;
+    }
+    const transition = svg.transition()
+      .duration(reducedMotion ? 0 : (duration == null ? 620 : duration))
+      .ease(d3.easeCubicInOut)
+      .call(zoom.transform, t);
+    if (typeof onEnd === 'function') transition.on('end', onEnd);
+  }
+
+  return { init, flyTo, reset, setSelected, zoomIn, zoomOut, flyHome };
 })();
