@@ -663,6 +663,18 @@
   }
 
   function selectMarketRegion(region) {
+    const M = window.Motion;
+    const drawer = $('#drawer');
+    const animateResize = !!(M && drawer && drawer.classList.contains('open') && !M.reduced());
+    let fromW = 0, fromH = 0, vW = 0, vH = 0;
+    if (animateResize) {
+      ensureSizeSprings();
+      const rect = drawer.getBoundingClientRect();
+      fromW = sizeW.active ? sizeW.value : rect.width;
+      fromH = sizeH.active ? sizeH.value : rect.height;
+      vW = sizeW.active ? sizeW.velocity : 0;
+      vH = sizeH.active ? sizeH.velocity : 0;
+    }
     state.marketRegion = region;
     state.selected = normalizePlace(D.REGION_TO_ENTITY[region]); // 地图镜头 / 左栏 / 右栏同步
     state.selectedCity = null;
@@ -672,6 +684,20 @@
     state.rightCollapsed = false;
     window.MapView.flyTo(state.selected); // 抽屉保持展开
     update();
+    if (!animateResize) return;
+    // 地区切换前先记下当前视觉高度；内容更新后从该高度/速度弹簧过渡到新的自然高度。
+    drawer.style.width = '';
+    drawer.style.height = '';
+    const targetW = drawer.offsetWidth;
+    const targetH = drawer.offsetHeight;
+    const sizeChanged = Math.abs(targetW - fromW) > 0.5 || Math.abs(targetH - fromH) > 0.5;
+    if (!sizeChanged && !sizeW.active && !sizeH.active) return;
+    drawer.classList.add('is-moving');
+    sizeW.value = fromW;
+    sizeH.value = fromH;
+    applyDrawerSize();
+    sizeW.setTarget(targetW, vW);
+    sizeH.setTarget(targetH, vH);
   }
 
   /* ---------- 一次性构建 ---------- */
@@ -2082,8 +2108,10 @@
   function ensureSizeSprings() {
     if (sizeH) return;
     const M = window.Motion;
-    sizeW = new M.SpringValue({ onUpdate: applyDrawerSize, onRest: checkSizeRest });
-    sizeH = new M.SpringValue({ onUpdate: applyDrawerSize, onRest: checkSizeRest });
+    // 高度/宽度衔接用更柔和的近临界弹簧：不乱跳、不回弹过头，换栏和换地区共用。
+    const sizeSpring = { stiffness: 180, damping: 28, mass: 1 };
+    sizeW = new M.SpringValue({ ...sizeSpring, onUpdate: applyDrawerSize, onRest: checkSizeRest });
+    sizeH = new M.SpringValue({ ...sizeSpring, onUpdate: applyDrawerSize, onRest: checkSizeRest });
   }
 
   function applyDrawerSize() {

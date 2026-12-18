@@ -150,6 +150,9 @@ window.Motion = (() => {
       this.value = opts.value || 0;
       this.target = this.value;
       this.velocity = 0;
+      this.stiffness = opts.stiffness || SPRING.stiffness;
+      this.damping = opts.damping || SPRING.damping;
+      this.mass = opts.mass || SPRING.mass;
       this.onUpdate = opts.onUpdate || null;
       this.onRest = opts.onRest || null;
       this._raf = 0;
@@ -166,7 +169,7 @@ window.Motion = (() => {
       if (!this._last) this._last = now;
       const dt = Math.min((now - this._last) / 1000, MAX_DT);
       this._last = now;
-      const k = SPRING.stiffness, c = SPRING.damping, m = SPRING.mass;
+      const k = this.stiffness, c = this.damping, m = this.mass;
       let remain = dt;
       while (remain > 1e-6) {
         const h = Math.min(SUBSTEP, remain);
