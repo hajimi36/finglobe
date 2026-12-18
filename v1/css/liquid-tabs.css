@@ -85,3 +85,19 @@
 /* 底部市场抽屉：新增金融中心 Tab 后允许窄屏横向滚动，不挤压其他内容 */
 #region-tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 #region-tabs::-webkit-scrollbar { display: none; }
+/* 13 个地区后略收按钮内边距，让 1440 下仍能完整显示，不触发横向滚动 */
+#region-tabs.tab-shell > button { padding: 4px 10px; }
+
+/* 有横向溢出时，在左右边缘给渐隐提示（由 app.js 按 scrollLeft 切换类名） */
+#region-tabs.has-overflow-right {
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+          mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent);
+}
+#region-tabs.has-overflow-left {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 26px);
+          mask-image: linear-gradient(90deg, transparent, #000 26px);
+}
+#region-tabs.has-overflow-left.has-overflow-right {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 26px), transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 26px, #000 calc(100% - 26px), transparent);
+}

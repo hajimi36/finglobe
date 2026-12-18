@@ -554,6 +554,33 @@
     return members ? members.includes(primary) : primary === region;
   }
 
+  /* 地区 tab 过长时的横向滚动提示：只在确实有溢出时给边缘加渐隐。 */
+  function syncRegionTabOverflow() {
+    const rt = $('#region-tabs');
+    if (!rt) return;
+    const max = rt.scrollWidth - rt.clientWidth;
+    const can = max > 1;
+    rt.classList.toggle('has-overflow-left', can && rt.scrollLeft > 1);
+    rt.classList.toggle('has-overflow-right', can && rt.scrollLeft < max - 1);
+  }
+
+  /* 通过指数卡片定位到屏幕外地区时，把 active tab 带入可见区域。 */
+  function revealActiveRegionTab() {
+    const rt = $('#region-tabs');
+    if (!rt) return;
+    const active = rt.querySelector('.region-tab.active');
+    if (!active) return;
+    const rr = rt.getBoundingClientRect();
+    const ar = active.getBoundingClientRect();
+    if (ar.width <= 0) return;
+    const pad = 16;
+    let delta = 0;
+    if (ar.left < rr.left + pad) delta = ar.left - rr.left - pad;
+    else if (ar.right > rr.right - pad) delta = ar.right - rr.right + pad;
+    if (delta) rt.scrollLeft += delta;
+    syncRegionTabOverflow();
+  }
+
   /* ---------- 手机端拦截：手机/平板不适配完整地图交互 ---------- */
 
   function setupMobileGate() {
@@ -684,6 +711,7 @@
     state.rightCollapsed = false;
     window.MapView.flyTo(state.selected); // 抽屉保持展开
     update();
+    requestAnimationFrame(revealActiveRegionTab);
     if (!animateResize) return;
     // 地区切换前先记下当前视觉高度；内容更新后从该高度/速度弹簧过渡到新的自然高度。
     drawer.style.width = '';
@@ -1380,22 +1408,38 @@
       if (b) toggleMarket(b.dataset.type);
     });
     $('#dock-time').textContent = `更新 ${fmtNewsTime(MKT.updated_at) || D.UPDATE_TIME}`;
-    // 全市场涨跌家数（真实指数）
-    if (QUOTES.length) {
-      const up = QUOTES.filter(q => (q.change_pct || 0) > 0).length;
-      const down = QUOTES.filter(q => (q.change_pct || 0) < 0).length;
-      $('#dock-breadth').innerHTML = `指数 <b class="up">${up}</b>涨 <b class="down">${down}</b>跌`;
-    }
+    updateDockBreadth();
   }
 
   function buildDrawer() {
-    $('#region-tabs').innerHTML = D.MARKET_REGIONS.map(r =>
-      `<button class="region-tab" data-region="${r.id}">${r.name}</button>`).join('');
-    ensureInk($('#region-tabs'));
-    $('#region-tabs').addEventListener('click', e => {
+    const rt = $('#region-tabs');
+    rt.innerHTML = D.MARKET_REGIONS.map(r => {
+      const tip = r.scope ? `${r.name} · 含 ${r.scope}` : '';
+      return `<button class="region-tab" data-region="${r.id}"${tip ? ` title="${esc(tip)}" aria-label="${esc(tip)}"` : ''}>${r.name}</button>`;
+    }).join('');
+    ensureInk(rt);
+    rt.addEventListener('click', e => {
       const b = e.target.closest('.region-tab');
       if (b) selectMarketRegion(b.dataset.region);
     });
+    rt.addEventListener('scroll', syncRegionTabOverflow, { passive: true });
+    rt.addEventListener('wheel', e => {
+      if (rt.scrollWidth <= rt.clientWidth + 1) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        rt.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
+    let rtResizeTimer = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(rtResizeTimer);
+      rtResizeTimer = setTimeout(() => {
+        syncRegionTabOverflow();
+        revealActiveRegionTab();
+      }, 120);
+    });
+    if (window.ResizeObserver) new ResizeObserver(syncRegionTabOverflow).observe(rt);
+    requestAnimationFrame(syncRegionTabOverflow);
     $('#drawer-close').addEventListener('click', () => { state.marketDrawerOpen = false; update(); });
     // 同一宿主 #drawer 内为每个市场类型保留一个内容面板（常驻 DOM，切换不销毁，保留各自状态）
     $('#drawer-body').innerHTML = D.MARKET_TYPES.map(t => `
@@ -2013,9 +2057,27 @@
     const t = D.MARKETS[state.marketType];
     const r = t.regions[state.marketRegion];
     $('#dock-current').textContent = `${t.name} · ${r.name}`;
+    updateDockBreadth();
+  }
+
+  /* 底部涨跌家数跟随当前市场地区；没有真实指数的地区不显示这条统计。 */
+  function updateDockBreadth() {
+    const el = $('#dock-breadth');
+    if (!el) return;
+    const list = QUOTES.filter(q => quoteInMarketRegion(q, state.marketRegion));
+    if (!list.length) {
+      el.hidden = true;
+      el.textContent = '';
+      return;
+    }
+    el.hidden = false;
+    const up = list.filter(q => (q.change_pct || 0) > 0).length;
+    const down = list.filter(q => (q.change_pct || 0) < 0).length;
+    el.innerHTML = `指数 <b class="up">${up}</b>涨 <b class="down">${down}</b>跌`;
   }
 
   function renderDrawer() {
+    const wasOpen = $('#drawer').classList.contains('open');
     $('#drawer').classList.toggle('open', state.marketDrawerOpen);
     if (!state.marketDrawerOpen) return;
     document.querySelectorAll('.region-tab').forEach(b =>
@@ -2025,6 +2087,10 @@
       const cur = document.querySelector('.market-pane.active');
       if (!cur || cur.dataset.type !== state.marketType) setActivePane(state.marketType);
     }
+    requestAnimationFrame(function () {
+      syncRegionTabOverflow();
+      if (!wasOpen) revealActiveRegionTab();
+    });
   }
 
   /* 各市场类型的内容面板按 (type, region) 渲染；key 未变不重写 DOM（保留滚动位置等状态） */

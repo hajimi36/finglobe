@@ -111,8 +111,8 @@ window.FG = (() => {
     { id: 'SG',     name: '新加坡' },
     { id: 'AU',     name: '澳大利亚' },
     { id: 'CH',     name: '瑞士' },
-    { id: 'europe', name: '欧洲' },
-    { id: 'asia',   name: '亚洲' },
+    { id: 'europe', name: '欧洲综合', scope: '英国、德国、法国、瑞士' },
+    { id: 'asia',   name: '亚洲综合', scope: '中国、香港、日本、新加坡、澳大利亚' },
   ];
   const REGION_TO_ENTITY = {
     global: 'global', US: 'c:840', CN: 'c:156',
