@@ -8,7 +8,7 @@
  * 用法：
  *   - 给按钮组容器加 .tab-shell 或 [data-liquid-tabs]（默认：一行按钮，直接子元素）。
  *   - 纵向列表加 data-liquid-axis="y"；列表内任选子项可加 data-liquid-item-selector=".agency-row"。
- *   - 伸缩幅度：默认横向 normal、纵向 subtle；可显式设置 data-liquid-stretch="subtle|normal"。
+ *   - 伸缩幅度：默认横向 normal、纵向 controlled；可显式设置 data-liquid-stretch="subtle|normal|controlled"。
  *   - 选中按钮带 .active 或 aria-selected="true"（或 aria-current="page"）。
  *   - 脚本在载入时会自动扫描并初始化；后来插入的组也会被 MutationObserver 发现。
  *   - 手动：FGLiquidTabs.init(container) / refresh(container) / destroy(container)
@@ -19,7 +19,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '1.1.0';
+  var VERSION = '1.2.0';
   var AUTO_SELECTOR = '.tab-shell, [data-liquid-tabs]';
   var ITEM_SELECTOR = 'button, a, [role="tab"], [data-liquid-item]';
   var ACTIVE_CLASS = 'active';
@@ -29,10 +29,18 @@
   var SLOW = { k: 280, c: 30 };
   var MID  = { k: 380, c: 34 };
 
-  // subtle: 长距离纵向列表不再被拉成 "大片"；仍有领先/滞后边，只是幅度收住。
-  // normal: 原横向胶囊的明显液态拉伸。
+  // normal: 原横向胶囊的明显液态拉伸（不做限制）。
+  // controlled: 纵向列表用。领先/滞后边保持足够差，相邻行也能看到拉伸；
+  //             同时用 maxStretch 把长距离的最大长度锁在目标行长的 1.65 倍。
+  // subtle: 旧版很轻的预设，保留给需要“几乎不拉伸”的组。
   var SPRINGS = {
     normal: { fast: FAST, slow: SLOW, mid: MID },
+    controlled: {
+      fast: { k: 560, c: 30 },
+      slow: { k: 280, c: 34 },
+      mid:  { k: 400, c: 36 },
+      maxStretch: 1.65,
+    },
     subtle: {
       fast: { k: 420, c: 42 },
       slow: { k: 380, c: 40 },
@@ -135,9 +143,31 @@
     var i = group.indicator;
     var minX = group.bounds ? group.bounds.minX : 0;
     var maxX = group.bounds ? group.bounds.maxX : 0;
-    var l = Math.min(maxX, Math.max(minX, group.L.x));
-    var r = Math.min(maxX, Math.max(minX, group.R.x));
+    var l = group.L.x;
+    var r = group.R.x;
     if (r < l) { var t = l; l = r; r = t; }
+    if (group.maxStretch > 0) {
+      // Keep the liquid stretch visible, but never longer than a fixed multiple
+      // of the target row. This is the difference between “stretchy” and the
+      // old 4–5x smear when jumping across a long list.
+      var targetLen = Math.max(0, group.targetR - group.targetL);
+      var maxLen = targetLen * group.maxStretch;
+      if (maxLen > 0 && r - l > maxLen) {
+        var mid = (l + r) * 0.5;
+        l = mid - maxLen * 0.5;
+        r = mid + maxLen * 0.5;
+      }
+      // Move the capped capsule back inside the track, preserving its length
+      // wherever possible.
+      if (l < minX) { r += minX - l; l = minX; }
+      if (r > maxX) { l -= r - maxX; r = maxX; }
+      if (l < minX) l = minX;
+      if (r > maxX) r = maxX;
+    } else {
+      l = Math.min(maxX, Math.max(minX, l));
+      r = Math.min(maxX, Math.max(minX, r));
+    }
+    if (r < l) { var tt = l; l = r; r = tt; }
     if (group.axis === 'y') {
       i.style.transform = 'translate3d(' + (group.crossX || 0).toFixed(2) + 'px,' + l.toFixed(2) + 'px,0)';
       i.style.width = Math.max(0, group.crossW || 0).toFixed(2) + 'px';
@@ -292,7 +322,9 @@
 
     var axis = container.getAttribute('data-liquid-axis') === 'y' ? 'y' : 'x';
     var stretch = container.getAttribute('data-liquid-stretch');
-    if (stretch !== 'normal' && stretch !== 'subtle') stretch = axis === 'y' ? 'subtle' : 'normal';
+    if (stretch !== 'normal' && stretch !== 'subtle' && stretch !== 'controlled') {
+      stretch = axis === 'y' ? 'controlled' : 'normal';
+    }
     var springSet = SPRINGS[stretch];
 
     var group = {
@@ -301,6 +333,7 @@
       items: [], active: null, initialized: false, destroyed: false,
       L: { x: 0, v: 0 }, R: { x: 0, v: 0 },
       targetL: 0, targetR: 0, bounds: null,
+      maxStretch: springSet.maxStretch || 0,
       crossX: 0, crossW: 0,
       cfgL: springSet.mid, cfgR: springSet.mid, animating: false, lastT: 0, raf: 0,
       ro: null, mo: null, rescan: null,
