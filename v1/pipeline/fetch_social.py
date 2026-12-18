@@ -35,7 +35,7 @@ WINDOW_DAYS = 30
 MAX_QUERY_TOKENS = 6
 SEARCH_LIMIT = 20
 UA = {
-    "User-Agent": "FinGlobe/1.0 (public community discussion aggregation for a study project)"
+    "User-Agent": "FinGlobe/1.0 (open-source study project; public community discussion aggregation; contact: https://github.com/hajimi36/finglobe/issues)"
 }
 
 HN_ALGOLIA = "https://hn.algolia.com/api/v1/search"

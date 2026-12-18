@@ -18,6 +18,7 @@ import html
 import json
 import re
 import sys
+import threading
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -38,9 +39,40 @@ OUT_JSON = ROOT / "data" / "releases.json"
 OUT_JS = ROOT / "data" / "releases.js"
 
 UA = {
-    "User-Agent": "FinGlobe/1.0 (official source directory; contact: local project)",
+    "User-Agent": "FinGlobe/1.0 (open-source official-source directory; contact: https://github.com/hajimi36/finglobe/issues)",
     "Accept": "application/rss+xml,application/atom+xml,text/xml,application/xml,application/json,*/*;q=0.8",
 }
+REQUEST_INTERVAL_SECONDS = 1.0
+REQUEST_MAX_ATTEMPTS = 3
+_REQUEST_LOCK = threading.Lock()
+_HOST_LAST_REQUEST = {}
+
+
+def polite_get(url: str, **kwargs):
+    """Small open-source crawler etiquette: identify, pace each host, and back off on retryable responses.
+
+    It never bypasses logins, CAPTCHAs, or access controls. A 403/404 is returned to the caller.
+    """
+    host = urlparse(url).netloc.lower()
+    response = None
+    for attempt in range(REQUEST_MAX_ATTEMPTS):
+        with _REQUEST_LOCK:
+            wait = _HOST_LAST_REQUEST.get(host, 0.0) + REQUEST_INTERVAL_SECONDS - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            _HOST_LAST_REQUEST[host] = time.monotonic()
+        response = requests.get(url, **kwargs)
+        if response.status_code not in (429, 500, 502, 503, 504):
+            return response
+        if attempt + 1 >= REQUEST_MAX_ATTEMPTS:
+            break
+        retry_after = response.headers.get("Retry-After", "")
+        try:
+            delay = float(retry_after)
+        except (TypeError, ValueError):
+            delay = 1.5 * (attempt + 1)
+        time.sleep(min(30.0, max(1.0, delay)))
+    return response
 MAX_AGE_DAYS = 365
 FUTURE_TOLERANCE = timedelta(days=1)
 TRANSLATE_URL = "https://clients5.google.com/translate_a/t"
@@ -199,7 +231,7 @@ def parse_feed(content: bytes, base_url: str):
 
 
 def fetch_feed(url: str, timeout: int = 25):
-    r = requests.get(url, headers=UA, timeout=timeout, allow_redirects=True)
+    r = polite_get(url, headers=UA, timeout=timeout, allow_redirects=True)
     r.raise_for_status()
     ctype = (r.headers.get("content-type") or "").lower()
     if "json" in ctype:
@@ -210,7 +242,7 @@ def fetch_feed(url: str, timeout: int = 25):
 def fetch_api(source_id: str, spec: dict, now_utc: datetime):
     kind = spec.get("type")
     if kind == "hkma_press":
-        r = requests.get(spec["url"], headers=UA, timeout=25)
+        r = polite_get(spec["url"], headers=UA, timeout=25)
         r.raise_for_status()
         payload = r.json()
         out = []
@@ -232,7 +264,7 @@ def fetch_api(source_id: str, spec: dict, now_utc: datetime):
         "order": "newest",
         "conditions[publication_date][gte]": since,
     }
-    r = requests.get(spec["url"], headers=UA, params=params, timeout=25)
+    r = polite_get(spec["url"], headers=UA, params=params, timeout=25)
     r.raise_for_status()
     payload = r.json()
     out = []
@@ -279,7 +311,7 @@ def translation_batches(titles: list[str]):
 def translate_google(titles: list[str]) -> list[str]:
     params = [("client", "dict-chrome-ex"), ("sl", "auto"), ("tl", "zh-CN")]
     params += [("q", title) for title in titles]
-    r = requests.get(TRANSLATE_URL, params=params, headers=UA, timeout=TRANSLATE_TIMEOUT)
+    r = polite_get(TRANSLATE_URL, params=params, headers=UA, timeout=TRANSLATE_TIMEOUT)
     r.raise_for_status()
     data = r.json()
     if isinstance(data, str):
@@ -292,7 +324,7 @@ def translate_google(titles: list[str]) -> list[str]:
 
 
 def translate_mymemory(title: str) -> str:
-    r = requests.get(
+    r = polite_get(
         TRANSLATE_FALLBACK_URL,
         params={"q": title, "langpair": "autodetect|zh-CN"},
         headers=UA,
@@ -350,7 +382,7 @@ def resolve_full_title(title: str, url: str) -> str:
         return title
     prefix = TRUNCATED_TITLE_RE.sub("", title).strip()
     try:
-        r = requests.get(url, headers=UA, timeout=TRANSLATE_TIMEOUT)
+        r = polite_get(url, headers=UA, timeout=TRANSLATE_TIMEOUT)
         r.raise_for_status()
         if not r.encoding or r.encoding.lower() == "iso-8859-1":
             r.encoding = r.apparent_encoding

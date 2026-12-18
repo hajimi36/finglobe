@@ -53,6 +53,9 @@ window.SOURCES_DATA = {
       "type": "international",
       "url": "https://data.worldbank.org/",
       "language": "英语",
+      "robots_url": "https://data.worldbank.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "世界银行集团公开数据平台，提供全球发展指标、国别数据与研究报告。"
     },
@@ -66,6 +69,9 @@ window.SOURCES_DATA = {
       "type": "international",
       "url": "https://data.imf.org/",
       "language": "英语",
+      "robots_url": "https://data.imf.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "国际货币基金组织数据门户，提供宏观经济、金融、国际收支与官方统计。"
     },
@@ -79,6 +85,9 @@ window.SOURCES_DATA = {
       "type": "international",
       "url": "https://data.oecd.org/",
       "language": "英语",
+      "robots_url": "https://data.oecd.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "经济合作与发展组织数据平台，发布成员国及主要经济体的比较统计与政策研究。"
     },
@@ -92,6 +101,9 @@ window.SOURCES_DATA = {
       "type": "international",
       "url": "https://unstats.un.org/",
       "language": "英语",
+      "robots_url": "https://unstats.un.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "联合国统计司，负责国际统计标准、全球统计数据和可持续发展指标。"
     },
@@ -105,6 +117,9 @@ window.SOURCES_DATA = {
       "type": "international",
       "url": "https://data.un.org/",
       "language": "英语",
+      "robots_url": "https://data.un.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "联合国统一数据门户，汇总联合国系统及成员国的官方统计数据。"
     },
@@ -118,6 +133,9 @@ window.SOURCES_DATA = {
       "type": "international",
       "url": "https://www.bis.org/statistics/index.htm",
       "language": "英语",
+      "robots_url": "https://www.bis.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "国际清算银行统计门户，发布银行业、跨境信贷与金融稳定官方统计。"
     },
@@ -131,6 +149,9 @@ window.SOURCES_DATA = {
       "type": "international",
       "url": "https://ilostat.ilo.org/",
       "language": "英语",
+      "robots_url": "https://ilostat.ilo.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "国际劳工组织劳动力统计数据库，发布全球就业、工资、劳动参与等数据。"
     },
@@ -144,6 +165,9 @@ window.SOURCES_DATA = {
       "type": "international",
       "url": "https://data.who.int/",
       "language": "英语",
+      "robots_url": "https://data.who.int/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "世界卫生组织数据门户，发布全球卫生、疾病、寿命与卫生系统统计。"
     },
@@ -157,6 +181,9 @@ window.SOURCES_DATA = {
       "type": "international",
       "url": "https://www.wto.org/english/res_e/statis_e/statis_e.htm",
       "language": "英语",
+      "robots_url": "https://www.wto.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "世界贸易组织统计门户，发布全球商品与服务贸易、关税与贸易政策数据。"
     },
@@ -170,6 +197,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.stats.gov.cn/",
       "language": "中文",
+      "robots_url": "https://www.stats.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "国家统计局是中国官方统计机构，负责全国统计调查与国民经济核算，发布GDP、CPI、PPI、就业等官方统计数据。"
     },
@@ -183,6 +213,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.pbc.gov.cn/",
       "language": "中文",
+      "robots_url": "https://www.pbc.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "中国人民银行是中国的中央银行，负责货币政策、金融稳定、支付体系与外汇管理，发布利率、金融统计与政策公告。"
     },
@@ -196,6 +229,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.mof.gov.cn/",
       "language": "中文",
+      "robots_url": "https://www.mof.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "财政部负责财政预算、税收政策、政府债务与财政管理，发布财政数据和政策文件。"
     },
@@ -209,6 +245,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.safe.gov.cn/",
       "language": "中文",
+      "robots_url": "https://www.safe.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "负责中国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -222,6 +261,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.gov.cn/",
       "language": "中文",
+      "robots_url": "https://www.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "中国政府网是国务院官方门户，发布国务院政策文件、政务信息与政策解读。"
     },
@@ -235,6 +277,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.ndrc.gov.cn/",
       "language": "中文",
+      "robots_url": "https://www.ndrc.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "国家发展改革委负责宏观经济调控、发展规划、投资与产业政策，发布规划文件与政策公告。"
     },
@@ -248,6 +293,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.csrc.gov.cn/",
       "language": "中文",
+      "robots_url": "https://www.csrc.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "负责中国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -261,6 +309,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.bls.gov/",
       "language": "英语",
+      "robots_url": "https://www.bls.gov/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "美国劳工统计局，负责就业、物价、工资与生产率等官方统计，发布就业报告和CPI等数据。"
     },
@@ -274,6 +325,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.bea.gov/",
       "language": "英语",
+      "robots_url": "https://www.bea.gov/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "美国经济分析局，负责GDP、个人收入、消费与对外贸易等国民经济核算数据。"
     },
@@ -287,6 +341,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.census.gov/",
       "language": "英语",
+      "robots_url": "https://www.census.gov/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "美国人口普查局，负责人口、住房、企业与社区调查，发布人口普查和经济统计资料。"
     },
@@ -300,6 +357,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.federalreserve.gov/",
       "language": "英语",
+      "robots_url": "https://www.federalreserve.gov/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "美国联邦储备系统理事会，负责美国货币政策和金融监管，发布FOMC决议、经济数据与监管公告。"
     },
@@ -313,6 +373,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://home.treasury.gov/",
       "language": "英语",
+      "robots_url": "https://home.treasury.gov/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "负责美国政策法规、规划与政务信息的发布，提供法律文件、政策解读和公共服务信息。"
     },
@@ -326,6 +389,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.federalregister.gov/",
       "language": "英语",
+      "robots_url": "https://www.federalregister.gov/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "负责美国政策法规、规划与政务信息的发布，提供法律文件、政策解读和公共服务信息。"
     },
@@ -339,6 +405,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.sec.gov/",
       "language": "英语",
+      "robots_url": "https://www.sec.gov/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "美国证券交易委员会，负责证券市场监管、信息披露与执法，发布规则、执法公告和投资者信息。"
     },
@@ -352,6 +421,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.ons.gov.uk/",
       "language": "英语",
+      "robots_url": "https://www.ons.gov.uk/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "826",
       "role": "英国国家统计局，负责英国官方统计，发布GDP、通胀、就业、人口等数据与发布日历。"
     },
@@ -365,6 +437,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.gov.uk/",
       "language": "英语",
+      "robots_url": "https://www.gov.uk/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "826",
       "role": "英国政府官方网站，发布政策文件、政府新闻、咨询文件与公共服务信息。"
     },
@@ -379,6 +454,9 @@ window.SOURCES_DATA = {
       "url": "https://www.bankofengland.co.uk/",
       "language": "英语",
       "city": "伦敦",
+      "robots_url": "https://www.bankofengland.co.uk/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "826",
       "role": "英格兰银行，负责英国货币政策、金融稳定与审慎监管，发布利率决议、金融稳定报告和监管公告。"
     },
@@ -392,6 +470,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.gov.uk/government/organisations/hm-treasury",
       "language": "英语",
+      "robots_url": "https://www.gov.uk/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "826",
       "role": "负责英国政策法规、规划与政务信息的发布，提供法律文件、政策解读和公共服务信息。"
     },
@@ -405,6 +486,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://ec.europa.eu/eurostat/",
       "language": "英语",
+      "robots_url": "https://ec.europa.eu/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "欧盟统计局，负责欧盟官方统计与成员国数据对比，发布 GDP、价格、贸易、人口等统计资料。"
     },
@@ -419,6 +503,9 @@ window.SOURCES_DATA = {
       "url": "https://www.ecb.europa.eu/",
       "language": "英语",
       "city": "法兰克福",
+      "robots_url": "https://www.ecb.europa.eu/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "欧洲中央银行，负责欧元区货币政策、金融稳定与银行监管，发布利率决议、经济公报和监管信息。"
     },
@@ -432,6 +519,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://eur-lex.europa.eu/",
       "language": "多语言",
+      "robots_url": "https://eur-lex.europa.eu/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "欧盟官方法律数据库，发布欧盟条约、法规、指令、决定及立法动态。"
     },
@@ -445,6 +535,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.eba.europa.eu/",
       "language": "英语",
+      "robots_url": "https://www.eba.europa.eu/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "负责欧盟相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -458,6 +551,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.esma.europa.eu/",
       "language": "英语",
+      "robots_url": "https://www.esma.europa.eu/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "",
       "role": "负责欧盟相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -471,6 +567,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.stat.go.jp/english/",
       "language": "英语/日语",
+      "robots_url": "https://www.stat.go.jp/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "392",
       "role": "负责日本官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -484,6 +583,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.e-stat.go.jp/en",
       "language": "英语/日语",
+      "robots_url": "https://www.e-stat.go.jp/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "392",
       "role": "负责日本官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -498,6 +600,9 @@ window.SOURCES_DATA = {
       "url": "https://www.boj.or.jp/en/",
       "language": "英语/日语",
       "city": "东京",
+      "robots_url": "https://www.boj.or.jp/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "392",
       "role": "日本银行，负责日本货币政策、金融稳定与支付体系，发布利率决议、经济展望和金融统计。"
     },
@@ -511,6 +616,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.cao.go.jp/en/",
       "language": "英语/日语",
+      "robots_url": "https://www.cao.go.jp/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "392",
       "role": "负责日本政策法规、规划与政务信息的发布，提供法律文件、政策解读和公共服务信息。"
     },
@@ -524,6 +632,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.destatis.de/EN/",
       "language": "英语/德语",
+      "robots_url": "https://www.destatis.de/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "276",
       "role": "负责德国官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -538,6 +649,9 @@ window.SOURCES_DATA = {
       "url": "https://www.bundesbank.de/en/",
       "language": "英语/德语",
       "city": "法兰克福",
+      "robots_url": "https://www.bundesbank.de/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "276",
       "role": "德意志联邦银行，负责德国货币政策执行、金融稳定与支付系统，发布经济统计与政策研究。"
     },
@@ -551,6 +665,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.bundesfinanzministerium.de/EN/",
       "language": "英语/德语",
+      "robots_url": "https://www.bundesfinanzministerium.de/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "276",
       "role": "负责德国政策法规、规划与政务信息的发布，提供法律文件、政策解读和公共服务信息。"
     },
@@ -564,6 +681,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.insee.fr/en/accueil",
       "language": "英语/法语",
+      "robots_url": "https://www.insee.fr/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "250",
       "role": "负责法国官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -578,6 +698,9 @@ window.SOURCES_DATA = {
       "url": "https://www.banque-france.fr/en",
       "language": "英语/法语",
       "city": "巴黎",
+      "robots_url": "https://www.banque-france.fr/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "250",
       "role": "负责法国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -591,6 +714,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.statcan.gc.ca/en",
       "language": "英语/法语",
+      "robots_url": "https://www.statcan.gc.ca/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "124",
       "role": "负责加拿大官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -604,6 +730,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bankofcanada.ca/",
       "language": "英语/法语",
+      "robots_url": "https://www.bankofcanada.ca/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "124",
       "role": "加拿大银行，负责加拿大货币政策、金融稳定与支付系统，发布利率决议、货币政策报告和金融统计。"
     },
@@ -617,6 +746,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.abs.gov.au/",
       "language": "英语",
+      "robots_url": "https://www.abs.gov.au/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "036",
       "role": "负责澳大利亚官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -631,6 +763,9 @@ window.SOURCES_DATA = {
       "url": "https://www.rba.gov.au/",
       "language": "英语",
       "city": "悉尼",
+      "robots_url": "https://www.rba.gov.au/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "036",
       "role": "负责澳大利亚货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -644,6 +779,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.mospi.gov.in/",
       "language": "英语",
+      "robots_url": "https://www.mospi.gov.in/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "356",
       "role": "负责印度官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -657,6 +795,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.rbi.org.in/",
       "language": "英语",
+      "robots_url": "https://www.rbi.org.in/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "356",
       "role": "负责印度货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -670,6 +811,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.ibge.gov.br/en/",
       "language": "英语/葡萄牙语",
+      "robots_url": "https://www.ibge.gov.br/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "076",
       "role": "负责巴西官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -683,6 +827,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bcb.gov.br/en",
       "language": "英语/葡萄牙语",
+      "robots_url": "https://www.bcb.gov.br/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "076",
       "role": "负责巴西货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -696,6 +843,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.inegi.org.mx/",
       "language": "西班牙语",
+      "robots_url": "https://www.inegi.org.mx/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "484",
       "role": "负责墨西哥官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -709,6 +859,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.banxico.org.mx/indexen.html",
       "language": "英语/西班牙语",
+      "robots_url": "https://www.banxico.org.mx/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "484",
       "role": "负责墨西哥货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -722,6 +875,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://kostat.go.kr/eng/",
       "language": "英语/韩语",
+      "robots_url": "https://kostat.go.kr/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "410",
       "role": "负责韩国官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -735,6 +891,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bok.or.kr/eng/",
       "language": "英语/韩语",
+      "robots_url": "https://www.bok.or.kr/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "410",
       "role": "负责韩国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -748,6 +907,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.singstat.gov.sg/",
       "language": "英语",
+      "robots_url": "https://www.singstat.gov.sg/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "702",
       "role": "负责新加坡官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -761,6 +923,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.mas.gov.sg/",
       "language": "英语",
+      "robots_url": "https://www.mas.gov.sg/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "702",
       "role": "负责新加坡货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -774,6 +939,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.istat.it/en/",
       "language": "英语/意大利语",
+      "robots_url": "https://www.istat.it/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "380",
       "role": "负责意大利官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -787,6 +955,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bancaditalia.it/homepage/index.html",
       "language": "意大利语/英语",
+      "robots_url": "https://www.bancaditalia.it/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "380",
       "role": "负责意大利货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -800,6 +971,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.ine.es/en/",
       "language": "英语/西班牙语",
+      "robots_url": "https://www.ine.es/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "724",
       "role": "负责西班牙官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -813,6 +987,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bde.es/wbe/en/",
       "language": "英语/西班牙语",
+      "robots_url": "https://www.bde.es/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "724",
       "role": "负责西班牙货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -826,6 +1003,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.cbs.nl/en-gb",
       "language": "英语/荷兰语",
+      "robots_url": "https://www.cbs.nl/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "528",
       "role": "负责荷兰官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -839,6 +1019,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.dnb.nl/en/",
       "language": "英语/荷兰语",
+      "robots_url": "https://www.dnb.nl/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "528",
       "role": "负责荷兰货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -852,6 +1035,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.bfs.admin.ch/bfs/en/home.html",
       "language": "英语/德语/法语",
+      "robots_url": "https://www.bfs.admin.ch/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "756",
       "role": "负责瑞士官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -865,6 +1051,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.snb.ch/en/",
       "language": "英语/德语",
+      "robots_url": "https://www.snb.ch/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "756",
       "role": "负责瑞士货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -878,6 +1067,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.scb.se/en/",
       "language": "英语/瑞典语",
+      "robots_url": "https://www.scb.se/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "752",
       "role": "负责瑞典官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -891,6 +1083,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.riksbank.se/en-gb/",
       "language": "英语/瑞典语",
+      "robots_url": "https://www.riksbank.se/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "752",
       "role": "负责瑞典货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -904,6 +1099,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://stat.gov.pl/en/",
       "language": "英语/波兰语",
+      "robots_url": "https://stat.gov.pl/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "616",
       "role": "负责波兰官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -917,6 +1115,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://nbp.pl/en/",
       "language": "英语/波兰语",
+      "robots_url": "https://nbp.pl/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "616",
       "role": "负责波兰货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -930,6 +1131,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.statssa.gov.za/",
       "language": "英语",
+      "robots_url": "https://www.statssa.gov.za/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "710",
       "role": "负责南非官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -943,6 +1147,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.resbank.co.za/en/home",
       "language": "英语",
+      "robots_url": "https://www.resbank.co.za/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "710",
       "role": "负责南非货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -956,6 +1163,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.tuik.gov.tr/",
       "language": "土耳其语/英语",
+      "robots_url": "https://www.tuik.gov.tr/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "792",
       "role": "负责土耳其官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -969,6 +1179,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.tcmb.gov.tr/",
       "language": "土耳其语/英语",
+      "robots_url": "https://www.tcmb.gov.tr/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "792",
       "role": "负责土耳其货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -982,6 +1195,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.bps.go.id/en",
       "language": "印尼语/英语",
+      "robots_url": "https://www.bps.go.id/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "360",
       "role": "负责印度尼西亚官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -995,6 +1211,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bi.go.id/en/default.aspx",
       "language": "印尼语/英语",
+      "robots_url": "https://www.bi.go.id/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "360",
       "role": "负责印度尼西亚货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1008,6 +1227,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.stats.gov.sa/en",
       "language": "英语/阿拉伯语",
+      "robots_url": "https://www.stats.gov.sa/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "682",
       "role": "负责沙特阿拉伯官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1021,6 +1243,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.sama.gov.sa/en-US/Pages/default.aspx",
       "language": "英语/阿拉伯语",
+      "robots_url": "https://www.sama.gov.sa/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "682",
       "role": "负责沙特阿拉伯货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1034,6 +1259,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://rosstat.gov.ru/",
       "language": "俄语",
+      "robots_url": "https://rosstat.gov.ru/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "643",
       "role": "负责俄罗斯官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1047,6 +1275,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.cbr.ru/eng/",
       "language": "英语/俄语",
+      "robots_url": "https://www.cbr.ru/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "643",
       "role": "负责俄罗斯货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1060,6 +1291,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.indec.gob.ar/",
       "language": "西班牙语",
+      "robots_url": "https://www.indec.gob.ar/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "032",
       "role": "负责阿根廷官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1073,6 +1307,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bcra.gob.ar/",
       "language": "西班牙语",
+      "robots_url": "https://www.bcra.gob.ar/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "032",
       "role": "负责阿根廷货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1086,6 +1323,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.stats.govt.nz/",
       "language": "英语",
+      "robots_url": "https://www.stats.govt.nz/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "554",
       "role": "负责新西兰官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1099,6 +1339,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.rbnz.govt.nz/",
       "language": "英语",
+      "robots_url": "https://www.rbnz.govt.nz/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "554",
       "role": "负责新西兰货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1112,6 +1355,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.nso.go.th/",
       "language": "泰语",
+      "robots_url": "https://www.nso.go.th/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "764",
       "role": "负责泰国官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1125,6 +1371,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bot.or.th/en/home.html",
       "language": "英语/泰语",
+      "robots_url": "https://www.bot.or.th/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "764",
       "role": "负责泰国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1138,6 +1387,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.gso.gov.vn/en/",
       "language": "英语/越南语",
+      "robots_url": "https://www.gso.gov.vn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "704",
       "role": "负责越南官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1151,6 +1403,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.sbv.gov.vn/",
       "language": "越南语/英语",
+      "robots_url": "https://www.sbv.gov.vn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "704",
       "role": "负责越南货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1164,6 +1419,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://psa.gov.ph/",
       "language": "英语",
+      "robots_url": "https://psa.gov.ph/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "608",
       "role": "负责菲律宾官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1177,6 +1435,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bsp.gov.ph/",
       "language": "英语",
+      "robots_url": "https://www.bsp.gov.ph/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "608",
       "role": "负责菲律宾货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1190,6 +1451,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.dosm.gov.my/",
       "language": "英语/马来语",
+      "robots_url": "https://www.dosm.gov.my/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "458",
       "role": "负责马来西亚官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1203,6 +1467,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bnm.gov.my/",
       "language": "英语/马来语",
+      "robots_url": "https://www.bnm.gov.my/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "458",
       "role": "负责马来西亚货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1216,6 +1483,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://nigerianstat.gov.ng/",
       "language": "英语",
+      "robots_url": "https://nigerianstat.gov.ng/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "566",
       "role": "负责尼日利亚官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1229,6 +1499,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.cbn.gov.ng/",
       "language": "英语",
+      "robots_url": "https://www.cbn.gov.ng/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "566",
       "role": "负责尼日利亚货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1242,6 +1515,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.knbs.or.ke/",
       "language": "英语",
+      "robots_url": "https://www.knbs.or.ke/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "404",
       "role": "负责肯尼亚官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1255,6 +1531,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.centralbank.go.ke/",
       "language": "英语",
+      "robots_url": "https://www.centralbank.go.ke/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "404",
       "role": "负责肯尼亚货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1268,6 +1547,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.capmas.gov.eg/",
       "language": "阿拉伯语/英语",
+      "robots_url": "https://www.capmas.gov.eg/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "818",
       "role": "负责埃及官方统计调查、国民经济核算与数据发布，定期公布经济增长、物价、就业、人口等统计资料。"
     },
@@ -1281,6 +1563,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.cbe.org.eg/en",
       "language": "英语/阿拉伯语",
+      "robots_url": "https://www.cbe.org.eg/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "818",
       "role": "负责埃及货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1294,6 +1579,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.censtatd.gov.hk/en/",
       "language": "中文/英文",
+      "robots_url": "https://www.censtatd.gov.hk/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "344",
       "role": "香港政府统计处负责编制和发布香港人口、劳工、物价、贸易与国民经济核算等官方统计。"
     },
@@ -1307,6 +1595,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.hkma.gov.hk/eng/",
       "language": "中文/英文",
+      "robots_url": "https://www.hkma.gov.hk/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "344",
       "role": "香港金融管理局是香港的中央银行机构，负责货币稳定、金融体系稳定、银行业监管与外汇基金管理。"
     },
@@ -1320,6 +1611,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.sfc.hk/en/",
       "language": "中文/英文",
+      "robots_url": "https://www.sfc.hk/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "344",
       "role": "香港证券及期货事务监察委员会负责证券、期货及资产管理市场的信息披露、牌照与执法监管。"
     },
@@ -1333,6 +1627,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.fstb.gov.hk/en/",
       "language": "中文/英文",
+      "robots_url": "https://www.fstb.gov.hk/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "344",
       "role": "香港财经事务及库务局负责财经政策、金融监管协调、税收、公司与破产管理及政府财政。"
     },
@@ -1346,6 +1643,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://fcsc.gov.ae/en-us",
       "language": "英语/阿拉伯语",
+      "robots_url": "https://fcsc.gov.ae/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "784",
       "role": "阿联酋联邦竞争力与统计中心负责国家统计、竞争力指标与政府数据发布。"
     },
@@ -1359,6 +1659,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://centralbank.ae/en/",
       "language": "英语/阿拉伯语",
+      "robots_url": "https://centralbank.ae/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "784",
       "role": "阿联酋中央银行负责货币政策、金融稳定、支付体系与银行业监管，发布利率和金融统计。"
     },
@@ -1372,6 +1675,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.uaecma.gov.ae/en/home",
       "language": "英语/阿拉伯语",
+      "robots_url": "https://www.uaecma.gov.ae/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "784",
       "role": "阿联酋资本市场管理局负责证券与商品市场的监管、许可、信息披露与执法。"
     },
@@ -1386,6 +1692,9 @@ window.SOURCES_DATA = {
       "url": "https://www.dfsa.ae/",
       "language": "英语",
       "city": "迪拜",
+      "robots_url": "https://www.dfsa.ae/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "784",
       "role": "迪拜金融服务管理局负责迪拜国际金融中心（DIFC）的金融服务监管与执法。"
     },
@@ -1399,6 +1708,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://mof.gov.ae/en/",
       "language": "英语/阿拉伯语",
+      "robots_url": "https://mof.gov.ae/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "784",
       "role": "阿联酋财政部负责联邦财政政策、预算、税收、公共债务与国际金融事务。"
     },
@@ -1412,6 +1724,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://statistiques.public.lu/en.html",
       "language": "法语/英语",
+      "robots_url": "https://statistiques.public.lu/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "442",
       "role": "卢森堡统计局负责官方统计、经济与人口数据发布。"
     },
@@ -1425,6 +1740,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.bcl.lu/en/",
       "language": "法语/英语",
+      "robots_url": "https://www.bcl.lu/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "442",
       "role": "卢森堡中央银行是卢森堡的中央银行，参与欧元区货币政策并负责金融稳定与统计。"
     },
@@ -1438,6 +1756,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.cssf.lu/en/",
       "language": "法语/英语",
+      "robots_url": "https://www.cssf.lu/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "442",
       "role": "卢森堡金融业监管委员会（CSSF）负责银行、证券和保险等金融业的监管。"
     },
@@ -1451,6 +1772,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://mfin.gouvernement.lu/en.html",
       "language": "法语/英语",
+      "robots_url": "https://mfin.gouvernement.lu/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "442",
       "role": "卢森堡财政部负责财政预算、金融政策、税收与国际金融事务。"
     },
@@ -1464,6 +1788,9 @@ window.SOURCES_DATA = {
       "type": "statistics",
       "url": "https://www.cso.ie/en/",
       "language": "英语",
+      "robots_url": "https://www.cso.ie/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "372",
       "role": "爱尔兰中央统计局负责爱尔兰官方统计，发布人口、就业、物价与国民经济核算数据。"
     },
@@ -1477,6 +1804,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.centralbank.ie/",
       "language": "英语",
+      "robots_url": "https://www.centralbank.ie/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "372",
       "role": "爱尔兰中央银行负责货币政策、金融稳定、支付体系与金融监管。"
     },
@@ -1490,6 +1820,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.gov.ie/en/department-of-finance/",
       "language": "英语",
+      "robots_url": "https://www.gov.ie/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "372",
       "role": "爱尔兰财政部负责财政政策、预算、税收与金融服务政策。"
     },
@@ -1503,6 +1836,9 @@ window.SOURCES_DATA = {
       "type": "policy",
       "url": "https://www.ntma.ie/",
       "language": "英语",
+      "robots_url": "https://www.ntma.ie/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "372",
       "role": "爱尔兰国家财政管理局负责政府债务、国库管理和战略资产管理。"
     },
@@ -1517,6 +1853,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.bse.cn/",
       "language": "中文",
+      "robots_url": "https://www.bse.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "负责中国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1531,6 +1870,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://beijing.pbc.gov.cn/",
       "language": "中文",
+      "robots_url": "https://beijing.pbc.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "负责中国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1545,6 +1887,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://jrj.beijing.gov.cn/",
       "language": "中文",
+      "robots_url": "https://jrj.beijing.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "负责中国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1559,6 +1904,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.nfra.gov.cn/branch/beijing/view/pages/index/index.html",
       "language": "中文",
+      "robots_url": "https://www.nfra.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "负责中国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1573,6 +1921,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.sse.com.cn/",
       "language": "中文",
+      "robots_url": "https://www.sse.com.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "负责中国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1587,6 +1938,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://shanghai.pbc.gov.cn/",
       "language": "中文",
+      "robots_url": "https://shanghai.pbc.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "负责中国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1601,6 +1955,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.szse.cn/",
       "language": "中文",
+      "robots_url": "https://www.szse.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "负责中国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1615,6 +1972,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://shenzhen.pbc.gov.cn/",
       "language": "中文",
+      "robots_url": "https://shenzhen.pbc.gov.cn/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "156",
       "role": "负责中国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1629,6 +1989,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.newyorkfed.org/",
       "language": "英语",
+      "robots_url": "https://www.newyorkfed.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "负责美国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1643,6 +2006,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.dfs.ny.gov/",
       "language": "英语",
+      "robots_url": "https://www.dfs.ny.gov/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "负责美国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1657,6 +2023,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.nyse.com/",
       "language": "英语",
+      "robots_url": "https://www.nyse.com/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "负责美国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1671,6 +2040,9 @@ window.SOURCES_DATA = {
       "type": "central-bank",
       "url": "https://www.chicagofed.org/",
       "language": "英语",
+      "robots_url": "https://www.chicagofed.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "负责美国货币政策、金融稳定、支付体系与外汇储备管理，发布利率决议、金融统计和货币政策报告。"
     },
@@ -1685,6 +2057,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.cmegroup.com/",
       "language": "英语",
+      "robots_url": "https://www.cmegroup.com/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "840",
       "role": "负责美国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1699,6 +2074,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.fca.org.uk/",
       "language": "英语",
+      "robots_url": "https://www.fca.org.uk/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "826",
       "role": "负责英国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1713,6 +2091,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.londonstockexchange.com/",
       "language": "英语",
+      "robots_url": "https://www.londonstockexchange.com/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "826",
       "role": "负责英国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1727,6 +2108,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.boerse-frankfurt.de/en",
       "language": "英语/德语",
+      "robots_url": "https://www.boerse-frankfurt.de/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "276",
       "role": "负责德国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1741,6 +2125,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.amf-france.org/en",
       "language": "英语/法语",
+      "robots_url": "https://www.amf-france.org/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "250",
       "role": "负责法国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1755,6 +2142,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.euronext.com/en/markets/paris",
       "language": "英语/法语",
+      "robots_url": "https://www.euronext.com/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "250",
       "role": "负责法国相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1769,6 +2159,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.fsa.go.jp/en/",
       "language": "英语/日语",
+      "robots_url": "https://www.fsa.go.jp/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "392",
       "role": "负责日本相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1783,6 +2176,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.jpx.co.jp/english/",
       "language": "英语/日语",
+      "robots_url": "https://www.jpx.co.jp/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "392",
       "role": "负责日本相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1797,6 +2193,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://asic.gov.au/",
       "language": "英语",
+      "robots_url": "https://asic.gov.au/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "036",
       "role": "负责澳大利亚相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1811,6 +2210,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.asx.com.au/",
       "language": "英语",
+      "robots_url": "https://www.asx.com.au/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "036",
       "role": "负责澳大利亚相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1825,6 +2227,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.dfm.ae/",
       "language": "英语/阿拉伯语",
+      "robots_url": "https://www.dfm.ae/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "784",
       "role": "负责阿联酋相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1839,6 +2244,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.difc.ae/",
       "language": "英语/阿拉伯语",
+      "robots_url": "https://www.difc.ae/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "784",
       "role": "负责阿联酋相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1853,6 +2261,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.b3.com.br/en_us/",
       "language": "英语/葡萄牙语",
+      "robots_url": "https://www.b3.com.br/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "076",
       "role": "负责巴西相关行业的监管规则、许可审批、风险监测与执法公告。"
     },
@@ -1867,6 +2278,9 @@ window.SOURCES_DATA = {
       "type": "regulator",
       "url": "https://www.gov.br/cvm/pt-br",
       "language": "英语/葡萄牙语",
+      "robots_url": "https://www.gov.br/robots.txt",
+      "terms_note": "仅索引标题、日期与原文链接；未逐站取得书面转载/再采集授权。使用前请查看官网版权/转载声明及 robots.txt。",
+      "terms_status": "pending-review",
       "iso": "076",
       "role": "负责巴西相关行业的监管规则、许可审批、风险监测与执法公告。"
     }
