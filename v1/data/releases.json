@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T07:19:10",
+  "updated_at": "2026-12-20T07:16:35",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
@@ -8,36 +8,16 @@
   "feed_count": 29,
   "ok_count": 28,
   "batch": {
-    "new_count": 39,
+    "new_count": 3,
     "countries": [
       "英国",
-      "美国",
-      "欧盟",
-      "意大利",
-      "加拿大",
-      "巴西",
-      "德国",
-      "香港"
+      "中国"
     ],
     "sources": [
       "英国政府网",
-      "美国证券交易委员会",
-      "欧洲证券和市场管理局",
-      "英国财政部",
-      "欧洲中央银行",
-      "意大利国家统计局",
-      "加拿大银行",
-      "巴西中央银行",
-      "德意志联邦银行",
-      "英格兰银行",
-      "英国国家统计局",
-      "香港证券及期货事务监察委员会",
-      "香港金融管理局",
-      "美国联邦公报",
-      "香港政府统计处",
-      "美国经济分析局"
+      "中国人民银行"
     ],
-    "previous_updated_at": "2026-12-18T11:36:54"
+    "previous_updated_at": "2026-12-19T07:19:10"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -71,6 +51,32 @@
     "wto"
   ],
   "items": [
+    {
+      "id": "920810f08004363c",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "UK secures £1.2 billion in fishing quota deals for 2027",
+      "url": "https://www.gov.uk/government/news/uk-secures-12-billion-in-fishing-quota-deals-for-2027",
+      "published_at": "2026-12-19T12:43:59+00:00",
+      "kind": "news",
+      "title_zh": "英国在2027年渔业配额协议中获得12亿英镑"
+    },
+    {
+      "id": "85c020bb6e3a31c3",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Huge boost for rural England with first Rural Strategy in 22 years",
+      "url": "https://www.gov.uk/government/news/huge-boost-for-rural-england-with-first-rural-strategy-in-22-years",
+      "published_at": "2026-12-19T12:31:13+00:00",
+      "kind": "news",
+      "title_zh": "22年来首个乡村战略为英格兰乡村带来巨大助力"
+    },
     {
       "id": "3efcc9feda9d7fdb",
       "source_id": "uk-gov",
@@ -111,30 +117,17 @@
       "title_zh": "该决议明确了联黎部队撤军的时间表：英国对联合国安理会投票的解释"
     },
     {
-      "id": "fa4fd7f5ca1b12a9",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Conviction data by nationality: fact sheet",
-      "url": "https://www.gov.uk/government/news/conviction-data-by-nationality-fact-sheet",
-      "published_at": "2026-12-18T18:10:59+00:00",
-      "kind": "news",
-      "title_zh": "按国籍划分的定罪数据：情况说明书"
-    },
-    {
-      "id": "8e5bb90fb5472d10",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "New crackdown on criminal gangs exploiting ports to smuggle drugs",
-      "url": "https://www.gov.uk/government/news/new-crackdown-on-criminal-gangs-exploiting-ports-to-smuggle-drugs",
-      "published_at": "2026-12-18T17:30:40+00:00",
-      "kind": "news",
-      "title_zh": "严厉打击利用港口走私毒品犯罪团伙"
+      "id": "aecff743fafa2fce",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "iso": "156",
+      "region": "asia",
+      "title": "中国人民银行公告〔2026〕第32号",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121819194927060/index.html",
+      "published_at": "2026-12-18T16:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "中国人民银行公告〔2026〕第32号"
     },
     {
       "id": "d331e0575c6c7214",
@@ -1188,19 +1181,6 @@
       "published_at": "2026-12-11T13:28:32+00:00",
       "kind": "policy",
       "title_zh": "财政部长吉尔斯·罗斯 (Gilles Roth) 参加了 2026 年 12 月 10 日在布鲁塞尔举行的欧元集团会议。"
-    },
-    {
-      "id": "91f1f8a6057be571",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "iso": "156",
-      "region": "asia",
-      "title": "中国人民银行党委召开会议 传达学习贯彻中央经济工作会议精神",
-      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121119092744949/index.html",
-      "published_at": "2026-12-10T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "中国人民银行党委召开会议 传达学习贯彻中央经济工作会议精神"
     },
     {
       "id": "5e5966a14aec4ab5",
