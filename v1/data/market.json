@@ -1,44 +1,44 @@
 {
-  "updated_at": "2026-12-18T11:36:27",
+  "updated_at": "2026-12-19T07:19:01",
   "quotes": [
     {
       "code": "000001",
       "name": "上证指数",
-      "price": 3626.22,
-      "change_pct": 0.28,
-      "change": 10.18,
+      "price": 3619.74,
+      "change_pct": 0.1,
+      "change": 3.7,
       "source": "上海证券交易所"
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "price": 10801.29,
-      "change_pct": -0.11,
-      "change": -11.94,
+      "price": 10722.55,
+      "change_pct": -0.84,
+      "change": -90.68,
       "source": "深圳证券交易所"
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "price": 2364.06,
-      "change_pct": -0.1,
-      "change": -2.41,
+      "price": 2338.39,
+      "change_pct": -1.19,
+      "change": -28.08,
       "source": "深圳证券交易所"
     },
     {
       "code": "000300",
       "name": "沪深300",
-      "price": 3997.33,
-      "change_pct": 0.12,
-      "change": 4.78,
+      "price": 3990.7,
+      "change_pct": -0.05,
+      "change": -1.85,
       "source": "上海证券交易所"
     },
     {
       "code": "000688",
       "name": "科创50",
-      "price": 1350.16,
-      "change_pct": 0.75,
-      "change": 10.04,
+      "price": 1343.9,
+      "change_pct": 0.28,
+      "change": 3.78,
       "source": "上海证券交易所"
     },
     {
@@ -60,17 +60,17 @@
     {
       "code": "N225",
       "name": "日经225",
-      "price": 60439.78,
-      "change": 673.82,
-      "change_pct": 1.13,
+      "price": 60482.35,
+      "change": 716.39,
+      "change_pct": 1.2,
       "source": "日本经济新闻社指数"
     },
     {
       "code": "GDAXI",
       "name": "德国DAX30",
-      "price": 25175.51,
-      "change_pct": 1.42,
-      "change": 352.14,
+      "price": 25464.88,
+      "change_pct": 1.15,
+      "change": 289.37,
       "source": "德意志交易所"
     }
   ]
