@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T07:16:35",
+  "updated_at": "2026-12-21T07:28:14",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
@@ -8,16 +8,16 @@
   "feed_count": 29,
   "ok_count": 28,
   "batch": {
-    "new_count": 3,
+    "new_count": 5,
     "countries": [
-      "英国",
-      "中国"
+      "美国",
+      "英国"
     ],
     "sources": [
-      "英国政府网",
-      "中国人民银行"
+      "美国联邦公报",
+      "英国政府网"
     ],
-    "previous_updated_at": "2026-12-19T07:19:10"
+    "previous_updated_at": "2026-12-20T07:16:35"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -51,6 +51,71 @@
     "wto"
   ],
   "items": [
+    {
+      "id": "d888272501b650de",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Removal of Needs-Based Refugee Act Assistance From the List of Public Income-Maintenance Payments in the Definition of a Public Assistance Household",
+      "url": "https://www.federalregister.gov/documents/2026/12/21/2026-26064/removal-of-needs-based-refugee-act-assistance-from-the-list-of-public-income-maintenance-payments-in",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "将基于需求的难民法援助从公共援助家庭定义中的公共收入维持付款清单中删除"
+    },
+    {
+      "id": "ba803ac3099904a3",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "1675 MHz and 2020 MHz Auction (1675-1695 MHz and 2020-2025 MHz)",
+      "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25976/1675-mhz-and-2020-mhz-auction-1675-1695-mhz-and-2020-2025-mhz",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "1675 MHz 和 2020 MHz 拍卖（1675-1695 MHz 和 2020-2025 MHz）"
+    },
+    {
+      "id": "f9807c1171549136",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Unleashing Licensed Spectrum for Direct-to-Device; Single Network Future: Supplemental Coverage From Space",
+      "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25973/unleashing-licensed-spectrum-for-direct-to-device-single-network-future-supplemental-coverage-from",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "释放直接到设备的许可频谱；单一网络的未来：太空补充覆盖"
+    },
+    {
+      "id": "bede4b829b298df3",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Responsibilities of Sponsors and Investigators for Clinical Investigations of Drugs and Biological Products",
+      "url": "https://www.federalregister.gov/documents/2026/12/21/2026-25972/responsibilities-of-sponsors-and-investigators-for-clinical-investigations-of-drugs-and-biological",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "申办者和研究者对药品和生物制品临床研究的责任"
+    },
+    {
+      "id": "dd0ddac56770e379",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "UK invests in sovereign AI infrastructure to accelerate military innovation with Ukraine",
+      "url": "https://www.gov.uk/government/news/uk-invests-in-sovereign-ai-infrastructure-to-accelerate-military-innovation-with-ukraine",
+      "published_at": "2026-12-20T18:57:55+00:00",
+      "kind": "news",
+      "title_zh": "英国投资主权人工智能基础设施，加速与乌克兰的军事创新"
+    },
     {
       "id": "920810f08004363c",
       "source_id": "uk-gov",
@@ -102,19 +167,6 @@
       "published_at": "2026-12-18T21:12:39+00:00",
       "kind": "policy",
       "title_zh": "SEC 废除 NMS 规则 611 和 610(e)"
-    },
-    {
-      "id": "6591a25b9cbff82c",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "This resolution provides clarity on the timeline for UNIFIL’s withdrawal: UK Explanation of Vote at the UN Security Council",
-      "url": "https://www.gov.uk/government/speeches/this-resolution-provides-clarity-on-the-timeline-for-unifils-withdrawal-uk-explanation-of-vote-at-the-un-security-council",
-      "published_at": "2026-12-18T18:12:35+00:00",
-      "kind": "news",
-      "title_zh": "该决议明确了联黎部队撤军的时间表：英国对联合国安理会投票的解释"
     },
     {
       "id": "aecff743fafa2fce",
@@ -531,58 +583,6 @@
       "published_at": "2026-12-18T00:00:00+00:00",
       "kind": "policy",
       "title_zh": "取消金管局对附带利息税收优惠基金的认证要求"
-    },
-    {
-      "id": "0cd1ee6080cf554b",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Trump Accounts",
-      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "特朗普账户"
-    },
-    {
-      "id": "cb706c1208874400",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Trump Accounts; Correction",
-      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25926/trump-accounts-correction",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "特朗普账户；更正"
-    },
-    {
-      "id": "252f38700b4adc4d",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Management of Federal Agency Disbursements",
-      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25864/management-of-federal-agency-disbursements",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "联邦机构支出管理"
-    },
-    {
-      "id": "f7fc1ba8ad758f1a",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Allowance for Loan and Lease Losses Methodologies and Documentation for Federally Insured Credit Unions",
-      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25863/allowance-for-loan-and-lease-losses-methodologies-and-documentation-for-federally-insured-credit",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "联邦保险信用合作社的贷款和租赁损失准备金方法和文件"
     },
     {
       "id": "a3e8f1c595ea721b",

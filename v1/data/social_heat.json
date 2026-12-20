@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T23:16:36.038789+00:00",
+  "updated_at": "2026-12-20T23:28:14.434630+00:00",
   "window_days": 30,
   "available": true,
   "note": "后台审计文件：只保存平台名称、搜索词与聚合计数；不保存社区帖子标题、链接或正文。页面只加载 data/social.js 的聚合值。",
@@ -32,6 +32,211 @@
   ],
   "items": [
     {
+      "release_id": "d888272501b650de",
+      "title": "Removal of Needs-Based Refugee Act Assistance From the List of Public Income-Maintenance Payments in the Definition of a Public Assistance Household",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "heat": 0,
+      "rank": 1,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register payments",
+            "federal register removal needs"
+          ],
+          "used_query": "federal register removal needs"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register payments",
+            "federal register removal needs"
+          ],
+          "used_query": "federal register removal needs"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "ba803ac3099904a3",
+      "title": "1675 MHz and 2020 MHz Auction (1675-1695 MHz and 2020-2025 MHz)",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "heat": 0,
+      "rank": 2,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register 1675 mhz 2020 auction",
+            "federal register 1675 mhz"
+          ],
+          "used_query": "federal register 1675 mhz"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register 1675 mhz 2020 auction",
+            "federal register 1675 mhz"
+          ],
+          "used_query": "federal register 1675 mhz"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "f9807c1171549136",
+      "title": "Unleashing Licensed Spectrum for Direct-to-Device; Single Network Future: Supplemental Coverage From Space",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "heat": 0,
+      "rank": 3,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register unleashing licensed spectrum direct",
+            "federal register unleashing licensed"
+          ],
+          "used_query": "federal register unleashing licensed"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register unleashing licensed spectrum direct",
+            "federal register unleashing licensed"
+          ],
+          "used_query": "federal register unleashing licensed"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "bede4b829b298df3",
+      "title": "Responsibilities of Sponsors and Investigators for Clinical Investigations of Drugs and Biological Products",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "heat": 0,
+      "rank": 4,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register responsibilities sponsors investigators clinical",
+            "federal register responsibilities sponsors"
+          ],
+          "used_query": "federal register responsibilities sponsors"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register responsibilities sponsors investigators clinical",
+            "federal register responsibilities sponsors"
+          ],
+          "used_query": "federal register responsibilities sponsors"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "dd0ddac56770e379",
+      "title": "UK invests in sovereign AI infrastructure to accelerate military innovation with Ukraine",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-20T18:57:55+00:00",
+      "heat": 0,
+      "rank": 5,
+      "queries": {
+        "hn": {
+          "queries": [
+            "uk government invests sovereign ai infrastructure",
+            "uk government invests sovereign"
+          ],
+          "used_query": "uk government invests sovereign"
+        },
+        "lemmy": {
+          "queries": [
+            "uk government invests sovereign ai infrastructure",
+            "uk government invests sovereign"
+          ],
+          "used_query": "uk government invests sovereign"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
       "release_id": "920810f08004363c",
       "title": "UK secures £1.2 billion in fishing quota deals for 2027",
       "source_id": "uk-gov",
@@ -40,7 +245,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-19T12:43:59+00:00",
       "heat": 0,
-      "rank": 1,
+      "rank": 6,
       "queries": {
         "hn": {
           "queries": [
@@ -81,7 +286,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-19T12:31:13+00:00",
       "heat": 0,
-      "rank": 2,
+      "rank": 7,
       "queries": {
         "hn": {
           "queries": [
@@ -122,7 +327,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T22:30:00+00:00",
       "heat": 0,
-      "rank": 3,
+      "rank": 8,
       "queries": {
         "hn": {
           "queries": [
@@ -163,7 +368,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-18T21:12:39+00:00",
       "heat": 0,
-      "rank": 4,
+      "rank": 9,
       "queries": {
         "hn": {
           "queries": [
@@ -178,47 +383,6 @@
             "sec rescinds regulation"
           ],
           "used_query": "sec rescinds regulation"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "6591a25b9cbff82c",
-      "title": "This resolution provides clarity on the timeline for UNIFIL’s withdrawal: UK Explanation of Vote at the UN Security Council",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-18T18:12:35+00:00",
-      "heat": 0,
-      "rank": 5,
-      "queries": {
-        "hn": {
-          "queries": [
-            "uk government resolution provides clarity timeline",
-            "uk government resolution provides"
-          ],
-          "used_query": "uk government resolution provides"
-        },
-        "lemmy": {
-          "queries": [
-            "uk government resolution provides clarity timeline",
-            "uk government resolution provides"
-          ],
-          "used_query": "uk government resolution provides"
         }
       },
       "breakdown": {
@@ -245,7 +409,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-18T16:00:00+00:00",
       "heat": 0,
-      "rank": 6,
+      "rank": 10,
       "queries": {
         "hn": {
           "queries": [
@@ -284,7 +448,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-18T15:38:57+00:00",
       "heat": 0,
-      "rank": 7,
+      "rank": 11,
       "queries": {
         "hn": {
           "queries": [
@@ -325,7 +489,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T14:19:04+00:00",
       "heat": 0,
-      "rank": 8,
+      "rank": 12,
       "queries": {
         "hn": {
           "queries": [
@@ -366,7 +530,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-18T14:00:00+00:00",
       "heat": 0,
-      "rank": 9,
+      "rank": 13,
       "queries": {
         "hn": {
           "queries": [
@@ -407,7 +571,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-18T13:56:06+00:00",
       "heat": 0,
-      "rank": 10,
+      "rank": 14,
       "queries": {
         "hn": {
           "queries": [
@@ -446,7 +610,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-18T13:50:00+00:00",
       "heat": 0,
-      "rank": 11,
+      "rank": 15,
       "queries": {
         "hn": {
           "queries": [
@@ -487,7 +651,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-18T13:08:00+00:00",
       "heat": 0,
-      "rank": 12,
+      "rank": 16,
       "queries": {
         "hn": {
           "queries": [
@@ -528,7 +692,7 @@
       "country_key": "c:124",
       "published_at": "2026-12-18T12:30:30+00:00",
       "heat": 0,
-      "rank": 13,
+      "rank": 17,
       "queries": {
         "hn": {
           "queries": [
@@ -567,7 +731,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-18T11:35:58+00:00",
       "heat": 0,
-      "rank": 14,
+      "rank": 18,
       "queries": {
         "hn": {
           "queries": [
@@ -606,7 +770,7 @@
       "country_key": "c:076",
       "published_at": "2026-12-18T11:31:48+00:00",
       "heat": 0,
-      "rank": 15,
+      "rank": 19,
       "queries": {
         "hn": {
           "queries": [
@@ -647,7 +811,7 @@
       "country_key": "c:076",
       "published_at": "2026-12-18T11:31:47+00:00",
       "heat": 0,
-      "rank": 16,
+      "rank": 20,
       "queries": {
         "hn": {
           "queries": [
@@ -688,7 +852,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T11:08:35+00:00",
       "heat": 0,
-      "rank": 17,
+      "rank": 21,
       "queries": {
         "hn": {
           "queries": [
@@ -729,7 +893,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T10:10:46+00:00",
       "heat": 0,
-      "rank": 18,
+      "rank": 22,
       "queries": {
         "hn": {
           "queries": [
@@ -770,7 +934,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-18T10:03:49+00:00",
       "heat": 0,
-      "rank": 19,
+      "rank": 23,
       "queries": {
         "hn": {
           "queries": [
@@ -811,7 +975,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T10:03:11+00:00",
       "heat": 0,
-      "rank": 20,
+      "rank": 24,
       "queries": {
         "hn": {
           "queries": [
@@ -852,7 +1016,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-18T10:00:00+00:00",
       "heat": 0,
-      "rank": 21,
+      "rank": 25,
       "queries": {
         "hn": {
           "queries": [
@@ -893,7 +1057,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T10:00:00+00:00",
       "heat": 0,
-      "rank": 22,
+      "rank": 26,
       "queries": {
         "hn": {
           "queries": [
@@ -934,7 +1098,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T09:30:00+00:00",
       "heat": 0,
-      "rank": 23,
+      "rank": 27,
       "queries": {
         "hn": {
           "queries": [
@@ -975,7 +1139,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T09:30:00+00:00",
       "heat": 0,
-      "rank": 24,
+      "rank": 28,
       "queries": {
         "hn": {
           "queries": [
@@ -1016,7 +1180,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T09:30:00+00:00",
       "heat": 0,
-      "rank": 25,
+      "rank": 29,
       "queries": {
         "hn": {
           "queries": [
@@ -1057,7 +1221,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T09:30:00+00:00",
       "heat": 0,
-      "rank": 26,
+      "rank": 30,
       "queries": {
         "hn": {
           "queries": [
@@ -1098,7 +1262,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-18T09:00:00+00:00",
       "heat": 0,
-      "rank": 27,
+      "rank": 31,
       "queries": {
         "hn": {
           "queries": [
@@ -1139,7 +1303,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-18T09:00:00+00:00",
       "heat": 0,
-      "rank": 28,
+      "rank": 32,
       "queries": {
         "hn": {
           "queries": [
@@ -1180,7 +1344,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-18T08:18:15+00:00",
       "heat": 0,
-      "rank": 29,
+      "rank": 33,
       "queries": {
         "hn": {
           "queries": [
@@ -1221,7 +1385,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-18T03:54:23+00:00",
       "heat": 0,
-      "rank": 30,
+      "rank": 34,
       "queries": {
         "hn": {
           "queries": [
@@ -1262,7 +1426,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-18T03:08:00+00:00",
       "heat": 0,
-      "rank": 31,
+      "rank": 35,
       "queries": {
         "hn": {
           "queries": [
@@ -1303,7 +1467,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-18T02:53:00+00:00",
       "heat": 0,
-      "rank": 32,
+      "rank": 36,
       "queries": {
         "hn": {
           "queries": [
@@ -1344,7 +1508,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-18T02:53:00+00:00",
       "heat": 0,
-      "rank": 33,
+      "rank": 37,
       "queries": {
         "hn": {
           "queries": [
@@ -1385,7 +1549,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-18T00:00:00+00:00",
       "heat": 0,
-      "rank": 34,
+      "rank": 38,
       "queries": {
         "hn": {
           "queries": [
@@ -1426,7 +1590,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-18T00:00:00+00:00",
       "heat": 0,
-      "rank": 35,
+      "rank": 39,
       "queries": {
         "hn": {
           "queries": [
@@ -1467,7 +1631,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-18T00:00:00+00:00",
       "heat": 0,
-      "rank": 36,
+      "rank": 40,
       "queries": {
         "hn": {
           "queries": [
@@ -1508,183 +1672,21 @@
       "country_key": "c:344",
       "published_at": "2026-12-18T00:00:00+00:00",
       "heat": 0,
-      "rank": 37,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hkma tax",
-            "hkma removal hkma's"
-          ],
-          "used_query": "hkma removal hkma's"
-        },
-        "lemmy": {
-          "queries": [
-            "hkma tax",
-            "hkma removal hkma's"
-          ],
-          "used_query": "hkma removal hkma's"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "0cd1ee6080cf554b",
-      "title": "Trump Accounts",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "heat": 0,
-      "rank": 38,
-      "queries": {
-        "hn": {
-          "queries": [
-            "federal register trump accounts"
-          ],
-          "used_query": "federal register trump accounts"
-        },
-        "lemmy": {
-          "queries": [
-            "federal register trump accounts"
-          ],
-          "used_query": "federal register trump accounts"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "cb706c1208874400",
-      "title": "Trump Accounts; Correction",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "heat": 0,
-      "rank": 39,
-      "queries": {
-        "hn": {
-          "queries": [
-            "federal register trump accounts correction",
-            "federal register trump accounts"
-          ],
-          "used_query": "federal register trump accounts"
-        },
-        "lemmy": {
-          "queries": [
-            "federal register trump accounts correction",
-            "federal register trump accounts"
-          ],
-          "used_query": "federal register trump accounts"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "252f38700b4adc4d",
-      "title": "Management of Federal Agency Disbursements",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "heat": 0,
-      "rank": 40,
-      "queries": {
-        "hn": {
-          "queries": [
-            "federal register management agency disbursements",
-            "federal register management agency"
-          ],
-          "used_query": "federal register management agency"
-        },
-        "lemmy": {
-          "queries": [
-            "federal register management agency disbursements",
-            "federal register management agency"
-          ],
-          "used_query": "federal register management agency"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "f7fc1ba8ad758f1a",
-      "title": "Allowance for Loan and Lease Losses Methodologies and Documentation for Federally Insured Credit Unions",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "heat": 0,
       "rank": 41,
       "queries": {
         "hn": {
           "queries": [
-            "federal register allowance loan lease losses",
-            "federal register allowance loan"
+            "hkma tax",
+            "hkma removal hkma's"
           ],
-          "used_query": "federal register allowance loan"
+          "used_query": "hkma removal hkma's"
         },
         "lemmy": {
           "queries": [
-            "federal register allowance loan lease losses",
-            "federal register allowance loan"
+            "hkma tax",
+            "hkma removal hkma's"
           ],
-          "used_query": "federal register allowance loan"
+          "used_query": "hkma removal hkma's"
         }
       },
       "breakdown": {
