@@ -1,6 +1,6 @@
 /* FinGlobe 自动生成，请勿手工编辑；配置源 pipeline/release_feeds.json，由 pipeline/fetch_releases.py 生成 */
 window.RELEASES_DATA = {
-  "updated_at": "2026-12-21T07:28:14",
+  "updated_at": "2026-12-22T07:24:38",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
@@ -9,16 +9,31 @@ window.RELEASES_DATA = {
   "feed_count": 29,
   "ok_count": 28,
   "batch": {
-    "new_count": 5,
+    "new_count": 27,
     "countries": [
+      "英国",
       "美国",
-      "英国"
+      "欧盟",
+      "意大利",
+      "香港",
+      "日本",
+      "国际组织"
     ],
     "sources": [
-      "美国联邦公报",
-      "英国政府网"
+      "英国政府网",
+      "美国联邦储备委员会",
+      "美国证券交易委员会",
+      "欧洲证券和市场管理局",
+      "英格兰银行",
+      "意大利国家统计局",
+      "英国财政部",
+      "欧洲中央银行",
+      "香港证券及期货事务监察委员会",
+      "日本银行",
+      "世界贸易组织统计",
+      "香港政府统计处"
     ],
-    "previous_updated_at": "2026-12-20T07:16:35"
+    "previous_updated_at": "2026-12-21T07:28:14"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -52,6 +67,292 @@ window.RELEASES_DATA = {
     "wto"
   ],
   "items": [
+    {
+      "id": "a11a1bf57922dc85",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Rayner brings aspiring first-time buyers one step closer to their dream home",
+      "url": "https://www.gov.uk/government/news/rayner-brings-aspiring-first-time-buyers-one-step-closer-to-their-dream-home",
+      "published_at": "2026-12-21T22:30:07+00:00",
+      "kind": "news",
+      "title_zh": "Rayner 让有抱负的首次购房者离他们的梦想家园更近了一步"
+    },
+    {
+      "id": "94a6a0bfc7070338",
+      "source_id": "us-fed",
+      "source_name": "美国联邦储备委员会",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Federal Reserve Board announces that its additional capital requirement for the largest and most complex banks will be maintained at 2026 levels through December 31, 2027, until its final rule revising the requirement takes effect",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261221a.htm",
+      "published_at": "2026-12-21T21:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "美联储宣布，在 2027 年 12 月 31 日之前，对规模最大、最复杂的银行的额外资本要求将维持在 2026 年的水平，直至修改该要求的最终规则生效"
+    },
+    {
+      "id": "82375c2155226fb4",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "PM call with the leader of Spain’s Peoples Party and future Prime Minister of Spain, Alberto Núñez Feijóo: 21 December 2026",
+      "url": "https://www.gov.uk/government/news/pm-call-with-the-leader-of-spains-peoples-party-and-future-prime-minister-of-spain-alberto-nunez-feijoo-21-december-2026",
+      "published_at": "2026-12-21T19:03:27+00:00",
+      "kind": "news",
+      "title_zh": "首相与西班牙人民党领袖、未来西班牙首相阿尔贝托·努涅斯·费霍通话：2026 年 12 月 21 日"
+    },
+    {
+      "id": "104bd43705bddbdc",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Drones have transformed the war in Sudan, bringing death and destruction to civilians far beyond the conflict’s front lines: UK statement at the UN Security Council",
+      "url": "https://www.gov.uk/government/speeches/drones-have-transformed-the-war-in-sudan-bringing-death-and-destruction-to-civilians-far-beyond-the-conflicts-front-lines-uk-statement-at-the-un-secur",
+      "published_at": "2026-12-21T17:05:37+00:00",
+      "kind": "news",
+      "title_zh": "无人机改变了苏丹的战争，给冲突前线以外的平民带来了死亡和破坏：英国在联合国安理会的声明"
+    },
+    {
+      "id": "bb7c5a67083b38be",
+      "source_id": "us-sec",
+      "source_name": "美国证券交易委员会",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "SEC Charges Broad Street Capital Markets, Its CEO, and Head Trader, and SRN Advisors and Its Co-Founders in $68 Million Fraud Scheme",
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million",
+      "published_at": "2026-12-21T16:52:41+00:00",
+      "kind": "policy",
+      "title_zh": "SEC 指控 Broad Street Capital Markets 及其首席执行官、首席交易员以及 SRN Advisors 及其联合创始人参与 6800 万美元的欺诈计划"
+    },
+    {
+      "id": "4d6dfd1eee6070b3",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "PackUK: specifying material subcategories under regulation 7 (11)",
+      "url": "https://www.gov.uk/government/publications/packuk-specifying-material-subcategories-under-regulation-7-11",
+      "published_at": "2026-12-21T16:48:23+00:00",
+      "kind": "policy",
+      "title_zh": "PackUK：根据第 7 (11) 条规定指定材料子类别"
+    },
+    {
+      "id": "e69e65a9e8ff7899",
+      "source_id": "eu-esma",
+      "source_name": "欧洲证券和市场管理局",
+      "country": "欧盟",
+      "iso": "",
+      "region": "europe",
+      "title": "ESMA publishes updated guidance on MiFIR transparency requirements",
+      "url": "https://www.esma.europa.eu/press-news/esma-news/esma-publishes-updated-guidance-mifir-transparency-requirements",
+      "published_at": "2026-12-21T16:27:35+00:00",
+      "kind": "policy",
+      "title_zh": "ESMA 发布有关 MiFIR 透明度要求的更新指南"
+    },
+    {
+      "id": "6eb990affa7e7eff",
+      "source_id": "eu-esma",
+      "source_name": "欧洲证券和市场管理局",
+      "country": "欧盟",
+      "iso": "",
+      "region": "europe",
+      "title": "MMF stress test parameters now available",
+      "url": "https://www.esma.europa.eu/press-news/esma-news/mmf-stress-test-parameters-now-available",
+      "published_at": "2026-12-21T14:00:17+00:00",
+      "kind": "policy",
+      "title_zh": "MMF 压力测试参数现已可用"
+    },
+    {
+      "id": "f73c82a427f2a197",
+      "source_id": "uk-boe",
+      "source_name": "英格兰银行",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Minutes of the Money Market Committee meeting – December 2026",
+      "url": "https://www.bankofengland.co.uk/minutes/2026/money-markets-committee-minutes-december-2026",
+      "published_at": "2026-12-21T12:38:39+00:00",
+      "kind": "policy",
+      "title_zh": "货币市场委员会会议纪要 – 2026 年 12 月"
+    },
+    {
+      "id": "b231146868b6d497",
+      "source_id": "it-istat",
+      "source_name": "意大利国家统计局",
+      "country": "意大利",
+      "iso": "380",
+      "region": "europe",
+      "title": "Labour Force Survey - 3 months longitudinal data",
+      "url": "https://www.istat.it/en/microdata/labour-force-survey-3-months-longitudinal-data/",
+      "published_at": "2026-12-21T12:26:40+00:00",
+      "kind": "data",
+      "title_zh": "劳动力调查 - 3 个月纵向数据"
+    },
+    {
+      "id": "d326e7b0fdc9a1f4",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Guidance: Correspondence Privacy Notice",
+      "url": "https://www.gov.uk/government/publications/correspondence-privacy-notice",
+      "published_at": "2026-12-21T12:25:59+00:00",
+      "kind": "policy",
+      "title_zh": "指南：通信隐私声明"
+    },
+    {
+      "id": "3628b0901c1599c1",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Guidance: Freedom of Information Act and Environmental Information Regulations Requests Privacy Notice",
+      "url": "https://www.gov.uk/government/publications/freedom-of-information-act-and-environmental-information-regulations-requests-privacy-notice",
+      "published_at": "2026-12-21T12:25:51+00:00",
+      "kind": "policy",
+      "title_zh": "指南：《信息自由法》和《环境信息条例》要求隐私声明"
+    },
+    {
+      "id": "78a09d32c1ec1426",
+      "source_id": "it-istat",
+      "source_name": "意大利国家统计局",
+      "country": "意大利",
+      "iso": "380",
+      "region": "europe",
+      "title": "Labour Force Survey – cross-sectional quarterly data: file for research purposes",
+      "url": "https://www.istat.it/en/microdata/labour-force-survey-cross-sectional-quarterly-data-file-for-research-purposes/",
+      "published_at": "2026-12-21T11:38:18+00:00",
+      "kind": "data",
+      "title_zh": "劳动力调查 – 横截面季度数据：用于研究目的的文件"
+    },
+    {
+      "id": "5b97e52995858c72",
+      "source_id": "eu-ecb",
+      "source_name": "欧洲中央银行",
+      "country": "欧盟",
+      "iso": "",
+      "region": "europe",
+      "title": "ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221_1~3342f1c4a1.en.html",
+      "published_at": "2026-12-21T11:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "欧洲央行更新银行业宏观审慎政策战略，重点关注建立可释放资本缓冲"
+    },
+    {
+      "id": "502c93b55f1c99fe",
+      "source_id": "eu-ecb",
+      "source_name": "欧洲中央银行",
+      "country": "欧盟",
+      "iso": "",
+      "region": "europe",
+      "title": "Eurosystem position paper outlines concrete proposals related to upcoming reform of EU prudential framework",
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261221~54ea4b183b.en.html",
+      "published_at": "2026-12-21T11:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "欧元体系立场文件概述了与即将进行的欧盟审慎框架改革相关的具体建议"
+    },
+    {
+      "id": "ab0694a9ab40d15a",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Bloomberg, LSEG and Tradeweb to support trading in UK digital instrument",
+      "url": "https://www.gov.uk/government/news/bloomberg-lseg-and-tradeweb-to-support-trading-in-uk-digital-instrument",
+      "published_at": "2026-12-21T10:01:00+00:00",
+      "kind": "data",
+      "title_zh": "彭博社、伦敦证券交易所集团和 Tradeweb 支持英国数字工具交易"
+    },
+    {
+      "id": "732509ff39902a1d",
+      "source_id": "hk-sfc",
+      "source_name": "香港证券及期货事务监察委员会",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "SFC issues comprehensive guidance to strengthen cybersecurity resilience of financial industry",
+      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR217",
+      "published_at": "2026-12-21T10:00:54+00:00",
+      "kind": "policy",
+      "title_zh": "证监会发布全面指引加强金融业网络安全弹性"
+    },
+    {
+      "id": "a7e24e6d31b747f9",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Correspondence: Recommendations for the Prudential Regulation Committee: 2026 response",
+      "url": "https://www.gov.uk/government/publications/recommendations-for-the-prudential-regulation-committee-2026-response",
+      "published_at": "2026-12-21T10:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "通讯：给审慎监管委员会的建议：2026 年回应"
+    },
+    {
+      "id": "0f2c4794d7c29bc2",
+      "source_id": "eu-esma",
+      "source_name": "欧洲证券和市场管理局",
+      "country": "欧盟",
+      "iso": "",
+      "region": "europe",
+      "title": "ESMA consults on simpler rules for CCP resolution colleges and resolution plans",
+      "url": "https://www.esma.europa.eu/press-news/esma-news/esma-consults-simpler-rules-ccp-resolution-colleges-and-resolution-plans",
+      "published_at": "2026-12-21T09:39:32+00:00",
+      "kind": "policy",
+      "title_zh": "ESMA就中共决议学院和决议计划的更简单规则进行磋商"
+    },
+    {
+      "id": "75bfd99f55b416a9",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "iso": "392",
+      "region": "asia",
+      "title": "(Research Paper) IMES DPS: Monetary-Fiscal Nexus and Unintended Equilibria",
+      "url": "http://www.boj.or.jp/en/research/imes/dps/dpse261221b.htm",
+      "published_at": "2026-12-21T02:00:00+00:00",
+      "kind": "data",
+      "title_zh": "（研究论文）IMES DPS：货币财政关系和意外均衡"
+    },
+    {
+      "id": "0c558ac9d2406f4c",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "iso": "392",
+      "region": "asia",
+      "title": "(Research Paper) IMES DPS: Supply Shocks and Inflationary Pressures in Global Value Chains: The Role of Network Centrality",
+      "url": "http://www.boj.or.jp/en/research/imes/dps/dpse261221a.htm",
+      "published_at": "2026-12-21T02:00:00+00:00",
+      "kind": "data",
+      "title_zh": "（研究论文）IMES DPS：全球价值链中的供应冲击和通胀压力：网络中心性的作用"
+    },
+    {
+      "id": "8fb127742721d10c",
+      "source_id": "eu-ecb",
+      "source_name": "欧洲中央银行",
+      "country": "欧盟",
+      "iso": "",
+      "region": "europe",
+      "title": "Philip R. Lane: The December 2026 monetary policy decision",
+      "url": "https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261221~52c73f342b.en.pdf",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "Philip R. Lane：2026 年 12 月货币政策决定"
+    },
     {
       "id": "d888272501b650de",
       "source_id": "us-federal-register",
@@ -105,56 +406,69 @@ window.RELEASES_DATA = {
       "title_zh": "申办者和研究者对药品和生物制品临床研究的责任"
     },
     {
-      "id": "dd0ddac56770e379",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "UK invests in sovereign AI infrastructure to accelerate military innovation with Ukraine",
-      "url": "https://www.gov.uk/government/news/uk-invests-in-sovereign-ai-infrastructure-to-accelerate-military-innovation-with-ukraine",
-      "published_at": "2026-12-20T18:57:55+00:00",
-      "kind": "news",
-      "title_zh": "英国投资主权人工智能基础设施，加速与乌克兰的军事创新"
+      "id": "8f196a504e426d33",
+      "source_id": "wto",
+      "source_name": "世界贸易组织统计",
+      "country": "国际组织",
+      "iso": "",
+      "region": "global",
+      "title": "WTO and OECD issue updated reference bilateral dataset on trade in services",
+      "url": "https://www.wto.org/english/news_e/news26_e/serv_21dec26_590_e.htm",
+      "published_at": "2026-12-21T00:00:00+00:00",
+      "kind": "data",
+      "title_zh": "世贸组织和经合组织发布更新的服务贸易双边参考数据集"
     },
     {
-      "id": "920810f08004363c",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "UK secures £1.2 billion in fishing quota deals for 2027",
-      "url": "https://www.gov.uk/government/news/uk-secures-12-billion-in-fishing-quota-deals-for-2027",
-      "published_at": "2026-12-19T12:43:59+00:00",
-      "kind": "news",
-      "title_zh": "英国在2027年渔业配额协议中获得12亿英镑"
+      "id": "3f62f1ed895a3217",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "iso": "392",
+      "region": "asia",
+      "title": "Statistics on Securities Financing Transactions in Japan",
+      "url": "http://www.boj.or.jp/en/statistics/bis/repo/index.htm",
+      "published_at": "2026-12-20T23:50:00+00:00",
+      "kind": "data",
+      "title_zh": "日本证券融资交易统计"
     },
     {
-      "id": "85c020bb6e3a31c3",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Huge boost for rural England with first Rural Strategy in 22 years",
-      "url": "https://www.gov.uk/government/news/huge-boost-for-rural-england-with-first-rural-strategy-in-22-years",
-      "published_at": "2026-12-19T12:31:13+00:00",
-      "kind": "news",
-      "title_zh": "22年来首个乡村战略为英格兰乡村带来巨大助力"
+      "id": "37265498775b8d50",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Statistics on persons engaged and vacancies for September 2026",
+      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5837&r=rss",
+      "published_at": "2026-12-20T16:00:00+00:00",
+      "kind": "data",
+      "title_zh": "2026年9月在职人员及职位空缺统计"
     },
     {
-      "id": "3efcc9feda9d7fdb",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "New crackdown on antisocial behaviour: 18 December 2026",
-      "url": "https://www.gov.uk/government/news/new-crackdown-on-antisocial-behaviour-18-december-2026",
-      "published_at": "2026-12-18T22:30:00+00:00",
-      "kind": "news",
-      "title_zh": "新打击反社会行为：2026 年 12 月 18 日"
+      "id": "d0fddd47c88c81e6",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Consumer Price Indices for November 2026",
+      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5838&r=rss",
+      "published_at": "2026-12-20T16:00:00+00:00",
+      "kind": "data",
+      "title_zh": "2026 年 11 月消费者价格指数"
+    },
+    {
+      "id": "e80753a5103dcfb9",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Balance of Payments, International Investment Position and External Debt statistics for the third quarter of 2026",
+      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5839&r=rss",
+      "published_at": "2026-12-20T16:00:00+00:00",
+      "kind": "data",
+      "title_zh": "2026年第三季度国际收支、国际投资头寸和外债统计数据"
     },
     {
       "id": "757ef22ff21eb09e",
@@ -196,19 +510,6 @@ window.RELEASES_DATA = {
       "title_zh": "ESMA就加强CSD违约管理进行磋商"
     },
     {
-      "id": "86e1ccbf8112dd28",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Guidance: Women in Finance Charter",
-      "url": "https://www.gov.uk/government/publications/women-in-finance-charter",
-      "published_at": "2026-12-18T14:19:04+00:00",
-      "kind": "policy",
-      "title_zh": "指导：女性金融宪章"
-    },
-    {
       "id": "988ab7b908ec9f7c",
       "source_id": "eu-ecb",
       "source_name": "欧洲中央银行",
@@ -220,19 +521,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-18T14:00:00+00:00",
       "kind": "policy",
       "title_zh": "欧洲央行管理委员会做出的决定（除了设定利率的决定之外）"
-    },
-    {
-      "id": "6703b49af07a2c7d",
-      "source_id": "eu-esma",
-      "source_name": "欧洲证券和市场管理局",
-      "country": "欧盟",
-      "iso": "",
-      "region": "europe",
-      "title": "New Q&As available",
-      "url": "https://www.esma.europa.eu/press-news/esma-news/new-qas-available-28",
-      "published_at": "2026-12-18T13:56:06+00:00",
-      "kind": "policy",
-      "title_zh": "新的问答可用"
     },
     {
       "id": "b5d397cc4b1b711a",
@@ -313,58 +601,6 @@ window.RELEASES_DATA = {
       "title_zh": "BC - 经济财务说明 - 表格 - 对外部门统计：12/2026"
     },
     {
-      "id": "fda514a0c0182f2f",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Regulation: Carbon Border Adjustment Mechanism: force of law notices and reference document",
-      "url": "https://www.gov.uk/government/publications/carbon-border-adjustment-mechanism-force-of-law-notice-and-reference-document",
-      "published_at": "2026-12-18T11:08:35+00:00",
-      "kind": "policy",
-      "title_zh": "法规：碳边界调整机制：法律效力通知和参考文件"
-    },
-    {
-      "id": "795604e3c7ec1cfa",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Correspondence: DAO 10/26 Accounts Directions 2026-27",
-      "url": "https://www.gov.uk/government/publications/dao-1026-accounts-directions-2026-27",
-      "published_at": "2026-12-18T10:10:46+00:00",
-      "kind": "policy",
-      "title_zh": "通讯：DAO 10/26 账户方向 2026-27"
-    },
-    {
-      "id": "0d534061739ce6d9",
-      "source_id": "it-istat",
-      "source_name": "意大利国家统计局",
-      "country": "意大利",
-      "iso": "380",
-      "region": "europe",
-      "title": "Production in the construction sector – October 2026",
-      "url": "https://www.istat.it/en/press-release/production-in-the-construction-sector-october-2026/",
-      "published_at": "2026-12-18T10:03:49+00:00",
-      "kind": "data",
-      "title_zh": "建筑业生产 – 2026 年 10 月"
-    },
-    {
-      "id": "acb950fa19fdc90e",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Guidance: Government Financial Reporting Manual: 2026-27",
-      "url": "https://www.gov.uk/government/publications/government-financial-reporting-manual-2026-27",
-      "published_at": "2026-12-18T10:03:11+00:00",
-      "kind": "policy",
-      "title_zh": "指南：政府财务报告手册：2026-27"
-    },
-    {
       "id": "6c075cba23e67482",
       "source_id": "de-bundesbank",
       "source_name": "德意志联邦银行",
@@ -443,32 +679,6 @@ window.RELEASES_DATA = {
       "title_zh": "国际移民原因、国际学生更新：2026 年 12 月"
     },
     {
-      "id": "df53da51e9d450ba",
-      "source_id": "eu-ecb",
-      "source_name": "欧洲中央银行",
-      "country": "欧盟",
-      "iso": "",
-      "region": "europe",
-      "title": "ECB wage tracker at 2.7% in 2027",
-      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261218~93a5f27344.en.html",
-      "published_at": "2026-12-18T09:00:00+00:00",
-      "kind": "data",
-      "title_zh": "欧洲央行 2027 年工资追踪数据为 2.7%"
-    },
-    {
-      "id": "0a5cfb05597d9ca5",
-      "source_id": "it-istat",
-      "source_name": "意大利国家统计局",
-      "country": "意大利",
-      "iso": "380",
-      "region": "europe",
-      "title": "Turnover of industry and services – October 2026",
-      "url": "https://www.istat.it/en/press-release/turnover-of-industry-and-services-october-2026/",
-      "published_at": "2026-12-18T09:00:00+00:00",
-      "kind": "data",
-      "title_zh": "工业和服务业营业额 – 2026 年 10 月"
-    },
-    {
       "id": "e0ac52c84318dfce",
       "source_id": "hk-sfc",
       "source_name": "香港证券及期货事务监察委员会",
@@ -506,32 +716,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-18T03:08:00+00:00",
       "kind": "policy",
       "title_zh": "《补充存款便利主要条款及条件》的修订"
-    },
-    {
-      "id": "923ae80efcf8f487",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "iso": "392",
-      "region": "asia",
-      "title": "(Reference) Change in the Guideline for Money Market Operations (December 2026 MPM)",
-      "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218b.pdf",
-      "published_at": "2026-12-18T02:53:00+00:00",
-      "kind": "policy",
-      "title_zh": "（参考）货币市场操作指引变更（2026年12月MPM）"
-    },
-    {
-      "id": "ef7c3d045a3bb971",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "iso": "392",
-      "region": "asia",
-      "title": "Change in the Guideline for Money Market Operations",
-      "url": "http://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
-      "published_at": "2026-12-18T02:53:00+00:00",
-      "kind": "policy",
-      "title_zh": "货币市场操作指引变更"
     },
     {
       "id": "f333ce5323cc62ce",
@@ -651,32 +835,6 @@ window.RELEASES_DATA = {
       "title_zh": "2026 年 12 月 17 日行长联合广播采访的文字记录"
     },
     {
-      "id": "186008e1e434314c",
-      "source_id": "eu-ecb",
-      "source_name": "欧洲中央银行",
-      "country": "欧盟",
-      "iso": "",
-      "region": "europe",
-      "title": "Christine Lagarde, Boris Vujčić: Monetary policy statement (with Q&A)",
-      "url": "https://www.ecb.europa.eu//press/press_conference/monetary-policy-statement/2026/html/ecb.is261217~6ec8abb070.en.html",
-      "published_at": "2026-12-17T14:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "克里斯蒂娜·拉加德 (Christine Lagarde)、鲍里斯·武伊契奇 (Boris Vujčić)：货币政策声明（含问答）"
-    },
-    {
-      "id": "e235efcc27429d63",
-      "source_id": "eu-ecb",
-      "source_name": "欧洲中央银行",
-      "country": "欧盟",
-      "iso": "",
-      "region": "europe",
-      "title": "Monetary policy decisions",
-      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
-      "published_at": "2026-12-17T13:15:00+00:00",
-      "kind": "policy",
-      "title_zh": "货币政策决策"
-    },
-    {
       "id": "19be64041cd4909b",
       "source_id": "uk-boe",
       "source_name": "英格兰银行",
@@ -688,19 +846,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-17T12:00:00+00:00",
       "kind": "data",
       "title_zh": "行长和财政大臣关于 CPI 通胀的换文 - 2026 年 12 月"
-    },
-    {
-      "id": "01369713c1079892",
-      "source_id": "uk-boe",
-      "source_name": "英格兰银行",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Monetary Policy Committee dates for 2028",
-      "url": "https://www.bankofengland.co.uk/news/2026/december/mpc-dates-for-2028",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "货币政策委员会 2028 年日期"
     },
     {
       "id": "94d4be09ccaa4e74",
@@ -755,19 +900,6 @@ window.RELEASES_DATA = {
       "title_zh": "Resilienzpak 缓解能源价格上涨的支持措施延长至 2027 年"
     },
     {
-      "id": "69ced75fa84abd56",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "iso": "392",
-      "region": "asia",
-      "title": "Developments in Real Exports and Real Imports",
-      "url": "http://www.boj.or.jp/en/research/research_data/reri/index.htm",
-      "published_at": "2026-12-17T07:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "实际出口和实际进口的发展"
-    },
-    {
       "id": "698f3ad2645cda49",
       "source_id": "ae-dfsa",
       "source_name": "迪拜金融服务管理局",
@@ -807,32 +939,6 @@ window.RELEASES_DATA = {
       "title_zh": "2026 年第 3 季度美国国际交易和投资头寸"
     },
     {
-      "id": "ced61c5177d2e68b",
-      "source_id": "hk-censtatd",
-      "source_name": "香港政府统计处",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Volume and price statistics of external merchandise trade in October 2026",
-      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5834&r=rss",
-      "published_at": "2026-12-16T16:00:00+00:00",
-      "kind": "data",
-      "title_zh": "2026年10月对外商品贸易量价统计"
-    },
-    {
-      "id": "445cbd2812120ea1",
-      "source_id": "hk-censtatd",
-      "source_name": "香港政府统计处",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Unemployment and underemployment statistics for September - November 2026",
-      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5835&r=rss",
-      "published_at": "2026-12-16T16:00:00+00:00",
-      "kind": "data",
-      "title_zh": "2026 年 9 月至 11 月失业和就业不足统计数据"
-    },
-    {
       "id": "136da001f8711169",
       "source_id": "us-sec",
       "source_name": "美国证券交易委员会",
@@ -846,19 +952,6 @@ window.RELEASES_DATA = {
       "title_zh": "SEC 指控投资顾问 RTW 在有争议的董事选举期间多次违规报告实益所有权"
     },
     {
-      "id": "ce0773948fbe2101",
-      "source_id": "eu-esma",
-      "source_name": "欧洲证券和市场管理局",
-      "country": "欧盟",
-      "iso": "",
-      "region": "europe",
-      "title": "ESMA signs Memorandum of Understanding with the International Financial Services Centres Authority",
-      "url": "https://www.esma.europa.eu/press-news/esma-news/esma-signs-memorandum-understanding-international-financial-services-centres",
-      "published_at": "2026-12-16T13:43:20+00:00",
-      "kind": "policy",
-      "title_zh": "ESMA 与国际金融服务中心管理局签署谅解备忘录"
-    },
-    {
       "id": "ba539c9bf2e63a43",
       "source_id": "lu-cssf",
       "source_name": "卢森堡金融业监管委员会",
@@ -870,19 +963,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-16T09:40:40+00:00",
       "kind": "policy",
       "title_zh": "印度市场向卢森堡投资基金的分销开放"
-    },
-    {
-      "id": "a29ab0c276947d79",
-      "source_id": "eu-esma",
-      "source_name": "欧洲证券和市场管理局",
-      "country": "欧盟",
-      "iso": "",
-      "region": "europe",
-      "title": "EBA, EIOPA and ESMA designate 19 ICT third-party providers as critical based on their 2026 DORA designation process",
-      "url": "https://www.esma.europa.eu/press-news/esma-news/eba-eiopa-and-esma-designate-19-ict-third-party-providers-critical-based-their",
-      "published_at": "2026-12-16T09:23:55+00:00",
-      "kind": "policy",
-      "title_zh": "EBA、EIOPA 和 ESMA 根据 2026 年 DORA 指定流程将 19 家 ICT 第三方提供商指定为关键第三方提供商"
     },
     {
       "id": "638d96431e6b2024",
@@ -937,19 +1017,6 @@ window.RELEASES_DATA = {
       "title_zh": "主席盘点2026年渔业补贴工作并展望2027年"
     },
     {
-      "id": "b3db05fbe35b9191",
-      "source_id": "us-sec",
-      "source_name": "美国证券交易委员会",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "SEC Hosts Examinations Summit With CFTC, FINRA and NFA",
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa",
-      "published_at": "2026-12-15T18:00:14+00:00",
-      "kind": "policy",
-      "title_zh": "SEC 与 CFTC、FINRA 和 NFA 共同举办检查峰会"
-    },
-    {
       "id": "9bc047ccac731b2f",
       "source_id": "ca-boc",
       "source_name": "加拿大银行",
@@ -987,19 +1054,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-15T16:00:00+00:00",
       "kind": "policy",
       "title_zh": "中越金融与货币合作工作组第七次会议召开"
-    },
-    {
-      "id": "5a3ecb6d3a070a19",
-      "source_id": "hk-censtatd",
-      "source_name": "香港政府统计处",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Thematic Household Survey Report No. 88 published",
-      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=6933&r=rss",
-      "published_at": "2026-12-15T16:00:00+00:00",
-      "kind": "data",
-      "title_zh": "第88号专题住户调查报告发表"
     },
     {
       "id": "aad02cf1a02ad355",
@@ -1067,19 +1121,6 @@ window.RELEASES_DATA = {
       "title_zh": "2026年1—11月份全国房地产市场基本情况"
     },
     {
-      "id": "49152c79712dd776",
-      "source_id": "hk-sfc",
-      "source_name": "香港证券及期货事务监察委员会",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "SFC bans Pun Ko Fung for life for serious misconduct",
-      "url": "https://apps.sfc.hk/edistributionWeb/gateway/EN/news-and-announcements/news/doc?refNo=26PR213",
-      "published_at": "2026-12-15T08:43:16+00:00",
-      "kind": "policy",
-      "title_zh": "潘高峰因严重失当行为被证监会终身禁入"
-    },
-    {
       "id": "0ae1a23d00e0e0a8",
       "source_id": "cn-pbc",
       "source_name": "中国人民银行",
@@ -1106,19 +1147,6 @@ window.RELEASES_DATA = {
       "title_zh": "截至 2026 年 9 月 30 日的信贷机构损益表（仅法语）"
     },
     {
-      "id": "3a9bfbaccab20003",
-      "source_id": "wto",
-      "source_name": "世界贸易组织统计",
-      "country": "国际组织",
-      "iso": "",
-      "region": "global",
-      "title": "Norway commits NOK 20 million to promote safe trade, food security in developing countries",
-      "url": "https://www.wto.org/english/news_e/news26_e/pres_14dec26_585_e.htm",
-      "published_at": "2026-12-14T00:00:00+00:00",
-      "kind": "data",
-      "title_zh": "挪威承诺投入 2000 万挪威克朗促进发展中国家的安全贸易和粮食安全"
-    },
-    {
       "id": "5fb5866bb4945ec1",
       "source_id": "cn-pbc",
       "source_name": "中国人民银行",
@@ -1130,19 +1158,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-13T16:00:00+00:00",
       "kind": "data",
       "title_zh": "2026年11月金融统计数据报告"
-    },
-    {
-      "id": "ab7ce58b34f51296",
-      "source_id": "us-fed",
-      "source_name": "美国联邦储备委员会",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Federal Reserve Board issues enforcement actions with former employee of BancFirst, former employee of Bank of Hawaii, and former employee of Frost Bank",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261211a.htm",
-      "published_at": "2026-12-11T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "美联储对 BancFirst 前雇员、夏威夷银行前雇员和 Frost 银行前雇员采取执法行动"
     },
     {
       "id": "6931816e1c34e88c",
