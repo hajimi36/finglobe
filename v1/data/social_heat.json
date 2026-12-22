@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T23:24:38.241568+00:00",
+  "updated_at": "2026-12-22T23:25:14.093270+00:00",
   "window_days": 30,
   "available": true,
   "note": "后台审计文件：只保存平台名称、搜索词与聚合计数；不保存社区帖子标题、链接或正文。页面只加载 data/social.js 的聚合值。",
@@ -32,29 +32,1130 @@
   ],
   "items": [
     {
-      "release_id": "a11a1bf57922dc85",
-      "title": "Rayner brings aspiring first-time buyers one step closer to their dream home",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-21T22:30:07+00:00",
+      "release_id": "7159869e2262610c",
+      "title": "Release of the Bank of Canada’s summary of deliberations",
+      "source_id": "ca-boc",
+      "source_name": "加拿大银行",
+      "country": "加拿大",
+      "country_key": "c:124",
+      "published_at": "2026-12-23T13:30:12+00:00",
       "heat": 0,
       "rank": 1,
       "queries": {
         "hn": {
           "queries": [
-            "uk government rayner brings aspiring time",
-            "uk government rayner brings"
+            "bank canada canada's summary deliberations",
+            "bank canada canada's summary"
           ],
-          "used_query": "uk government rayner brings"
+          "used_query": "bank canada canada's summary"
         },
         "lemmy": {
           "queries": [
-            "uk government rayner brings aspiring time",
-            "uk government rayner brings"
+            "bank canada canada's summary deliberations",
+            "bank canada canada's summary"
           ],
-          "used_query": "uk government rayner brings"
+          "used_query": "bank canada canada's summary"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "38cece13283e8277",
+      "title": "Secretary of State welcomes decision by Executive Parties to accept £1.5 billion budget offer",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T19:24:00+00:00",
+      "heat": 0,
+      "rank": 2,
+      "queries": {
+        "hn": {
+          "queries": [
+            "uk government secretary state welcomes decision",
+            "uk government secretary state"
+          ],
+          "used_query": "uk government secretary state"
+        },
+        "lemmy": {
+          "queries": [
+            "uk government secretary state welcomes decision",
+            "uk government secretary state"
+          ],
+          "used_query": "uk government secretary state"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "ffa4c4487d586555",
+      "title": "Certification Officer: Announcements",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T18:38:16+00:00",
+      "heat": 0,
+      "rank": 3,
+      "queries": {
+        "hn": {
+          "queries": [
+            "uk government certification officer announcements",
+            "uk government certification officer"
+          ],
+          "used_query": "uk government certification officer"
+        },
+        "lemmy": {
+          "queries": [
+            "uk government certification officer announcements",
+            "uk government certification officer"
+          ],
+          "used_query": "uk government certification officer"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "91f229530d72afea",
+      "title": "Revised direction issued to North and West Northamptonshire Unitary Authorities: February 2022",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T16:42:57+00:00",
+      "heat": 0,
+      "rank": 4,
+      "queries": {
+        "hn": {
+          "queries": [
+            "uk government revised direction issued north",
+            "uk government revised direction"
+          ],
+          "used_query": "uk government revised direction"
+        },
+        "lemmy": {
+          "queries": [
+            "uk government revised direction issued north",
+            "uk government revised direction"
+          ],
+          "used_query": "uk government revised direction"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "43089001763c0ce5",
+      "title": "Energy leads government’s drive to reindustrialise Britain",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T16:23:59+00:00",
+      "heat": 0,
+      "rank": 5,
+      "queries": {
+        "hn": {
+          "queries": [
+            "uk government energy leads government's drive",
+            "uk government energy leads"
+          ],
+          "used_query": "uk government energy leads"
+        },
+        "lemmy": {
+          "queries": [
+            "uk government energy leads government's drive",
+            "uk government energy leads"
+          ],
+          "used_query": "uk government energy leads"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "4fc50111e784f86e",
+      "title": "Corporate report: HM Treasury Accounting Officer System Statement 2026",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T14:34:45+00:00",
+      "heat": 0,
+      "rank": 6,
+      "queries": {
+        "hn": {
+          "queries": [
+            "hmt corporate accounting officer system",
+            "hmt corporate accounting"
+          ],
+          "used_query": "hmt corporate accounting"
+        },
+        "lemmy": {
+          "queries": [
+            "hmt corporate accounting officer system",
+            "hmt corporate accounting"
+          ],
+          "used_query": "hmt corporate accounting"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "082f48c71c1a0d68",
+      "title": "Joint Board of Appeal dismisses InterXion HeadQuarters B.V.’s appeal against the ESAs on DORA designation",
+      "source_id": "eu-esma",
+      "source_name": "欧洲证券和市场管理局",
+      "country": "欧盟",
+      "country_key": "c:eu",
+      "published_at": "2026-12-22T13:46:35+00:00",
+      "heat": 0,
+      "rank": 7,
+      "queries": {
+        "hn": {
+          "queries": [
+            "esma joint appeal dismisses interxion headquarters",
+            "esma joint appeal"
+          ],
+          "used_query": "esma joint appeal"
+        },
+        "lemmy": {
+          "queries": [
+            "esma joint appeal dismisses interxion headquarters",
+            "esma joint appeal"
+          ],
+          "used_query": "esma joint appeal"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "90010de9ab1b3818",
+      "title": "Announcement of the basic rate of interest as of 1 January 2027: adjustment to 2.02 %",
+      "source_id": "de-bundesbank",
+      "source_name": "德意志联邦银行",
+      "country": "德国",
+      "country_key": "c:276",
+      "published_at": "2026-12-22T12:00:00+00:00",
+      "heat": 0,
+      "rank": 8,
+      "queries": {
+        "hn": {
+          "queries": [
+            "bundesbank basic rate interest 1 2027",
+            "bundesbank basic rate"
+          ],
+          "used_query": "bundesbank basic rate"
+        },
+        "lemmy": {
+          "queries": [
+            "bundesbank basic rate interest 1 2027",
+            "bundesbank basic rate"
+          ],
+          "used_query": "bundesbank basic rate"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "ee82071d7347bd0b",
+      "title": "Transparency data: OSCAR II – publishing data from the database: December 2026",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T09:30:06+00:00",
+      "heat": 0,
+      "rank": 9,
+      "queries": {
+        "hn": {
+          "queries": [
+            "hmt transparency oscar ii publishing database",
+            "hmt transparency oscar"
+          ],
+          "used_query": "hmt transparency oscar"
+        },
+        "lemmy": {
+          "queries": [
+            "hmt transparency oscar ii publishing database",
+            "hmt transparency oscar"
+          ],
+          "used_query": "hmt transparency oscar"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "d43f7e75d4566e9b",
+      "title": "Business investment in the UK: July to September 2026 revised results",
+      "source_id": "uk-ons",
+      "source_name": "英国国家统计局",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T09:30:00+00:00",
+      "heat": 0,
+      "rank": 10,
+      "queries": {
+        "hn": {
+          "queries": [
+            "ons business investment uk revised",
+            "ons business investment"
+          ],
+          "used_query": "ons business investment"
+        },
+        "lemmy": {
+          "queries": [
+            "ons business investment uk revised",
+            "ons business investment"
+          ],
+          "used_query": "ons business investment"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "a52da9decf824204",
+      "title": "Consumer trends, UK: July to September 2026",
+      "source_id": "uk-ons",
+      "source_name": "英国国家统计局",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T09:30:00+00:00",
+      "heat": 0,
+      "rank": 11,
+      "queries": {
+        "hn": {
+          "queries": [
+            "ons consumer trends uk",
+            "ons consumer trends"
+          ],
+          "used_query": "ons consumer trends"
+        },
+        "lemmy": {
+          "queries": [
+            "ons consumer trends uk",
+            "ons consumer trends"
+          ],
+          "used_query": "ons consumer trends"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "7f250dec9fa6b2d6",
+      "title": "Quarterly economic commentary: July to September 2026",
+      "source_id": "uk-ons",
+      "source_name": "英国国家统计局",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T09:30:00+00:00",
+      "heat": 0,
+      "rank": 12,
+      "queries": {
+        "hn": {
+          "queries": [
+            "ons economic commentary"
+          ],
+          "used_query": "ons economic commentary"
+        },
+        "lemmy": {
+          "queries": [
+            "ons economic commentary"
+          ],
+          "used_query": "ons economic commentary"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "a00a58995cde42e7",
+      "title": "Bank of England statement: Persia International Bank Plc",
+      "source_id": "uk-boe",
+      "source_name": "英格兰银行",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T09:10:00+00:00",
+      "heat": 0,
+      "rank": 13,
+      "queries": {
+        "hn": {
+          "queries": [
+            "boe persia international bank plc",
+            "boe persia international"
+          ],
+          "used_query": "boe persia international"
+        },
+        "lemmy": {
+          "queries": [
+            "boe persia international bank plc",
+            "boe persia international"
+          ],
+          "used_query": "boe persia international"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "ab2f5cbd54713706",
+      "title": "Industrial and Construction producer prices – November 2026",
+      "source_id": "it-istat",
+      "source_name": "意大利国家统计局",
+      "country": "意大利",
+      "country_key": "c:380",
+      "published_at": "2026-12-22T09:01:00+00:00",
+      "heat": 0,
+      "rank": 14,
+      "queries": {
+        "hn": {
+          "queries": [
+            "istat industrial construction producer prices",
+            "istat industrial construction"
+          ],
+          "used_query": "istat industrial construction"
+        },
+        "lemmy": {
+          "queries": [
+            "istat industrial construction producer prices",
+            "istat industrial construction"
+          ],
+          "used_query": "istat industrial construction"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "e27d65cde6965fed",
+      "title": "Minutes of the monetary policy meeting on 15 December 2026",
+      "source_id": "se-riksbank",
+      "source_name": "瑞典央行",
+      "country": "瑞典",
+      "country_key": "c:752",
+      "published_at": "2026-12-22T08:30:12+00:00",
+      "heat": 0,
+      "rank": 15,
+      "queries": {
+        "hn": {
+          "queries": [
+            "riksbank monetary policy"
+          ],
+          "used_query": "riksbank monetary policy"
+        },
+        "lemmy": {
+          "queries": [
+            "riksbank monetary policy"
+          ],
+          "used_query": "riksbank monetary policy"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "4e7f1b8607a3342e",
+      "title": "Labour Force Survey-12 months longitudinal data",
+      "source_id": "it-istat",
+      "source_name": "意大利国家统计局",
+      "country": "意大利",
+      "country_key": "c:380",
+      "published_at": "2026-12-22T08:14:58+00:00",
+      "heat": 0,
+      "rank": 16,
+      "queries": {
+        "hn": {
+          "queries": [
+            "istat labour force survey 12 months",
+            "istat labour force"
+          ],
+          "used_query": "istat labour force"
+        },
+        "lemmy": {
+          "queries": [
+            "istat labour force survey 12 months",
+            "istat labour force"
+          ],
+          "used_query": "istat labour force"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "ecad81d969286486",
+      "title": "Japanese Government Bonds Held by the Bank of Japan",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "country_key": "c:392",
+      "published_at": "2026-12-22T08:00:00+00:00",
+      "heat": 0,
+      "rank": 17,
+      "queries": {
+        "hn": {
+          "queries": [
+            "boj japanese government bonds",
+            "boj japanese government"
+          ],
+          "used_query": "boj japanese government"
+        },
+        "lemmy": {
+          "queries": [
+            "boj japanese government bonds",
+            "boj japanese government"
+          ],
+          "used_query": "boj japanese government"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "bb106946c8fe672e",
+      "title": "Accredited official statistics: Public sector finances bulletin",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T07:00:03+00:00",
+      "heat": 0,
+      "rank": 18,
+      "queries": {
+        "hn": {
+          "queries": [
+            "hmt accredited public sector finances bulletin",
+            "hmt accredited public"
+          ],
+          "used_query": "hmt accredited public"
+        },
+        "lemmy": {
+          "queries": [
+            "hmt accredited public sector finances bulletin",
+            "hmt accredited public"
+          ],
+          "used_query": "hmt accredited public"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "cd2fcd33280e6f14",
+      "title": "Balance of payments, UK: July to September 2026 time series",
+      "source_id": "uk-ons",
+      "source_name": "英国国家统计局",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-22T07:00:00+00:00",
+      "heat": 0,
+      "rank": 19,
+      "queries": {
+        "hn": {
+          "queries": [
+            "ons payments",
+            "ons balance payments"
+          ],
+          "used_query": "ons balance payments"
+        },
+        "lemmy": {
+          "queries": [
+            "ons payments",
+            "ons balance payments"
+          ],
+          "used_query": "ons balance payments"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "1a0e91e521c3038f",
+      "title": "Indicators for Core CPI",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "country_key": "c:392",
+      "published_at": "2026-12-22T05:00:00+00:00",
+      "heat": 0,
+      "rank": 20,
+      "queries": {
+        "hn": {
+          "queries": [
+            "boj cpi",
+            "boj indicators core"
+          ],
+          "used_query": "boj indicators core"
+        },
+        "lemmy": {
+          "queries": [
+            "boj cpi",
+            "boj indicators core"
+          ],
+          "used_query": "boj indicators core"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "3de56192c6ed22da",
+      "title": "Bank of Japan Accounts (December 20)",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "country_key": "c:392",
+      "published_at": "2026-12-22T01:00:00+00:00",
+      "heat": 0,
+      "rank": 21,
+      "queries": {
+        "hn": {
+          "queries": [
+            "boj accounts 20"
+          ],
+          "used_query": "boj accounts 20"
+        },
+        "lemmy": {
+          "queries": [
+            "boj accounts 20"
+          ],
+          "used_query": "boj accounts 20"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "af517f23e9060377",
+      "title": "Exchange Fund Bills Tender Results",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "country_key": "c:344",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "heat": 0,
+      "rank": 22,
+      "queries": {
+        "hn": {
+          "queries": [
+            "hkma exchange fund bills tender",
+            "hkma exchange fund"
+          ],
+          "used_query": "hkma exchange fund"
+        },
+        "lemmy": {
+          "queries": [
+            "hkma exchange fund bills tender",
+            "hkma exchange fund"
+          ],
+          "used_query": "hkma exchange fund"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "22f73476c450c87d",
+      "title": "Removal of Regulations Relating to the Irish Peace Process Cultural Exchange and Training Program",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "heat": 0,
+      "rank": 23,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register removal regulations relating irish",
+            "federal register removal regulations"
+          ],
+          "used_query": "federal register removal regulations"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register removal regulations relating irish",
+            "federal register removal regulations"
+          ],
+          "used_query": "federal register removal regulations"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "2f9f8063c1465364",
+      "title": "Home Mortgage Disclosure (Regulation C) Adjustment to Asset-Size Exemption Threshold",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "heat": 0,
+      "rank": 24,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register home mortgage disclosure regulation",
+            "federal register home mortgage"
+          ],
+          "used_query": "federal register home mortgage"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register home mortgage disclosure regulation",
+            "federal register home mortgage"
+          ],
+          "used_query": "federal register home mortgage"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "22e301f5cd8d9944",
+      "title": "Safety Management Safety Data, Designating Certain Safety Management System (SMS) Related Reports, Data, and Information Protected From Public Disclosure When Voluntarily Submitted to FAA",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "heat": 0,
+      "rank": 25,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register safety management designating certain",
+            "federal register safety management"
+          ],
+          "used_query": "federal register safety management"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register safety management designating certain",
+            "federal register safety management"
+          ],
+          "used_query": "federal register safety management"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "b8f4804c4d29258a",
+      "title": "Notice of Proposed CERCLA Section 122(h)(1) Settlement Agreement for Recovery of Response Costs; Great Kills Park, Gateway National Recreation Area, New York",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "heat": 0,
+      "rank": 26,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register notice proposed cercla section",
+            "federal register notice proposed"
+          ],
+          "used_query": "federal register notice proposed"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register notice proposed cercla section",
+            "federal register notice proposed"
+          ],
+          "used_query": "federal register notice proposed"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "a6d14afb095cb378",
+      "title": "Republic of Korea gives CHF 61,500 to WTO Global Trust Fund and Chairs Programme",
+      "source_id": "wto",
+      "source_name": "世界贸易组织统计",
+      "country": "国际组织",
+      "country_key": "intl",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "heat": 0,
+      "rank": 27,
+      "queries": {
+        "hn": {
+          "queries": [
+            "wto republic korea gives chf 61",
+            "wto republic korea"
+          ],
+          "used_query": "wto republic korea"
+        },
+        "lemmy": {
+          "queries": [
+            "wto republic korea gives chf 61",
+            "wto republic korea"
+          ],
+          "used_query": "wto republic korea"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "9886cecab36a51b8",
+      "title": "Services domestic regulation disciplines enter into force for the Philippines",
+      "source_id": "wto",
+      "source_name": "世界贸易组织统计",
+      "country": "国际组织",
+      "country_key": "intl",
+      "published_at": "2026-12-22T00:00:00+00:00",
+      "heat": 0,
+      "rank": 28,
+      "queries": {
+        "hn": {
+          "queries": [
+            "wto services domestic regulation disciplines enter",
+            "wto services domestic"
+          ],
+          "used_query": "wto services domestic"
+        },
+        "lemmy": {
+          "queries": [
+            "wto services domestic regulation disciplines enter",
+            "wto services domestic"
+          ],
+          "used_query": "wto services domestic"
         }
       },
       "breakdown": {
@@ -81,7 +1182,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-21T21:00:00+00:00",
       "heat": 0,
-      "rank": 2,
+      "rank": 29,
       "queries": {
         "hn": {
           "queries": [
@@ -96,88 +1197,6 @@
             "federal reserve additional capital"
           ],
           "used_query": "federal reserve additional capital"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "82375c2155226fb4",
-      "title": "PM call with the leader of Spain’s Peoples Party and future Prime Minister of Spain, Alberto Núñez Feijóo: 21 December 2026",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-21T19:03:27+00:00",
-      "heat": 0,
-      "rank": 3,
-      "queries": {
-        "hn": {
-          "queries": [
-            "uk government pm call leader spain's",
-            "uk government pm call"
-          ],
-          "used_query": "uk government pm call"
-        },
-        "lemmy": {
-          "queries": [
-            "uk government pm call leader spain's",
-            "uk government pm call"
-          ],
-          "used_query": "uk government pm call"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "104bd43705bddbdc",
-      "title": "Drones have transformed the war in Sudan, bringing death and destruction to civilians far beyond the conflict’s front lines: UK statement at the UN Security Council",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-21T17:05:37+00:00",
-      "heat": 0,
-      "rank": 4,
-      "queries": {
-        "hn": {
-          "queries": [
-            "uk government drones transformed war sudan",
-            "uk government drones transformed"
-          ],
-          "used_query": "uk government drones transformed"
-        },
-        "lemmy": {
-          "queries": [
-            "uk government drones transformed war sudan",
-            "uk government drones transformed"
-          ],
-          "used_query": "uk government drones transformed"
         }
       },
       "breakdown": {
@@ -204,7 +1223,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-21T16:52:41+00:00",
       "heat": 0,
-      "rank": 5,
+      "rank": 30,
       "queries": {
         "hn": {
           "queries": [
@@ -219,47 +1238,6 @@
             "sec charges broad"
           ],
           "used_query": "sec charges broad"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "4d6dfd1eee6070b3",
-      "title": "PackUK: specifying material subcategories under regulation 7 (11)",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-21T16:48:23+00:00",
-      "heat": 0,
-      "rank": 6,
-      "queries": {
-        "hn": {
-          "queries": [
-            "uk government packuk specifying material subcategories",
-            "uk government packuk specifying"
-          ],
-          "used_query": "uk government packuk specifying"
-        },
-        "lemmy": {
-          "queries": [
-            "uk government packuk specifying material subcategories",
-            "uk government packuk specifying"
-          ],
-          "used_query": "uk government packuk specifying"
         }
       },
       "breakdown": {
@@ -286,7 +1264,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T16:27:35+00:00",
       "heat": 0,
-      "rank": 7,
+      "rank": 31,
       "queries": {
         "hn": {
           "queries": [
@@ -301,6 +1279,45 @@
             "esma updated guidance"
           ],
           "used_query": "esma updated guidance"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "29cfa1d01255b233",
+      "title": "中国人民银行公告﹝2026﹞第33号",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "country_key": "c:156",
+      "published_at": "2026-12-21T16:00:00+00:00",
+      "heat": 0,
+      "rank": 32,
+      "queries": {
+        "hn": {
+          "queries": [
+            "pboc 中国人民银行公告 33"
+          ],
+          "used_query": "pboc 中国人民银行公告 33"
+        },
+        "lemmy": {
+          "queries": [
+            "pboc 中国人民银行公告 33"
+          ],
+          "used_query": "pboc 中国人民银行公告 33"
         }
       },
       "breakdown": {
@@ -327,7 +1344,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T14:00:17+00:00",
       "heat": 0,
-      "rank": 8,
+      "rank": 33,
       "queries": {
         "hn": {
           "queries": [
@@ -360,6 +1377,47 @@
       }
     },
     {
+      "release_id": "6c69af8498b3aab1",
+      "title": "Réunion de la Cellule d'évaluation du risque cyber (CERC)",
+      "source_id": "lu-mfin",
+      "source_name": "卢森堡财政部",
+      "country": "卢森堡",
+      "country_key": "c:442",
+      "published_at": "2026-12-21T13:32:22+00:00",
+      "heat": 0,
+      "rank": 34,
+      "queries": {
+        "hn": {
+          "queries": [
+            "luxembourg ministry finance cyber",
+            "luxembourg ministry finance union de"
+          ],
+          "used_query": "luxembourg ministry finance union de"
+        },
+        "lemmy": {
+          "queries": [
+            "luxembourg ministry finance cyber",
+            "luxembourg ministry finance union de"
+          ],
+          "used_query": "luxembourg ministry finance union de"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
       "release_id": "f73c82a427f2a197",
       "title": "Minutes of the Money Market Committee meeting – December 2026",
       "source_id": "uk-boe",
@@ -368,7 +1426,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-21T12:38:39+00:00",
       "heat": 0,
-      "rank": 9,
+      "rank": 35,
       "queries": {
         "hn": {
           "queries": [
@@ -407,7 +1465,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-21T12:26:40+00:00",
       "heat": 0,
-      "rank": 10,
+      "rank": 36,
       "queries": {
         "hn": {
           "queries": [
@@ -448,7 +1506,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-21T12:25:59+00:00",
       "heat": 0,
-      "rank": 11,
+      "rank": 37,
       "queries": {
         "hn": {
           "queries": [
@@ -463,47 +1521,6 @@
             "hmt guidance correspondence"
           ],
           "used_query": "hmt guidance correspondence"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "3628b0901c1599c1",
-      "title": "Guidance: Freedom of Information Act and Environmental Information Regulations Requests Privacy Notice",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-21T12:25:51+00:00",
-      "heat": 0,
-      "rank": 12,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hmt guidance freedom information act environmental",
-            "hmt guidance freedom"
-          ],
-          "used_query": "hmt guidance freedom"
-        },
-        "lemmy": {
-          "queries": [
-            "hmt guidance freedom information act environmental",
-            "hmt guidance freedom"
-          ],
-          "used_query": "hmt guidance freedom"
         }
       },
       "breakdown": {
@@ -530,7 +1547,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-21T11:38:18+00:00",
       "heat": 0,
-      "rank": 13,
+      "rank": 38,
       "queries": {
         "hn": {
           "queries": [
@@ -571,7 +1588,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T11:00:00+00:00",
       "heat": 0,
-      "rank": 14,
+      "rank": 39,
       "queries": {
         "hn": {
           "queries": [
@@ -612,7 +1629,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T11:00:00+00:00",
       "heat": 0,
-      "rank": 15,
+      "rank": 40,
       "queries": {
         "hn": {
           "queries": [
@@ -627,47 +1644,6 @@
             "ecb eurosystem position"
           ],
           "used_query": "ecb eurosystem position"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "ab0694a9ab40d15a",
-      "title": "Bloomberg, LSEG and Tradeweb to support trading in UK digital instrument",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-21T10:01:00+00:00",
-      "heat": 0,
-      "rank": 16,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hmt digital",
-            "hmt bloomberg lseg"
-          ],
-          "used_query": "hmt bloomberg lseg"
-        },
-        "lemmy": {
-          "queries": [
-            "hmt digital",
-            "hmt bloomberg lseg"
-          ],
-          "used_query": "hmt bloomberg lseg"
         }
       },
       "breakdown": {
@@ -694,7 +1670,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-21T10:00:54+00:00",
       "heat": 0,
-      "rank": 17,
+      "rank": 41,
       "queries": {
         "hn": {
           "queries": [
@@ -709,47 +1685,6 @@
             "sfc comprehensive guidance"
           ],
           "used_query": "sfc comprehensive guidance"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "a7e24e6d31b747f9",
-      "title": "Correspondence: Recommendations for the Prudential Regulation Committee: 2026 response",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-21T10:00:00+00:00",
-      "heat": 0,
-      "rank": 18,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hmt correspondence recommendations prudential regulation response",
-            "hmt correspondence recommendations"
-          ],
-          "used_query": "hmt correspondence recommendations"
-        },
-        "lemmy": {
-          "queries": [
-            "hmt correspondence recommendations prudential regulation response",
-            "hmt correspondence recommendations"
-          ],
-          "used_query": "hmt correspondence recommendations"
         }
       },
       "breakdown": {
@@ -776,7 +1711,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T09:39:32+00:00",
       "heat": 0,
-      "rank": 19,
+      "rank": 42,
       "queries": {
         "hn": {
           "queries": [
@@ -817,7 +1752,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-21T02:00:00+00:00",
       "heat": 0,
-      "rank": 20,
+      "rank": 43,
       "queries": {
         "hn": {
           "queries": [
@@ -829,47 +1764,6 @@
         "lemmy": {
           "queries": [
             "boj research paper imes dps monetary",
-            "boj research paper"
-          ],
-          "used_query": "boj research paper"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "0c558ac9d2406f4c",
-      "title": "(Research Paper) IMES DPS: Supply Shocks and Inflationary Pressures in Global Value Chains: The Role of Network Centrality",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "country_key": "c:392",
-      "published_at": "2026-12-21T02:00:00+00:00",
-      "heat": 0,
-      "rank": 21,
-      "queries": {
-        "hn": {
-          "queries": [
-            "boj research paper imes dps supply",
-            "boj research paper"
-          ],
-          "used_query": "boj research paper"
-        },
-        "lemmy": {
-          "queries": [
-            "boj research paper imes dps supply",
             "boj research paper"
           ],
           "used_query": "boj research paper"
@@ -899,7 +1793,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T00:00:00+00:00",
       "heat": 0,
-      "rank": 22,
+      "rank": 44,
       "queries": {
         "hn": {
           "queries": [
@@ -932,29 +1826,29 @@
       }
     },
     {
-      "release_id": "d888272501b650de",
-      "title": "Removal of Needs-Based Refugee Act Assistance From the List of Public Income-Maintenance Payments in the Definition of a Public Assistance Household",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
+      "release_id": "938a13b664ec7251",
+      "title": "Hong Kong Monetary Authority and Bank Indonesia hold high-level bilateral meeting and announce implementation of framework for promoting bilateral transactions in Indonesian Rupiah and offshore Chinese Renminbi",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "country_key": "c:344",
       "published_at": "2026-12-21T00:00:00+00:00",
       "heat": 0,
-      "rank": 23,
+      "rank": 45,
       "queries": {
         "hn": {
           "queries": [
-            "federal register payments",
-            "federal register removal needs"
+            "hkma bank indonesia high level bilateral",
+            "hkma bank indonesia"
           ],
-          "used_query": "federal register removal needs"
+          "used_query": "hkma bank indonesia"
         },
         "lemmy": {
           "queries": [
-            "federal register payments",
-            "federal register removal needs"
+            "hkma bank indonesia high level bilateral",
+            "hkma bank indonesia"
           ],
-          "used_query": "federal register removal needs"
+          "used_query": "hkma bank indonesia"
         }
       },
       "breakdown": {
@@ -973,29 +1867,29 @@
       }
     },
     {
-      "release_id": "ba803ac3099904a3",
-      "title": "1675 MHz and 2020 MHz Auction (1675-1695 MHz and 2020-2025 MHz)",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
+      "release_id": "873003b45e6cbeac",
+      "title": "HKMA establishes Quantum Finance Expert Group to prepare financial sector for quantum era",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "country_key": "c:344",
       "published_at": "2026-12-21T00:00:00+00:00",
       "heat": 0,
-      "rank": 24,
+      "rank": 46,
       "queries": {
         "hn": {
           "queries": [
-            "federal register 1675 mhz 2020 auction",
-            "federal register 1675 mhz"
+            "hkma establishes quantum finance expert group",
+            "hkma establishes quantum"
           ],
-          "used_query": "federal register 1675 mhz"
+          "used_query": "hkma establishes quantum"
         },
         "lemmy": {
           "queries": [
-            "federal register 1675 mhz 2020 auction",
-            "federal register 1675 mhz"
+            "hkma establishes quantum finance expert group",
+            "hkma establishes quantum"
           ],
-          "used_query": "federal register 1675 mhz"
+          "used_query": "hkma establishes quantum"
         }
       },
       "breakdown": {
@@ -1014,70 +1908,29 @@
       }
     },
     {
-      "release_id": "f9807c1171549136",
-      "title": "Unleashing Licensed Spectrum for Direct-to-Device; Single Network Future: Supplemental Coverage From Space",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
+      "release_id": "449a90918218d5ca",
+      "title": "The People’s Bank of China will issue Renminbi Bills through Central Moneymarkets Unit of Hong Kong Monetary Authority",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "country_key": "c:344",
       "published_at": "2026-12-21T00:00:00+00:00",
       "heat": 0,
-      "rank": 25,
+      "rank": 47,
       "queries": {
         "hn": {
           "queries": [
-            "federal register unleashing licensed spectrum direct",
-            "federal register unleashing licensed"
+            "hkma pboc renminbi bills through central",
+            "hkma pboc renminbi"
           ],
-          "used_query": "federal register unleashing licensed"
+          "used_query": "hkma pboc renminbi"
         },
         "lemmy": {
           "queries": [
-            "federal register unleashing licensed spectrum direct",
-            "federal register unleashing licensed"
+            "hkma pboc renminbi bills through central",
+            "hkma pboc renminbi"
           ],
-          "used_query": "federal register unleashing licensed"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "bede4b829b298df3",
-      "title": "Responsibilities of Sponsors and Investigators for Clinical Investigations of Drugs and Biological Products",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
-      "published_at": "2026-12-21T00:00:00+00:00",
-      "heat": 0,
-      "rank": 26,
-      "queries": {
-        "hn": {
-          "queries": [
-            "federal register responsibilities sponsors investigators clinical",
-            "federal register responsibilities sponsors"
-          ],
-          "used_query": "federal register responsibilities sponsors"
-        },
-        "lemmy": {
-          "queries": [
-            "federal register responsibilities sponsors investigators clinical",
-            "federal register responsibilities sponsors"
-          ],
-          "used_query": "federal register responsibilities sponsors"
+          "used_query": "hkma pboc renminbi"
         }
       },
       "breakdown": {
@@ -1104,7 +1957,7 @@
       "country_key": "intl",
       "published_at": "2026-12-21T00:00:00+00:00",
       "heat": 0,
-      "rank": 27,
+      "rank": 48,
       "queries": {
         "hn": {
           "queries": [
@@ -1119,47 +1972,6 @@
             "wto oecd updated"
           ],
           "used_query": "wto oecd updated"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "3f62f1ed895a3217",
-      "title": "Statistics on Securities Financing Transactions in Japan",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "country_key": "c:392",
-      "published_at": "2026-12-20T23:50:00+00:00",
-      "heat": 0,
-      "rank": 28,
-      "queries": {
-        "hn": {
-          "queries": [
-            "boj securities financing transactions japan",
-            "boj securities financing"
-          ],
-          "used_query": "boj securities financing"
-        },
-        "lemmy": {
-          "queries": [
-            "boj securities financing transactions japan",
-            "boj securities financing"
-          ],
-          "used_query": "boj securities financing"
         }
       },
       "breakdown": {
@@ -1186,7 +1998,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-20T16:00:00+00:00",
       "heat": 0,
-      "rank": 29,
+      "rank": 49,
       "queries": {
         "hn": {
           "queries": [
@@ -1227,7 +2039,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-20T16:00:00+00:00",
       "heat": 0,
-      "rank": 30,
+      "rank": 50,
       "queries": {
         "hn": {
           "queries": [
@@ -1268,7 +2080,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-20T16:00:00+00:00",
       "heat": 0,
-      "rank": 31,
+      "rank": 51,
       "queries": {
         "hn": {
           "queries": [
@@ -1309,7 +2121,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-18T21:12:39+00:00",
       "heat": 0,
-      "rank": 32,
+      "rank": 52,
       "queries": {
         "hn": {
           "queries": [
@@ -1350,7 +2162,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-18T16:00:00+00:00",
       "heat": 0,
-      "rank": 33,
+      "rank": 53,
       "queries": {
         "hn": {
           "queries": [
@@ -1363,47 +2175,6 @@
             "pboc 中国人民银行公告 32"
           ],
           "used_query": "pboc 中国人民银行公告 32"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "d331e0575c6c7214",
-      "title": "ESMA consults on strengthening CSD default management",
-      "source_id": "eu-esma",
-      "source_name": "欧洲证券和市场管理局",
-      "country": "欧盟",
-      "country_key": "c:eu",
-      "published_at": "2026-12-18T15:38:57+00:00",
-      "heat": 0,
-      "rank": 34,
-      "queries": {
-        "hn": {
-          "queries": [
-            "esma consults strengthening csd default management",
-            "esma consults strengthening"
-          ],
-          "used_query": "esma consults strengthening"
-        },
-        "lemmy": {
-          "queries": [
-            "esma consults strengthening csd default management",
-            "esma consults strengthening"
-          ],
-          "used_query": "esma consults strengthening"
         }
       },
       "breakdown": {
@@ -1430,7 +2201,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-18T14:00:00+00:00",
       "heat": 0,
-      "rank": 35,
+      "rank": 54,
       "queries": {
         "hn": {
           "queries": [
@@ -1471,7 +2242,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-18T13:50:00+00:00",
       "heat": 0,
-      "rank": 36,
+      "rank": 55,
       "queries": {
         "hn": {
           "queries": [
@@ -1486,47 +2257,6 @@
             "sec updated market"
           ],
           "used_query": "sec updated market"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "b5d9cdae90390f1c",
-      "title": "Violence against women from childhood to adulthood – Year 2025",
-      "source_id": "it-istat",
-      "source_name": "意大利国家统计局",
-      "country": "意大利",
-      "country_key": "c:380",
-      "published_at": "2026-12-18T13:08:00+00:00",
-      "heat": 0,
-      "rank": 37,
-      "queries": {
-        "hn": {
-          "queries": [
-            "istat violence against women childhood adulthood",
-            "istat violence against"
-          ],
-          "used_query": "istat violence against"
-        },
-        "lemmy": {
-          "queries": [
-            "istat violence against women childhood adulthood",
-            "istat violence against"
-          ],
-          "used_query": "istat violence against"
         }
       },
       "breakdown": {
@@ -1553,7 +2283,7 @@
       "country_key": "c:124",
       "published_at": "2026-12-18T12:30:30+00:00",
       "heat": 0,
-      "rank": 38,
+      "rank": 56,
       "queries": {
         "hn": {
           "queries": [
@@ -1566,45 +2296,6 @@
             "bank canada global national"
           ],
           "used_query": "bank canada global national"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "c22b58a8cd6f498e",
-      "title": "Istat poverty statistics – Year 2025",
-      "source_id": "it-istat",
-      "source_name": "意大利国家统计局",
-      "country": "意大利",
-      "country_key": "c:380",
-      "published_at": "2026-12-18T11:35:58+00:00",
-      "heat": 0,
-      "rank": 39,
-      "queries": {
-        "hn": {
-          "queries": [
-            "istat poverty year"
-          ],
-          "used_query": "istat poverty year"
-        },
-        "lemmy": {
-          "queries": [
-            "istat poverty year"
-          ],
-          "used_query": "istat poverty year"
         }
       },
       "breakdown": {
@@ -1631,7 +2322,7 @@
       "country_key": "c:076",
       "published_at": "2026-12-18T11:31:48+00:00",
       "heat": 0,
-      "rank": 40,
+      "rank": 57,
       "queries": {
         "hn": {
           "queries": [
@@ -1672,7 +2363,7 @@
       "country_key": "c:076",
       "published_at": "2026-12-18T11:31:47+00:00",
       "heat": 0,
-      "rank": 41,
+      "rank": 58,
       "queries": {
         "hn": {
           "queries": [
@@ -1713,7 +2404,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-18T10:00:00+00:00",
       "heat": 0,
-      "rank": 42,
+      "rank": 59,
       "queries": {
         "hn": {
           "queries": [
@@ -1754,7 +2445,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-18T10:00:00+00:00",
       "heat": 0,
-      "rank": 43,
+      "rank": 60,
       "queries": {
         "hn": {
           "queries": [
@@ -1769,170 +2460,6 @@
             "boe pra fca"
           ],
           "used_query": "boe pra fca"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "00f4a344141f92d4",
-      "title": "Labour demand volumes by Standard Occupation Classification (SOC 2020), UK: January 2017 to November 2026",
-      "source_id": "uk-ons",
-      "source_name": "英国国家统计局",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-18T09:30:00+00:00",
-      "heat": 0,
-      "rank": 44,
-      "queries": {
-        "hn": {
-          "queries": [
-            "ons labour demand volumes standard occupation",
-            "ons labour demand"
-          ],
-          "used_query": "ons labour demand"
-        },
-        "lemmy": {
-          "queries": [
-            "ons labour demand volumes standard occupation",
-            "ons labour demand"
-          ],
-          "used_query": "ons labour demand"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "bad95eae48c8db4c",
-      "title": "Beyond GDP insights, UK headline measures of National Well-being: December 2026",
-      "source_id": "uk-ons",
-      "source_name": "英国国家统计局",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-18T09:30:00+00:00",
-      "heat": 0,
-      "rank": 45,
-      "queries": {
-        "hn": {
-          "queries": [
-            "ons gdp",
-            "ons beyond gdp"
-          ],
-          "used_query": "ons beyond gdp"
-        },
-        "lemmy": {
-          "queries": [
-            "ons gdp",
-            "ons beyond gdp"
-          ],
-          "used_query": "ons beyond gdp"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "1f26f779c39a6db0",
-      "title": "National balance sheet estimates for the UK: 2026",
-      "source_id": "uk-ons",
-      "source_name": "英国国家统计局",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-18T09:30:00+00:00",
-      "heat": 0,
-      "rank": 46,
-      "queries": {
-        "hn": {
-          "queries": [
-            "ons national balance sheet estimates uk",
-            "ons national balance"
-          ],
-          "used_query": "ons national balance"
-        },
-        "lemmy": {
-          "queries": [
-            "ons national balance sheet estimates uk",
-            "ons national balance"
-          ],
-          "used_query": "ons national balance"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "4636607d777b15e4",
-      "title": "Reason for international migration, international students update: December 2026",
-      "source_id": "uk-ons",
-      "source_name": "英国国家统计局",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-18T09:30:00+00:00",
-      "heat": 0,
-      "rank": 47,
-      "queries": {
-        "hn": {
-          "queries": [
-            "ons reason international migration students",
-            "ons reason international"
-          ],
-          "used_query": "ons reason international"
-        },
-        "lemmy": {
-          "queries": [
-            "ons reason international migration students",
-            "ons reason international"
-          ],
-          "used_query": "ons reason international"
         }
       },
       "breakdown": {
@@ -1959,7 +2486,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-18T08:18:15+00:00",
       "heat": 0,
-      "rank": 48,
+      "rank": 61,
       "queries": {
         "hn": {
           "queries": [
@@ -2000,7 +2527,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-18T03:54:23+00:00",
       "heat": 0,
-      "rank": 49,
+      "rank": 62,
       "queries": {
         "hn": {
           "queries": [
@@ -2033,193 +2560,29 @@
       }
     },
     {
-      "release_id": "173a5187fdb684eb",
-      "title": "Amendment to \"Principal Terms and Conditions of Complementary Deposit Facility\"",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "country_key": "c:392",
-      "published_at": "2026-12-18T03:08:00+00:00",
-      "heat": 0,
-      "rank": 50,
-      "queries": {
-        "hn": {
-          "queries": [
-            "boj amendment principal terms conditions complementary",
-            "boj amendment principal"
-          ],
-          "used_query": "boj amendment principal"
-        },
-        "lemmy": {
-          "queries": [
-            "boj amendment principal terms conditions complementary",
-            "boj amendment principal"
-          ],
-          "used_query": "boj amendment principal"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "f333ce5323cc62ce",
-      "title": "Statistics of Payment Cards Issued in Hong Kong for Third Quarter 2026",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "country_key": "c:344",
+      "release_id": "8e0c83cbb93fc750",
+      "title": "France gives EUR 2.1 million to build trade capacity in developing economies, LDCs",
+      "source_id": "wto",
+      "source_name": "世界贸易组织统计",
+      "country": "国际组织",
+      "country_key": "intl",
       "published_at": "2026-12-18T00:00:00+00:00",
       "heat": 0,
-      "rank": 51,
+      "rank": 63,
       "queries": {
         "hn": {
           "queries": [
-            "hkma payments",
-            "hkma payment cards"
+            "wto france gives eur 2 1",
+            "wto france gives"
           ],
-          "used_query": "hkma payment cards"
+          "used_query": "wto france gives"
         },
         "lemmy": {
           "queries": [
-            "hkma payments",
-            "hkma payment cards"
+            "wto france gives eur 2 1",
+            "wto france gives"
           ],
-          "used_query": "hkma payment cards"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "0bc686222efbda26",
-      "title": "Statistics of Stored Value Facilities (SVF) Schemes Issued by SVF Licensees",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "country_key": "c:344",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "heat": 0,
-      "rank": 52,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hkma stored value facilities svf schemes",
-            "hkma stored value"
-          ],
-          "used_query": "hkma stored value"
-        },
-        "lemmy": {
-          "queries": [
-            "hkma stored value facilities svf schemes",
-            "hkma stored value"
-          ],
-          "used_query": "hkma stored value"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "7fd6b4c76a89197a",
-      "title": "Website of Hong Kong Interbank Clearing Limited",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "country_key": "c:344",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "heat": 0,
-      "rank": 53,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hkma website hong kong interbank clearing",
-            "hkma website hong"
-          ],
-          "used_query": "hkma website hong"
-        },
-        "lemmy": {
-          "queries": [
-            "hkma website hong kong interbank clearing",
-            "hkma website hong"
-          ],
-          "used_query": "hkma website hong"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "0f7b68c32a13bf3f",
-      "title": "Removal of HKMA’s certification requirement for funds under carried interest tax concession",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "country_key": "c:344",
-      "published_at": "2026-12-18T00:00:00+00:00",
-      "heat": 0,
-      "rank": 54,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hkma tax",
-            "hkma removal hkma's"
-          ],
-          "used_query": "hkma removal hkma's"
-        },
-        "lemmy": {
-          "queries": [
-            "hkma tax",
-            "hkma removal hkma's"
-          ],
-          "used_query": "hkma removal hkma's"
+          "used_query": "wto france gives"
         }
       },
       "breakdown": {
@@ -2246,7 +2609,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-17T20:30:00+00:00",
       "heat": 0,
-      "rank": 55,
+      "rank": 64,
       "queries": {
         "hn": {
           "queries": [
@@ -2287,7 +2650,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-17T16:00:00+00:00",
       "heat": 0,
-      "rank": 56,
+      "rank": 65,
       "queries": {
         "hn": {
           "queries": [
@@ -2328,7 +2691,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-17T16:00:00+00:00",
       "heat": 0,
-      "rank": 57,
+      "rank": 66,
       "queries": {
         "hn": {
           "queries": [
@@ -2369,7 +2732,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-17T16:00:00+00:00",
       "heat": 0,
-      "rank": 58,
+      "rank": 67,
       "queries": {
         "hn": {
           "queries": [
@@ -2410,7 +2773,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-17T15:00:00+00:00",
       "heat": 0,
-      "rank": 59,
+      "rank": 68,
       "queries": {
         "hn": {
           "queries": [
@@ -2425,47 +2788,6 @@
             "boe transcript governor's"
           ],
           "used_query": "boe transcript governor's"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "19be64041cd4909b",
-      "title": "Exchange of letters between the Governor and the Chancellor regarding CPI Inflation - December 2026",
-      "source_id": "uk-boe",
-      "source_name": "英格兰银行",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-17T12:00:00+00:00",
-      "heat": 0,
-      "rank": 60,
-      "queries": {
-        "hn": {
-          "queries": [
-            "boe inflation",
-            "boe exchange letters"
-          ],
-          "used_query": "boe exchange letters"
-        },
-        "lemmy": {
-          "queries": [
-            "boe inflation",
-            "boe exchange letters"
-          ],
-          "used_query": "boe exchange letters"
         }
       },
       "breakdown": {
@@ -2492,7 +2814,7 @@
       "country_key": "c:554",
       "published_at": "2026-12-17T11:00:00+00:00",
       "heat": 0,
-      "rank": 61,
+      "rank": 69,
       "queries": {
         "hn": {
           "queries": [
@@ -2533,7 +2855,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-17T10:42:33+00:00",
       "heat": 0,
-      "rank": 62,
+      "rank": 70,
       "queries": {
         "hn": {
           "queries": [
@@ -2574,7 +2896,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-17T09:38:01+00:00",
       "heat": 0,
-      "rank": 63,
+      "rank": 71,
       "queries": {
         "hn": {
           "queries": [
@@ -2615,7 +2937,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-17T07:29:35+00:00",
       "heat": 0,
-      "rank": 64,
+      "rank": 72,
       "queries": {
         "hn": {
           "queries": [
@@ -2656,7 +2978,7 @@
       "country_key": "c:784",
       "published_at": "2026-12-17T06:33:56+00:00",
       "heat": 0,
-      "rank": 65,
+      "rank": 73,
       "queries": {
         "hn": {
           "queries": [
@@ -2671,47 +2993,6 @@
             "dfsa notice consultation"
           ],
           "used_query": "dfsa notice consultation"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "c531f4d1915c04de",
-      "title": "Panel to review additional duties imposed by the United States on products from Brazil",
-      "source_id": "wto",
-      "source_name": "世界贸易组织统计",
-      "country": "国际组织",
-      "country_key": "intl",
-      "published_at": "2026-12-17T00:00:00+00:00",
-      "heat": 0,
-      "rank": 66,
-      "queries": {
-        "hn": {
-          "queries": [
-            "wto panel review additional duties imposed",
-            "wto panel review"
-          ],
-          "used_query": "wto panel review"
-        },
-        "lemmy": {
-          "queries": [
-            "wto panel review additional duties imposed",
-            "wto panel review"
-          ],
-          "used_query": "wto panel review"
         }
       },
       "breakdown": {
@@ -2738,7 +3019,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-16T21:52:57+00:00",
       "heat": 0,
-      "rank": 67,
+      "rank": 74,
       "queries": {
         "hn": {
           "queries": [
@@ -2779,7 +3060,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-16T14:30:24+00:00",
       "heat": 0,
-      "rank": 68,
+      "rank": 75,
       "queries": {
         "hn": {
           "queries": [],
@@ -2817,7 +3098,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-16T09:40:40+00:00",
       "heat": 0,
-      "rank": 69,
+      "rank": 76,
       "queries": {
         "hn": {
           "queries": [],
@@ -2855,7 +3136,7 @@
       "country_key": "c:752",
       "published_at": "2026-12-16T08:30:15+00:00",
       "heat": 0,
-      "rank": 70,
+      "rank": 77,
       "queries": {
         "hn": {
           "queries": [],
@@ -2892,7 +3173,7 @@
       "country_key": "c:752",
       "published_at": "2026-12-16T08:29:00+00:00",
       "heat": 0,
-      "rank": 71,
+      "rank": 78,
       "queries": {
         "hn": {
           "queries": [],
@@ -2922,84 +3203,6 @@
       }
     },
     {
-      "release_id": "aba22fbb178ab9be",
-      "title": "Trade Policy Review: United States of America",
-      "source_id": "wto",
-      "source_name": "世界贸易组织统计",
-      "country": "国际组织",
-      "country_key": "intl",
-      "published_at": "2026-12-16T00:00:00+00:00",
-      "heat": 0,
-      "rank": 72,
-      "queries": {
-        "hn": {
-          "queries": [],
-          "used_query": "firebase top/new stories"
-        },
-        "lemmy": {
-          "queries": [
-            "wto trade policy"
-          ],
-          "used_query": "wto trade policy"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "a1700f679fd9cde2",
-      "title": "Chair takes stock of 2026 work on fisheries subsidies and looks ahead to 2027",
-      "source_id": "wto",
-      "source_name": "世界贸易组织统计",
-      "country": "国际组织",
-      "country_key": "intl",
-      "published_at": "2026-12-16T00:00:00+00:00",
-      "heat": 0,
-      "rank": 73,
-      "queries": {
-        "hn": {
-          "queries": [
-            "wto takes stock work fisheries subsidies",
-            "wto takes stock"
-          ],
-          "used_query": "wto takes stock"
-        },
-        "lemmy": {
-          "queries": [
-            "wto takes stock work fisheries subsidies",
-            "wto takes stock"
-          ],
-          "used_query": "wto takes stock"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
       "release_id": "9bc047ccac731b2f",
       "title": "Bank of Canada Media Interview – The Globe and Mail",
       "source_id": "ca-boc",
@@ -3008,7 +3211,7 @@
       "country_key": "c:124",
       "published_at": "2026-12-15T17:00:42+00:00",
       "heat": 0,
-      "rank": 74,
+      "rank": 79,
       "queries": {
         "hn": {
           "queries": [],
@@ -3045,7 +3248,7 @@
       "country_key": "c:124",
       "published_at": "2026-12-15T16:00:09+00:00",
       "heat": 0,
-      "rank": 75,
+      "rank": 80,
       "queries": {
         "hn": {
           "queries": [],
@@ -3083,7 +3286,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-15T16:00:00+00:00",
       "heat": 0,
-      "rank": 76,
+      "rank": 81,
       "queries": {
         "hn": {
           "queries": [],
@@ -3112,44 +3315,6 @@
       }
     },
     {
-      "release_id": "aad02cf1a02ad355",
-      "title": "Speech: Greater Vancouver Board of Trade",
-      "source_id": "ca-boc",
-      "source_name": "加拿大银行",
-      "country": "加拿大",
-      "country_key": "c:124",
-      "published_at": "2026-12-15T14:35:23+00:00",
-      "heat": 0,
-      "rank": 77,
-      "queries": {
-        "hn": {
-          "queries": [],
-          "used_query": "firebase top/new stories"
-        },
-        "lemmy": {
-          "queries": [
-            "bank canada greater vancouver trade",
-            "bank canada greater vancouver"
-          ],
-          "used_query": "bank canada greater vancouver"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
       "release_id": "2b910fbea1fa11c3",
       "title": "11月份经济运行总体平稳 向新向优态势明显",
       "source_id": "cn-nbs",
@@ -3158,7 +3323,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-15T10:00:05+00:00",
       "heat": 0,
-      "rank": 78,
+      "rank": 82,
       "queries": {
         "hn": {
           "queries": [],
@@ -3196,7 +3361,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-15T10:00:04+00:00",
       "heat": 0,
-      "rank": 79,
+      "rank": 83,
       "queries": {
         "hn": {
           "queries": [],
@@ -3234,7 +3399,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-15T10:00:03+00:00",
       "heat": 0,
-      "rank": 80,
+      "rank": 84,
       "queries": {
         "hn": {
           "queries": [],
@@ -3272,7 +3437,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-15T10:00:02+00:00",
       "heat": 0,
-      "rank": 81,
+      "rank": 85,
       "queries": {
         "hn": {
           "queries": [],
@@ -3310,7 +3475,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-14T16:00:00+00:00",
       "heat": 0,
-      "rank": 82,
+      "rank": 86,
       "queries": {
         "hn": {
           "queries": [],
@@ -3347,7 +3512,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-14T15:01:17+00:00",
       "heat": 0,
-      "rank": 83,
+      "rank": 87,
       "queries": {
         "hn": {
           "queries": [],
@@ -3377,43 +3542,6 @@
       }
     },
     {
-      "release_id": "5fb5866bb4945ec1",
-      "title": "2026年11月金融统计数据报告",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "country_key": "c:156",
-      "published_at": "2026-12-13T16:00:00+00:00",
-      "heat": 0,
-      "rank": 84,
-      "queries": {
-        "hn": {
-          "queries": [],
-          "used_query": "firebase top/new stories"
-        },
-        "lemmy": {
-          "queries": [
-            "pboc 11 月金融统计数据报告"
-          ],
-          "used_query": "pboc 11 月金融统计数据报告"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
       "release_id": "6931816e1c34e88c",
       "title": "Graduation Speech at Goethe University",
       "source_id": "de-bundesbank",
@@ -3422,7 +3550,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-11T15:00:00+00:00",
       "heat": 0,
-      "rank": 85,
+      "rank": 88,
       "queries": {
         "hn": {
           "queries": [],
@@ -3460,7 +3588,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-11T13:30:00+00:00",
       "heat": 0,
-      "rank": 86,
+      "rank": 89,
       "queries": {
         "hn": {
           "queries": [],
@@ -3498,7 +3626,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-11T13:28:32+00:00",
       "heat": 0,
-      "rank": 87,
+      "rank": 90,
       "queries": {
         "hn": {
           "queries": [],
@@ -3536,7 +3664,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-10T13:30:00+00:00",
       "heat": 0,
-      "rank": 88,
+      "rank": 91,
       "queries": {
         "hn": {
           "queries": [],
@@ -3574,7 +3702,7 @@
       "country_key": "c:554",
       "published_at": "2026-12-10T11:00:00+00:00",
       "heat": 0,
-      "rank": 89,
+      "rank": 92,
       "queries": {
         "hn": {
           "queries": [],
@@ -3612,7 +3740,7 @@
       "country_key": "c:410",
       "published_at": "2026-12-10T04:00:00+00:00",
       "heat": 0,
-      "rank": 90,
+      "rank": 93,
       "queries": {
         "hn": {
           "queries": [],
@@ -3641,44 +3769,6 @@
       }
     },
     {
-      "release_id": "418c55e48e018100",
-      "title": "Joachim Nagel: “2% inflation target is getting across in markets” | Interview with WirtschaftsWoche",
-      "source_id": "de-bundesbank",
-      "source_name": "德意志联邦银行",
-      "country": "德国",
-      "country_key": "c:276",
-      "published_at": "2026-12-09T12:00:00+00:00",
-      "heat": 0,
-      "rank": 91,
-      "queries": {
-        "hn": {
-          "queries": [],
-          "used_query": "firebase top/new stories"
-        },
-        "lemmy": {
-          "queries": [
-            "bundesbank inflation",
-            "bundesbank joachim nagel"
-          ],
-          "used_query": "bundesbank joachim nagel"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
       "release_id": "2147d0f27db13a3a",
       "title": "Reserve Bank confirms acting Assistant Governor appointments",
       "source_id": "nz-rbnz",
@@ -3687,7 +3777,7 @@
       "country_key": "c:554",
       "published_at": "2026-12-09T11:00:00+00:00",
       "heat": 0,
-      "rank": 92,
+      "rank": 94,
       "queries": {
         "hn": {
           "queries": [],
@@ -3717,44 +3807,6 @@
       }
     },
     {
-      "release_id": "9224492b0aa1b9f5",
-      "title": "9e réunion de la Commission intergouvernementale franco-luxembourgeoise pour le renforcement de la coopération transfrontalière",
-      "source_id": "lu-mfin",
-      "source_name": "卢森堡财政部",
-      "country": "卢森堡",
-      "country_key": "c:442",
-      "published_at": "2026-12-08T23:00:00+00:00",
-      "heat": 0,
-      "rank": 93,
-      "queries": {
-        "hn": {
-          "queries": [],
-          "used_query": "firebase top/new stories"
-        },
-        "lemmy": {
-          "queries": [
-            "luxembourg ministry finance 9e union de",
-            "luxembourg ministry finance 9e union"
-          ],
-          "used_query": "luxembourg ministry finance 9e union"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
       "release_id": "596d3499bf288cac",
       "title": "U.S. International Trade in Goods and Services, October 2026",
       "source_id": "us-bea",
@@ -3763,7 +3815,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-08T13:30:00+00:00",
       "heat": 0,
-      "rank": 94,
+      "rank": 95,
       "queries": {
         "hn": {
           "queries": [],
@@ -3801,7 +3853,7 @@
       "country_key": "c:554",
       "published_at": "2026-12-08T11:00:00+00:00",
       "heat": 0,
-      "rank": 95,
+      "rank": 96,
       "queries": {
         "hn": {
           "queries": [],
@@ -3839,7 +3891,7 @@
       "country_key": "c:752",
       "published_at": "2026-12-08T08:30:32+00:00",
       "heat": 0,
-      "rank": 96,
+      "rank": 97,
       "queries": {
         "hn": {
           "queries": [],
@@ -3877,7 +3929,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-02T13:30:00+00:00",
       "heat": 0,
-      "rank": 97,
+      "rank": 98,
       "queries": {
         "hn": {
           "queries": [],
@@ -3915,7 +3967,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-02T09:53:01+00:00",
       "heat": 0,
-      "rank": 98,
+      "rank": 99,
       "queries": {
         "hn": {
           "queries": [],
@@ -3953,7 +4005,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-02T09:16:00+00:00",
       "heat": 0,
-      "rank": 99,
+      "rank": 100,
       "queries": {
         "hn": {
           "queries": [],
@@ -3990,7 +4042,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-01T08:55:00+00:00",
       "heat": 0,
-      "rank": 100,
+      "rank": 101,
       "queries": {
         "hn": {
           "queries": [],
@@ -4028,7 +4080,7 @@
       "country_key": "c:442",
       "published_at": "2026-11-30T09:44:00+00:00",
       "heat": 0,
-      "rank": 101,
+      "rank": 102,
       "queries": {
         "hn": {
           "queries": [],
@@ -4066,7 +4118,7 @@
       "country_key": "c:442",
       "published_at": "2026-11-30T09:33:00+00:00",
       "heat": 0,
-      "rank": 102,
+      "rank": 103,
       "queries": {
         "hn": {
           "queries": [],
@@ -4078,44 +4130,6 @@
             "luxembourg central bank evolution credit"
           ],
           "used_query": "luxembourg central bank evolution credit"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "db8afd0681b4c90c",
-      "title": "Elevated risks to financial stability – important to strengthen resilience and preparedness",
-      "source_id": "se-riksbank",
-      "source_name": "瑞典央行",
-      "country": "瑞典",
-      "country_key": "c:752",
-      "published_at": "2026-11-30T08:30:18+00:00",
-      "heat": 0,
-      "rank": 103,
-      "queries": {
-        "hn": {
-          "queries": [],
-          "used_query": "firebase top/new stories"
-        },
-        "lemmy": {
-          "queries": [
-            "riksbank elevated risks financial stability important",
-            "riksbank elevated risks"
-          ],
-          "used_query": "riksbank elevated risks"
         }
       },
       "breakdown": {
