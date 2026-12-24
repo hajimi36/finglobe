@@ -1,39 +1,32 @@
 /* FinGlobe 自动生成，请勿手工编辑；配置源 pipeline/release_feeds.json，由 pipeline/fetch_releases.py 生成 */
 window.RELEASES_DATA = {
-  "updated_at": "2026-12-24T07:28:22",
+  "updated_at": "2026-12-25T07:29:35",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
     "note": "标题中文翻译由机器翻译生成，仅供阅读参考，以官方原文为准。"
   },
   "feed_count": 29,
-  "ok_count": 26,
+  "ok_count": 27,
   "batch": {
-    "new_count": 22,
+    "new_count": 14,
     "countries": [
       "英国",
-      "美国",
       "欧盟",
-      "韩国",
-      "香港",
       "日本",
+      "香港",
+      "卢森堡",
       "中国"
     ],
     "sources": [
       "英国政府网",
-      "英格兰银行",
-      "美国经济分析局",
-      "英国财政部",
-      "欧洲证券和市场管理局",
-      "英国国家统计局",
-      "韩国银行",
-      "香港金融管理局",
-      "美国联邦公报",
+      "欧洲中央银行",
       "日本银行",
-      "中国人民银行",
-      "香港政府统计处"
+      "香港金融管理局",
+      "卢森堡财政部",
+      "中国人民银行"
     ],
-    "previous_updated_at": "2026-12-23T07:25:13"
+    "previous_updated_at": "2026-12-24T07:28:22"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -68,56 +61,186 @@ window.RELEASES_DATA = {
   ],
   "items": [
     {
-      "id": "f38535ac79857675",
+      "id": "247b1cb7a2e19b4c",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "PM call with Prime Minister Eisenkot of Israel: 23 December 2026",
-      "url": "https://www.gov.uk/government/news/pm-call-with-prime-minister-eisenkot-of-israel-23-december-2026",
-      "published_at": "2026-12-23T21:03:37+00:00",
+      "title": "Latest weekly winter virus surveillance data",
+      "url": "https://www.gov.uk/government/news/latest-ukhsa-weekly-winter-virus-surveillance-data",
+      "published_at": "2026-12-24T14:00:03+00:00",
       "kind": "news",
-      "title_zh": "总理与以色列总理艾森科特通话：2026 年 12 月 23 日"
+      "title_zh": "最新每周冬季病毒监测数据"
     },
     {
-      "id": "d04f9308d1fbbf2d",
+      "id": "894fc9863f49f23e",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "We are committed to continuing to work with Council members to ensure the legacy of the IRMCT as a cornerstone of international justice is maintained: UK Explanation of Vote at the UN Security Council",
-      "url": "https://www.gov.uk/government/speeches/we-are-committed-to-continuing-to-work-with-council-members-to-ensure-the-legacy-of-the-irmct-as-a-cornerstone-of-international-justice-is-maintained-",
-      "published_at": "2026-12-23T17:47:45+00:00",
+      "title": "Over 150 defence sites become 'anti-drone zones' as part of enhanced base security measures",
+      "url": "https://www.gov.uk/government/news/over-150-defence-sites-become-anti-drone-zones-as-part-of-enhanced-base-security-measures",
+      "published_at": "2026-12-24T12:04:49+00:00",
       "kind": "news",
-      "title_zh": "我们致力于继续与安理会成员合作，确保 IRMCT 作为国际正义基石的遗产得到维护：英国在联合国安理会投票的解释"
+      "title_zh": "作为强化基地安全措施的一部分，超过 150 个防御地点成为“无人机反区”"
     },
     {
-      "id": "914c02fadf1f786b",
+      "id": "922983382ca78cc1",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "Forensic Science Regulator newsletter: number 8",
-      "url": "https://www.gov.uk/government/publications/forensic-science-regulator-newsletter-number-8",
-      "published_at": "2026-12-23T16:21:54+00:00",
+      "title": "2026 Government Chemist Conference report and recordings",
+      "url": "https://www.gov.uk/government/news/2026-government-chemist-conference-report-and-recordings",
+      "published_at": "2026-12-24T10:59:53+00:00",
       "kind": "news",
-      "title_zh": "法医科学监管机构时事通讯：第 8 期"
+      "title_zh": "2026 年政府化学家会议报告和录音"
     },
     {
-      "id": "55d3e5d93f95c1bb",
+      "id": "717fc9ad36dd4de3",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "This resolution ensures AUSSOM can continue its vital role supporting the Somali security forces to counter Al-Shabaab: UK Explanation of Vote at the UN Security Council",
-      "url": "https://www.gov.uk/government/speeches/this-resolution-ensures-aussom-can-continue-its-vital-role-supporting-the-somali-security-forces-to-counter-al-shabaab-uk-explanation-of-vote-at-the-u",
-      "published_at": "2026-12-23T16:10:23+00:00",
+      "title": "European standard for the detection of previously frozen poultry",
+      "url": "https://www.gov.uk/government/news/european-standard-for-the-detection-of-previously-frozen-poultry",
+      "published_at": "2026-12-24T10:58:35+00:00",
       "kind": "news",
-      "title_zh": "这项决议确保澳大利亚特种部队能够继续发挥重要作用，支持索马里安全部队对抗青年党：英国在联合国安理会的投票解释"
+      "title_zh": "先前冷冻家禽检测的欧洲标准"
+    },
+    {
+      "id": "462147bc0099fa46",
+      "source_id": "eu-ecb",
+      "source_name": "欧洲中央银行",
+      "country": "欧盟",
+      "iso": "",
+      "region": "europe",
+      "title": "Isabel Schnabel: Interview with Frankfurter Allgemeine Zeitung",
+      "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261224~e2c981aef6.en.html",
+      "published_at": "2026-12-24T07:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "伊莎贝尔·施纳贝尔：法兰克福汇报采访"
+    },
+    {
+      "id": "0d8d241f21c8371f",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "iso": "392",
+      "region": "asia",
+      "title": "Minutes of the Twenty-fifth Round of the \"Bond Market Group\" Meetings (December 7-8, 2026)",
+      "url": "http://www.boj.or.jp/en/paym/bond/mbond_list/mbond261224.pdf",
+      "published_at": "2026-12-24T07:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "“债券市场小组”第二十五次会议纪要（2026年12月7日至8日）"
+    },
+    {
+      "id": "ad2e7ed29762203c",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "iso": "392",
+      "region": "asia",
+      "title": "Speech by Governor UEDA at the Meeting of Councillors of Keidanren (AI and Japan's Economy)",
+      "url": "http://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm",
+      "published_at": "2026-12-24T03:47:00+00:00",
+      "kind": "data",
+      "title_zh": "上田知事在日本经济团体联合会议员会议上的讲话（人工智能与日本经济）"
+    },
+    {
+      "id": "06e6d3299dfefb8a",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "HKMA launches new Christmas anti-scam campaign to alert public against “socially engineered scams”",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261224-3/",
+      "published_at": "2026-12-24T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "金管局推出新圣诞反诈骗活动，提醒公众提防“社会工程诈骗”"
+    },
+    {
+      "id": "b09bebdd9ee0c75e",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "iso": "392",
+      "region": "asia",
+      "title": "Services Producer Price Index (Nov.)",
+      "url": "http://www.boj.or.jp/en/statistics/pi/cspi_release/sppi2611.pdf",
+      "published_at": "2026-12-23T23:50:00+00:00",
+      "kind": "data",
+      "title_zh": "服务业生产者价格指数（11 月）"
+    },
+    {
+      "id": "bd68aa26b5f02fb6",
+      "source_id": "lu-mfin",
+      "source_name": "卢森堡财政部",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "Réunion de la Cellule d'évaluation du risque cyber (CERC): les services de l'ACT restent fortement impactés",
+      "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B23-cerc-act.html",
+      "published_at": "2026-12-23T16:03:31+00:00",
+      "kind": "policy",
+      "title_zh": "网络风险评估小组（CERC）会议：ACT服务仍受到严重影响"
+    },
+    {
+      "id": "4dab20b3ab83bf5a",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "iso": "156",
+      "region": "asia",
+      "title": "中国人民银行行长潘功胜与中国证监会主席吴清举行会谈",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122417500040909/index.html",
+      "published_at": "2026-12-23T16:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "中国人民银行行长潘功胜与中国证监会主席吴清举行会谈"
+    },
+    {
+      "id": "0d70b25d73008aea",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "iso": "156",
+      "region": "asia",
+      "title": "中国人民银行行长潘功胜会见香港金融管理局总裁余伟文",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122417171214638/index.html",
+      "published_at": "2026-12-23T16:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "中国人民银行行长潘功胜会见香港金融管理局总裁余伟文"
+    },
+    {
+      "id": "5f6de1d61291f00d",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "iso": "156",
+      "region": "asia",
+      "title": "2027年贵金属纪念币项目发行计划",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122414251591598/index.html",
+      "published_at": "2026-12-23T16:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "2027年贵金属纪念币项目发行计划"
+    },
+    {
+      "id": "1ae06e81cad8a6ab",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "iso": "156",
+      "region": "asia",
+      "title": "2027年普通纪念币发行计划",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122414215459814/index.html",
+      "published_at": "2026-12-23T16:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "2027年普通纪念币发行计划"
     },
     {
       "id": "418503dbe1e94bb2",
@@ -315,32 +438,6 @@ window.RELEASES_DATA = {
       "title_zh": "2026年10月29日至30日货币政策会议纪要"
     },
     {
-      "id": "d01d256711da85ae",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "iso": "392",
-      "region": "asia",
-      "title": "Results of BIS International Locational Banking Statistics and International Consolidated Banking Statistics in Japan",
-      "url": "http://www.boj.or.jp/en/statistics/bis/ibs/index.htm",
-      "published_at": "2026-12-22T23:50:00+00:00",
-      "kind": "data",
-      "title_zh": "日本国际清算银行国际本地银行统计和国际综合银行统计结果"
-    },
-    {
-      "id": "253f61150b6f4871",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "iso": "156",
-      "region": "asia",
-      "title": "2026年11月金融市场运行情况",
-      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122316001575299/index.html",
-      "published_at": "2026-12-22T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "2026年11月金融市场运行情况"
-    },
-    {
       "id": "00abfc8207f1b42e",
       "source_id": "hk-censtatd",
       "source_name": "香港政府统计处",
@@ -510,19 +607,6 @@ window.RELEASES_DATA = {
       "title_zh": "劳动力调查 - 12 个月纵向数据"
     },
     {
-      "id": "ecad81d969286486",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "iso": "392",
-      "region": "asia",
-      "title": "Japanese Government Bonds Held by the Bank of Japan",
-      "url": "http://www.boj.or.jp/en/statistics/boj/other/mei/release/2026/mei261218.xlsx",
-      "published_at": "2026-12-22T08:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "日本央行持有的日本政府债券"
-    },
-    {
       "id": "bb106946c8fe672e",
       "source_id": "uk-hmt",
       "source_name": "英国财政部",
@@ -534,19 +618,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-22T07:00:03+00:00",
       "kind": "data",
       "title_zh": "认可的官方统计数据：公共部门财务公报"
-    },
-    {
-      "id": "1a0e91e521c3038f",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "iso": "392",
-      "region": "asia",
-      "title": "Indicators for Core CPI",
-      "url": "http://www.boj.or.jp/en/research/research_data/cpi/index.htm",
-      "published_at": "2026-12-22T05:00:00+00:00",
-      "kind": "data",
-      "title_zh": "核心CPI指标"
     },
     {
       "id": "af517f23e9060377",
@@ -625,19 +696,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-21T16:27:35+00:00",
       "kind": "policy",
       "title_zh": "ESMA 发布有关 MiFIR 透明度要求的更新指南"
-    },
-    {
-      "id": "29cfa1d01255b233",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "iso": "156",
-      "region": "asia",
-      "title": "中国人民银行公告﹝2026﹞第33号",
-      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122214300568664/index.html",
-      "published_at": "2026-12-21T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "中国人民银行公告﹝2026﹞第33号"
     },
     {
       "id": "6eb990affa7e7eff",
@@ -757,19 +815,6 @@ window.RELEASES_DATA = {
       "title_zh": "Philip R. Lane：2026 年 12 月货币政策决定"
     },
     {
-      "id": "938a13b664ec7251",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Hong Kong Monetary Authority and Bank Indonesia hold high-level bilateral meeting and announce implementation of framework for promoting bilateral transactions in Indonesian Rupiah and offshore Chinese Renminbi",
-      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261221-5/",
-      "published_at": "2026-12-21T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "香港金融管理局与印尼央行举行高级别双边会议宣布实施促进印尼盾和离岸人民币双边交易框架"
-    },
-    {
       "id": "8f196a504e426d33",
       "source_id": "wto",
       "source_name": "世界贸易组织统计",
@@ -820,32 +865,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-18T21:12:39+00:00",
       "kind": "policy",
       "title_zh": "SEC 废除 NMS 规则 611 和 610(e)"
-    },
-    {
-      "id": "aecff743fafa2fce",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "iso": "156",
-      "region": "asia",
-      "title": "中国人民银行公告〔2026〕第32号",
-      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121819194927060/index.html",
-      "published_at": "2026-12-18T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "中国人民银行公告〔2026〕第32号"
-    },
-    {
-      "id": "988ab7b908ec9f7c",
-      "source_id": "eu-ecb",
-      "source_name": "欧洲中央银行",
-      "country": "欧盟",
-      "iso": "",
-      "region": "europe",
-      "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
-      "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261218~2d21328f73.en.html",
-      "published_at": "2026-12-18T14:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "欧洲央行管理委员会做出的决定（除了设定利率的决定之外）"
     },
     {
       "id": "b5d397cc4b1b711a",
@@ -1160,19 +1179,6 @@ window.RELEASES_DATA = {
       "title_zh": "媒体见面会：大温哥华贸易委员会"
     },
     {
-      "id": "cc0514fa24634958",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "iso": "156",
-      "region": "asia",
-      "title": "中越金融与货币合作工作组第七次会议召开",
-      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121614334152205/index.html",
-      "published_at": "2026-12-15T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "中越金融与货币合作工作组第七次会议召开"
-    },
-    {
       "id": "2b910fbea1fa11c3",
       "source_id": "cn-nbs",
       "source_name": "国家统计局",
@@ -1262,19 +1268,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-11T13:30:00+00:00",
       "kind": "data",
       "title_zh": "2026年10月德国国际收支平衡表"
-    },
-    {
-      "id": "f9d9529c6741d3b7",
-      "source_id": "lu-mfin",
-      "source_name": "卢森堡财政部",
-      "country": "卢森堡",
-      "iso": "442",
-      "region": "europe",
-      "title": "Le ministre des Finances, Gilles Roth, a participé à la réunion de l'Eurogroupe à Bruxelles le 10 décembre 2026.",
-      "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B10-roth-ue-conseil.html",
-      "published_at": "2026-12-11T13:28:32+00:00",
-      "kind": "policy",
-      "title_zh": "财政部长吉尔斯·罗斯 (Gilles Roth) 参加了 2026 年 12 月 10 日在布鲁塞尔举行的欧元集团会议。"
     },
     {
       "id": "5e5966a14aec4ab5",
