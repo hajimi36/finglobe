@@ -1,330 +1,330 @@
 window.SOCIAL_DATA = {
-  "updated_at": "2026-12-24T23:29:35.364541+00:00",
+  "updated_at": "2026-12-25T23:24:12.202013+00:00",
   "window_days": 30,
   "available": true,
   "platform_count": 2,
   "matched_release_count": 0,
   "max_heat": 0,
   "items": {
-    "247b1cb7a2e19b4c": {
+    "026e2a5f603d2d32": {
       "heat": 0,
       "rank": 1,
       "posts": 0,
       "comments": 0
     },
-    "894fc9863f49f23e": {
+    "91200eecbc02b52d": {
       "heat": 0,
       "rank": 2,
       "posts": 0,
       "comments": 0
     },
-    "922983382ca78cc1": {
+    "00247bf2262e9e34": {
       "heat": 0,
       "rank": 3,
       "posts": 0,
       "comments": 0
     },
-    "717fc9ad36dd4de3": {
+    "5925ffc9fa2bc158": {
       "heat": 0,
       "rank": 4,
       "posts": 0,
       "comments": 0
     },
-    "462147bc0099fa46": {
+    "b6b529856481b131": {
       "heat": 0,
       "rank": 5,
       "posts": 0,
       "comments": 0
     },
-    "0d8d241f21c8371f": {
+    "247b1cb7a2e19b4c": {
       "heat": 0,
       "rank": 6,
       "posts": 0,
       "comments": 0
     },
-    "ad2e7ed29762203c": {
+    "894fc9863f49f23e": {
       "heat": 0,
       "rank": 7,
       "posts": 0,
       "comments": 0
     },
-    "06e6d3299dfefb8a": {
+    "922983382ca78cc1": {
       "heat": 0,
       "rank": 8,
       "posts": 0,
       "comments": 0
     },
-    "b09bebdd9ee0c75e": {
+    "462147bc0099fa46": {
       "heat": 0,
       "rank": 9,
       "posts": 0,
       "comments": 0
     },
-    "bd68aa26b5f02fb6": {
+    "0d8d241f21c8371f": {
       "heat": 0,
       "rank": 10,
       "posts": 0,
       "comments": 0
     },
-    "4dab20b3ab83bf5a": {
+    "ad2e7ed29762203c": {
       "heat": 0,
       "rank": 11,
       "posts": 0,
       "comments": 0
     },
-    "0d70b25d73008aea": {
+    "06e6d3299dfefb8a": {
       "heat": 0,
       "rank": 12,
       "posts": 0,
       "comments": 0
     },
-    "5f6de1d61291f00d": {
+    "bd68aa26b5f02fb6": {
       "heat": 0,
       "rank": 13,
       "posts": 0,
       "comments": 0
     },
-    "1ae06e81cad8a6ab": {
+    "4dab20b3ab83bf5a": {
       "heat": 0,
       "rank": 14,
       "posts": 0,
       "comments": 0
     },
-    "418503dbe1e94bb2": {
+    "0d70b25d73008aea": {
       "heat": 0,
       "rank": 15,
       "posts": 0,
       "comments": 0
     },
-    "7159869e2262610c": {
+    "418503dbe1e94bb2": {
       "heat": 0,
       "rank": 16,
       "posts": 0,
       "comments": 0
     },
-    "f1d2e0ad67baae7f": {
+    "7159869e2262610c": {
       "heat": 0,
       "rank": 17,
       "posts": 0,
       "comments": 0
     },
-    "1cd51bce18649c1a": {
+    "f1d2e0ad67baae7f": {
       "heat": 0,
       "rank": 18,
       "posts": 0,
       "comments": 0
     },
-    "59c05d650a33449d": {
+    "1cd51bce18649c1a": {
       "heat": 0,
       "rank": 19,
       "posts": 0,
       "comments": 0
     },
-    "488c60febcb23df9": {
+    "59c05d650a33449d": {
       "heat": 0,
       "rank": 20,
       "posts": 0,
       "comments": 0
     },
-    "9a480a8508134b71": {
+    "f38fefdbab7d431e": {
       "heat": 0,
       "rank": 21,
       "posts": 0,
       "comments": 0
     },
-    "7c4daa7540d9fea6": {
+    "488c60febcb23df9": {
       "heat": 0,
       "rank": 22,
       "posts": 0,
       "comments": 0
     },
-    "d367ce9044eba44b": {
+    "9a480a8508134b71": {
       "heat": 0,
       "rank": 23,
       "posts": 0,
       "comments": 0
     },
-    "0d56a14f2d2ed348": {
+    "c02650a8dd78839b": {
       "heat": 0,
       "rank": 24,
       "posts": 0,
       "comments": 0
     },
-    "d9481b2e59947ee3": {
+    "7c4daa7540d9fea6": {
       "heat": 0,
       "rank": 25,
       "posts": 0,
       "comments": 0
     },
-    "46560de4ad138691": {
+    "d367ce9044eba44b": {
       "heat": 0,
       "rank": 26,
       "posts": 0,
       "comments": 0
     },
-    "5570da23adf0089d": {
+    "0d56a14f2d2ed348": {
       "heat": 0,
       "rank": 27,
       "posts": 0,
       "comments": 0
     },
-    "bde3db603cd331c9": {
+    "d9481b2e59947ee3": {
       "heat": 0,
       "rank": 28,
       "posts": 0,
       "comments": 0
     },
-    "81c64b7a6b464a4a": {
+    "46560de4ad138691": {
       "heat": 0,
       "rank": 29,
       "posts": 0,
       "comments": 0
     },
-    "00abfc8207f1b42e": {
+    "5570da23adf0089d": {
       "heat": 0,
       "rank": 30,
       "posts": 0,
       "comments": 0
     },
-    "8a7211d410336716": {
+    "bde3db603cd331c9": {
       "heat": 0,
       "rank": 31,
       "posts": 0,
       "comments": 0
     },
-    "4fc50111e784f86e": {
+    "00abfc8207f1b42e": {
       "heat": 0,
       "rank": 32,
       "posts": 0,
       "comments": 0
     },
-    "082f48c71c1a0d68": {
+    "8a7211d410336716": {
       "heat": 0,
       "rank": 33,
       "posts": 0,
       "comments": 0
     },
-    "90010de9ab1b3818": {
+    "4fc50111e784f86e": {
       "heat": 0,
       "rank": 34,
       "posts": 0,
       "comments": 0
     },
-    "ee82071d7347bd0b": {
+    "082f48c71c1a0d68": {
       "heat": 0,
       "rank": 35,
       "posts": 0,
       "comments": 0
     },
-    "d43f7e75d4566e9b": {
+    "90010de9ab1b3818": {
       "heat": 0,
       "rank": 36,
       "posts": 0,
       "comments": 0
     },
-    "a52da9decf824204": {
+    "ee82071d7347bd0b": {
       "heat": 0,
       "rank": 37,
       "posts": 0,
       "comments": 0
     },
-    "7f250dec9fa6b2d6": {
+    "d43f7e75d4566e9b": {
       "heat": 0,
       "rank": 38,
       "posts": 0,
       "comments": 0
     },
-    "a00a58995cde42e7": {
+    "a52da9decf824204": {
       "heat": 0,
       "rank": 39,
       "posts": 0,
       "comments": 0
     },
-    "ab2f5cbd54713706": {
+    "7f250dec9fa6b2d6": {
       "heat": 0,
       "rank": 40,
       "posts": 0,
       "comments": 0
     },
-    "e27d65cde6965fed": {
+    "a00a58995cde42e7": {
       "heat": 0,
       "rank": 41,
       "posts": 0,
       "comments": 0
     },
-    "4e7f1b8607a3342e": {
+    "ab2f5cbd54713706": {
       "heat": 0,
       "rank": 42,
       "posts": 0,
       "comments": 0
     },
-    "bb106946c8fe672e": {
+    "e27d65cde6965fed": {
       "heat": 0,
       "rank": 43,
       "posts": 0,
       "comments": 0
     },
-    "af517f23e9060377": {
+    "4e7f1b8607a3342e": {
       "heat": 0,
       "rank": 44,
       "posts": 0,
       "comments": 0
     },
-    "a6d14afb095cb378": {
+    "bb106946c8fe672e": {
       "heat": 0,
       "rank": 45,
       "posts": 0,
       "comments": 0
     },
-    "9886cecab36a51b8": {
+    "af517f23e9060377": {
       "heat": 0,
       "rank": 46,
       "posts": 0,
       "comments": 0
     },
-    "94a6a0bfc7070338": {
+    "a6d14afb095cb378": {
       "heat": 0,
       "rank": 47,
       "posts": 0,
       "comments": 0
     },
-    "bb7c5a67083b38be": {
+    "9886cecab36a51b8": {
       "heat": 0,
       "rank": 48,
       "posts": 0,
       "comments": 0
     },
-    "e69e65a9e8ff7899": {
+    "94a6a0bfc7070338": {
       "heat": 0,
       "rank": 49,
       "posts": 0,
       "comments": 0
     },
-    "6eb990affa7e7eff": {
+    "bb7c5a67083b38be": {
       "heat": 0,
       "rank": 50,
       "posts": 0,
       "comments": 0
     },
-    "6c69af8498b3aab1": {
+    "e69e65a9e8ff7899": {
       "heat": 0,
       "rank": 51,
       "posts": 0,
       "comments": 0
     },
-    "f73c82a427f2a197": {
+    "6eb990affa7e7eff": {
       "heat": 0,
       "rank": 52,
       "posts": 0,
       "comments": 0
     },
-    "b231146868b6d497": {
+    "6c69af8498b3aab1": {
       "heat": 0,
       "rank": 53,
       "posts": 0,
       "comments": 0
     },
-    "78a09d32c1ec1426": {
+    "f73c82a427f2a197": {
       "heat": 0,
       "rank": 54,
       "posts": 0,
