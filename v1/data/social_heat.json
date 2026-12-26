@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T23:24:12.202013+00:00",
+  "updated_at": "2026-12-26T23:19:16.575154+00:00",
   "window_days": 30,
   "available": true,
   "note": "后台审计文件：只保存平台名称、搜索词与聚合计数；不保存社区帖子标题、链接或正文。页面只加载 data/social.js 的聚合值。",
@@ -32,6 +32,129 @@
   ],
   "items": [
     {
+      "release_id": "b25bd9c196d80b02",
+      "title": "Millions of people set to benefit from new National River Walks",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-26T00:01:04+00:00",
+      "heat": 0,
+      "rank": 1,
+      "queries": {
+        "hn": {
+          "queries": [
+            "uk government millions people set benefit",
+            "uk government millions people"
+          ],
+          "used_query": "uk government millions people"
+        },
+        "lemmy": {
+          "queries": [
+            "uk government millions people set benefit",
+            "uk government millions people"
+          ],
+          "used_query": "uk government millions people"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "75bdfbb61dab60dc",
+      "title": "Unlicensed gambling firms to be kicked out of sport in time for the 2027/28 football season",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-26T00:01:04+00:00",
+      "heat": 0,
+      "rank": 2,
+      "queries": {
+        "hn": {
+          "queries": [
+            "uk government unlicensed gambling firms kicked",
+            "uk government unlicensed gambling"
+          ],
+          "used_query": "uk government unlicensed gambling"
+        },
+        "lemmy": {
+          "queries": [
+            "uk government unlicensed gambling firms kicked",
+            "uk government unlicensed gambling"
+          ],
+          "used_query": "uk government unlicensed gambling"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "8c8c9a6749ba4bfd",
+      "title": "Consultation on banning unlicensed gambling sponsorship",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-26T00:01:04+00:00",
+      "heat": 0,
+      "rank": 3,
+      "queries": {
+        "hn": {
+          "queries": [
+            "uk government consultation banning unlicensed gambling",
+            "uk government consultation banning"
+          ],
+          "used_query": "uk government consultation banning"
+        },
+        "lemmy": {
+          "queries": [
+            "uk government consultation banning unlicensed gambling",
+            "uk government consultation banning"
+          ],
+          "used_query": "uk government consultation banning"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
       "release_id": "026e2a5f603d2d32",
       "title": "UK statement in support of Finland",
       "source_id": "uk-gov",
@@ -40,7 +163,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-25T16:41:00+00:00",
       "heat": 0,
-      "rank": 1,
+      "rank": 4,
       "queries": {
         "hn": {
           "queries": [
@@ -79,7 +202,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-25T08:00:00+00:00",
       "heat": 0,
-      "rank": 2,
+      "rank": 5,
       "queries": {
         "hn": {
           "queries": [
@@ -120,7 +243,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-25T07:00:00+00:00",
       "heat": 0,
-      "rank": 3,
+      "rank": 6,
       "queries": {
         "hn": {
           "queries": [
@@ -161,7 +284,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-24T16:00:00+00:00",
       "heat": 0,
-      "rank": 4,
+      "rank": 7,
       "queries": {
         "hn": {
           "queries": [
@@ -200,144 +323,21 @@
       "country_key": "c:156",
       "published_at": "2026-12-24T16:00:00+00:00",
       "heat": 0,
-      "rank": 5,
-      "queries": {
-        "hn": {
-          "queries": [
-            "pboc 中国人民银行有关部门负责人就 储值账户运营 预付卡发行与受理 业务管理办法 答记者问",
-            "pboc 中国人民银行有关部门负责人就 储值账户运营"
-          ],
-          "used_query": "pboc 中国人民银行有关部门负责人就 储值账户运营"
-        },
-        "lemmy": {
-          "queries": [
-            "pboc 中国人民银行有关部门负责人就 储值账户运营 预付卡发行与受理 业务管理办法 答记者问",
-            "pboc 中国人民银行有关部门负责人就 储值账户运营"
-          ],
-          "used_query": "pboc 中国人民银行有关部门负责人就 储值账户运营"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "247b1cb7a2e19b4c",
-      "title": "Latest weekly winter virus surveillance data",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-24T14:00:03+00:00",
-      "heat": 0,
-      "rank": 6,
-      "queries": {
-        "hn": {
-          "queries": [
-            "uk government winter virus surveillance",
-            "uk government winter virus"
-          ],
-          "used_query": "uk government winter virus"
-        },
-        "lemmy": {
-          "queries": [
-            "uk government winter virus surveillance",
-            "uk government winter virus"
-          ],
-          "used_query": "uk government winter virus"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "894fc9863f49f23e",
-      "title": "Over 150 defence sites become 'anti-drone zones' as part of enhanced base security measures",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-24T12:04:49+00:00",
-      "heat": 0,
-      "rank": 7,
-      "queries": {
-        "hn": {
-          "queries": [
-            "uk government over 150 defence sites",
-            "uk government over 150"
-          ],
-          "used_query": "uk government over 150"
-        },
-        "lemmy": {
-          "queries": [
-            "uk government over 150 defence sites",
-            "uk government over 150"
-          ],
-          "used_query": "uk government over 150"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "922983382ca78cc1",
-      "title": "2026 Government Chemist Conference report and recordings",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-24T10:59:53+00:00",
-      "heat": 0,
       "rank": 8,
       "queries": {
         "hn": {
           "queries": [
-            "uk government chemist conference recordings",
-            "uk government chemist conference"
+            "pboc 中国人民银行有关部门负责人就 储值账户运营 预付卡发行与受理 业务管理办法 答记者问",
+            "pboc 中国人民银行有关部门负责人就 储值账户运营"
           ],
-          "used_query": "uk government chemist conference"
+          "used_query": "pboc 中国人民银行有关部门负责人就 储值账户运营"
         },
         "lemmy": {
           "queries": [
-            "uk government chemist conference recordings",
-            "uk government chemist conference"
+            "pboc 中国人民银行有关部门负责人就 储值账户运营 预付卡发行与受理 业务管理办法 答记者问",
+            "pboc 中国人民银行有关部门负责人就 储值账户运营"
           ],
-          "used_query": "uk government chemist conference"
+          "used_query": "pboc 中国人民银行有关部门负责人就 储值账户运营"
         }
       },
       "breakdown": {

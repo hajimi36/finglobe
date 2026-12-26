@@ -1,54 +1,54 @@
 window.SOCIAL_DATA = {
-  "updated_at": "2026-12-25T23:24:12.202013+00:00",
+  "updated_at": "2026-12-26T23:19:16.575154+00:00",
   "window_days": 30,
   "available": true,
   "platform_count": 2,
   "matched_release_count": 0,
   "max_heat": 0,
   "items": {
-    "026e2a5f603d2d32": {
+    "b25bd9c196d80b02": {
       "heat": 0,
       "rank": 1,
       "posts": 0,
       "comments": 0
     },
-    "91200eecbc02b52d": {
+    "75bdfbb61dab60dc": {
       "heat": 0,
       "rank": 2,
       "posts": 0,
       "comments": 0
     },
-    "00247bf2262e9e34": {
+    "8c8c9a6749ba4bfd": {
       "heat": 0,
       "rank": 3,
       "posts": 0,
       "comments": 0
     },
-    "5925ffc9fa2bc158": {
+    "026e2a5f603d2d32": {
       "heat": 0,
       "rank": 4,
       "posts": 0,
       "comments": 0
     },
-    "b6b529856481b131": {
+    "91200eecbc02b52d": {
       "heat": 0,
       "rank": 5,
       "posts": 0,
       "comments": 0
     },
-    "247b1cb7a2e19b4c": {
+    "00247bf2262e9e34": {
       "heat": 0,
       "rank": 6,
       "posts": 0,
       "comments": 0
     },
-    "894fc9863f49f23e": {
+    "5925ffc9fa2bc158": {
       "heat": 0,
       "rank": 7,
       "posts": 0,
       "comments": 0
     },
-    "922983382ca78cc1": {
+    "b6b529856481b131": {
       "heat": 0,
       "rank": 8,
       "posts": 0,

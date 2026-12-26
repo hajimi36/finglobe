@@ -1,6 +1,6 @@
 /* FinGlobe 自动生成，请勿手工编辑；配置源 pipeline/release_feeds.json，由 pipeline/fetch_releases.py 生成 */
 window.RELEASES_DATA = {
-  "updated_at": "2026-12-26T07:24:12",
+  "updated_at": "2026-12-27T07:19:16",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
@@ -9,20 +9,14 @@ window.RELEASES_DATA = {
   "feed_count": 29,
   "ok_count": 28,
   "batch": {
-    "new_count": 7,
+    "new_count": 3,
     "countries": [
-      "英国",
-      "日本",
-      "中国",
-      "意大利"
+      "英国"
     ],
     "sources": [
-      "英国政府网",
-      "日本银行",
-      "中国人民银行",
-      "意大利国家统计局"
+      "英国政府网"
     ],
-    "previous_updated_at": "2026-12-25T07:29:35"
+    "previous_updated_at": "2026-12-26T07:24:12"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -56,6 +50,45 @@ window.RELEASES_DATA = {
     "wto"
   ],
   "items": [
+    {
+      "id": "b25bd9c196d80b02",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Millions of people set to benefit from new National River Walks",
+      "url": "https://www.gov.uk/government/news/millions-of-people-set-to-benefit-from-new-national-river-walks",
+      "published_at": "2026-12-26T00:01:04+00:00",
+      "kind": "news",
+      "title_zh": "数百万人将从新的国家河滨步道中受益"
+    },
+    {
+      "id": "75bdfbb61dab60dc",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Unlicensed gambling firms to be kicked out of sport in time for the 2027/28 football season",
+      "url": "https://www.gov.uk/government/news/unlicensed-gambling-firms-to-be-kicked-out-of-sport-in-time-for-the-202728-football-season",
+      "published_at": "2026-12-26T00:01:04+00:00",
+      "kind": "news",
+      "title_zh": "无证赌博公司将在 2027/28 足球赛季之前被赶出体育界"
+    },
+    {
+      "id": "8c8c9a6749ba4bfd",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Consultation on banning unlicensed gambling sponsorship",
+      "url": "https://www.gov.uk/government/consultations/consultation-on-banning-unlicensed-gambling-sponsorship",
+      "published_at": "2026-12-26T00:01:04+00:00",
+      "kind": "policy",
+      "title_zh": "关于禁止无证赌博赞助的咨询"
+    },
     {
       "id": "026e2a5f603d2d32",
       "source_id": "uk-gov",
@@ -120,45 +153,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-24T16:00:00+00:00",
       "kind": "policy",
       "title_zh": "中国人民银行有关部门负责人就《储值账户运营Ⅱ类（预付卡发行与受理）业务管理办法》答记者问"
-    },
-    {
-      "id": "247b1cb7a2e19b4c",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Latest weekly winter virus surveillance data",
-      "url": "https://www.gov.uk/government/news/latest-ukhsa-weekly-winter-virus-surveillance-data",
-      "published_at": "2026-12-24T14:00:03+00:00",
-      "kind": "news",
-      "title_zh": "最新每周冬季病毒监测数据"
-    },
-    {
-      "id": "894fc9863f49f23e",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Over 150 defence sites become 'anti-drone zones' as part of enhanced base security measures",
-      "url": "https://www.gov.uk/government/news/over-150-defence-sites-become-anti-drone-zones-as-part-of-enhanced-base-security-measures",
-      "published_at": "2026-12-24T12:04:49+00:00",
-      "kind": "news",
-      "title_zh": "作为强化基地安全措施的一部分，超过 150 个防御地点成为“无人机反区”"
-    },
-    {
-      "id": "922983382ca78cc1",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "2026 Government Chemist Conference report and recordings",
-      "url": "https://www.gov.uk/government/news/2026-government-chemist-conference-report-and-recordings",
-      "published_at": "2026-12-24T10:59:53+00:00",
-      "kind": "news",
-      "title_zh": "2026 年政府化学家会议报告和录音"
     },
     {
       "id": "462147bc0099fa46",
