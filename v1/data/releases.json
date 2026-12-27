@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T07:19:16",
+  "updated_at": "2026-12-28T07:20:21",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
@@ -8,14 +8,16 @@
   "feed_count": 29,
   "ok_count": 28,
   "batch": {
-    "new_count": 3,
+    "new_count": 5,
     "countries": [
-      "英国"
+      "美国",
+      "韩国"
     ],
     "sources": [
-      "英国政府网"
+      "美国联邦公报",
+      "韩国银行"
     ],
-    "previous_updated_at": "2026-12-26T07:24:12"
+    "previous_updated_at": "2026-12-27T07:19:16"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -49,6 +51,71 @@
     "wto"
   ],
   "items": [
+    {
+      "id": "86b4183e0102e8d5",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Promoting Technological Solutions To Combat Contraband Wireless Device Use in Correctional Facilities",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26380/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional",
+      "published_at": "2026-12-28T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "推广打击惩教设施中违禁无线设备使用的技术解决方案"
+    },
+    {
+      "id": "d2f936c0eac77008",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Agency Information Collection Activities: Proposed Collection Renewal; Comment Request",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26379/agency-information-collection-activities-proposed-collection-renewal-comment-request",
+      "published_at": "2026-12-28T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "机构信息收集活动：建议收集更新；评论请求"
+    },
+    {
+      "id": "6c3d837edc81ff94",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Streamlined Option Rulemaking-Mid-Market-Non-Published Rates Negotiated Service Agreements",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26366/streamlined-option-rulemaking-mid-market-non-published-rates-negotiated-service-agreements",
+      "published_at": "2026-12-28T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "简化的期权规则制定-中端市场-非公布费率协商服务协议"
+    },
+    {
+      "id": "fa1b5605c90e7e5c",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Standardizing Requesting and Scheduling Hearings Before an Administrative Law Judge",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26365/standardizing-requesting-and-scheduling-hearings-before-an-administrative-law-judge",
+      "published_at": "2026-12-28T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "标准化行政法官听证会的请求和安排"
+    },
+    {
+      "id": "f415baa706715587",
+      "source_id": "kr-bok",
+      "source_name": "韩国银行",
+      "country": "韩国",
+      "iso": "410",
+      "region": "asia",
+      "title": "2026년도 의안 제43호 - 2027년 통화신용정책 운영방향(안)",
+      "url": "https://www.bok.or.kr/portal/bbs/P0000093/view.do?nttId=11068144&menuNo=200789",
+      "published_at": "2026-12-27T03:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "2026年第43号法案——2027年货币信贷政策操作方向（方案）"
+    },
     {
       "id": "b25bd9c196d80b02",
       "source_id": "uk-gov",
@@ -399,58 +466,6 @@
       "published_at": "2026-12-23T00:00:00+00:00",
       "kind": "policy",
       "title_zh": "2026年12月23日中国人民银行人民币票据招标结果"
-    },
-    {
-      "id": "d9481b2e59947ee3",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Presidential Declaration of a Major Disaster for Public Assistance Only for the State of Alabama",
-      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26236/presidential-declaration-of-a-major-disaster-for-public-assistance-only-for-the-state-of-alabama",
-      "published_at": "2026-12-23T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "总统宣布阿拉巴马州发生重大灾难并提供公共援助"
-    },
-    {
-      "id": "46560de4ad138691",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Airworthiness Directives; ATR-GIE Avions de Transport Régional Airplanes",
-      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26231/airworthiness-directives-atr-gie-avions-de-transport-rgional-airplanes",
-      "published_at": "2026-12-23T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "适航指南； ATR-GIE 支线运输飞机 飞机"
-    },
-    {
-      "id": "5570da23adf0089d",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Airworthiness Directives; Bombardier, Inc. Airplanes",
-      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26230/airworthiness-directives-bombardier-inc-airplanes",
-      "published_at": "2026-12-23T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "适航指令；庞巴迪公司 飞机"
-    },
-    {
-      "id": "bde3db603cd331c9",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Sunshine Act Meetings",
-      "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26228/sunshine-act-meetings",
-      "published_at": "2026-12-23T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "阳光行动会议"
     },
     {
       "id": "00abfc8207f1b42e",
@@ -1439,19 +1454,6 @@
       "published_at": "2026-11-26T04:00:00+00:00",
       "kind": "policy",
       "title_zh": "2026年第37号法案 - 韩国银行存款和金融机构存款利率修正案（草案）"
-    },
-    {
-      "id": "9ec913979481bbf6",
-      "source_id": "kr-bok",
-      "source_name": "韩国银行",
-      "country": "韩国",
-      "iso": "410",
-      "region": "asia",
-      "title": "2026년도 의안 제36호 - 통화정책방향",
-      "url": "https://www.bok.or.kr/portal/bbs/P0000093/view.do?nttId=11067096&menuNo=200789",
-      "published_at": "2026-11-26T04:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "2026 年第 36 号法案 - 货币政策方向"
     },
     {
       "id": "3dad9bafb2f1c331",

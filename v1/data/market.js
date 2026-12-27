@@ -1,6 +1,6 @@
 /* FinGlobe 自动生成的市场行情数据（官方公开源） */
 window.MARKET_DATA = {
-  "updated_at": "2026-12-27T07:19:11",
+  "updated_at": "2026-12-28T07:20:16",
   "quotes": [
     {
       "code": "000001",
