@@ -1,6 +1,6 @@
 /* FinGlobe 自动生成，请勿手工编辑；配置源 pipeline/release_feeds.json，由 pipeline/fetch_releases.py 生成 */
 window.RELEASES_DATA = {
-  "updated_at": "2026-12-28T07:20:21",
+  "updated_at": "2026-12-29T07:30:44",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
@@ -9,16 +9,18 @@ window.RELEASES_DATA = {
   "feed_count": 29,
   "ok_count": 28,
   "batch": {
-    "new_count": 5,
+    "new_count": 4,
     "countries": [
-      "美国",
-      "韩国"
+      "英国",
+      "日本",
+      "香港"
     ],
     "sources": [
-      "美国联邦公报",
-      "韩国银行"
+      "英国政府网",
+      "日本银行",
+      "香港政府统计处"
     ],
-    "previous_updated_at": "2026-12-27T07:19:16"
+    "previous_updated_at": "2026-12-28T07:20:21"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -52,6 +54,19 @@ window.RELEASES_DATA = {
     "wto"
   ],
   "items": [
+    {
+      "id": "2554f20109cf0f31",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "A greener and more resilient Britain in 2026: New bathing waters, record rooftop solar and flood defences",
+      "url": "https://www.gov.uk/government/news/a-greener-and-more-resilient-britain-in-2026-new-bathing-waters-record-rooftop-solar-and-flood-defences",
+      "published_at": "2026-12-28T00:01:02+00:00",
+      "kind": "news",
+      "title_zh": "2026 年，英国将变得更加环保、更具复原力：新的沐浴水域、创纪录的屋顶太阳能和防洪设施"
+    },
     {
       "id": "86b4183e0102e8d5",
       "source_id": "us-federal-register",
@@ -105,6 +120,45 @@ window.RELEASES_DATA = {
       "title_zh": "标准化行政法官听证会的请求和安排"
     },
     {
+      "id": "a50c4f290b8171ac",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "iso": "392",
+      "region": "asia",
+      "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
+      "url": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+      "published_at": "2026-12-27T23:50:00+00:00",
+      "kind": "policy",
+      "title_zh": "2026年12月17日至18日货币政策会议意见摘要"
+    },
+    {
+      "id": "5b7af8c62cb83f5d",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "New blog article “The Number Bridging Life and Death: Expectation of Life at Birth” published",
+      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=6936&r=rss",
+      "published_at": "2026-12-27T16:00:00+00:00",
+      "kind": "data",
+      "title_zh": "新博客文章“连接生与死的数字：出生时的预期寿命”发表"
+    },
+    {
+      "id": "978ad6b799164b4d",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "External merchandise trade statistics for November 2026",
+      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5840&r=rss",
+      "published_at": "2026-12-27T16:00:00+00:00",
+      "kind": "data",
+      "title_zh": "2026年11月对外商品贸易统计"
+    },
+    {
       "id": "f415baa706715587",
       "source_id": "kr-bok",
       "source_name": "韩国银行",
@@ -155,19 +209,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-26T00:01:04+00:00",
       "kind": "policy",
       "title_zh": "关于禁止无证赌博赞助的咨询"
-    },
-    {
-      "id": "026e2a5f603d2d32",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "UK statement in support of Finland",
-      "url": "https://www.gov.uk/government/news/statement-in-support-of-finland",
-      "published_at": "2026-12-25T16:41:00+00:00",
-      "kind": "news",
-      "title_zh": "英国声明支持芬兰"
     },
     {
       "id": "91200eecbc02b52d",
@@ -246,19 +287,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-24T07:00:00+00:00",
       "kind": "policy",
       "title_zh": "“债券市场小组”第二十五次会议纪要（2026年12月7日至8日）"
-    },
-    {
-      "id": "ad2e7ed29762203c",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "iso": "392",
-      "region": "asia",
-      "title": "Speech by Governor UEDA at the Meeting of Councillors of Keidanren (AI and Japan's Economy)",
-      "url": "http://www.boj.or.jp/en/about/press/koen_2026/ko261224a.htm",
-      "published_at": "2026-12-24T03:47:00+00:00",
-      "kind": "data",
-      "title_zh": "上田知事在日本经济团体联合会议员会议上的讲话（人工智能与日本经济）"
     },
     {
       "id": "06e6d3299dfefb8a",
@@ -831,32 +859,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-21T00:00:00+00:00",
       "kind": "data",
       "title_zh": "世贸组织和经合组织发布更新的服务贸易双边参考数据集"
-    },
-    {
-      "id": "37265498775b8d50",
-      "source_id": "hk-censtatd",
-      "source_name": "香港政府统计处",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Statistics on persons engaged and vacancies for September 2026",
-      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5837&r=rss",
-      "published_at": "2026-12-20T16:00:00+00:00",
-      "kind": "data",
-      "title_zh": "2026年9月在职人员及职位空缺统计"
-    },
-    {
-      "id": "d0fddd47c88c81e6",
-      "source_id": "hk-censtatd",
-      "source_name": "香港政府统计处",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Consumer Price Indices for November 2026",
-      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5838&r=rss",
-      "published_at": "2026-12-20T16:00:00+00:00",
-      "kind": "data",
-      "title_zh": "2026 年 11 月消费者价格指数"
     },
     {
       "id": "757ef22ff21eb09e",

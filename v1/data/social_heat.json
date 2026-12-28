@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T23:20:21.872269+00:00",
+  "updated_at": "2026-12-28T23:30:44.947640+00:00",
   "window_days": 30,
   "available": true,
   "note": "后台审计文件：只保存平台名称、搜索词与聚合计数；不保存社区帖子标题、链接或正文。页面只加载 data/social.js 的聚合值。",
@@ -32,6 +32,47 @@
   ],
   "items": [
     {
+      "release_id": "2554f20109cf0f31",
+      "title": "A greener and more resilient Britain in 2026: New bathing waters, record rooftop solar and flood defences",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2026-12-28T00:01:02+00:00",
+      "heat": 0,
+      "rank": 1,
+      "queries": {
+        "hn": {
+          "queries": [
+            "uk government greener more resilient britain",
+            "uk government greener more"
+          ],
+          "used_query": "uk government greener more"
+        },
+        "lemmy": {
+          "queries": [
+            "uk government greener more resilient britain",
+            "uk government greener more"
+          ],
+          "used_query": "uk government greener more"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
       "release_id": "86b4183e0102e8d5",
       "title": "Promoting Technological Solutions To Combat Contraband Wireless Device Use in Correctional Facilities",
       "source_id": "us-federal-register",
@@ -40,7 +81,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-28T00:00:00+00:00",
       "heat": 0,
-      "rank": 1,
+      "rank": 2,
       "queries": {
         "hn": {
           "queries": [
@@ -81,7 +122,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-28T00:00:00+00:00",
       "heat": 0,
-      "rank": 2,
+      "rank": 3,
       "queries": {
         "hn": {
           "queries": [
@@ -122,7 +163,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-28T00:00:00+00:00",
       "heat": 0,
-      "rank": 3,
+      "rank": 4,
       "queries": {
         "hn": {
           "queries": [
@@ -163,7 +204,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-28T00:00:00+00:00",
       "heat": 0,
-      "rank": 4,
+      "rank": 5,
       "queries": {
         "hn": {
           "queries": [
@@ -196,6 +237,129 @@
       }
     },
     {
+      "release_id": "a50c4f290b8171ac",
+      "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "country_key": "c:392",
+      "published_at": "2026-12-27T23:50:00+00:00",
+      "heat": 0,
+      "rank": 6,
+      "queries": {
+        "hn": {
+          "queries": [
+            "boj monetary policy",
+            "boj summary opinions"
+          ],
+          "used_query": "boj summary opinions"
+        },
+        "lemmy": {
+          "queries": [
+            "boj monetary policy",
+            "boj summary opinions"
+          ],
+          "used_query": "boj summary opinions"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "5b7af8c62cb83f5d",
+      "title": "New blog article “The Number Bridging Life and Death: Expectation of Life at Birth” published",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "country_key": "c:344",
+      "published_at": "2026-12-27T16:00:00+00:00",
+      "heat": 0,
+      "rank": 7,
+      "queries": {
+        "hn": {
+          "queries": [
+            "hong kong census blog article number",
+            "hong kong census blog article"
+          ],
+          "used_query": "hong kong census blog article"
+        },
+        "lemmy": {
+          "queries": [
+            "hong kong census blog article number",
+            "hong kong census blog article"
+          ],
+          "used_query": "hong kong census blog article"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "978ad6b799164b4d",
+      "title": "External merchandise trade statistics for November 2026",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "country_key": "c:344",
+      "published_at": "2026-12-27T16:00:00+00:00",
+      "heat": 0,
+      "rank": 8,
+      "queries": {
+        "hn": {
+          "queries": [
+            "hong kong census external merchandise trade",
+            "hong kong census external merchandise"
+          ],
+          "used_query": "hong kong census external merchandise"
+        },
+        "lemmy": {
+          "queries": [
+            "hong kong census external merchandise trade",
+            "hong kong census external merchandise"
+          ],
+          "used_query": "hong kong census external merchandise"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
       "release_id": "f415baa706715587",
       "title": "2026년도 의안 제43호 - 2027년 통화신용정책 운영방향(안)",
       "source_id": "kr-bok",
@@ -204,7 +368,7 @@
       "country_key": "c:410",
       "published_at": "2026-12-27T03:00:00+00:00",
       "heat": 0,
-      "rank": 5,
+      "rank": 9,
       "queries": {
         "hn": {
           "queries": [
@@ -243,7 +407,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-26T00:01:04+00:00",
       "heat": 0,
-      "rank": 6,
+      "rank": 10,
       "queries": {
         "hn": {
           "queries": [
@@ -284,7 +448,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-26T00:01:04+00:00",
       "heat": 0,
-      "rank": 7,
+      "rank": 11,
       "queries": {
         "hn": {
           "queries": [
@@ -325,7 +489,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-26T00:01:04+00:00",
       "heat": 0,
-      "rank": 8,
+      "rank": 12,
       "queries": {
         "hn": {
           "queries": [
@@ -340,45 +504,6 @@
             "uk government consultation banning"
           ],
           "used_query": "uk government consultation banning"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "026e2a5f603d2d32",
-      "title": "UK statement in support of Finland",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-25T16:41:00+00:00",
-      "heat": 0,
-      "rank": 9,
-      "queries": {
-        "hn": {
-          "queries": [
-            "uk government support finland"
-          ],
-          "used_query": "uk government support finland"
-        },
-        "lemmy": {
-          "queries": [
-            "uk government support finland"
-          ],
-          "used_query": "uk government support finland"
         }
       },
       "breakdown": {
@@ -405,7 +530,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-25T08:00:00+00:00",
       "heat": 0,
-      "rank": 10,
+      "rank": 13,
       "queries": {
         "hn": {
           "queries": [
@@ -446,7 +571,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-25T07:00:00+00:00",
       "heat": 0,
-      "rank": 11,
+      "rank": 14,
       "queries": {
         "hn": {
           "queries": [
@@ -487,7 +612,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-24T16:00:00+00:00",
       "heat": 0,
-      "rank": 12,
+      "rank": 15,
       "queries": {
         "hn": {
           "queries": [
@@ -526,7 +651,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-24T16:00:00+00:00",
       "heat": 0,
-      "rank": 13,
+      "rank": 16,
       "queries": {
         "hn": {
           "queries": [
@@ -567,7 +692,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-24T07:00:00+00:00",
       "heat": 0,
-      "rank": 14,
+      "rank": 17,
       "queries": {
         "hn": {
           "queries": [
@@ -608,7 +733,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-24T07:00:00+00:00",
       "heat": 0,
-      "rank": 15,
+      "rank": 18,
       "queries": {
         "hn": {
           "queries": [
@@ -623,47 +748,6 @@
             "boj twenty fifth"
           ],
           "used_query": "boj twenty fifth"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "ad2e7ed29762203c",
-      "title": "Speech by Governor UEDA at the Meeting of Councillors of Keidanren (AI and Japan's Economy)",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "country_key": "c:392",
-      "published_at": "2026-12-24T03:47:00+00:00",
-      "heat": 0,
-      "rank": 16,
-      "queries": {
-        "hn": {
-          "queries": [
-            "boj ueda councillors keidanren ai japan's",
-            "boj ueda councillors"
-          ],
-          "used_query": "boj ueda councillors"
-        },
-        "lemmy": {
-          "queries": [
-            "boj ueda councillors keidanren ai japan's",
-            "boj ueda councillors"
-          ],
-          "used_query": "boj ueda councillors"
         }
       },
       "breakdown": {
@@ -690,7 +774,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-24T00:00:00+00:00",
       "heat": 0,
-      "rank": 17,
+      "rank": 19,
       "queries": {
         "hn": {
           "queries": [
@@ -731,7 +815,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-23T16:03:31+00:00",
       "heat": 0,
-      "rank": 18,
+      "rank": 20,
       "queries": {
         "hn": {
           "queries": [
@@ -772,7 +856,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-23T16:00:00+00:00",
       "heat": 0,
-      "rank": 19,
+      "rank": 21,
       "queries": {
         "hn": {
           "queries": [
@@ -811,7 +895,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-23T16:00:00+00:00",
       "heat": 0,
-      "rank": 20,
+      "rank": 22,
       "queries": {
         "hn": {
           "queries": [
@@ -850,7 +934,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-23T14:00:00+00:00",
       "heat": 0,
-      "rank": 21,
+      "rank": 23,
       "queries": {
         "hn": {
           "queries": [
@@ -891,7 +975,7 @@
       "country_key": "c:124",
       "published_at": "2026-12-23T13:30:12+00:00",
       "heat": 0,
-      "rank": 22,
+      "rank": 24,
       "queries": {
         "hn": {
           "queries": [
@@ -932,7 +1016,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-23T13:30:00+00:00",
       "heat": 0,
-      "rank": 23,
+      "rank": 25,
       "queries": {
         "hn": {
           "queries": [
@@ -973,7 +1057,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-23T13:30:00+00:00",
       "heat": 0,
-      "rank": 24,
+      "rank": 26,
       "queries": {
         "hn": {
           "queries": [
@@ -1014,7 +1098,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-23T13:21:20+00:00",
       "heat": 0,
-      "rank": 25,
+      "rank": 27,
       "queries": {
         "hn": {
           "queries": [
@@ -1055,7 +1139,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-23T11:04:00+00:00",
       "heat": 0,
-      "rank": 26,
+      "rank": 28,
       "queries": {
         "hn": {
           "queries": [
@@ -1096,7 +1180,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-23T09:39:51+00:00",
       "heat": 0,
-      "rank": 27,
+      "rank": 29,
       "queries": {
         "hn": {
           "queries": [
@@ -1137,7 +1221,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-23T09:30:00+00:00",
       "heat": 0,
-      "rank": 28,
+      "rank": 30,
       "queries": {
         "hn": {
           "queries": [
@@ -1178,7 +1262,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-23T09:01:00+00:00",
       "heat": 0,
-      "rank": 29,
+      "rank": 31,
       "queries": {
         "hn": {
           "queries": [
@@ -1219,7 +1303,7 @@
       "country_key": "c:410",
       "published_at": "2026-12-23T04:00:00+00:00",
       "heat": 0,
-      "rank": 30,
+      "rank": 32,
       "queries": {
         "hn": {
           "queries": [
@@ -1258,7 +1342,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-23T00:00:00+00:00",
       "heat": 0,
-      "rank": 31,
+      "rank": 33,
       "queries": {
         "hn": {
           "queries": [
@@ -1299,7 +1383,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-23T00:00:00+00:00",
       "heat": 0,
-      "rank": 32,
+      "rank": 34,
       "queries": {
         "hn": {
           "queries": [
@@ -1340,7 +1424,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-22T16:00:00+00:00",
       "heat": 0,
-      "rank": 33,
+      "rank": 35,
       "queries": {
         "hn": {
           "queries": [
@@ -1379,7 +1463,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-22T16:00:00+00:00",
       "heat": 0,
-      "rank": 34,
+      "rank": 36,
       "queries": {
         "hn": {
           "queries": [
@@ -1420,7 +1504,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-22T14:34:45+00:00",
       "heat": 0,
-      "rank": 35,
+      "rank": 37,
       "queries": {
         "hn": {
           "queries": [
@@ -1461,7 +1545,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-22T13:46:35+00:00",
       "heat": 0,
-      "rank": 36,
+      "rank": 38,
       "queries": {
         "hn": {
           "queries": [
@@ -1502,7 +1586,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-22T12:00:00+00:00",
       "heat": 0,
-      "rank": 37,
+      "rank": 39,
       "queries": {
         "hn": {
           "queries": [
@@ -1543,7 +1627,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-22T09:30:06+00:00",
       "heat": 0,
-      "rank": 38,
+      "rank": 40,
       "queries": {
         "hn": {
           "queries": [
@@ -1584,7 +1668,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-22T09:30:00+00:00",
       "heat": 0,
-      "rank": 39,
+      "rank": 41,
       "queries": {
         "hn": {
           "queries": [
@@ -1625,7 +1709,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-22T09:30:00+00:00",
       "heat": 0,
-      "rank": 40,
+      "rank": 42,
       "queries": {
         "hn": {
           "queries": [
@@ -1666,7 +1750,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-22T09:30:00+00:00",
       "heat": 0,
-      "rank": 41,
+      "rank": 43,
       "queries": {
         "hn": {
           "queries": [
@@ -1705,7 +1789,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-22T09:10:00+00:00",
       "heat": 0,
-      "rank": 42,
+      "rank": 44,
       "queries": {
         "hn": {
           "queries": [
@@ -1746,7 +1830,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-22T09:01:00+00:00",
       "heat": 0,
-      "rank": 43,
+      "rank": 45,
       "queries": {
         "hn": {
           "queries": [
@@ -1787,7 +1871,7 @@
       "country_key": "c:752",
       "published_at": "2026-12-22T08:30:12+00:00",
       "heat": 0,
-      "rank": 44,
+      "rank": 46,
       "queries": {
         "hn": {
           "queries": [
@@ -1826,7 +1910,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-22T08:14:58+00:00",
       "heat": 0,
-      "rank": 45,
+      "rank": 47,
       "queries": {
         "hn": {
           "queries": [
@@ -1867,7 +1951,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-22T07:00:03+00:00",
       "heat": 0,
-      "rank": 46,
+      "rank": 48,
       "queries": {
         "hn": {
           "queries": [
@@ -1908,7 +1992,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-22T00:00:00+00:00",
       "heat": 0,
-      "rank": 47,
+      "rank": 49,
       "queries": {
         "hn": {
           "queries": [
@@ -1949,7 +2033,7 @@
       "country_key": "intl",
       "published_at": "2026-12-22T00:00:00+00:00",
       "heat": 0,
-      "rank": 48,
+      "rank": 50,
       "queries": {
         "hn": {
           "queries": [
@@ -1990,7 +2074,7 @@
       "country_key": "intl",
       "published_at": "2026-12-22T00:00:00+00:00",
       "heat": 0,
-      "rank": 49,
+      "rank": 51,
       "queries": {
         "hn": {
           "queries": [
@@ -2031,7 +2115,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-21T21:00:00+00:00",
       "heat": 0,
-      "rank": 50,
+      "rank": 52,
       "queries": {
         "hn": {
           "queries": [
@@ -2072,7 +2156,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-21T16:52:41+00:00",
       "heat": 0,
-      "rank": 51,
+      "rank": 53,
       "queries": {
         "hn": {
           "queries": [
@@ -2113,7 +2197,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T16:27:35+00:00",
       "heat": 0,
-      "rank": 52,
+      "rank": 54,
       "queries": {
         "hn": {
           "queries": [
@@ -2154,7 +2238,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T14:00:17+00:00",
       "heat": 0,
-      "rank": 53,
+      "rank": 55,
       "queries": {
         "hn": {
           "queries": [
@@ -2195,7 +2279,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-21T13:32:22+00:00",
       "heat": 0,
-      "rank": 54,
+      "rank": 56,
       "queries": {
         "hn": {
           "queries": [
@@ -2236,7 +2320,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-21T12:38:39+00:00",
       "heat": 0,
-      "rank": 55,
+      "rank": 57,
       "queries": {
         "hn": {
           "queries": [
@@ -2275,7 +2359,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T11:00:00+00:00",
       "heat": 0,
-      "rank": 56,
+      "rank": 58,
       "queries": {
         "hn": {
           "queries": [
@@ -2316,7 +2400,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T11:00:00+00:00",
       "heat": 0,
-      "rank": 57,
+      "rank": 59,
       "queries": {
         "hn": {
           "queries": [
@@ -2357,7 +2441,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-21T10:00:54+00:00",
       "heat": 0,
-      "rank": 58,
+      "rank": 60,
       "queries": {
         "hn": {
           "queries": [
@@ -2398,7 +2482,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-21T00:00:00+00:00",
       "heat": 0,
-      "rank": 59,
+      "rank": 61,
       "queries": {
         "hn": {
           "queries": [
@@ -2439,103 +2523,21 @@
       "country_key": "intl",
       "published_at": "2026-12-21T00:00:00+00:00",
       "heat": 0,
-      "rank": 60,
-      "queries": {
-        "hn": {
-          "queries": [
-            "wto oecd updated reference bilateral dataset",
-            "wto oecd updated"
-          ],
-          "used_query": "wto oecd updated"
-        },
-        "lemmy": {
-          "queries": [
-            "wto oecd updated reference bilateral dataset",
-            "wto oecd updated"
-          ],
-          "used_query": "wto oecd updated"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "37265498775b8d50",
-      "title": "Statistics on persons engaged and vacancies for September 2026",
-      "source_id": "hk-censtatd",
-      "source_name": "香港政府统计处",
-      "country": "香港",
-      "country_key": "c:344",
-      "published_at": "2026-12-20T16:00:00+00:00",
-      "heat": 0,
-      "rank": 61,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hong kong census persons engaged vacancies",
-            "hong kong census persons engaged"
-          ],
-          "used_query": "hong kong census persons engaged"
-        },
-        "lemmy": {
-          "queries": [
-            "hong kong census persons engaged vacancies",
-            "hong kong census persons engaged"
-          ],
-          "used_query": "hong kong census persons engaged"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "d0fddd47c88c81e6",
-      "title": "Consumer Price Indices for November 2026",
-      "source_id": "hk-censtatd",
-      "source_name": "香港政府统计处",
-      "country": "香港",
-      "country_key": "c:344",
-      "published_at": "2026-12-20T16:00:00+00:00",
-      "heat": 0,
       "rank": 62,
       "queries": {
         "hn": {
           "queries": [
-            "hong kong census consumer prices",
-            "hong kong census consumer price"
+            "wto oecd updated reference bilateral dataset",
+            "wto oecd updated"
           ],
-          "used_query": "hong kong census consumer price"
+          "used_query": "wto oecd updated"
         },
         "lemmy": {
           "queries": [
-            "hong kong census consumer prices",
-            "hong kong census consumer price"
+            "wto oecd updated reference bilateral dataset",
+            "wto oecd updated"
           ],
-          "used_query": "hong kong census consumer price"
+          "used_query": "wto oecd updated"
         }
       },
       "breakdown": {
