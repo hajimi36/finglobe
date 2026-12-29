@@ -1,6 +1,6 @@
 /* FinGlobe 自动生成，请勿手工编辑；配置源 pipeline/release_feeds.json，由 pipeline/fetch_releases.py 生成 */
 window.RELEASES_DATA = {
-  "updated_at": "2026-12-29T07:30:44",
+  "updated_at": "2026-12-30T07:23:42",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
@@ -9,18 +9,25 @@ window.RELEASES_DATA = {
   "feed_count": 29,
   "ok_count": 28,
   "batch": {
-    "new_count": 4,
+    "new_count": 13,
     "countries": [
       "英国",
-      "日本",
-      "香港"
+      "美国",
+      "德国",
+      "香港",
+      "日本"
     ],
     "sources": [
       "英国政府网",
+      "美国联邦储备委员会",
+      "英国财政部",
+      "英格兰银行",
+      "德意志联邦银行",
+      "香港金融管理局",
       "日本银行",
       "香港政府统计处"
     ],
-    "previous_updated_at": "2026-12-28T07:20:21"
+    "previous_updated_at": "2026-12-29T07:30:44"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -55,17 +62,173 @@ window.RELEASES_DATA = {
   ],
   "items": [
     {
-      "id": "2554f20109cf0f31",
+      "id": "409dba29e4367787",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "A greener and more resilient Britain in 2026: New bathing waters, record rooftop solar and flood defences",
-      "url": "https://www.gov.uk/government/news/a-greener-and-more-resilient-britain-in-2026-new-bathing-waters-record-rooftop-solar-and-flood-defences",
-      "published_at": "2026-12-28T00:01:02+00:00",
+      "title": "UK Government position on US strikes on Cuba: 29 December",
+      "url": "https://www.gov.uk/government/news/uk-government-position-on-us-strikes-on-cuba-29-december",
+      "published_at": "2026-12-29T21:45:00+00:00",
       "kind": "news",
-      "title_zh": "2026 年，英国将变得更加环保、更具复原力：新的沐浴水域、创纪录的屋顶太阳能和防洪设施"
+      "title_zh": "英国政府对美国袭击古巴的立场：12 月 29 日"
+    },
+    {
+      "id": "55566d975bf448ef",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "A year in employment: 400,000 more in work, new opportunities for young people and sick pay from day one",
+      "url": "https://www.gov.uk/government/news/a-year-in-employment-400000-more-in-work-new-opportunities-for-young-people-and-sick-pay-from-day-one",
+      "published_at": "2026-12-29T19:13:04+00:00",
+      "kind": "news",
+      "title_zh": "就业一年：新增 40 万人就业，为年轻人提供新机会，从第一天起就提供病假工资"
+    },
+    {
+      "id": "11f6a5cb8e251f74",
+      "source_id": "us-fed",
+      "source_name": "美国联邦储备委员会",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+      "published_at": "2026-12-29T19:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "各机构根据《社区再投资法》规定发布年度资产规模阈值"
+    },
+    {
+      "id": "19c4117a93dfab91",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Up to one million households access vital support thanks to government innovation – are you missing out?",
+      "url": "https://www.gov.uk/government/news/up-to-one-million-households-access-vital-support-thanks-to-government-innovation-are-you-missing-out",
+      "published_at": "2026-12-29T18:48:38+00:00",
+      "kind": "news",
+      "title_zh": "由于政府的创新，多达一百万个家庭获得了重要的支持——您错过了吗？"
+    },
+    {
+      "id": "d2c170de2e9b82be",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "The United Kingdom is concerned by developments in Cuba: UK statement at the UN Security Council",
+      "url": "https://www.gov.uk/government/speeches/the-united-kingdom-is-concerned-by-developments-in-cuba-uk-statement-at-the-un-security-council",
+      "published_at": "2026-12-29T16:25:00+00:00",
+      "kind": "news",
+      "title_zh": "英国对古巴的事态发展感到关切：英国在联合国安理会的声明"
+    },
+    {
+      "id": "40fd8c5f2895ea70",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Guidance: Maritime Services Ban and Oil Price Cap: licences and reporting forms",
+      "url": "https://www.gov.uk/government/publications/russian-oil-services-ban",
+      "published_at": "2026-12-29T10:53:35+00:00",
+      "kind": "data",
+      "title_zh": "指南：海事服务禁令和石油价格上限：许可证和报告表"
+    },
+    {
+      "id": "0d040d8f48f418fa",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Guidance: OFSI General licence INT/2025/5635700",
+      "url": "https://www.gov.uk/government/publications/ofsi-general-licence-int20255635700",
+      "published_at": "2026-12-29T10:53:21+00:00",
+      "kind": "policy",
+      "title_zh": "指南： OFSI 通用许可证 INT/2025/5635700"
+    },
+    {
+      "id": "0ff5a63ea1a45470",
+      "source_id": "uk-boe",
+      "source_name": "英格兰银行",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Minutes of the Standards Advisory Panel - November 2026",
+      "url": "https://www.bankofengland.co.uk/minutes/2026/november/standards-advisory-panel-november-2026",
+      "published_at": "2026-12-29T09:52:26+00:00",
+      "kind": "policy",
+      "title_zh": "标准顾问小组会议纪要 - 2026 年 11 月"
+    },
+    {
+      "id": "2f400315d99ebd0e",
+      "source_id": "de-bundesbank",
+      "source_name": "德意志联邦银行",
+      "country": "德国",
+      "iso": "276",
+      "region": "europe",
+      "title": "Announcement – Federal Treasury discount paper (Bubills) |",
+      "url": "https://www.bundesbank.de/en/press/press-releases/federal-securities/announcement-federal-treasury-discount-paper-bubills--1020212",
+      "published_at": "2026-12-29T08:30:00+00:00",
+      "kind": "policy",
+      "title_zh": "公告——联邦财政部贴现票据（Bubills）|"
+    },
+    {
+      "id": "68c1bc2be503cd1e",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Monetary Authority takes disciplinary action against RD Wallet Technologies Limited for contravention of Payment Systems and Stored Value Facilities Ordinance",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261229-4/",
+      "published_at": "2026-12-29T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "金融管理专员因RD Wallet Technologies Limited违反《支付系统及储值工具条例》而采取纪律行动"
+    },
+    {
+      "id": "bd742e5d87f02534",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Exchange Fund Bills Tender Results",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261229-3/",
+      "published_at": "2026-12-29T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "外汇基金票据招标结果"
+    },
+    {
+      "id": "09e1cfb787ee0b57",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "iso": "392",
+      "region": "asia",
+      "title": "Average Contract Interest Rates on Loans and Discounts (Nov.)",
+      "url": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2611.pdf",
+      "published_at": "2026-12-28T23:50:00+00:00",
+      "kind": "policy",
+      "title_zh": "贷款和贴现平均合同利率（11月）"
+    },
+    {
+      "id": "aa8a8a5ed582ded8",
+      "source_id": "hk-censtatd",
+      "source_name": "香港政府统计处",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Wage and payroll statistics for September 2026",
+      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=5841&r=rss",
+      "published_at": "2026-12-28T16:00:00+00:00",
+      "kind": "data",
+      "title_zh": "2026年9月工资和工资统计"
     },
     {
       "id": "86b4183e0102e8d5",
@@ -172,45 +335,6 @@ window.RELEASES_DATA = {
       "title_zh": "2026年第43号法案——2027年货币信贷政策操作方向（方案）"
     },
     {
-      "id": "b25bd9c196d80b02",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Millions of people set to benefit from new National River Walks",
-      "url": "https://www.gov.uk/government/news/millions-of-people-set-to-benefit-from-new-national-river-walks",
-      "published_at": "2026-12-26T00:01:04+00:00",
-      "kind": "news",
-      "title_zh": "数百万人将从新的国家河滨步道中受益"
-    },
-    {
-      "id": "75bdfbb61dab60dc",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Unlicensed gambling firms to be kicked out of sport in time for the 2027/28 football season",
-      "url": "https://www.gov.uk/government/news/unlicensed-gambling-firms-to-be-kicked-out-of-sport-in-time-for-the-202728-football-season",
-      "published_at": "2026-12-26T00:01:04+00:00",
-      "kind": "news",
-      "title_zh": "无证赌博公司将在 2027/28 足球赛季之前被赶出体育界"
-    },
-    {
-      "id": "8c8c9a6749ba4bfd",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Consultation on banning unlicensed gambling sponsorship",
-      "url": "https://www.gov.uk/government/consultations/consultation-on-banning-unlicensed-gambling-sponsorship",
-      "published_at": "2026-12-26T00:01:04+00:00",
-      "kind": "policy",
-      "title_zh": "关于禁止无证赌博赞助的咨询"
-    },
-    {
       "id": "91200eecbc02b52d",
       "source_id": "jp-boj",
       "source_name": "日本银行",
@@ -274,19 +398,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-24T07:00:00+00:00",
       "kind": "policy",
       "title_zh": "伊莎贝尔·施纳贝尔：法兰克福汇报采访"
-    },
-    {
-      "id": "0d8d241f21c8371f",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "iso": "392",
-      "region": "asia",
-      "title": "Minutes of the Twenty-fifth Round of the \"Bond Market Group\" Meetings (December 7-8, 2026)",
-      "url": "http://www.boj.or.jp/en/paym/bond/mbond_list/mbond261224.pdf",
-      "published_at": "2026-12-24T07:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "“债券市场小组”第二十五次会议纪要（2026年12月7日至8日）"
     },
     {
       "id": "06e6d3299dfefb8a",
@@ -484,19 +595,6 @@ window.RELEASES_DATA = {
       "title_zh": "金管局欢迎深港粤澳跨境数据验证平台正式对接"
     },
     {
-      "id": "0d56a14f2d2ed348",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Result of the tenders of the People's Bank of China RMB Bills held on 23 December 2026",
-      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261223-3/",
-      "published_at": "2026-12-23T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "2026年12月23日中国人民银行人民币票据招标结果"
-    },
-    {
       "id": "00abfc8207f1b42e",
       "source_id": "hk-censtatd",
       "source_name": "香港政府统计处",
@@ -508,19 +606,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-22T16:00:00+00:00",
       "kind": "data",
       "title_zh": "2025年创新活动统计"
-    },
-    {
-      "id": "8a7211d410336716",
-      "source_id": "hk-censtatd",
-      "source_name": "香港政府统计处",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "New blog article “Overview of the Hong Kong Standard Industrial Classification Version 3.0” published",
-      "url": "https://www.censtatd.gov.hk/en/press_release_detail.html?id=6935&r=rss",
-      "published_at": "2026-12-22T16:00:00+00:00",
-      "kind": "data",
-      "title_zh": "新博客文章《香港标准行业分类3.0版概览》发表"
     },
     {
       "id": "4fc50111e784f86e",
@@ -560,19 +645,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-22T12:00:00+00:00",
       "kind": "policy",
       "title_zh": "2027年1月1日起基本利率公告：调整至2.02%"
-    },
-    {
-      "id": "ee82071d7347bd0b",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Transparency data: OSCAR II – publishing data from the database: December 2026",
-      "url": "https://www.gov.uk/government/publications/oscar-ii-publishing-data-from-the-database-december-2026",
-      "published_at": "2026-12-22T09:30:06+00:00",
-      "kind": "data",
-      "title_zh": "透明度数据：OSCAR II – 发布数据库数据：2026 年 12 月"
     },
     {
       "id": "d43f7e75d4566e9b",
@@ -664,32 +736,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-22T08:14:58+00:00",
       "kind": "data",
       "title_zh": "劳动力调查 - 12 个月纵向数据"
-    },
-    {
-      "id": "bb106946c8fe672e",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Accredited official statistics: Public sector finances bulletin",
-      "url": "https://www.gov.uk/government/statistics/public-sector-finances-bulletin",
-      "published_at": "2026-12-22T07:00:03+00:00",
-      "kind": "data",
-      "title_zh": "认可的官方统计数据：公共部门财务公报"
-    },
-    {
-      "id": "af517f23e9060377",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Exchange Fund Bills Tender Results",
-      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261222-3/",
-      "published_at": "2026-12-22T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "外汇基金票据招标结果"
     },
     {
       "id": "a6d14afb095cb378",
@@ -939,19 +985,6 @@ window.RELEASES_DATA = {
       "title_zh": "德国央行对德国的预测：德国经济正在上行 |政府支出正在支持经济活动——通胀仍然较高"
     },
     {
-      "id": "67a520af69b8cef4",
-      "source_id": "uk-boe",
-      "source_name": "英格兰银行",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "PRA, FCA and Lloyd’s implement coordinated approach to appointments for the Lloyd’s market",
-      "url": "https://www.bankofengland.co.uk/news/2026/december/pra-fca-and-lloyds-implement-coordinated-approach-to-appointments-for-the-lloyds-market",
-      "published_at": "2026-12-18T10:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "PRA、FCA 和劳合社对劳合社市场的任命采取协调一致的方法"
-    },
-    {
       "id": "e0ac52c84318dfce",
       "source_id": "hk-sfc",
       "source_name": "香港证券及期货事务监察委员会",
@@ -1015,19 +1048,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-17T16:00:00+00:00",
       "kind": "policy",
       "title_zh": "美联储对遗产州立银行前雇员采取执法行动"
-    },
-    {
-      "id": "a66777646df926e6",
-      "source_id": "us-fed",
-      "source_name": "美国联邦储备委员会",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Federal Reserve Board announces termination of enforcement action with Peoples-Marion Bancorp, Inc. and The Peoples Bank",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217b.htm",
-      "published_at": "2026-12-17T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "美联储宣布终止与 Peoples-Marion Bancorp, Inc. 和人民银行的执法行动"
     },
     {
       "id": "94d4be09ccaa4e74",
@@ -1262,19 +1282,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-11T15:00:00+00:00",
       "kind": "policy",
       "title_zh": "歌德大学毕业典礼演讲"
-    },
-    {
-      "id": "3d9968ebc02299b7",
-      "source_id": "de-bundesbank",
-      "source_name": "德意志联邦银行",
-      "country": "德国",
-      "iso": "276",
-      "region": "europe",
-      "title": "German balance of payments in October 2026",
-      "url": "https://www.bundesbank.de/en/press/press-releases/german-balance-of-payments-in-october-2026-945124",
-      "published_at": "2026-12-11T13:30:00+00:00",
-      "kind": "data",
-      "title_zh": "2026年10月德国国际收支平衡表"
     },
     {
       "id": "5e5966a14aec4ab5",
