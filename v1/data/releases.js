@@ -1,6 +1,6 @@
 /* FinGlobe 自动生成，请勿手工编辑；配置源 pipeline/release_feeds.json，由 pipeline/fetch_releases.py 生成 */
 window.RELEASES_DATA = {
-  "updated_at": "2026-12-30T07:23:42",
+  "updated_at": "2026-12-31T07:37:56",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
@@ -9,25 +9,27 @@ window.RELEASES_DATA = {
   "feed_count": 29,
   "ok_count": 28,
   "batch": {
-    "new_count": 13,
+    "new_count": 17,
     "countries": [
       "英国",
       "美国",
       "德国",
+      "意大利",
+      "日本",
       "香港",
-      "日本"
+      "卢森堡"
     ],
     "sources": [
       "英国政府网",
       "美国联邦储备委员会",
-      "英国财政部",
-      "英格兰银行",
       "德意志联邦银行",
-      "香港金融管理局",
+      "意大利国家统计局",
       "日本银行",
-      "香港政府统计处"
+      "香港金融管理局",
+      "美国联邦公报",
+      "卢森堡财政部"
     ],
-    "previous_updated_at": "2026-12-29T07:30:44"
+    "previous_updated_at": "2026-12-30T07:23:42"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -62,30 +64,225 @@ window.RELEASES_DATA = {
   ],
   "items": [
     {
-      "id": "409dba29e4367787",
+      "id": "cd5ef2264dcc0a07",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "UK Government position on US strikes on Cuba: 29 December",
-      "url": "https://www.gov.uk/government/news/uk-government-position-on-us-strikes-on-cuba-29-december",
-      "published_at": "2026-12-29T21:45:00+00:00",
+      "title": "MHRA colleague recognised in 2027 New Year Honours for services to public health",
+      "url": "https://www.gov.uk/government/news/mhra-colleague-recognised-in-2027-new-year-honours-for-services-to-public-health",
+      "published_at": "2026-12-30T22:40:37+00:00",
       "kind": "news",
-      "title_zh": "英国政府对美国袭击古巴的立场：12 月 29 日"
+      "title_zh": "MHRA 同事因公共卫生服务而荣获 2027 年新年荣誉"
     },
     {
-      "id": "55566d975bf448ef",
+      "id": "3e9cdabf3d0131e1",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "A year in employment: 400,000 more in work, new opportunities for young people and sick pay from day one",
-      "url": "https://www.gov.uk/government/news/a-year-in-employment-400000-more-in-work-new-opportunities-for-young-people-and-sick-pay-from-day-one",
-      "published_at": "2026-12-29T19:13:04+00:00",
+      "title": "UK celebrates recipients from Northern Ireland in HM The King's New Year Honours List",
+      "url": "https://www.gov.uk/government/news/uk-celebrates-recipients-from-northern-ireland-in-hm-the-kings-new-year-honours-list",
+      "published_at": "2026-12-30T22:30:01+00:00",
       "kind": "news",
-      "title_zh": "就业一年：新增 40 万人就业，为年轻人提供新机会，从第一天起就提供病假工资"
+      "title_zh": "英国庆祝国王陛下新年授勋名单中来自北爱尔兰的获奖者"
+    },
+    {
+      "id": "5aad6730fb40ea65",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Dstl scientists recognised in King's New Year Honours 2026",
+      "url": "https://www.gov.uk/government/news/dstl-scientists-recognised-in-kings-new-year-honours-2026",
+      "published_at": "2026-12-30T22:30:01+00:00",
+      "kind": "news",
+      "title_zh": "Dstl 科学家荣获 2026 年国王新年荣誉奖"
+    },
+    {
+      "id": "567c8a8232614020",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Former SFO Director made a CBE in New Year Honours",
+      "url": "https://www.gov.uk/government/news/former-sfo-director-made-a-cbe-in-new-year-honours",
+      "published_at": "2026-12-30T22:30:01+00:00",
+      "kind": "news",
+      "title_zh": "前 SFO 总监荣获 CBE 新年荣誉"
+    },
+    {
+      "id": "2c2ccb112241aa6a",
+      "source_id": "us-fed",
+      "source_name": "美国联邦储备委员会",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+      "published_at": "2026-12-30T19:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "联邦公开市场委员会会议纪要，2026 年 12 月 8 日至 9 日"
+    },
+    {
+      "id": "736e514749a270b9",
+      "source_id": "de-bundesbank",
+      "source_name": "德意志联邦银行",
+      "country": "德国",
+      "iso": "276",
+      "region": "europe",
+      "title": "Announcement of auction – New 10-year Federal bond issue",
+      "url": "https://www.bundesbank.de/en/press/press-releases/federal-securities/announcement-of-auction-new-10-year-federal-bond-issue-945144",
+      "published_at": "2026-12-30T09:30:00+00:00",
+      "kind": "policy",
+      "title_zh": "拍卖公告——新发行10年期联邦债券"
+    },
+    {
+      "id": "5464d8b2e8ef5af2",
+      "source_id": "de-bundesbank",
+      "source_name": "德意志联邦银行",
+      "country": "德国",
+      "iso": "276",
+      "region": "europe",
+      "title": "Announcement of auction – Reopening of Federal Treasury notes",
+      "url": "https://www.bundesbank.de/en/press/press-releases/federal-securities/announcement-of-auction-reopening-of-federal-treasury-notes-945142",
+      "published_at": "2026-12-30T09:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "拍卖公告——重新开放联邦国库券"
+    },
+    {
+      "id": "f102107ec89213df",
+      "source_id": "it-istat",
+      "source_name": "意大利国家统计局",
+      "country": "意大利",
+      "iso": "380",
+      "region": "europe",
+      "title": "Consumer and business confidence – December 2026",
+      "url": "https://www.istat.it/en/press-release/consumer-and-business-confidence-december-2026/",
+      "published_at": "2026-12-30T09:00:00+00:00",
+      "kind": "data",
+      "title_zh": "消费者和企业信心 – 2026 年 12 月"
+    },
+    {
+      "id": "00feb87aec250748",
+      "source_id": "de-bundesbank",
+      "source_name": "德意志联邦银行",
+      "country": "德国",
+      "iso": "276",
+      "region": "europe",
+      "title": "Invitation to bid – Federal Treasury discount paper (Bubills)",
+      "url": "https://www.bundesbank.de/en/press/press-releases/federal-securities/invitation-to-bid-federal-treasury-discount-paper-bubills--945136",
+      "published_at": "2026-12-30T08:30:00+00:00",
+      "kind": "policy",
+      "title_zh": "邀请投标 – 联邦财政部贴现票据 (Bubills)"
+    },
+    {
+      "id": "d376655fdac0d1bc",
+      "source_id": "jp-boj",
+      "source_name": "日本银行",
+      "country": "日本",
+      "iso": "392",
+      "region": "asia",
+      "title": "Payment and Settlement Statistics (Nov.)",
+      "url": "http://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2611.pdf",
+      "published_at": "2026-12-30T02:00:00+00:00",
+      "kind": "data",
+      "title_zh": "支付结算统计数据（11月）"
+    },
+    {
+      "id": "ac4abdcc5abe6813",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "HKMA Bulletin (Issue 03/2026)",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261230-4/",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "金管局公告（第 03/2026 期）"
+    },
+    {
+      "id": "5c5c2e7634f54fd5",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Joint Task Force on A.I.-driven Cyber Risks releases public resources to enhance cyber resilience",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261230-3/",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "人工智能驱动的网络风险联合工作组释放公共资源以增强网络弹性"
+    },
+    {
+      "id": "65ed861a91af4361",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Agency Information Collection Activities; Submission for OMB Review; Comment Request; Multiple Internal Revenue Service Information Collection Requests",
+      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26582/agency-information-collection-activities-submission-for-omb-review-comment-request-multiple-internal",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "机构信息收集活动；提交 OMB 审查；评论请求；多个国税局信息收集请求"
+    },
+    {
+      "id": "94f76a7035e7f31e",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "General Applicability Public Interest Waiver to Indian Tribes Final Determination Extension of Manufactured Products Waiver",
+      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26581/general-applicability-public-interest-waiver-to-indian-tribes-final-determination-extension-of",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "一般适用性 对印第安部落的公共利益豁免 最终决定 延长制成品豁免"
+    },
+    {
+      "id": "bbd492efe15a8087",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Agency Information Collection Activities: Proposed Collection, Comment Request; FEMA Preparedness Grants: Tribal Homeland Security Grant Program (THSGP)",
+      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26580/agency-information-collection-activities-proposed-collection-comment-request-fema-preparedness",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "机构信息收集活动：建议收集、征求意见； FEMA 准备拨款：部落国土安全拨款计划 (THSGP)"
+    },
+    {
+      "id": "75a1c36865d985c2",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Advisory Committee on Private International Law",
+      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26579/advisory-committee-on-private-international-law",
+      "published_at": "2026-12-30T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "国际私法咨询委员会"
+    },
+    {
+      "id": "35402104425c6f38",
+      "source_id": "lu-mfin",
+      "source_name": "卢森堡财政部",
+      "country": "卢森堡",
+      "iso": "442",
+      "region": "europe",
+      "title": "New in 2027",
+      "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Ben%2Bactualites%2Btoutes_actualites%2Barticles%2B2026%2B12-decembre%2B30-nouveautes-2027.html",
+      "published_at": "2026-12-29T23:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "2027 年新增"
     },
     {
       "id": "11f6a5cb8e251f74",
@@ -99,32 +296,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-29T19:00:00+00:00",
       "kind": "policy",
       "title_zh": "各机构根据《社区再投资法》规定发布年度资产规模阈值"
-    },
-    {
-      "id": "19c4117a93dfab91",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Up to one million households access vital support thanks to government innovation – are you missing out?",
-      "url": "https://www.gov.uk/government/news/up-to-one-million-households-access-vital-support-thanks-to-government-innovation-are-you-missing-out",
-      "published_at": "2026-12-29T18:48:38+00:00",
-      "kind": "news",
-      "title_zh": "由于政府的创新，多达一百万个家庭获得了重要的支持——您错过了吗？"
-    },
-    {
-      "id": "d2c170de2e9b82be",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "The United Kingdom is concerned by developments in Cuba: UK statement at the UN Security Council",
-      "url": "https://www.gov.uk/government/speeches/the-united-kingdom-is-concerned-by-developments-in-cuba-uk-statement-at-the-un-security-council",
-      "published_at": "2026-12-29T16:25:00+00:00",
-      "kind": "news",
-      "title_zh": "英国对古巴的事态发展感到关切：英国在联合国安理会的声明"
     },
     {
       "id": "40fd8c5f2895ea70",
@@ -231,58 +402,6 @@ window.RELEASES_DATA = {
       "title_zh": "2026年9月工资和工资统计"
     },
     {
-      "id": "86b4183e0102e8d5",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Promoting Technological Solutions To Combat Contraband Wireless Device Use in Correctional Facilities",
-      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26380/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional",
-      "published_at": "2026-12-28T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "推广打击惩教设施中违禁无线设备使用的技术解决方案"
-    },
-    {
-      "id": "d2f936c0eac77008",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Agency Information Collection Activities: Proposed Collection Renewal; Comment Request",
-      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26379/agency-information-collection-activities-proposed-collection-renewal-comment-request",
-      "published_at": "2026-12-28T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "机构信息收集活动：建议收集更新；评论请求"
-    },
-    {
-      "id": "6c3d837edc81ff94",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Streamlined Option Rulemaking-Mid-Market-Non-Published Rates Negotiated Service Agreements",
-      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26366/streamlined-option-rulemaking-mid-market-non-published-rates-negotiated-service-agreements",
-      "published_at": "2026-12-28T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "简化的期权规则制定-中端市场-非公布费率协商服务协议"
-    },
-    {
-      "id": "fa1b5605c90e7e5c",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Standardizing Requesting and Scheduling Hearings Before an Administrative Law Judge",
-      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26365/standardizing-requesting-and-scheduling-hearings-before-an-administrative-law-judge",
-      "published_at": "2026-12-28T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "标准化行政法官听证会的请求和安排"
-    },
-    {
       "id": "a50c4f290b8171ac",
       "source_id": "jp-boj",
       "source_name": "日本银行",
@@ -348,19 +467,6 @@ window.RELEASES_DATA = {
       "title_zh": "日本国债直接购买季度时间表（竞争性拍卖方式）（2027年1月-3月）"
     },
     {
-      "id": "00247bf2262e9e34",
-      "source_id": "jp-boj",
-      "source_name": "日本银行",
-      "country": "日本",
-      "iso": "392",
-      "region": "asia",
-      "title": "Liquidity Indicators in the JGB Markets (November)",
-      "url": "http://www.boj.or.jp/en/paym/bond/ryudo.pdf",
-      "published_at": "2026-12-25T07:00:00+00:00",
-      "kind": "data",
-      "title_zh": "日本国债市场的流动性指标（11 月）"
-    },
-    {
       "id": "5925ffc9fa2bc158",
       "source_id": "cn-pbc",
       "source_name": "中国人民银行",
@@ -398,19 +504,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-24T07:00:00+00:00",
       "kind": "policy",
       "title_zh": "伊莎贝尔·施纳贝尔：法兰克福汇报采访"
-    },
-    {
-      "id": "06e6d3299dfefb8a",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "HKMA launches new Christmas anti-scam campaign to alert public against “socially engineered scams”",
-      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261224-3/",
-      "published_at": "2026-12-24T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "金管局推出新圣诞反诈骗活动，提醒公众提防“社会工程诈骗”"
     },
     {
       "id": "bd68aa26b5f02fb6",
@@ -582,19 +675,6 @@ window.RELEASES_DATA = {
       "title_zh": "2026 年第 42 号法案 - 《金融稳定报告（2026 年 12 月）》（草案）"
     },
     {
-      "id": "d367ce9044eba44b",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "HKMA welcomes official linkage between Shenzhen-Hong Kong and Guangdong-Macao Cross-boundary Data Validation Platforms",
-      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261223-4/",
-      "published_at": "2026-12-23T00:00:00+00:00",
-      "kind": "data",
-      "title_zh": "金管局欢迎深港粤澳跨境数据验证平台正式对接"
-    },
-    {
       "id": "00abfc8207f1b42e",
       "source_id": "hk-censtatd",
       "source_name": "香港政府统计处",
@@ -632,19 +712,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-22T13:46:35+00:00",
       "kind": "policy",
       "title_zh": "联合上诉委员会驳回 InterXion HeadQuarters B.V. 针对 ESA 指定 DORA 的上诉"
-    },
-    {
-      "id": "90010de9ab1b3818",
-      "source_id": "de-bundesbank",
-      "source_name": "德意志联邦银行",
-      "country": "德国",
-      "iso": "276",
-      "region": "europe",
-      "title": "Announcement of the basic rate of interest as of 1 January 2027: adjustment to 2.02 %",
-      "url": "https://www.bundesbank.de/en/press/press-releases/announcement-of-the-basic-rate-of-interest-as-of-1-january-2027-adjustment-to-2-02--1019712",
-      "published_at": "2026-12-22T12:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "2027年1月1日起基本利率公告：调整至2.02%"
     },
     {
       "id": "d43f7e75d4566e9b",
@@ -723,19 +790,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-22T08:30:12+00:00",
       "kind": "policy",
       "title_zh": "2026年12月15日货币政策会议纪要"
-    },
-    {
-      "id": "4e7f1b8607a3342e",
-      "source_id": "it-istat",
-      "source_name": "意大利国家统计局",
-      "country": "意大利",
-      "iso": "380",
-      "region": "europe",
-      "title": "Labour Force Survey-12 months longitudinal data",
-      "url": "https://www.istat.it/en/microdata/labour-force-survey-12-months-longitudinal-data/",
-      "published_at": "2026-12-22T08:14:58+00:00",
-      "kind": "data",
-      "title_zh": "劳动力调查 - 12 个月纵向数据"
     },
     {
       "id": "a6d14afb095cb378",
@@ -972,19 +1026,6 @@ window.RELEASES_DATA = {
       "title_zh": "BC - 经济财务说明 - 表格 - 对外部门统计：12/2026"
     },
     {
-      "id": "6c075cba23e67482",
-      "source_id": "de-bundesbank",
-      "source_name": "德意志联邦银行",
-      "country": "德国",
-      "iso": "276",
-      "region": "europe",
-      "title": "The Bundesbank’s Forecast for Germany: German economy in an upswing | Government spending is supporting economic activity – inflation remains elevated",
-      "url": "https://www.bundesbank.de/en/press/press-releases/the-bundesbank-s-forecast-for-germany-german-economy-in-an-upswing-1019410",
-      "published_at": "2026-12-18T10:00:00+00:00",
-      "kind": "data",
-      "title_zh": "德国央行对德国的预测：德国经济正在上行 |政府支出正在支持经济活动——通胀仍然较高"
-    },
-    {
       "id": "e0ac52c84318dfce",
       "source_id": "hk-sfc",
       "source_name": "香港证券及期货事务监察委员会",
@@ -1037,19 +1078,6 @@ window.RELEASES_DATA = {
       "title_zh": "美联储邀请对更新其银行法规中 20 多个固定美元门槛以反映经济变化的提案发表评论"
     },
     {
-      "id": "fe7576c50dae6016",
-      "source_id": "us-fed",
-      "source_name": "美国联邦储备委员会",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Federal Reserve Board issues enforcement action with former employee of Heritage State Bank",
-      "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20261217a.htm",
-      "published_at": "2026-12-17T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "美联储对遗产州立银行前雇员采取执法行动"
-    },
-    {
       "id": "94d4be09ccaa4e74",
       "source_id": "nz-rbnz",
       "source_name": "新西兰储备银行",
@@ -1087,19 +1115,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-17T09:38:01+00:00",
       "kind": "policy",
       "title_zh": "“廉价法案”税收抵免额增至45,000欧元"
-    },
-    {
-      "id": "f7c9884eafcbc42b",
-      "source_id": "lu-mfin",
-      "source_name": "卢森堡财政部",
-      "country": "卢森堡",
-      "iso": "442",
-      "region": "europe",
-      "title": "Les mesures de soutien du \"Resilienzpak\" pour atténuer la hausse des prix de l'énergie prolongées en 2027",
-      "url": "https://mfin.gouvernement.lu/en/actualites.gouvernement2024%2Bfr%2Bactualites%2Btoutes_actualites%2Bcommuniques%2B2026%2B12-decembre%2B16-roth-resilienzpak.html",
-      "published_at": "2026-12-17T07:29:35+00:00",
-      "kind": "policy",
-      "title_zh": "Resilienzpak 缓解能源价格上涨的支持措施延长至 2027 年"
     },
     {
       "id": "698f3ad2645cda49",
@@ -1269,19 +1284,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-14T15:01:17+00:00",
       "kind": "policy",
       "title_zh": "截至 2026 年 9 月 30 日的信贷机构损益表（仅法语）"
-    },
-    {
-      "id": "6931816e1c34e88c",
-      "source_id": "de-bundesbank",
-      "source_name": "德意志联邦银行",
-      "country": "德国",
-      "iso": "276",
-      "region": "europe",
-      "title": "Graduation Speech at Goethe University",
-      "url": "https://www.bundesbank.de/en/press/speeches/graduation-speech-at-goethe-university-1018780",
-      "published_at": "2026-12-11T15:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "歌德大学毕业典礼演讲"
     },
     {
       "id": "5e5966a14aec4ab5",

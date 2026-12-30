@@ -1,45 +1,45 @@
 /* FinGlobe 自动生成的市场行情数据（官方公开源） */
 window.MARKET_DATA = {
-  "updated_at": "2026-12-30T07:23:37",
+  "updated_at": "2026-12-31T07:37:50",
   "quotes": [
     {
       "code": "000001",
       "name": "上证指数",
-      "price": 3562.5,
-      "change_pct": 0.25,
-      "change": 8.83,
+      "price": 3583.57,
+      "change_pct": 0.59,
+      "change": 21.07,
       "source": "上海证券交易所"
     },
     {
       "code": "399001",
       "name": "深证成指",
-      "price": 10317.81,
-      "change_pct": 0.42,
-      "change": 42.93,
+      "price": 10324.18,
+      "change_pct": 0.06,
+      "change": 6.37,
       "source": "深圳证券交易所"
     },
     {
       "code": "399006",
       "name": "创业板指",
-      "price": 2199.48,
-      "change_pct": 0.23,
-      "change": 5.08,
+      "price": 2195.34,
+      "change_pct": -0.19,
+      "change": -4.14,
       "source": "深圳证券交易所"
     },
     {
       "code": "000300",
       "name": "沪深300",
-      "price": 3912.01,
-      "change_pct": 0.31,
-      "change": 12.05,
+      "price": 3950.52,
+      "change_pct": 0.98,
+      "change": 38.51,
       "source": "上海证券交易所"
     },
     {
       "code": "000688",
       "name": "科创50",
-      "price": 1216.62,
-      "change_pct": 0.38,
-      "change": 4.56,
+      "price": 1217.91,
+      "change_pct": 0.11,
+      "change": 1.29,
       "source": "上海证券交易所"
     },
     {
@@ -61,17 +61,17 @@ window.MARKET_DATA = {
     {
       "code": "N225",
       "name": "日经225",
-      "price": 60755.81,
-      "change": 808.54,
-      "change_pct": 1.35,
+      "price": 61060.46,
+      "change": 304.65,
+      "change_pct": 0.5,
       "source": "日本经济新闻社指数"
     },
     {
       "code": "GDAXI",
       "name": "德国DAX30",
-      "price": 26493.64,
-      "change_pct": 0.15,
-      "change": 39.06,
+      "price": 26585.06,
+      "change_pct": 0.35,
+      "change": 91.42,
       "source": "德意志交易所"
     }
   ]
