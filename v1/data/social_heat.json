@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T23:37:57.049786+00:00",
+  "updated_at": "2026-12-31T23:24:54.443183+00:00",
   "window_days": 30,
   "available": true,
   "note": "后台审计文件：只保存平台名称、搜索词与聚合计数；不保存社区帖子标题、链接或正文。页面只加载 data/social.js 的聚合值。",
@@ -32,29 +32,29 @@
   ],
   "items": [
     {
-      "release_id": "cd5ef2264dcc0a07",
-      "title": "MHRA colleague recognised in 2027 New Year Honours for services to public health",
+      "release_id": "9afad2d7ba446721",
+      "title": "Response to a report on an inspection of administrative reviews",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-30T22:40:37+00:00",
+      "published_at": "2026-12-31T14:59:23+00:00",
       "heat": 0,
       "rank": 1,
       "queries": {
         "hn": {
           "queries": [
-            "uk government mhra colleague recognised 2027",
-            "uk government mhra colleague"
+            "uk government response inspection administrative reviews",
+            "uk government response inspection"
           ],
-          "used_query": "uk government mhra colleague"
+          "used_query": "uk government response inspection"
         },
         "lemmy": {
           "queries": [
-            "uk government mhra colleague recognised 2027",
-            "uk government mhra colleague"
+            "uk government response inspection administrative reviews",
+            "uk government response inspection"
           ],
-          "used_query": "uk government mhra colleague"
+          "used_query": "uk government response inspection"
         }
       },
       "breakdown": {
@@ -73,29 +73,29 @@
       }
     },
     {
-      "release_id": "3e9cdabf3d0131e1",
-      "title": "UK celebrates recipients from Northern Ireland in HM The King's New Year Honours List",
+      "release_id": "b1edd1f60eb70acd",
+      "title": "2026 wraps with the lowest small boat arrivals in 6 years",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-30T22:30:01+00:00",
+      "published_at": "2026-12-31T13:33:16+00:00",
       "heat": 0,
       "rank": 2,
       "queries": {
         "hn": {
           "queries": [
-            "uk government celebrates recipients northern ireland",
-            "uk government celebrates recipients"
+            "uk government wraps lowest small boat",
+            "uk government wraps lowest"
           ],
-          "used_query": "uk government celebrates recipients"
+          "used_query": "uk government wraps lowest"
         },
         "lemmy": {
           "queries": [
-            "uk government celebrates recipients northern ireland",
-            "uk government celebrates recipients"
+            "uk government wraps lowest small boat",
+            "uk government wraps lowest"
           ],
-          "used_query": "uk government celebrates recipients"
+          "used_query": "uk government wraps lowest"
         }
       },
       "breakdown": {
@@ -114,29 +114,29 @@
       }
     },
     {
-      "release_id": "5aad6730fb40ea65",
-      "title": "Dstl scientists recognised in King's New Year Honours 2026",
+      "release_id": "3f7d08c858513282",
+      "title": "UKHSA cold-health alerts winter 2026/27",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-30T22:30:01+00:00",
+      "published_at": "2026-12-31T12:21:21+00:00",
       "heat": 0,
       "rank": 3,
       "queries": {
         "hn": {
           "queries": [
-            "uk government dstl scientists recognised king's",
-            "uk government dstl scientists"
+            "uk government ukhsa cold health alerts",
+            "uk government ukhsa cold"
           ],
-          "used_query": "uk government dstl scientists"
+          "used_query": "uk government ukhsa cold"
         },
         "lemmy": {
           "queries": [
-            "uk government dstl scientists recognised king's",
-            "uk government dstl scientists"
+            "uk government ukhsa cold health alerts",
+            "uk government ukhsa cold"
           ],
-          "used_query": "uk government dstl scientists"
+          "used_query": "uk government ukhsa cold"
         }
       },
       "breakdown": {
@@ -155,29 +155,355 @@
       }
     },
     {
-      "release_id": "567c8a8232614020",
-      "title": "Former SFO Director made a CBE in New Year Honours",
+      "release_id": "f2a47a8ca310edfe",
+      "title": "Professor Francis Livens honoured with CBE by His Majesty the King",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-30T22:30:01+00:00",
+      "published_at": "2026-12-31T11:10:44+00:00",
       "heat": 0,
       "rank": 4,
       "queries": {
         "hn": {
           "queries": [
-            "uk government former sfo director made",
-            "uk government former sfo"
+            "uk government professor francis livens honoured",
+            "uk government professor francis"
           ],
-          "used_query": "uk government former sfo"
+          "used_query": "uk government professor francis"
         },
         "lemmy": {
           "queries": [
-            "uk government former sfo director made",
-            "uk government former sfo"
+            "uk government professor francis livens honoured",
+            "uk government professor francis"
           ],
-          "used_query": "uk government former sfo"
+          "used_query": "uk government professor francis"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "716a26ded70e318e",
+      "title": "Designation of Domestic Systemically Important Authorized Institutions",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "country_key": "c:344",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "heat": 0,
+      "rank": 5,
+      "queries": {
+        "hn": {
+          "queries": [
+            "hkma designation domestic systemically important authorized",
+            "hkma designation domestic"
+          ],
+          "used_query": "hkma designation domestic"
+        },
+        "lemmy": {
+          "queries": [
+            "hkma designation domestic systemically important authorized",
+            "hkma designation domestic"
+          ],
+          "used_query": "hkma designation domestic"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "c4c5eaef7784ec0d",
+      "title": "Monetary Statistics for November 2026",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "country_key": "c:344",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "heat": 0,
+      "rank": 6,
+      "queries": {
+        "hn": {
+          "queries": [
+            "hkma monetary"
+          ],
+          "used_query": "hkma monetary"
+        },
+        "lemmy": {
+          "queries": [
+            "hkma monetary"
+          ],
+          "used_query": "hkma monetary"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "7ec802113fd6782c",
+      "title": "Residential Mortgage Survey Results for November 2026",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "country_key": "c:344",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "heat": 0,
+      "rank": 7,
+      "queries": {
+        "hn": {
+          "queries": [
+            "hkma residential mortgage survey",
+            "hkma residential mortgage"
+          ],
+          "used_query": "hkma residential mortgage"
+        },
+        "lemmy": {
+          "queries": [
+            "hkma residential mortgage survey",
+            "hkma residential mortgage"
+          ],
+          "used_query": "hkma residential mortgage"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "c9a142e923e0eb02",
+      "title": "International Reserves and Foreign Currency Liquidity",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "country_key": "c:344",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "heat": 0,
+      "rank": 8,
+      "queries": {
+        "hn": {
+          "queries": [
+            "hkma international reserves foreign currency liquidity",
+            "hkma international reserves"
+          ],
+          "used_query": "hkma international reserves"
+        },
+        "lemmy": {
+          "queries": [
+            "hkma international reserves foreign currency liquidity",
+            "hkma international reserves"
+          ],
+          "used_query": "hkma international reserves"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "67021c178e32db75",
+      "title": "Fisheries of the Exclusive Economic Zone Off Alaska; Pacific Cod by Catcher/Processors Using Hook-and-Line Gear in the Western Regulatory Area of the Gulf of Alaska",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "heat": 0,
+      "rank": 9,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register fisheries exclusive economic zone",
+            "federal register fisheries exclusive"
+          ],
+          "used_query": "federal register fisheries exclusive"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register fisheries exclusive economic zone",
+            "federal register fisheries exclusive"
+          ],
+          "used_query": "federal register fisheries exclusive"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "aafd89a527658112",
+      "title": "Strontium Chromate From France: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "heat": 0,
+      "rank": 10,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register strontium chromate france preliminary",
+            "federal register strontium chromate"
+          ],
+          "used_query": "federal register strontium chromate"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register strontium chromate france preliminary",
+            "federal register strontium chromate"
+          ],
+          "used_query": "federal register strontium chromate"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "2427ff2703f9692d",
+      "title": "Community Reinvestment Act Regulations Asset-Size Thresholds",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "heat": 0,
+      "rank": 11,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register community reinvestment act regulations",
+            "federal register community reinvestment"
+          ],
+          "used_query": "federal register community reinvestment"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register community reinvestment act regulations",
+            "federal register community reinvestment"
+          ],
+          "used_query": "federal register community reinvestment"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "91ff52bbf3af83d8",
+      "title": "Updating and Streamlining the Regulations Governing the Award of Attorneys' Fees and Other Expenses for Administrative Proceedings Under the Equal Access to Justice Act",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "country_key": "c:840",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "heat": 0,
+      "rank": 12,
+      "queries": {
+        "hn": {
+          "queries": [
+            "federal register updating streamlining regulations governing",
+            "federal register updating streamlining"
+          ],
+          "used_query": "federal register updating streamlining"
+        },
+        "lemmy": {
+          "queries": [
+            "federal register updating streamlining regulations governing",
+            "federal register updating streamlining"
+          ],
+          "used_query": "federal register updating streamlining"
         }
       },
       "breakdown": {
@@ -204,7 +530,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-30T19:00:00+00:00",
       "heat": 0,
-      "rank": 5,
+      "rank": 13,
       "queries": {
         "hn": {
           "queries": [
@@ -237,6 +563,164 @@
       }
     },
     {
+      "release_id": "c8d4f55ddf8e6554",
+      "title": "夯实中央银行法律基础 加快建设金融强国",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "country_key": "c:156",
+      "published_at": "2026-12-30T16:00:00+00:00",
+      "heat": 0,
+      "rank": 14,
+      "queries": {
+        "hn": {
+          "queries": [
+            "pboc 夯实中央银行法律基础 加快建设金融强国"
+          ],
+          "used_query": "pboc 夯实中央银行法律基础 加快建设金融强国"
+        },
+        "lemmy": {
+          "queries": [
+            "pboc 夯实中央银行法律基础 加快建设金融强国"
+          ],
+          "used_query": "pboc 夯实中央银行法律基础 加快建设金融强国"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "419d4044fc6ff421",
+      "title": "全国人民代表大会常务委员会关于修改《中华人民共和国中国人民银行法》的决定",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "country_key": "c:156",
+      "published_at": "2026-12-30T16:00:00+00:00",
+      "heat": 0,
+      "rank": 15,
+      "queries": {
+        "hn": {
+          "queries": [
+            "pboc 全国人民代表大会常务委员会关于修改 中华人民共和国中国人民银行法 的决定",
+            "pboc 全国人民代表大会常务委员会关于修改 中华人民共和国中国人民银行法"
+          ],
+          "used_query": "pboc 全国人民代表大会常务委员会关于修改 中华人民共和国中国人民银行法"
+        },
+        "lemmy": {
+          "queries": [
+            "pboc 全国人民代表大会常务委员会关于修改 中华人民共和国中国人民银行法 的决定",
+            "pboc 全国人民代表大会常务委员会关于修改 中华人民共和国中国人民银行法"
+          ],
+          "used_query": "pboc 全国人民代表大会常务委员会关于修改 中华人民共和国中国人民银行法"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "43edbf161d356183",
+      "title": "中国人民银行行长潘功胜看望慰问外汇储备经营管理人员",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "country_key": "c:156",
+      "published_at": "2026-12-30T16:00:00+00:00",
+      "heat": 0,
+      "rank": 16,
+      "queries": {
+        "hn": {
+          "queries": [
+            "pboc 中国人民银行行长潘功胜看望慰问外汇储备经营管理人员"
+          ],
+          "used_query": "pboc 中国人民银行行长潘功胜看望慰问外汇储备经营管理人员"
+        },
+        "lemmy": {
+          "queries": [
+            "pboc 中国人民银行行长潘功胜看望慰问外汇储备经营管理人员"
+          ],
+          "used_query": "pboc 中国人民银行行长潘功胜看望慰问外汇储备经营管理人员"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "964ce3d4a1802781",
+      "title": "中国人民银行行长潘功胜看望慰问年终决算干部职工",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "country_key": "c:156",
+      "published_at": "2026-12-30T16:00:00+00:00",
+      "heat": 0,
+      "rank": 17,
+      "queries": {
+        "hn": {
+          "queries": [
+            "pboc 中国人民银行行长潘功胜看望慰问年终决算干部职工"
+          ],
+          "used_query": "pboc 中国人民银行行长潘功胜看望慰问年终决算干部职工"
+        },
+        "lemmy": {
+          "queries": [
+            "pboc 中国人民银行行长潘功胜看望慰问年终决算干部职工"
+          ],
+          "used_query": "pboc 中国人民银行行长潘功胜看望慰问年终决算干部职工"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
       "release_id": "736e514749a270b9",
       "title": "Announcement of auction – New 10-year Federal bond issue",
       "source_id": "de-bundesbank",
@@ -245,7 +729,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-30T09:30:00+00:00",
       "heat": 0,
-      "rank": 6,
+      "rank": 18,
       "queries": {
         "hn": {
           "queries": [
@@ -286,7 +770,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-30T09:00:00+00:00",
       "heat": 0,
-      "rank": 7,
+      "rank": 19,
       "queries": {
         "hn": {
           "queries": [
@@ -327,7 +811,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-30T09:00:00+00:00",
       "heat": 0,
-      "rank": 8,
+      "rank": 20,
       "queries": {
         "hn": {
           "queries": [
@@ -368,7 +852,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-30T08:30:00+00:00",
       "heat": 0,
-      "rank": 9,
+      "rank": 21,
       "queries": {
         "hn": {
           "queries": [
@@ -409,7 +893,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-30T02:00:00+00:00",
       "heat": 0,
-      "rank": 10,
+      "rank": 22,
       "queries": {
         "hn": {
           "queries": [
@@ -424,250 +908,6 @@
             "boj payment settlement"
           ],
           "used_query": "boj payment settlement"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "ac4abdcc5abe6813",
-      "title": "HKMA Bulletin (Issue 03/2026)",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "country_key": "c:344",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "heat": 0,
-      "rank": 11,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hkma bulletin 03"
-          ],
-          "used_query": "hkma bulletin 03"
-        },
-        "lemmy": {
-          "queries": [
-            "hkma bulletin 03"
-          ],
-          "used_query": "hkma bulletin 03"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "5c5c2e7634f54fd5",
-      "title": "Joint Task Force on A.I.-driven Cyber Risks releases public resources to enhance cyber resilience",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "country_key": "c:344",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "heat": 0,
-      "rank": 12,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hkma cyber",
-            "hkma joint task"
-          ],
-          "used_query": "hkma joint task"
-        },
-        "lemmy": {
-          "queries": [
-            "hkma cyber",
-            "hkma joint task"
-          ],
-          "used_query": "hkma joint task"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "65ed861a91af4361",
-      "title": "Agency Information Collection Activities; Submission for OMB Review; Comment Request; Multiple Internal Revenue Service Information Collection Requests",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "heat": 0,
-      "rank": 13,
-      "queries": {
-        "hn": {
-          "queries": [
-            "federal register agency information collection activities",
-            "federal register agency information"
-          ],
-          "used_query": "federal register agency information"
-        },
-        "lemmy": {
-          "queries": [
-            "federal register agency information collection activities",
-            "federal register agency information"
-          ],
-          "used_query": "federal register agency information"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "94f76a7035e7f31e",
-      "title": "General Applicability Public Interest Waiver to Indian Tribes Final Determination Extension of Manufactured Products Waiver",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "heat": 0,
-      "rank": 14,
-      "queries": {
-        "hn": {
-          "queries": [
-            "federal register general applicability public interest",
-            "federal register general applicability"
-          ],
-          "used_query": "federal register general applicability"
-        },
-        "lemmy": {
-          "queries": [
-            "federal register general applicability public interest",
-            "federal register general applicability"
-          ],
-          "used_query": "federal register general applicability"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "bbd492efe15a8087",
-      "title": "Agency Information Collection Activities: Proposed Collection, Comment Request; FEMA Preparedness Grants: Tribal Homeland Security Grant Program (THSGP)",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "heat": 0,
-      "rank": 15,
-      "queries": {
-        "hn": {
-          "queries": [
-            "federal register agency information collection activities",
-            "federal register agency information"
-          ],
-          "used_query": "federal register agency information"
-        },
-        "lemmy": {
-          "queries": [
-            "federal register agency information collection activities",
-            "federal register agency information"
-          ],
-          "used_query": "federal register agency information"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "75a1c36865d985c2",
-      "title": "Advisory Committee on Private International Law",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "country_key": "c:840",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "heat": 0,
-      "rank": 16,
-      "queries": {
-        "hn": {
-          "queries": [
-            "federal register advisory private international law",
-            "federal register advisory private"
-          ],
-          "used_query": "federal register advisory private"
-        },
-        "lemmy": {
-          "queries": [
-            "federal register advisory private international law",
-            "federal register advisory private"
-          ],
-          "used_query": "federal register advisory private"
         }
       },
       "breakdown": {
@@ -694,7 +934,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-29T23:00:00+00:00",
       "heat": 0,
-      "rank": 17,
+      "rank": 23,
       "queries": {
         "hn": {
           "queries": [
@@ -733,7 +973,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-29T19:00:00+00:00",
       "heat": 0,
-      "rank": 18,
+      "rank": 24,
       "queries": {
         "hn": {
           "queries": [
@@ -774,7 +1014,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-29T10:53:35+00:00",
       "heat": 0,
-      "rank": 19,
+      "rank": 25,
       "queries": {
         "hn": {
           "queries": [
@@ -815,7 +1055,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-29T10:53:21+00:00",
       "heat": 0,
-      "rank": 20,
+      "rank": 26,
       "queries": {
         "hn": {
           "queries": [
@@ -856,7 +1096,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-29T09:52:26+00:00",
       "heat": 0,
-      "rank": 21,
+      "rank": 27,
       "queries": {
         "hn": {
           "queries": [
@@ -897,7 +1137,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-29T08:30:00+00:00",
       "heat": 0,
-      "rank": 22,
+      "rank": 28,
       "queries": {
         "hn": {
           "queries": [
@@ -912,88 +1152,6 @@
             "bundesbank federal treasury"
           ],
           "used_query": "bundesbank federal treasury"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "68c1bc2be503cd1e",
-      "title": "Monetary Authority takes disciplinary action against RD Wallet Technologies Limited for contravention of Payment Systems and Stored Value Facilities Ordinance",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "country_key": "c:344",
-      "published_at": "2026-12-29T00:00:00+00:00",
-      "heat": 0,
-      "rank": 23,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hkma payments",
-            "hkma monetary authority"
-          ],
-          "used_query": "hkma monetary authority"
-        },
-        "lemmy": {
-          "queries": [
-            "hkma payments",
-            "hkma monetary authority"
-          ],
-          "used_query": "hkma monetary authority"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "bd742e5d87f02534",
-      "title": "Exchange Fund Bills Tender Results",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "country_key": "c:344",
-      "published_at": "2026-12-29T00:00:00+00:00",
-      "heat": 0,
-      "rank": 24,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hkma exchange fund bills tender",
-            "hkma exchange fund"
-          ],
-          "used_query": "hkma exchange fund"
-        },
-        "lemmy": {
-          "queries": [
-            "hkma exchange fund bills tender",
-            "hkma exchange fund"
-          ],
-          "used_query": "hkma exchange fund"
         }
       },
       "breakdown": {
@@ -1020,7 +1178,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-28T23:50:00+00:00",
       "heat": 0,
-      "rank": 25,
+      "rank": 29,
       "queries": {
         "hn": {
           "queries": [
@@ -1061,7 +1219,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-28T16:00:00+00:00",
       "heat": 0,
-      "rank": 26,
+      "rank": 30,
       "queries": {
         "hn": {
           "queries": [
@@ -1100,7 +1258,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-27T23:50:00+00:00",
       "heat": 0,
-      "rank": 27,
+      "rank": 31,
       "queries": {
         "hn": {
           "queries": [
@@ -1141,7 +1299,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-27T16:00:00+00:00",
       "heat": 0,
-      "rank": 28,
+      "rank": 32,
       "queries": {
         "hn": {
           "queries": [
@@ -1182,7 +1340,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-27T16:00:00+00:00",
       "heat": 0,
-      "rank": 29,
+      "rank": 33,
       "queries": {
         "hn": {
           "queries": [
@@ -1223,7 +1381,7 @@
       "country_key": "c:410",
       "published_at": "2026-12-27T03:00:00+00:00",
       "heat": 0,
-      "rank": 30,
+      "rank": 34,
       "queries": {
         "hn": {
           "queries": [
@@ -1262,7 +1420,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-25T08:00:00+00:00",
       "heat": 0,
-      "rank": 31,
+      "rank": 35,
       "queries": {
         "hn": {
           "queries": [
@@ -1277,86 +1435,6 @@
             "boj schedule outright"
           ],
           "used_query": "boj schedule outright"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "5925ffc9fa2bc158",
-      "title": "中国人民银行货币政策委员会召开2026年第四季度例会",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "country_key": "c:156",
-      "published_at": "2026-12-24T16:00:00+00:00",
-      "heat": 0,
-      "rank": 32,
-      "queries": {
-        "hn": {
-          "queries": [
-            "pboc 中国人民银行货币政策委员会召开 年第四季度例会"
-          ],
-          "used_query": "pboc 中国人民银行货币政策委员会召开 年第四季度例会"
-        },
-        "lemmy": {
-          "queries": [
-            "pboc 中国人民银行货币政策委员会召开 年第四季度例会"
-          ],
-          "used_query": "pboc 中国人民银行货币政策委员会召开 年第四季度例会"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "b6b529856481b131",
-      "title": "中国人民银行有关部门负责人就《储值账户运营Ⅱ类（预付卡发行与受理）业务管理办法》答记者问",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "country_key": "c:156",
-      "published_at": "2026-12-24T16:00:00+00:00",
-      "heat": 0,
-      "rank": 33,
-      "queries": {
-        "hn": {
-          "queries": [
-            "pboc 中国人民银行有关部门负责人就 储值账户运营 预付卡发行与受理 业务管理办法 答记者问",
-            "pboc 中国人民银行有关部门负责人就 储值账户运营"
-          ],
-          "used_query": "pboc 中国人民银行有关部门负责人就 储值账户运营"
-        },
-        "lemmy": {
-          "queries": [
-            "pboc 中国人民银行有关部门负责人就 储值账户运营 预付卡发行与受理 业务管理办法 答记者问",
-            "pboc 中国人民银行有关部门负责人就 储值账户运营"
-          ],
-          "used_query": "pboc 中国人民银行有关部门负责人就 储值账户运营"
         }
       },
       "breakdown": {
@@ -1383,7 +1461,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-24T07:00:00+00:00",
       "heat": 0,
-      "rank": 34,
+      "rank": 36,
       "queries": {
         "hn": {
           "queries": [
@@ -1424,99 +1502,21 @@
       "country_key": "c:442",
       "published_at": "2026-12-23T16:03:31+00:00",
       "heat": 0,
-      "rank": 35,
-      "queries": {
-        "hn": {
-          "queries": [
-            "luxembourg ministry finance cyber",
-            "luxembourg ministry finance union de"
-          ],
-          "used_query": "luxembourg ministry finance union de"
-        },
-        "lemmy": {
-          "queries": [
-            "luxembourg ministry finance cyber",
-            "luxembourg ministry finance union de"
-          ],
-          "used_query": "luxembourg ministry finance union de"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "4dab20b3ab83bf5a",
-      "title": "中国人民银行行长潘功胜与中国证监会主席吴清举行会谈",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "country_key": "c:156",
-      "published_at": "2026-12-23T16:00:00+00:00",
-      "heat": 0,
-      "rank": 36,
-      "queries": {
-        "hn": {
-          "queries": [
-            "pboc 中国人民银行行长潘功胜与中国证监会主席吴清举行会谈"
-          ],
-          "used_query": "pboc 中国人民银行行长潘功胜与中国证监会主席吴清举行会谈"
-        },
-        "lemmy": {
-          "queries": [
-            "pboc 中国人民银行行长潘功胜与中国证监会主席吴清举行会谈"
-          ],
-          "used_query": "pboc 中国人民银行行长潘功胜与中国证监会主席吴清举行会谈"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "0d70b25d73008aea",
-      "title": "中国人民银行行长潘功胜会见香港金融管理局总裁余伟文",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "country_key": "c:156",
-      "published_at": "2026-12-23T16:00:00+00:00",
-      "heat": 0,
       "rank": 37,
       "queries": {
         "hn": {
           "queries": [
-            "pboc 中国人民银行行长潘功胜会见香港金融管理局总裁余伟文"
+            "luxembourg ministry finance cyber",
+            "luxembourg ministry finance union de"
           ],
-          "used_query": "pboc 中国人民银行行长潘功胜会见香港金融管理局总裁余伟文"
+          "used_query": "luxembourg ministry finance union de"
         },
         "lemmy": {
           "queries": [
-            "pboc 中国人民银行行长潘功胜会见香港金融管理局总裁余伟文"
+            "luxembourg ministry finance cyber",
+            "luxembourg ministry finance union de"
           ],
-          "used_query": "pboc 中国人民银行行长潘功胜会见香港金融管理局总裁余伟文"
+          "used_query": "luxembourg ministry finance union de"
         }
       },
       "breakdown": {

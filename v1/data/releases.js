@@ -1,35 +1,28 @@
 /* FinGlobe 自动生成，请勿手工编辑；配置源 pipeline/release_feeds.json，由 pipeline/fetch_releases.py 生成 */
 window.RELEASES_DATA = {
-  "updated_at": "2026-12-31T07:37:56",
+  "updated_at": "2027-01-01T07:24:54",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
     "note": "标题中文翻译由机器翻译生成，仅供阅读参考，以官方原文为准。"
   },
   "feed_count": 29,
-  "ok_count": 28,
+  "ok_count": 26,
   "batch": {
-    "new_count": 17,
+    "new_count": 16,
     "countries": [
       "英国",
-      "美国",
-      "德国",
-      "意大利",
-      "日本",
       "香港",
-      "卢森堡"
+      "美国",
+      "中国"
     ],
     "sources": [
       "英国政府网",
-      "美国联邦储备委员会",
-      "德意志联邦银行",
-      "意大利国家统计局",
-      "日本银行",
       "香港金融管理局",
       "美国联邦公报",
-      "卢森堡财政部"
+      "中国人民银行"
     ],
-    "previous_updated_at": "2026-12-30T07:23:42"
+    "previous_updated_at": "2026-12-31T07:37:56"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -64,56 +57,160 @@ window.RELEASES_DATA = {
   ],
   "items": [
     {
-      "id": "cd5ef2264dcc0a07",
+      "id": "9afad2d7ba446721",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "MHRA colleague recognised in 2027 New Year Honours for services to public health",
-      "url": "https://www.gov.uk/government/news/mhra-colleague-recognised-in-2027-new-year-honours-for-services-to-public-health",
-      "published_at": "2026-12-30T22:40:37+00:00",
-      "kind": "news",
-      "title_zh": "MHRA 同事因公共卫生服务而荣获 2027 年新年荣誉"
+      "title": "Response to a report on an inspection of administrative reviews",
+      "url": "https://www.gov.uk/government/publications/response-to-a-report-on-an-inspection-of-administrative-reviews",
+      "published_at": "2026-12-31T14:59:23+00:00",
+      "kind": "policy",
+      "title_zh": "对行政复议检查报告的答复"
     },
     {
-      "id": "3e9cdabf3d0131e1",
+      "id": "b1edd1f60eb70acd",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "UK celebrates recipients from Northern Ireland in HM The King's New Year Honours List",
-      "url": "https://www.gov.uk/government/news/uk-celebrates-recipients-from-northern-ireland-in-hm-the-kings-new-year-honours-list",
-      "published_at": "2026-12-30T22:30:01+00:00",
+      "title": "2026 wraps with the lowest small boat arrivals in 6 years",
+      "url": "https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years",
+      "published_at": "2026-12-31T13:33:16+00:00",
       "kind": "news",
-      "title_zh": "英国庆祝国王陛下新年授勋名单中来自北爱尔兰的获奖者"
+      "title_zh": "2026 年即将结束，小船抵达数量为 6 年来最低"
     },
     {
-      "id": "5aad6730fb40ea65",
+      "id": "3f7d08c858513282",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "Dstl scientists recognised in King's New Year Honours 2026",
-      "url": "https://www.gov.uk/government/news/dstl-scientists-recognised-in-kings-new-year-honours-2026",
-      "published_at": "2026-12-30T22:30:01+00:00",
+      "title": "UKHSA cold-health alerts winter 2026/27",
+      "url": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
+      "published_at": "2026-12-31T12:21:21+00:00",
       "kind": "news",
-      "title_zh": "Dstl 科学家荣获 2026 年国王新年荣誉奖"
+      "title_zh": "UKHSA 2026/27 冬季寒冷健康警报"
     },
     {
-      "id": "567c8a8232614020",
+      "id": "f2a47a8ca310edfe",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "Former SFO Director made a CBE in New Year Honours",
-      "url": "https://www.gov.uk/government/news/former-sfo-director-made-a-cbe-in-new-year-honours",
-      "published_at": "2026-12-30T22:30:01+00:00",
+      "title": "Professor Francis Livens honoured with CBE by His Majesty the King",
+      "url": "https://www.gov.uk/government/news/professor-francis-livens-honoured-with-cbe-by-his-majesty-the-king",
+      "published_at": "2026-12-31T11:10:44+00:00",
       "kind": "news",
-      "title_zh": "前 SFO 总监荣获 CBE 新年荣誉"
+      "title_zh": "弗朗西斯·利文斯教授被国王陛下授予 CBE"
+    },
+    {
+      "id": "716a26ded70e318e",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Designation of Domestic Systemically Important Authorized Institutions",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261231-7/",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "指定国内系统重要性授权机构"
+    },
+    {
+      "id": "c4c5eaef7784ec0d",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Monetary Statistics for November 2026",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261231-6/",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "kind": "data",
+      "title_zh": "2026年11月货币统计"
+    },
+    {
+      "id": "7ec802113fd6782c",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "Residential Mortgage Survey Results for November 2026",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261231-5/",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "kind": "data",
+      "title_zh": "2026 年 11 月住宅抵押贷款调查结果"
+    },
+    {
+      "id": "c9a142e923e0eb02",
+      "source_id": "hk-hkma",
+      "source_name": "香港金融管理局",
+      "country": "香港",
+      "iso": "344",
+      "region": "asia",
+      "title": "International Reserves and Foreign Currency Liquidity",
+      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261231-4/",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "kind": "data",
+      "title_zh": "国际储备和外币流动性"
+    },
+    {
+      "id": "67021c178e32db75",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Fisheries of the Exclusive Economic Zone Off Alaska; Pacific Cod by Catcher/Processors Using Hook-and-Line Gear in the Western Regulatory Area of the Gulf of Alaska",
+      "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26659/fisheries-of-the-exclusive-economic-zone-off-alaska-pacific-cod-by-catcherprocessors-using",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "阿拉斯加专属经济区的渔业；阿拉斯加湾西部监管区捕捞/加工商使用钩线装置捕捞太平洋鳕鱼"
+    },
+    {
+      "id": "aafd89a527658112",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Strontium Chromate From France: Preliminary Results of Antidumping Duty Administrative Review; 2024-2025",
+      "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26658/strontium-chromate-from-france-preliminary-results-of-antidumping-duty-administrative-review",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "法国铬酸锶：反倾销税行政复审初步结果； 2024-2025"
+    },
+    {
+      "id": "2427ff2703f9692d",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Community Reinvestment Act Regulations Asset-Size Thresholds",
+      "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26657/community-reinvestment-act-regulations-asset-size-thresholds",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "社区再投资法规定资产规模阈值"
+    },
+    {
+      "id": "91ff52bbf3af83d8",
+      "source_id": "us-federal-register",
+      "source_name": "美国联邦公报",
+      "country": "美国",
+      "iso": "840",
+      "region": "north-america",
+      "title": "Updating and Streamlining the Regulations Governing the Award of Attorneys' Fees and Other Expenses for Administrative Proceedings Under the Equal Access to Justice Act",
+      "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-streamlining-the-regulations-governing-the-award-of-attorneys-fees-and-other-expenses",
+      "published_at": "2026-12-31T00:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "更新和简化《平等诉诸司法法》下行政诉讼律师费和其他费用裁决的规定"
     },
     {
       "id": "2c2ccb112241aa6a",
@@ -127,6 +224,58 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-30T19:00:00+00:00",
       "kind": "policy",
       "title_zh": "联邦公开市场委员会会议纪要，2026 年 12 月 8 日至 9 日"
+    },
+    {
+      "id": "c8d4f55ddf8e6554",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "iso": "156",
+      "region": "asia",
+      "title": "夯实中央银行法律基础 加快建设金融强国",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026123119335154592/index.html",
+      "published_at": "2026-12-30T16:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "夯实中央银行法律基础 加快建设金融强国"
+    },
+    {
+      "id": "419d4044fc6ff421",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "iso": "156",
+      "region": "asia",
+      "title": "全国人民代表大会常务委员会关于修改《中华人民共和国中国人民银行法》的决定",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026123122133821635/index.html",
+      "published_at": "2026-12-30T16:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "全国人民代表大会常务委员会关于修改《中华人民共和国中国人民银行法》的决定"
+    },
+    {
+      "id": "43edbf161d356183",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "iso": "156",
+      "region": "asia",
+      "title": "中国人民银行行长潘功胜看望慰问外汇储备经营管理人员",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026123119135556504/index.html",
+      "published_at": "2026-12-30T16:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "中国人民银行行长潘功胜看望慰问外汇储备经营管理人员"
+    },
+    {
+      "id": "964ce3d4a1802781",
+      "source_id": "cn-pbc",
+      "source_name": "中国人民银行",
+      "country": "中国",
+      "iso": "156",
+      "region": "asia",
+      "title": "中国人民银行行长潘功胜看望慰问年终决算干部职工",
+      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026123119082214341/index.html",
+      "published_at": "2026-12-30T16:00:00+00:00",
+      "kind": "policy",
+      "title_zh": "中国人民银行行长潘功胜看望慰问年终决算干部职工"
     },
     {
       "id": "736e514749a270b9",
@@ -192,84 +341,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-30T02:00:00+00:00",
       "kind": "data",
       "title_zh": "支付结算统计数据（11月）"
-    },
-    {
-      "id": "ac4abdcc5abe6813",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "HKMA Bulletin (Issue 03/2026)",
-      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261230-4/",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "金管局公告（第 03/2026 期）"
-    },
-    {
-      "id": "5c5c2e7634f54fd5",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Joint Task Force on A.I.-driven Cyber Risks releases public resources to enhance cyber resilience",
-      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261230-3/",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "人工智能驱动的网络风险联合工作组释放公共资源以增强网络弹性"
-    },
-    {
-      "id": "65ed861a91af4361",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Agency Information Collection Activities; Submission for OMB Review; Comment Request; Multiple Internal Revenue Service Information Collection Requests",
-      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26582/agency-information-collection-activities-submission-for-omb-review-comment-request-multiple-internal",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "机构信息收集活动；提交 OMB 审查；评论请求；多个国税局信息收集请求"
-    },
-    {
-      "id": "94f76a7035e7f31e",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "General Applicability Public Interest Waiver to Indian Tribes Final Determination Extension of Manufactured Products Waiver",
-      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26581/general-applicability-public-interest-waiver-to-indian-tribes-final-determination-extension-of",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "一般适用性 对印第安部落的公共利益豁免 最终决定 延长制成品豁免"
-    },
-    {
-      "id": "bbd492efe15a8087",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Agency Information Collection Activities: Proposed Collection, Comment Request; FEMA Preparedness Grants: Tribal Homeland Security Grant Program (THSGP)",
-      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26580/agency-information-collection-activities-proposed-collection-comment-request-fema-preparedness",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "机构信息收集活动：建议收集、征求意见； FEMA 准备拨款：部落国土安全拨款计划 (THSGP)"
-    },
-    {
-      "id": "75a1c36865d985c2",
-      "source_id": "us-federal-register",
-      "source_name": "美国联邦公报",
-      "country": "美国",
-      "iso": "840",
-      "region": "north-america",
-      "title": "Advisory Committee on Private International Law",
-      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26579/advisory-committee-on-private-international-law",
-      "published_at": "2026-12-30T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "国际私法咨询委员会"
     },
     {
       "id": "35402104425c6f38",
@@ -348,32 +419,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-29T08:30:00+00:00",
       "kind": "policy",
       "title_zh": "公告——联邦财政部贴现票据（Bubills）|"
-    },
-    {
-      "id": "68c1bc2be503cd1e",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Monetary Authority takes disciplinary action against RD Wallet Technologies Limited for contravention of Payment Systems and Stored Value Facilities Ordinance",
-      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261229-4/",
-      "published_at": "2026-12-29T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "金融管理专员因RD Wallet Technologies Limited违反《支付系统及储值工具条例》而采取纪律行动"
-    },
-    {
-      "id": "bd742e5d87f02534",
-      "source_id": "hk-hkma",
-      "source_name": "香港金融管理局",
-      "country": "香港",
-      "iso": "344",
-      "region": "asia",
-      "title": "Exchange Fund Bills Tender Results",
-      "url": "https://www.hkma.gov.hk/eng/news-and-media/press-releases/2026/12/20261229-3/",
-      "published_at": "2026-12-29T00:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "外汇基金票据招标结果"
     },
     {
       "id": "09e1cfb787ee0b57",
@@ -467,32 +512,6 @@ window.RELEASES_DATA = {
       "title_zh": "日本国债直接购买季度时间表（竞争性拍卖方式）（2027年1月-3月）"
     },
     {
-      "id": "5925ffc9fa2bc158",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "iso": "156",
-      "region": "asia",
-      "title": "中国人民银行货币政策委员会召开2026年第四季度例会",
-      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122518032163180/index.html",
-      "published_at": "2026-12-24T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "中国人民银行货币政策委员会召开2026年第四季度例会"
-    },
-    {
-      "id": "b6b529856481b131",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "iso": "156",
-      "region": "asia",
-      "title": "中国人民银行有关部门负责人就《储值账户运营Ⅱ类（预付卡发行与受理）业务管理办法》答记者问",
-      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122516115374145/index.html",
-      "published_at": "2026-12-24T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "中国人民银行有关部门负责人就《储值账户运营Ⅱ类（预付卡发行与受理）业务管理办法》答记者问"
-    },
-    {
       "id": "462147bc0099fa46",
       "source_id": "eu-ecb",
       "source_name": "欧洲中央银行",
@@ -517,32 +536,6 @@ window.RELEASES_DATA = {
       "published_at": "2026-12-23T16:03:31+00:00",
       "kind": "policy",
       "title_zh": "网络风险评估小组（CERC）会议：ACT服务仍受到严重影响"
-    },
-    {
-      "id": "4dab20b3ab83bf5a",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "iso": "156",
-      "region": "asia",
-      "title": "中国人民银行行长潘功胜与中国证监会主席吴清举行会谈",
-      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122417500040909/index.html",
-      "published_at": "2026-12-23T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "中国人民银行行长潘功胜与中国证监会主席吴清举行会谈"
-    },
-    {
-      "id": "0d70b25d73008aea",
-      "source_id": "cn-pbc",
-      "source_name": "中国人民银行",
-      "country": "中国",
-      "iso": "156",
-      "region": "asia",
-      "title": "中国人民银行行长潘功胜会见香港金融管理局总裁余伟文",
-      "url": "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026122417171214638/index.html",
-      "published_at": "2026-12-23T16:00:00+00:00",
-      "kind": "policy",
-      "title_zh": "中国人民银行行长潘功胜会见香港金融管理局总裁余伟文"
     },
     {
       "id": "418503dbe1e94bb2",
