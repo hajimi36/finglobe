@@ -1,27 +1,22 @@
 {
-  "updated_at": "2027-01-01T07:24:54",
+  "updated_at": "2027-01-02T07:22:04",
   "note": "近期发布来自各机构官网公开的 RSS/Atom 或官方 API；标题中文由机器自动翻译，仅供阅读参考，以官方原文为准；其余机构由前端展示官网入口。",
   "translation": {
     "field": "title_zh",
     "note": "标题中文翻译由机器翻译生成，仅供阅读参考，以官方原文为准。"
   },
   "feed_count": 29,
-  "ok_count": 26,
+  "ok_count": 27,
   "batch": {
-    "new_count": 16,
+    "new_count": 5,
     "countries": [
-      "英国",
-      "香港",
-      "美国",
-      "中国"
+      "英国"
     ],
     "sources": [
       "英国政府网",
-      "香港金融管理局",
-      "美国联邦公报",
-      "中国人民银行"
+      "英国财政部"
     ],
-    "previous_updated_at": "2026-12-31T07:37:56"
+    "previous_updated_at": "2027-01-01T07:24:54"
   },
   "configured_sources": [
     "ae-dfsa",
@@ -56,56 +51,69 @@
   ],
   "items": [
     {
-      "id": "9afad2d7ba446721",
+      "id": "ed14611e52c6c5b9",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "Response to a report on an inspection of administrative reviews",
-      "url": "https://www.gov.uk/government/publications/response-to-a-report-on-an-inspection-of-administrative-reviews",
-      "published_at": "2026-12-31T14:59:23+00:00",
+      "title": "PM call with President Trump of the United States: 1 January 2027",
+      "url": "https://www.gov.uk/government/news/pm-call-with-president-trump-of-the-united-states-1-january-2027",
+      "published_at": "2027-01-01T23:06:08+00:00",
+      "kind": "news",
+      "title_zh": "首相与美国总统特朗普通话：2027 年 1 月 1 日"
+    },
+    {
+      "id": "21350ffe8c9b0306",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "A very hopeful day- a smoke-free generation",
+      "url": "https://www.gov.uk/government/speeches/a-very-hopeful-day-a-smoke-free-generation",
+      "published_at": "2027-01-01T11:02:03+00:00",
+      "kind": "news",
+      "title_zh": "充满希望的一天——无烟一代"
+    },
+    {
+      "id": "d7beed8da10fd0d7",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Support to give millions breathing space comes into force",
+      "url": "https://www.gov.uk/government/news/support-to-give-millions-breathing-space-comes-into-force",
+      "published_at": "2027-01-01T10:22:54+00:00",
+      "kind": "news",
+      "title_zh": "为数百万人提供喘息空间的支持生效"
+    },
+    {
+      "id": "bb732357104a92fd",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
+      "country": "英国",
+      "iso": "826",
+      "region": "europe",
+      "title": "Support to give millions breathing space comes into force",
+      "url": "https://www.gov.uk/government/news/support-to-give-millions-breathing-space-comes-into-force",
+      "published_at": "2027-01-01T10:22:54+00:00",
       "kind": "policy",
-      "title_zh": "对行政复议检查报告的答复"
+      "title_zh": "为数百万人提供喘息空间的支持生效"
     },
     {
-      "id": "b1edd1f60eb70acd",
+      "id": "65fe6cbb44d14793",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "iso": "826",
       "region": "europe",
-      "title": "2026 wraps with the lowest small boat arrivals in 6 years",
-      "url": "https://www.gov.uk/government/news/2026-wraps-with-the-lowest-small-boat-arrivals-in-6-years",
-      "published_at": "2026-12-31T13:33:16+00:00",
+      "title": "Historic day in fight against harms of smoking",
+      "url": "https://www.gov.uk/government/news/historic-day-in-fight-against-harms-of-smoking",
+      "published_at": "2027-01-01T00:01:08+00:00",
       "kind": "news",
-      "title_zh": "2026 年即将结束，小船抵达数量为 6 年来最低"
-    },
-    {
-      "id": "3f7d08c858513282",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "UKHSA cold-health alerts winter 2026/27",
-      "url": "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
-      "published_at": "2026-12-31T12:21:21+00:00",
-      "kind": "news",
-      "title_zh": "UKHSA 2026/27 冬季寒冷健康警报"
-    },
-    {
-      "id": "f2a47a8ca310edfe",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Professor Francis Livens honoured with CBE by His Majesty the King",
-      "url": "https://www.gov.uk/government/news/professor-francis-livens-honoured-with-cbe-by-his-majesty-the-king",
-      "published_at": "2026-12-31T11:10:44+00:00",
-      "kind": "news",
-      "title_zh": "弗朗西斯·利文斯教授被国王陛下授予 CBE"
+      "title_zh": "对抗吸烟危害的历史性一天"
     },
     {
       "id": "716a26ded70e318e",
@@ -678,19 +686,6 @@
       "published_at": "2026-12-22T16:00:00+00:00",
       "kind": "data",
       "title_zh": "2025年创新活动统计"
-    },
-    {
-      "id": "4fc50111e784f86e",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "iso": "826",
-      "region": "europe",
-      "title": "Corporate report: HM Treasury Accounting Officer System Statement 2026",
-      "url": "https://www.gov.uk/government/publications/hm-treasury-accounting-officer-system-statement-2026",
-      "published_at": "2026-12-22T14:34:45+00:00",
-      "kind": "policy",
-      "title_zh": "公司报告：2026 年英国财政部会计官员系统声明"
     },
     {
       "id": "082f48c71c1a0d68",

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T23:24:54.443183+00:00",
+  "updated_at": "2027-01-01T23:22:04.827887+00:00",
   "window_days": 30,
   "available": true,
   "note": "后台审计文件：只保存平台名称、搜索词与聚合计数；不保存社区帖子标题、链接或正文。页面只加载 data/social.js 的聚合值。",
@@ -32,29 +32,29 @@
   ],
   "items": [
     {
-      "release_id": "9afad2d7ba446721",
-      "title": "Response to a report on an inspection of administrative reviews",
+      "release_id": "ed14611e52c6c5b9",
+      "title": "PM call with President Trump of the United States: 1 January 2027",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-31T14:59:23+00:00",
+      "published_at": "2027-01-01T23:06:08+00:00",
       "heat": 0,
       "rank": 1,
       "queries": {
         "hn": {
           "queries": [
-            "uk government response inspection administrative reviews",
-            "uk government response inspection"
+            "uk government pm call president trump",
+            "uk government pm call"
           ],
-          "used_query": "uk government response inspection"
+          "used_query": "uk government pm call"
         },
         "lemmy": {
           "queries": [
-            "uk government response inspection administrative reviews",
-            "uk government response inspection"
+            "uk government pm call president trump",
+            "uk government pm call"
           ],
-          "used_query": "uk government response inspection"
+          "used_query": "uk government pm call"
         }
       },
       "breakdown": {
@@ -73,29 +73,29 @@
       }
     },
     {
-      "release_id": "b1edd1f60eb70acd",
-      "title": "2026 wraps with the lowest small boat arrivals in 6 years",
+      "release_id": "21350ffe8c9b0306",
+      "title": "A very hopeful day- a smoke-free generation",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-31T13:33:16+00:00",
+      "published_at": "2027-01-01T11:02:03+00:00",
       "heat": 0,
       "rank": 2,
       "queries": {
         "hn": {
           "queries": [
-            "uk government wraps lowest small boat",
-            "uk government wraps lowest"
+            "uk government very hopeful day smoke",
+            "uk government very hopeful"
           ],
-          "used_query": "uk government wraps lowest"
+          "used_query": "uk government very hopeful"
         },
         "lemmy": {
           "queries": [
-            "uk government wraps lowest small boat",
-            "uk government wraps lowest"
+            "uk government very hopeful day smoke",
+            "uk government very hopeful"
           ],
-          "used_query": "uk government wraps lowest"
+          "used_query": "uk government very hopeful"
         }
       },
       "breakdown": {
@@ -114,29 +114,29 @@
       }
     },
     {
-      "release_id": "3f7d08c858513282",
-      "title": "UKHSA cold-health alerts winter 2026/27",
+      "release_id": "d7beed8da10fd0d7",
+      "title": "Support to give millions breathing space comes into force",
       "source_id": "uk-gov",
       "source_name": "英国政府网",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-31T12:21:21+00:00",
+      "published_at": "2027-01-01T10:22:54+00:00",
       "heat": 0,
       "rank": 3,
       "queries": {
         "hn": {
           "queries": [
-            "uk government ukhsa cold health alerts",
-            "uk government ukhsa cold"
+            "uk government support give millions breathing",
+            "uk government support give"
           ],
-          "used_query": "uk government ukhsa cold"
+          "used_query": "uk government support give"
         },
         "lemmy": {
           "queries": [
-            "uk government ukhsa cold health alerts",
-            "uk government ukhsa cold"
+            "uk government support give millions breathing",
+            "uk government support give"
           ],
-          "used_query": "uk government ukhsa cold"
+          "used_query": "uk government support give"
         }
       },
       "breakdown": {
@@ -155,29 +155,70 @@
       }
     },
     {
-      "release_id": "f2a47a8ca310edfe",
-      "title": "Professor Francis Livens honoured with CBE by His Majesty the King",
-      "source_id": "uk-gov",
-      "source_name": "英国政府网",
+      "release_id": "bb732357104a92fd",
+      "title": "Support to give millions breathing space comes into force",
+      "source_id": "uk-hmt",
+      "source_name": "英国财政部",
       "country": "英国",
       "country_key": "c:826",
-      "published_at": "2026-12-31T11:10:44+00:00",
+      "published_at": "2027-01-01T10:22:54+00:00",
       "heat": 0,
       "rank": 4,
       "queries": {
         "hn": {
           "queries": [
-            "uk government professor francis livens honoured",
-            "uk government professor francis"
+            "hmt support give millions breathing space",
+            "hmt support give"
           ],
-          "used_query": "uk government professor francis"
+          "used_query": "hmt support give"
         },
         "lemmy": {
           "queries": [
-            "uk government professor francis livens honoured",
-            "uk government professor francis"
+            "hmt support give millions breathing space",
+            "hmt support give"
           ],
-          "used_query": "uk government professor francis"
+          "used_query": "hmt support give"
+        }
+      },
+      "breakdown": {
+        "hn": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        },
+        "lemmy": {
+          "posts": 0,
+          "score": 0,
+          "comments": 0,
+          "engagement": 0
+        }
+      }
+    },
+    {
+      "release_id": "65fe6cbb44d14793",
+      "title": "Historic day in fight against harms of smoking",
+      "source_id": "uk-gov",
+      "source_name": "英国政府网",
+      "country": "英国",
+      "country_key": "c:826",
+      "published_at": "2027-01-01T00:01:08+00:00",
+      "heat": 0,
+      "rank": 5,
+      "queries": {
+        "hn": {
+          "queries": [
+            "uk government historic day fight against",
+            "uk government historic day"
+          ],
+          "used_query": "uk government historic day"
+        },
+        "lemmy": {
+          "queries": [
+            "uk government historic day fight against",
+            "uk government historic day"
+          ],
+          "used_query": "uk government historic day"
         }
       },
       "breakdown": {
@@ -204,7 +245,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-31T00:00:00+00:00",
       "heat": 0,
-      "rank": 5,
+      "rank": 6,
       "queries": {
         "hn": {
           "queries": [
@@ -245,7 +286,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-31T00:00:00+00:00",
       "heat": 0,
-      "rank": 6,
+      "rank": 7,
       "queries": {
         "hn": {
           "queries": [
@@ -284,7 +325,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-31T00:00:00+00:00",
       "heat": 0,
-      "rank": 7,
+      "rank": 8,
       "queries": {
         "hn": {
           "queries": [
@@ -325,7 +366,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-31T00:00:00+00:00",
       "heat": 0,
-      "rank": 8,
+      "rank": 9,
       "queries": {
         "hn": {
           "queries": [
@@ -366,7 +407,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-31T00:00:00+00:00",
       "heat": 0,
-      "rank": 9,
+      "rank": 10,
       "queries": {
         "hn": {
           "queries": [
@@ -407,7 +448,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-31T00:00:00+00:00",
       "heat": 0,
-      "rank": 10,
+      "rank": 11,
       "queries": {
         "hn": {
           "queries": [
@@ -448,7 +489,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-31T00:00:00+00:00",
       "heat": 0,
-      "rank": 11,
+      "rank": 12,
       "queries": {
         "hn": {
           "queries": [
@@ -489,7 +530,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-31T00:00:00+00:00",
       "heat": 0,
-      "rank": 12,
+      "rank": 13,
       "queries": {
         "hn": {
           "queries": [
@@ -530,7 +571,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-30T19:00:00+00:00",
       "heat": 0,
-      "rank": 13,
+      "rank": 14,
       "queries": {
         "hn": {
           "queries": [
@@ -571,7 +612,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-30T16:00:00+00:00",
       "heat": 0,
-      "rank": 14,
+      "rank": 15,
       "queries": {
         "hn": {
           "queries": [
@@ -610,7 +651,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-30T16:00:00+00:00",
       "heat": 0,
-      "rank": 15,
+      "rank": 16,
       "queries": {
         "hn": {
           "queries": [
@@ -651,7 +692,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-30T16:00:00+00:00",
       "heat": 0,
-      "rank": 16,
+      "rank": 17,
       "queries": {
         "hn": {
           "queries": [
@@ -690,7 +731,7 @@
       "country_key": "c:156",
       "published_at": "2026-12-30T16:00:00+00:00",
       "heat": 0,
-      "rank": 17,
+      "rank": 18,
       "queries": {
         "hn": {
           "queries": [
@@ -729,7 +770,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-30T09:30:00+00:00",
       "heat": 0,
-      "rank": 18,
+      "rank": 19,
       "queries": {
         "hn": {
           "queries": [
@@ -770,7 +811,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-30T09:00:00+00:00",
       "heat": 0,
-      "rank": 19,
+      "rank": 20,
       "queries": {
         "hn": {
           "queries": [
@@ -811,7 +852,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-30T09:00:00+00:00",
       "heat": 0,
-      "rank": 20,
+      "rank": 21,
       "queries": {
         "hn": {
           "queries": [
@@ -852,7 +893,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-30T08:30:00+00:00",
       "heat": 0,
-      "rank": 21,
+      "rank": 22,
       "queries": {
         "hn": {
           "queries": [
@@ -893,7 +934,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-30T02:00:00+00:00",
       "heat": 0,
-      "rank": 22,
+      "rank": 23,
       "queries": {
         "hn": {
           "queries": [
@@ -934,7 +975,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-29T23:00:00+00:00",
       "heat": 0,
-      "rank": 23,
+      "rank": 24,
       "queries": {
         "hn": {
           "queries": [
@@ -973,7 +1014,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-29T19:00:00+00:00",
       "heat": 0,
-      "rank": 24,
+      "rank": 25,
       "queries": {
         "hn": {
           "queries": [
@@ -1014,7 +1055,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-29T10:53:35+00:00",
       "heat": 0,
-      "rank": 25,
+      "rank": 26,
       "queries": {
         "hn": {
           "queries": [
@@ -1055,7 +1096,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-29T10:53:21+00:00",
       "heat": 0,
-      "rank": 26,
+      "rank": 27,
       "queries": {
         "hn": {
           "queries": [
@@ -1096,7 +1137,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-29T09:52:26+00:00",
       "heat": 0,
-      "rank": 27,
+      "rank": 28,
       "queries": {
         "hn": {
           "queries": [
@@ -1137,7 +1178,7 @@
       "country_key": "c:276",
       "published_at": "2026-12-29T08:30:00+00:00",
       "heat": 0,
-      "rank": 28,
+      "rank": 29,
       "queries": {
         "hn": {
           "queries": [
@@ -1178,7 +1219,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-28T23:50:00+00:00",
       "heat": 0,
-      "rank": 29,
+      "rank": 30,
       "queries": {
         "hn": {
           "queries": [
@@ -1219,7 +1260,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-28T16:00:00+00:00",
       "heat": 0,
-      "rank": 30,
+      "rank": 31,
       "queries": {
         "hn": {
           "queries": [
@@ -1258,7 +1299,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-27T23:50:00+00:00",
       "heat": 0,
-      "rank": 31,
+      "rank": 32,
       "queries": {
         "hn": {
           "queries": [
@@ -1299,7 +1340,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-27T16:00:00+00:00",
       "heat": 0,
-      "rank": 32,
+      "rank": 33,
       "queries": {
         "hn": {
           "queries": [
@@ -1340,7 +1381,7 @@
       "country_key": "c:344",
       "published_at": "2026-12-27T16:00:00+00:00",
       "heat": 0,
-      "rank": 33,
+      "rank": 34,
       "queries": {
         "hn": {
           "queries": [
@@ -1381,7 +1422,7 @@
       "country_key": "c:410",
       "published_at": "2026-12-27T03:00:00+00:00",
       "heat": 0,
-      "rank": 34,
+      "rank": 35,
       "queries": {
         "hn": {
           "queries": [
@@ -1420,7 +1461,7 @@
       "country_key": "c:392",
       "published_at": "2026-12-25T08:00:00+00:00",
       "heat": 0,
-      "rank": 35,
+      "rank": 36,
       "queries": {
         "hn": {
           "queries": [
@@ -1461,7 +1502,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-24T07:00:00+00:00",
       "heat": 0,
-      "rank": 36,
+      "rank": 37,
       "queries": {
         "hn": {
           "queries": [
@@ -1502,7 +1543,7 @@
       "country_key": "c:442",
       "published_at": "2026-12-23T16:03:31+00:00",
       "heat": 0,
-      "rank": 37,
+      "rank": 38,
       "queries": {
         "hn": {
           "queries": [
@@ -1543,7 +1584,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-23T14:00:00+00:00",
       "heat": 0,
-      "rank": 38,
+      "rank": 39,
       "queries": {
         "hn": {
           "queries": [
@@ -1584,7 +1625,7 @@
       "country_key": "c:124",
       "published_at": "2026-12-23T13:30:12+00:00",
       "heat": 0,
-      "rank": 39,
+      "rank": 40,
       "queries": {
         "hn": {
           "queries": [
@@ -1625,7 +1666,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-23T13:30:00+00:00",
       "heat": 0,
-      "rank": 40,
+      "rank": 41,
       "queries": {
         "hn": {
           "queries": [
@@ -1666,7 +1707,7 @@
       "country_key": "c:840",
       "published_at": "2026-12-23T13:30:00+00:00",
       "heat": 0,
-      "rank": 41,
+      "rank": 42,
       "queries": {
         "hn": {
           "queries": [
@@ -1707,7 +1748,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-23T13:21:20+00:00",
       "heat": 0,
-      "rank": 42,
+      "rank": 43,
       "queries": {
         "hn": {
           "queries": [
@@ -1748,7 +1789,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-23T11:04:00+00:00",
       "heat": 0,
-      "rank": 43,
+      "rank": 44,
       "queries": {
         "hn": {
           "queries": [
@@ -1789,7 +1830,7 @@
       "country_key": "c:eu",
       "published_at": "2026-12-23T09:39:51+00:00",
       "heat": 0,
-      "rank": 44,
+      "rank": 45,
       "queries": {
         "hn": {
           "queries": [
@@ -1830,7 +1871,7 @@
       "country_key": "c:826",
       "published_at": "2026-12-23T09:30:00+00:00",
       "heat": 0,
-      "rank": 45,
+      "rank": 46,
       "queries": {
         "hn": {
           "queries": [
@@ -1871,7 +1912,7 @@
       "country_key": "c:380",
       "published_at": "2026-12-23T09:01:00+00:00",
       "heat": 0,
-      "rank": 46,
+      "rank": 47,
       "queries": {
         "hn": {
           "queries": [
@@ -1912,7 +1953,7 @@
       "country_key": "c:410",
       "published_at": "2026-12-23T04:00:00+00:00",
       "heat": 0,
-      "rank": 47,
+      "rank": 48,
       "queries": {
         "hn": {
           "queries": [
@@ -1951,60 +1992,19 @@
       "country_key": "c:344",
       "published_at": "2026-12-22T16:00:00+00:00",
       "heat": 0,
-      "rank": 48,
-      "queries": {
-        "hn": {
-          "queries": [
-            "hong kong census innovation activities"
-          ],
-          "used_query": "hong kong census innovation activities"
-        },
-        "lemmy": {
-          "queries": [
-            "hong kong census innovation activities"
-          ],
-          "used_query": "hong kong census innovation activities"
-        }
-      },
-      "breakdown": {
-        "hn": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        },
-        "lemmy": {
-          "posts": 0,
-          "score": 0,
-          "comments": 0,
-          "engagement": 0
-        }
-      }
-    },
-    {
-      "release_id": "4fc50111e784f86e",
-      "title": "Corporate report: HM Treasury Accounting Officer System Statement 2026",
-      "source_id": "uk-hmt",
-      "source_name": "英国财政部",
-      "country": "英国",
-      "country_key": "c:826",
-      "published_at": "2026-12-22T14:34:45+00:00",
-      "heat": 0,
       "rank": 49,
       "queries": {
         "hn": {
           "queries": [
-            "hmt corporate accounting officer system",
-            "hmt corporate accounting"
+            "hong kong census innovation activities"
           ],
-          "used_query": "hmt corporate accounting"
+          "used_query": "hong kong census innovation activities"
         },
         "lemmy": {
           "queries": [
-            "hmt corporate accounting officer system",
-            "hmt corporate accounting"
+            "hong kong census innovation activities"
           ],
-          "used_query": "hmt corporate accounting"
+          "used_query": "hong kong census innovation activities"
         }
       },
       "breakdown": {
